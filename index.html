@@ -108,6 +108,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .lists li b{min-width:18px}
 a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-decoration:none}
 .nextbox{margin:18px 0 6px;padding:14px;border-radius:16px;background:var(--word)}.nb-t{margin:0 0 10px;font-weight:700;color:var(--ink)}.nb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px;font:inherit;cursor:pointer}.nb .ic{font-size:26px}.nb b{display:block;font-size:17px}.nb small{display:block;color:var(--muted);font:13px system-ui,sans-serif;margin-top:2px}.nb .ar{margin-left:auto;font-size:26px;color:var(--accent)}.nb-link{background:none;border:0;color:var(--muted);text-decoration:underline;font:14px system-ui,sans-serif;width:100%;padding:6px;cursor:pointer}
+.hook{margin:18px 0 10px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#14213d);color:#fff;text-align:center}.hook b{display:block;font-size:20px;line-height:1.25}.hook span{display:block;font:14px system-ui,sans-serif;opacity:.9;margin-top:4px}
 img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{margin:18px 0 6px}.pw .pp{float:right;font:700 13px system-ui,sans-serif;color:#fff;border-radius:999px;padding:2px 9px;margin-left:8px}.pw .pl{display:block;font:12px system-ui,sans-serif;color:var(--muted);margin-top:1px}
 .endnews .pw{margin:0 0 10px;padding:8px 10px;background:var(--bg);border-radius:8px;font-size:13px}.endnews .pw p{margin:2px 0 3px!important;font-size:13px;color:var(--ink)}.endnews h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 0 6px}
 .lists li em{margin-left:auto;font-style:normal;font:12px ui-monospace,monospace;white-space:nowrap}
@@ -157,9 +158,10 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div class="emo" id="endEmo"></div>
   <p id="endTime"></p>
   <img id="solImg" class="sol" alt="Tablero con la solución">
+  <div class="hook"><b id="hookT"></b><span id="hookS"></span></div>
   <div class="social"><a id="shWa" class="wa" target="_blank" rel="noopener">WhatsApp</a><a id="shX" class="xx" target="_blank" rel="noopener">X / Twitter</a><button id="shMore" class="more">Más…</button></div>
   <p class="ans" id="endAns"></p>
-  <h3 class="cardh">Tu tarjeta para compartir (sin spoilers)</h3>
+  <h3 class="cardh">Tu tarjeta (sin desvelar palabras)</h3>
   <img id="card" alt="Tarjeta con tu resultado">
   <p class="ans cap">Mantén pulsada la imagen para guardarla o compartirla.</p>
   <textarea id="shareTxt" readonly></textarea>
@@ -410,6 +412,8 @@ function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const tt=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
   const nn=+nota(pts),frase=nn>=90?"¡Me sé toda la actualidad! 🏆":nn>=70?"Bastante al día 😎":nn>=40?"Me he defendido 😅":"Hoy la actualidad me ha pillado 🙈";
   const lnk=SITE?"\n"+SITE:"";
+  const hk=nn>=90?["🏆 ¿Alguien de tu grupo te gana?","Pásalo y que lo intenten. Spoiler: lo van a tener difícil."]:nn>=70?[`😎 ${nn} puntos. ¿Quién da más?`,"Reta a tu familia o a tu grupo: a ver quién está más al día."]:nn>=40?[`🤔 ¿Sacarán más de ${nn}?`,"Mándaselo a quien siempre habla de política en las comidas."]:["🙈 Hoy estaba difícil…","Comprueba si a tus amigos les va mejor. Sin spoilers."];
+  $("hookT").textContent=hk[0];$("hookS").textContent=hk[1];
   $("shareTxt").value=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}${rk>1?" · 🔥 "+rk+" días":""}\n${emo}\n\n¿Cuánto sabes de lo que ha pasado hoy? 👇${lnk}`;
   const st=$("shareTxt").value.replace(lnk,"")+"\n¿Me superas?"+lnk, xt=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}\n${emo}\n¿Me superas? #Cruciescaño`;
   try{const fk="cruci-fin-"+KEY;if(!localStorage.getItem(fk)){localStorage.setItem(fk,"1");setTimeout(()=>{const n=+nota(pts),lo=Math.min(90,Math.floor(n/10)*10);gcEv(S.gaveUp?"rendido":"completado");gcEv("puntuacion-"+String(lo).padStart(2,"0")+"-"+(lo+(lo==90?10:9)))},1500)}}catch(e){}
