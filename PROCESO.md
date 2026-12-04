@@ -1,0 +1,60 @@
+# Cruciescaño · cómo se publica el crucigrama de cada día
+
+El juego (`index.html`) no se toca. Cada día se añade **un tablero nuevo al final de `noticias.json`** y se sube a GitHub (rama `main`). GitHub Pages publica la web sola en 1–2 minutos en https://laure91games.github.io/Cruciescano/.
+
+El juego solo muestra el tablero de hoy a partir de las **19:00 (hora de Madrid)**, así que se puede subir antes sin que nadie lo vea.
+
+## 1. Noticias
+
+- Usa **solo noticias del mismo día**, de política y actualidad española.
+- Medios permitidos, y ningún otro: **ABC, El Mundo, El País y EFE**. Para buscarlos, pon el nombre del medio en la búsqueda.
+- Escoge las 6–8 noticias más relevantes y variadas: Gobierno, oposición, autonomías, tribunales, Congreso…
+- Cada palabra lleva un enlace a la noticia (`u`) y el medio (`m`), escrito exactamente "ABC", "El Mundo", "El País" o "EFE".
+  - Si no encuentras el artículo concreto, vale la página de "Temas del día de EFE" de esa fecha en infobae.com/espana/agencias, con `"m":"EFE"`.
+- Neutralidad política estricta: describe hechos, sin opiniones ni burlas.
+
+## 2. Palabras
+
+- 6–8 palabras de 3 a 9 letras, en MAYÚSCULAS, solo A–Z y Ñ, sin tildes. Por ejemplo, "Torró" se escribe TORRO.
+- Prioriza apellidos de protagonistas, siglas o conceptos clave de la noticia.
+
+## 3. Pistas (`p`, siempre 3, de difícil a fácil)
+
+1. Pista **críptica**, corta e ingeniosa, con doble sentido. Ej.: "Se despide de los morados."
+2. Pista con **dato de la noticia** de hoy. Ej.: "Al dejar el liderazgo, anunció una asamblea de su partido para marzo."
+3. **Definición clara**, con `___` donde va la palabra. Ej.: "Ione ___, hasta ahora secretaria general de Podemos."
+
+La palabra no puede aparecer escrita en sus pistas.
+
+## 4. Resumen (`res`)
+
+Una frase neutral, de unas 15–25 palabras, que cuente la noticia. Sale en la pantalla final.
+
+## 5. Tablero
+
+Genera la colocación con:
+
+```
+python3 tools/gen.py PALABRA1,PALABRA2,PALABRA3,...
+```
+
+Te da (palabra, fila, columna, dirección), con A = horizontal y D = vertical, y un dibujo del tablero.
+
+- Si una palabra no encaja, cámbiala por otra.
+- El tablero tiene como máximo 9 filas por 8 columnas.
+
+## 6. Formato de la entrada
+
+```json
+{"fecha":"2026-12-05","t":"Actualidad · 5 dic","nota":"Noticias del sábado 5 de diciembre de 2026","w":[
+ {"a":"PALABRA","r":0,"c":0,"d":"A","p":["críptica","dato de hoy","definición con ___"],"res":"Resumen neutral.","m":"EFE","u":"https://..."}
+]}
+```
+
+## 7. Comprobar y subir
+
+```
+python3 tools/validar.py
+```
+
+Tiene que decir `OK`. Después, commit y push a `main`.
