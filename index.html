@@ -18,7 +18,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,"Times
 button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script data-goatcounter="https://laure91.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Contador de visitas (GoatCounter) enviado directamente, sin script externo */
+function gcHit(path,title,ev){try{const q=new URLSearchParams({p:path,t:title||document.title,r:ev?"":document.referrer,s:screen.width+","+screen.height+","+(window.devicePixelRatio||1),rnd:Math.random().toString(36).slice(2)});
+ if(ev)q.set("e","true");if(navigator.webdriver)q.set("b","150");
+ const i=new Image();i.src="https://laure91.goatcounter.com/count?"+q.toString();}catch(e){}}
+gcHit(location.pathname.replace(/index\.html$/,""));
+</script>
 </head>
 <body>
 
@@ -362,7 +368,7 @@ function drawCard(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht
   x.fillText("sobre 100  ·  "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+(rk>1?"  ·  racha "+rk:""),Wd/2,1150);
   x.fillStyle="#d62839";x.font="bold 40px Georgia,serif";x.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,"")||"El crucigrama que se aclara",Wd/2,1270);
   return cv.toDataURL("image/png");}
-function gcEv(n){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(e){}}
+function gcEv(n){gcHit(n,n,true)}
 function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
