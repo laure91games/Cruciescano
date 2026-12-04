@@ -99,11 +99,11 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-decoration:none}
 .endnews .pw{margin:0 0 10px;padding:8px 10px;background:var(--bg);border-radius:8px;font-size:13px}.endnews .pw p{margin:2px 0 3px!important;font-size:13px;color:var(--ink)}.endnews h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 0 6px}
 .lists li em{margin-left:auto;font-style:normal;font:12px ui-monospace,monospace;white-space:nowrap}
-.foot{margin:18px 0 10px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
-.foot button{background:none;border:0;text-decoration:underline;color:var(--muted);padding:0}
+.foot{margin:20px 0 12px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:560px){.foot{grid-template-columns:repeat(4,1fr)}}
+.foot button{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 10px;font:600 14px system-ui,-apple-system,sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(20,33,61,.08);transition:transform .1s,border-color .15s}.foot button:hover{border-color:var(--ink)}.foot button:active{transform:scale(.97)}.foot button .ic{font-size:17px;line-height:1}.foot #giveup{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 </style>
 <div class="lists"><div><h3>Horizontales</h3><ol id="la"></ol></div><div><h3>Verticales</h3><ol id="ld"></ol></div></div>
-<div class="foot"><button id="rules">Cómo se juega</button><button id="boards">Tableros</button><button id="statsBtn">Estadísticas</button><button id="giveup">Me rindo</button></div>
+<div class="foot"><button id="rules"><span class="ic">📖</span>Cómo se juega</button><button id="boards"><span class="ic">🗓️</span>Tableros</button><button id="statsBtn"><span class="ic">📊</span>Estadísticas</button><button id="giveup"><span class="ic">🏳️</span>Me rindo</button></div>
 </div>
 
 <style>
