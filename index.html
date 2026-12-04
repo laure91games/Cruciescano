@@ -18,6 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,"Times
 button{font:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script data-goatcounter="https://laure91.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -338,6 +339,7 @@ function drawCard(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht
   x.fillText("de 600 puntos  ·  "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+(rk>1?"  ·  racha "+rk:""),Wd/2,1150);
   x.fillStyle="#c2562b";x.font="bold 40px Georgia,serif";x.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,"")||"El crucigrama que se aclara",Wd/2,1270);
   return cv.toDataURL("image/png");}
+function gcEv(n){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:n,title:n,event:true})}catch(e){}}
 function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
@@ -347,6 +349,8 @@ function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const tt=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
   $("shareTxt").value=`🧩 Cruciescaño · ${B.label}\n⭐ ${pts}/600 · ⏱ ${tt}${rk>1?" · 🔥 "+rk+" días":""}\n${emo}${SITE?"\n"+SITE:""}`;
   const st=$("shareTxt").value, xt=`🧩 Cruciescaño · ${B.label}\n⭐ ${pts}/600 · ⏱ ${tt}\n${emo}\n¿Me superas?`;
+  try{const fk="cruci-fin-"+KEY;if(!localStorage.getItem(fk)){localStorage.setItem(fk,"1");setTimeout(()=>gcEv("terminado"),1500)}}catch(e){}
+  $("shWa").onclick=()=>gcEv("compartir-whatsapp");$("shX").onclick=()=>gcEv("compartir-x");
   $("shWa").href="https://wa.me/?text="+encodeURIComponent(st+(SITE?"":"")+"\n¿Me superas?");
   $("shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(xt)+(SITE?"&url="+encodeURIComponent(SITE):"");
   try{$("card").src=drawCard(pts,t,rk);}catch(e){}
@@ -385,12 +389,12 @@ function showBoards(){const bl=$("blist");bl.innerHTML="";
 $("boards").onclick=showBoards;if(!afterRelease)$("nextRel").textContent=" El de hoy sale a las 19:00.";$("otherBoard").onclick=showBoards;
 $("closeBoards").onclick=()=>$("mBoards").classList.remove("show");
 $("closeEnd").onclick=()=>$("mEnd").classList.remove("show");
-$("shMore").onclick=async()=>{const txt=$("shareTxt").value+"\n¿Me superas?";
+$("shMore").onclick=async()=>{gcEv("compartir-mas");const txt=$("shareTxt").value+"\n¿Me superas?";
   try{const f=await(await fetch($("card").src)).blob();const file=new File([f],"cruciescano.png",{type:"image/png"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return;}
     if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==="AbortError")return;}
   $("share").click();};
-$("share").onclick=async()=>{const txt=$("shareTxt").value;
+$("share").onclick=async()=>{gcEv("compartir-copiar");const txt=$("shareTxt").value;
   try{await navigator.clipboard.writeText(txt);$("share").textContent="¡Copiado!";}
   catch(e){const ta=$("shareTxt");ta.style.display="block";ta.select();$("share").textContent="Cópialo a mano";}};
 
