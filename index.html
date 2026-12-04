@@ -71,6 +71,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 <div class="gridbox"><div class="grid" id="grid"></div></div>
 
 <style>
+.hintrow{display:flex;justify-content:flex-end;margin:6px 0 0}#hintBtn{background:none;border:1px dashed var(--line);border-radius:999px;padding:4px 12px;font:600 13px system-ui,sans-serif;color:var(--ink);cursor:pointer}#hintBtn small{font-weight:400;color:var(--muted)}#hintBtn:disabled{opacity:.4;cursor:default}
 .clue{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:64px;display:flex;gap:10px;align-items:center}
 .clue .tag{font:bold 13px ui-sans-serif,system-ui,sans-serif;color:var(--accent);white-space:nowrap}
 .clue .txt{flex:1;font-size:17px}
@@ -85,6 +86,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
   <span class="tag" id="clueTag"></span><span class="txt" id="clueTxt"></span>
   <button class="arrow" id="next" aria-label="Pista siguiente">›</button>
 </div>
+<div class="hintrow"><button id="hintBtn">💡 Pedir una letra <small>· −20 en esta palabra</small></button></div>
 
 <style>
 .kb{margin-top:10px;display:flex;flex-direction:column;gap:6px;user-select:none}
@@ -142,7 +144,7 @@ a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-d
     <span class="d" style="background:var(--l3)"></span><span>2:00 – 3:00 · se añade la definición</span><b>30</b>
     <span class="d" style="background:var(--l4)"></span><span>desde 3:00 · se revela la 1.ª letra</span><b>10</b>
   </div>
-  <p>Cada palabra puntúa según el nivel en que la completas. Cada palabra que aciertas te devuelve <b>15 segundos</b> al reloj. Tu puntuación final va sobre 100. Toca una casilla dos veces para cambiar de dirección.</p>
+  <p>Cada palabra puntúa según el nivel en que la completas. Si te atascas, puedes <b>pedir una letra</b>: esa palabra valdrá 20 puntos menos. Cada palabra que aciertas te devuelve <b>15 segundos</b> al reloj. Tu puntuación final va sobre 100. Toca una casilla dos veces para cambiar de dirección.</p>
   <div class="btns"><button id="start">Empezar</button></div>
 </div></div>
 
@@ -290,7 +292,9 @@ function checkWord(i){if(S.solved[i]!==undefined)return;const w=W[i];
   else w.cells.forEach(k=>{if(!lockedCell(k)){el[k].classList.remove("bad");void el[k].offsetWidth;el[k].classList.add("bad");setTimeout(()=>el[k].classList.remove("bad"),600);}});}
 function revealHints(){let any=false;W.forEach((w,i)=>{if(S.solved[i]===undefined){const k=w.cells[0];if(!S.hints[k]){S.hints[k]=1;S.letters[k]=cells[k].ch;any=true;}}});
   if(any){W.forEach((_,i)=>checkWord(i));if(W.every((_,i)=>S.solved[i]!==undefined))finish();save();}}
-const score=()=>Object.values(S.solved).reduce((s,l)=>s+PTS[l],0);
+const HELP=20;const wp=(st,i)=>Math.max(0,PTS[st.solved[i]]-HELP*((st.help||{})[i]||0));
+const ptsOf=o=>Object.keys(o.solved||{}).reduce((s,i)=>s+wp(o,i),0);
+const score=()=>ptsOf(S);
 const nota=(p,n)=>String(Math.round(p/((n||W.length)*PTS[1])*100));
 function finish(){if(!S.endedAt){S.endedAt=Date.now();save();}render();setTimeout(showEnd,500);}
 
@@ -304,7 +308,7 @@ function render(){const lv=level(),i=curWord(),w=W[i];
     if(!finished()&&w.cells.includes(k))d.classList.add("inword");
     if(!finished()&&k===sel.k)d.classList.add("cur");}
   $("clueTag").textContent=w.num+(w.d==="A"?"H":"V");
-  const lines=S.solved[i]!==undefined?["✓ "+w.a+" · +"+PTS[S.solved[i]]]:(!S.startedAt?["Pulsa Empezar para ver las pistas"]:clueLines(i,lv));
+  const lines=S.solved[i]!==undefined?["✓ "+w.a+" · +"+wp(S,i)]:(!S.startedAt?["Pulsa Empezar para ver las pistas"]:clueLines(i,lv));
   const key=i+"|"+lines.join("|");const ct=$("clueTxt");
   if(key!==lastClue){const same=lastClue.split("|")[0]===String(i);ct.innerHTML="";
     lines.forEach((l,j)=>{const d=document.createElement("div");d.textContent=l;if(j<lines.length-1)d.className="old";
@@ -312,11 +316,11 @@ function render(){const lv=level(),i=curWord(),w=W[i];
   ["A","D"].forEach(d=>{const ol=$(d==="A"?"la":"ld");ol.innerHTML="";
     order.filter(j=>W[j].d===d).forEach(j=>{const li=document.createElement("li");
       if(j===i)li.classList.add("cur");if(S.solved[j]!==undefined)li.classList.add("done");
-      li.innerHTML=`<b>${W[j].num}</b><span></span>${S.solved[j]!==undefined?`<em>+${PTS[S.solved[j]]}</em>`:""}`;
+      li.innerHTML=`<b>${W[j].num}</b><span></span>${S.solved[j]!==undefined?`<em>+${wp(S,j)}</em>`:""}`;
       li.querySelector("span").textContent=S.startedAt?(S.gaveUp&&S.solved[j]===undefined?W[j].a:clueText(j,lv)):"···";
       if(W[j].u&&S.solved[j]!==undefined){const a=newsLink(W[j]);a.onclick=e=>e.stopPropagation();const sp=li.querySelector("span");sp.appendChild(document.createElement("br"));sp.appendChild(a);}
       li.onclick=()=>selectWord(j);ol.appendChild(li);});});
-  $("pts").textContent=nota(score());$("giveup").style.visibility=finished()||!S.startedAt?"hidden":"visible";}
+  $("pts").textContent=nota(score());$("giveup").style.visibility=finished()||!S.startedAt?"hidden":"visible";$("hintBtn").disabled=!S.startedAt||finished()||S.solved[curWord()]!==undefined;}
 
 function tick(){const t=elapsed(),lv=level();
   $("clock").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
@@ -334,7 +338,6 @@ function streak(){let n=0,prev=null;
     n++;prev=f;}
   return n;}
 function loadB(b){try{return JSON.parse(localStorage.getItem(b.key)||"null");}catch(e){return null;}}
-const ptsOf=o=>Object.values(o.solved||{}).reduce((s,l)=>s+PTS[l],0);
 const n10=(b,o)=>ptsOf(o)/(b.pz.w.length*PTS[1])*100;
 function maxStreak(){let best=0,cur=0,prev=null;
   BOARDS.filter(x=>x.news).slice().reverse().forEach(b=>{const o=loadB(b),ok=o&&o.endedAt&&!o.gaveUp;
@@ -409,6 +412,11 @@ addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;const k=e.key.toUp
   if(/^[A-ZÑ]$/.test(k)){input(k);e.preventDefault();}else if(e.key==="Backspace"){back();e.preventDefault();}
   else if(e.key===" "){tapCell(sel.k);e.preventDefault();}else if(e.key==="ArrowRight"||e.key==="Tab"){step(1);e.preventDefault();}else if(e.key==="ArrowLeft"){step(-1);e.preventDefault();}});
 function step(d){const p=order.indexOf(curWord());selectWord(order[(p+d+order.length)%order.length]);}
+$("hintBtn").onclick=()=>{if(!S.startedAt||finished())return;const i=curWord(),w=W[i];if(S.solved[i]!==undefined)return;
+  const k=w.cells.find(k=>!lockedCell(k)&&S.letters[k]!==cells[k].ch)||w.cells.find(k=>!lockedCell(k));if(!k)return;
+  S.help=S.help||{};S.help[i]=(S.help[i]||0)+1;S.hints[k]=1;S.letters[k]=cells[k].ch;
+  const n=w.cells.findIndex(c=>!lockedCell(c));if(n>=0)sel.k=w.cells[n];
+  checkCell(k);save();render();gcEv("pedir-letra");};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
 $("start").onclick=()=>{if(!S.startedAt){S.startedAt=Date.now();save();}$("mRules").classList.remove("show");lastClue="";render();tick();};
@@ -420,7 +428,7 @@ $("giveYes").onclick=()=>{$("mGive").classList.remove("show");S.gaveUp=true;
   finish();};
 function showBoards(){const bl=$("blist");bl.innerHTML="";
   BOARDS.forEach((b,i)=>{let st="sin jugar";try{const o=JSON.parse(localStorage.getItem(b.key)||"null");
-      if(o&&o.endedAt)st=nota(Object.values(o.solved||{}).reduce((s,l)=>s+PTS[l],0),b.pz.w.length)+" / 100"+(o.gaveUp?" · rendido":"");else if(o&&o.startedAt)st="a medias";}catch(e){}
+      if(o&&o.endedAt)st=nota(ptsOf(o),b.pz.w.length)+" / 100"+(o.gaveUp?" · rendido":"");else if(o&&o.startedAt)st="a medias";}catch(e){}
     const a=document.createElement("a");a.href="#"+b.id;if(i===IDX)a.className="here";
     a.innerHTML=`<span><b></b>${i===0?" · el último":""}</span><small>${st}</small>`;a.querySelector("b").textContent=b.label;
     a.onclick=e=>{e.preventDefault();if(i===IDX){$("mBoards").classList.remove("show");return;}location.hash=b.id;location.reload();};
