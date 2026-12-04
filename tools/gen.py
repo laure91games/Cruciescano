@@ -20,7 +20,7 @@ def place(g,w,r,c,d):
         p=(r+dr*i,c+dc*i)
         g.setdefault(p,[ch,set()])[1].add(d)
 best=None
-for t in range(20000):
+for t in range(40000):
     ws=words[:];random.shuffle(ws)
     g={};pl=[]
     place(g,ws[0],0,0,"A");pl.append((ws[0],0,0,"A"))
@@ -40,7 +40,7 @@ for t in range(20000):
     H=max(rs)-min(rs)+1;W=max(cs)-min(cs)+1
     crosses=sum(1 for v in g.values() if len(v[1])==2)
     score=(len(pl),crosses,-max(H,W),-H*W)
-    if W<=8 and H<=9 and len(pl)<=8 and (best is None or score>best[0]):
+    if W<=11 and H<=11 and len(pl)<=10 and (best is None or score>best[0]):
         best=(score,[(w,r-min(rs),c-min(cs),d) for w,r,c,d in pl],H,W)
 print(best[0],best[2],best[3])
 for p in best[1]: print(p)

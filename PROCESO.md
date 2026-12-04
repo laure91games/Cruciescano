@@ -8,14 +8,14 @@ El juego solo muestra el tablero de hoy a partir de las **19:00 (hora de Madrid)
 
 - Usa **solo noticias del mismo día**, de política y actualidad española.
 - Medios permitidos, y ningún otro: **ABC, El Mundo, El País y EFE**. Para buscarlos, pon el nombre del medio en la búsqueda.
-- Escoge las 6–8 noticias más relevantes y variadas: Gobierno, oposición, autonomías, tribunales, Congreso…
+- Escoge las 10 noticias (o protagonistas) más relevantes y variadas: Gobierno, oposición, autonomías, tribunales, Congreso…
 - Cada palabra lleva un enlace a la noticia (`u`) y el medio (`m`), escrito exactamente "ABC", "El Mundo", "El País" o "EFE".
   - Si no encuentras el artículo concreto, vale la página de "Temas del día de EFE" de esa fecha en infobae.com/espana/agencias, con `"m":"EFE"`.
 - Neutralidad política estricta: describe hechos, sin opiniones ni burlas.
 
 ## 2. Palabras
 
-- 6–8 palabras de 3 a 9 letras, en MAYÚSCULAS, solo A–Z y Ñ, sin tildes. Por ejemplo, "Torró" se escribe TORRO.
+- **Exactamente 10 palabras** (cada una vale hasta 10 puntos, total 100), de 3 a 9 letras, en MAYÚSCULAS, solo A–Z y Ñ, sin tildes. Por ejemplo, "Torró" se escribe TORRO.
 - Prioriza apellidos de protagonistas, siglas o conceptos clave de la noticia.
 - **No repitas ninguna palabra que haya salido en los últimos 30 días.** Antes de elegirlas, lista las palabras de los tableros del último mes en `noticias.json`. Si el protagonista ya salió, usa otra palabra de la noticia (su cargo, el lugar, el organismo…). El validador lo comprueba.
 
@@ -41,8 +41,8 @@ python3 tools/gen.py PALABRA1,PALABRA2,PALABRA3,...
 
 Te da (palabra, fila, columna, dirección), con A = horizontal y D = vertical, y un dibujo del tablero.
 
-- Si una palabra no encaja, cámbiala por otra.
-- El tablero tiene como máximo 9 filas por 8 columnas.
+- Tienen que entrar las 10. Si el generador coloca menos (la primera cifra del resultado), cambia la palabra que sobra por otra de la misma noticia; las palabras muy cortas (3 letras) y sin vocales comunes encajan peor.
+- El tablero tiene como máximo 11×11.
 
 ## 6. Formato de la entrada
 

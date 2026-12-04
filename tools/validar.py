@@ -26,7 +26,8 @@ for b in d:
     if not g: continue
     H=max(r for r,c in g)+1;W=max(c for r,c in g)+1
     if min(r for r,c in g)<0 or min(c for r,c in g)<0: err.append(f"{f}: coordenadas negativas")
-    if W>8 or H>9: err.append(f"{f}: tablero {H}x{W} demasiado grande (máx 9 filas x 8 columnas)")
+    if W>11 or H>11: err.append(f"{f}: tablero {H}x{W} demasiado grande (máx 11x11)")
+    if f>"2026-12-04" and len(b["w"])!=10: err.append(f"{f}: tiene {len(b['w'])} palabras y deben ser 10")
     for d_,(dr,dc) in (("A",(0,1)),("D",(1,0))):
         for (r,c) in g:
             if (r-dr,c-dc) in g: continue
@@ -41,14 +42,13 @@ for b in d:
             if n in g and n not in seen: seen.add(n);st.append(n)
     if len(seen)!=len(g): err.append(f"{f}: el tablero no está conectado")
 # Palabras repetidas: ninguna palabra puede repetirse si ya salió en los 30 días anteriores
-# (los tableros hasta el 2026-12-04 se dejan como están, ya se han jugado)
 from datetime import date
 ultima={}
 for b in d:
     fb=date.fromisoformat(b["fecha"])
     for w in b["w"]:
         a=w["a"]
-        if a in ultima and b["fecha"]>"2026-12-04" and (fb-ultima[a]).days<=30:
+        if a in ultima and (fb-ultima[a]).days<=30:
             err.append(f"{b['fecha']} {a}: palabra repetida (salió el {ultima[a]}, hace menos de un mes)")
         ultima[a]=fb
 print("\n".join(err) if err else f"OK · {len(d)} tableros")

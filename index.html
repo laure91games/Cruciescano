@@ -139,10 +139,10 @@ a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-d
   <h2>Cruciesca<span class="ny">ñ</span>o</h2>
   <p>Cada día a las 19:00, un crucigrama con la actualidad política del día. Cada palabra empieza con una pista <b>críptica</b>. Cada minuto se añade otra más clara debajo… y la palabra vale menos.</p>
   <div class="lv">
-    <span class="d" style="background:var(--l1)"></span><span>0:00 – 1:00 · pista críptica</span><b>100</b>
-    <span class="d" style="background:var(--l2)"></span><span>1:00 – 2:00 · se añade una 2.ª pista</span><b>60</b>
-    <span class="d" style="background:var(--l3)"></span><span>2:00 – 3:00 · se añade la definición</span><b>30</b>
-    <span class="d" style="background:var(--l4)"></span><span>desde 3:00 · se revela la 1.ª letra</span><b>10</b>
+    <span class="d" style="background:var(--l1)"></span><span>0:00 – 1:00 · pista críptica</span><b>10</b>
+    <span class="d" style="background:var(--l2)"></span><span>1:00 – 2:00 · se añade una 2.ª pista</span><b>6</b>
+    <span class="d" style="background:var(--l3)"></span><span>2:00 – 3:00 · se añade la definición</span><b>3</b>
+    <span class="d" style="background:var(--l4)"></span><span>desde 3:00 · se revela la 1.ª letra</span><b>1</b>
   </div>
   <p>Cada palabra puntúa según el nivel en que la completas. Si te atascas, puedes <b>pedir la siguiente pista</b> de una palabra: esa palabra pasa a valer como el siguiente nivel, sin que corra el reloj. Cada palabra que aciertas te devuelve <b>15 segundos</b> al reloj. Tu puntuación final va sobre 100. Toca una casilla dos veces para cambiar de dirección.</p>
   <div class="btns"><button id="start">Empezar</button></div>
@@ -212,7 +212,7 @@ a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-d
 </div></div>
 
 <script>
-const LEVEL_AT=[0,60,120,180], PTS=[0,100,60,30,10], EMO=["⬛","🟩","🟨","🟧","🟪"];
+const LEVEL_AT=[0,60,120,180], PTS=[0,10,6,3,1], EMO=["⬛","🟩","🟨","🟧","🟪"];
 
 const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
 const BOARDS=[];
@@ -221,7 +221,7 @@ fetch("noticias.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]).then(n
 function main(NEWS){
 const RELEASE_H=19;const afterRelease=new Date().getHours()>=RELEASE_H;
 const news=NEWS.filter(x=>x.fecha<today||(x.fecha===today&&afterRelease)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
-news.forEach(x=>BOARDS.push({id:"dia-"+x.fecha,label:x.t,pz:x,key:"cruci-n-"+x.fecha,news:true}));
+news.forEach(x=>BOARDS.push({id:"dia-"+x.fecha,label:x.t,pz:x,key:"cruci-n-"+x.fecha+(x.v?"-v"+x.v:""),news:true}));
 let IDX=BOARDS.findIndex(b=>b.id===location.hash.slice(1)); if(IDX<0)IDX=0;
 const B=BOARDS[IDX], PZ=B.pz, W=PZ.w, KEY=B.key;
 addEventListener("hashchange",()=>location.reload());
