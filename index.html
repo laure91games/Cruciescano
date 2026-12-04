@@ -47,7 +47,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 <div class="wrap">
 <header>
   <div class="brand"><svg class="logo" viewBox="0 0 240 136" aria-hidden="true"><g transform="translate(70.5 111.9) rotate(-72.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(89.4 85.9) rotate(-36.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(120.0 76.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(150.6 85.9) rotate(36.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(169.5 111.9) rotate(72.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(44.0 110.6) rotate(-77.1)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(59.0 79.4) rotate(-51.4)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(86.2 57.7) rotate(-25.7)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(120.0 50.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(153.8 57.7) rotate(25.7)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(181.0 79.4) rotate(51.4)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(196.0 110.6) rotate(77.1)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(17.6 109.9) rotate(-80.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(29.9 76.0) rotate(-60.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(53.2 48.3) rotate(-40.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(84.4 30.3) rotate(-20.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(120.0 24.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#d62839" stroke="#14213d" stroke-width="2"/><text x="0" y="5.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#fff">Ñ</text></g><g transform="translate(155.6 30.3) rotate(20.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(186.8 48.3) rotate(40.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(210.1 76.0) rotate(60.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(222.4 109.9) rotate(80.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g></svg><h1>Cruciesca<span class="ny">ñ</span>o<small id="num"></small></h1></div>
-  <div class="stats"><div class="clk"><span id="clock">0:00</span><em id="bonus"></em></div><div class="ptsl"><b id="pts">0</b> / 100</div><button id="giveup">🏳️ Me rindo</button></div>
+  <div class="stats"><div class="clk"><span id="clock">0:00</span><em id="bonus"></em></div><div class="ptsl"><b id="pts">0</b> / 100</div></div>
 </header>
 <div class="src" id="src"></div>
 <div class="wearlbl"><span id="wearTxt">Cada palabra vale 10 · si pides pistas, menos</span><span id="wearNext"></span></div>
@@ -60,7 +60,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .cell.on.inword{background:var(--word)}
 .cell.on.cur{background:var(--sel);border-color:var(--accent)}
 .cell.on.ok{color:#fff;border-color:transparent}
-.cell.on.ok.k1{background:var(--l1)}.cell.on.ok.k2{background:var(--l2)}.cell.on.ok.k3{background:var(--l3)}.cell.on.ok.k4{background:var(--l4)}.cell.on.ok.k0{background:var(--muted)}
+.cell.on.ok.k1{background:var(--l1)}.cell.on.ok.k2{background:var(--l2)}.cell.on.ok.k3{background:var(--l3)}.cell.on.ok.k4{background:var(--l4)}.cell.on.ok.k0{background:var(--muted)}.cell.on.ok.k5{background:var(--muted)}
 .cell.on.hint{color:var(--accent)}
 .cell.bad{animation:shake .35s;background:var(--bad)!important}
 .cell .n{position:absolute;top:1px;left:3px;font:10px ui-sans-serif,system-ui,sans-serif;color:var(--muted);font-weight:normal}
@@ -142,6 +142,7 @@ a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-d
     <span class="d" style="background:var(--l2)"></span><span>Con la 2.ª pista (la noticia)</span><b>6</b>
     <span class="d" style="background:var(--l3)"></span><span>Con la definición</span><b>3</b>
     <span class="d" style="background:var(--l4)"></span><span>Con la primera letra</span><b>1</b>
+    <span class="d" style="background:var(--muted)"></span><span>Si pides ver la palabra</span><b>0</b>
   </div>
   <p>Pide pistas con el botón <b>💡 Siguiente pista</b>. Hay 10 palabras: tu puntuación final va sobre 100. El reloj solo cuenta cuánto tardas. Toca una casilla dos veces para cambiar de dirección.</p>
   <div class="btns"><button id="start">Empezar</button></div>
@@ -211,7 +212,7 @@ a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-d
 </div></div>
 
 <script>
-const LEVEL_AT=[0,60,120,180], PTS=[0,10,6,3,1], EMO=["⬛","🟩","🟨","🟧","🟪"];
+const LEVEL_AT=[0,60,120,180], PTS=[0,10,6,3,1,0], EMO=["⬛","🟩","🟨","🟧","🟪","⬜"];
 
 const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
 const BOARDS=[];
@@ -258,7 +259,7 @@ const level=()=>1;
 const finished=()=>!!S.endedAt;
 const lockedCell=k=>Object.values(cells[k].words).some(i=>S.solved[i]!==undefined)||!!S.hints[k];
 const curWord=()=>{const w=cells[sel.k].words;if(w[sel.d]===undefined)sel.d=Object.keys(w)[0];return w[sel.d];};
-const wLv=(i,lv)=>Math.min(4,Math.max(lv,1+((S.help||{})[i]||0)));
+const wLv=(i,lv)=>Math.min(5,Math.max(lv,1+((S.help||{})[i]||0)));
 const clueLines=(i,lv)=>W[i].p.slice(0,Math.min(wLv(i,lv),3));
 const clueText=(i,lv)=>clueLines(i,lv).join(" · ");
 
@@ -320,7 +321,7 @@ function render(){const lv=level(),i=curWord(),w=W[i];
       li.querySelector("span").textContent=S.startedAt?(S.gaveUp&&S.solved[j]===undefined?W[j].a:clueText(j,lv)):"···";
       if(W[j].u&&S.solved[j]!==undefined){const a=newsLink(W[j]);a.onclick=e=>e.stopPropagation();const sp=li.querySelector("span");sp.appendChild(document.createElement("br"));sp.appendChild(a);}
       li.onclick=()=>selectWord(j);ol.appendChild(li);});});
-  $("pts").textContent=nota(score());$("giveup").style.visibility=finished()||!S.startedAt?"hidden":"visible";{const hi=curWord(),hl=wLv(hi,lv),hb=$("hintBtn");hb.disabled=!S.startedAt||finished()||S.solved[hi]!==undefined||hl>=4;hb.innerHTML=hl>=4?"💡 Ya no quedan más pistas":`💡 ${hl===3?"Ver la primera letra":"Siguiente pista"} <small>· esta palabra pasa a valer ${PTS[hl+1]}</small>`;}}
+  $("pts").textContent=nota(score());{const hi=curWord(),hl=wLv(hi,lv),hb=$("hintBtn");hb.disabled=!S.startedAt||finished()||S.solved[hi]!==undefined||hl>=5;hb.innerHTML=hl>=5?"💡 Ya no quedan más pistas":`💡 ${hl===4?"Ver la palabra":hl===3?"Ver la primera letra":"Siguiente pista"} <small>· esta palabra pasa a valer ${PTS[hl+1]}</small>`;}}
 
 function tick(){const t=elapsed(),lv=level();
   $("clock").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
@@ -344,8 +345,8 @@ function showStats(){const nb=BOARDS.filter(x=>x.news);const done=nb.map(b=>[b,l
   const tot=done.reduce((s,[b,o])=>s+n10(b,o),0);
   const cells=[["Jugadas",done.length],["Media",done.length?Math.round(tot/done.length):"–"],["Racha",streak()],["Máx. racha",maxStreak()]];
   $("sgrid").innerHTML=cells.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
-  const dist=[0,0,0,0,0];done.forEach(([b,o])=>b.pz.w.forEach((_,i)=>dist[o.solved&&o.solved[i]!==undefined?o.solved[i]:0]++));
-  const mx=Math.max(1,...dist),labs=["Sin resolver","Nivel 1","Nivel 2","Nivel 3","Nivel 4"],cols=["var(--muted)","var(--l1)","var(--l2)","var(--l3)","var(--l4)"];
+  const dist=[0,0,0,0,0,0];done.forEach(([b,o])=>b.pz.w.forEach((_,i)=>dist[o.solved&&o.solved[i]!==undefined?o.solved[i]:0]++));
+  const mx=Math.max(1,...dist),labs=["Sin resolver","Sin ayuda","2.ª pista","Definición","1.ª letra","Desvelada"],cols=["var(--muted)","var(--l1)","var(--l2)","var(--l3)","var(--l4)","var(--muted)"];
   $("dist").innerHTML=[1,2,3,4,0].map(i=>`<span>${labs[i]}</span><div class="bar" style="width:${Math.max(6,dist[i]/mx*100)}%;background:${cols[i]}">${dist[i]}</div>`).join("");
   $("hist").innerHTML=done.slice(0,7).map(([b,o])=>{const p=n10(b,o);return `<span>${b.label.replace("Actualidad · ","")}</span><div class="bar" style="width:${Math.max(8,p)}%;background:${o.gaveUp?"var(--muted)":"var(--accent)"}">${Math.round(p)}</div>`;}).join("")||'<span></span><span class="ans">Aún no has terminado ninguno.</span>';
   ["mEnd","mBoards","mRules"].forEach(m=>$(m).classList.remove("show"));$("mStats").classList.add("show");}
@@ -369,7 +370,7 @@ function drawCard(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht
   x.fillStyle="#f3f5f9";x.fillRect(0,0,Wd,Ht);
   x.fillStyle="#14213d";x.textAlign="center";x.font="bold 96px Georgia,serif";x.fillText("Cruciescaño",Wd/2,150);
   x.fillStyle="#5c6b84";x.font="40px Georgia,serif";x.fillText(B.label,Wd/2,215);
-  const lc=["#8391ab","#2f8f5b","#c9a227","#e07b2a","#7b61c9"];
+  const lc=["#8391ab","#2f8f5b","#c9a227","#e07b2a","#7b61c9","#8391ab"];
   const gw=820,gh=600,cs2=Math.min(Math.floor(gw/C),Math.floor(gh/R)),ox=(Wd-cs2*C)/2,oy=280+(gh-cs2*R)/2;
   for(const k in cells){const c=cells[k];const sw=Object.values(c.words).map(j=>S.solved[j]).filter(v=>v!==undefined);
     x.fillStyle=sw.length?lc[Math.min(...sw)]:"#d3dae6";const r=10;const px=ox+c.c*cs2+5,py=oy+c.r*cs2+5,w=cs2-10;
@@ -410,14 +411,15 @@ addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;const k=e.key.toUp
   else if(e.key===" "){tapCell(sel.k);e.preventDefault();}else if(e.key==="ArrowRight"||e.key==="Tab"){step(1);e.preventDefault();}else if(e.key==="ArrowLeft"){step(-1);e.preventDefault();}});
 function step(d){const p=order.indexOf(curWord());selectWord(order[(p+d+order.length)%order.length]);}
 $("hintBtn").onclick=()=>{if(!S.startedAt||finished())return;const i=curWord(),w=W[i];if(S.solved[i]!==undefined)return;
-  const nl=wLv(i,level())+1;if(nl>4)return;S.help=S.help||{};S.help[i]=nl-1;
+  const nl=wLv(i,level())+1;if(nl>5)return;S.help=S.help||{};S.help[i]=nl-1;
+  if(nl===5){w.cells.forEach(k=>{if(!lockedCell(k)){S.hints[k]=1;S.letters[k]=cells[k].ch;}});checkCell(w.cells[0]);}
   if(nl===4){const k=w.cells[0];if(!S.hints[k]){S.hints[k]=1;S.letters[k]=cells[k].ch;}const n=w.cells.findIndex(c=>!lockedCell(c));if(n>=0)sel.k=w.cells[n];checkCell(k);}
   lastClue="";save();render();gcEv("pedir-pista");};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
 $("start").onclick=()=>{if(!S.startedAt){S.startedAt=Date.now();save();}$("mRules").classList.remove("show");lastClue="";render();tick();};
 $("rules").onclick=()=>$("mRules").classList.add("show");
-$("giveup").onclick=()=>$("mGive").classList.add("show");
+
 $("giveNo").onclick=()=>$("mGive").classList.remove("show");
 $("giveYes").onclick=()=>{$("mGive").classList.remove("show");S.gaveUp=true;
   for(const k in cells)if(!S.letters[k]||S.letters[k]!==cells[k].ch){S.letters[k]=cells[k].ch;}
