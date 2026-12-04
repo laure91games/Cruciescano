@@ -36,7 +36,7 @@ header{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 h1{margin:0;font-size:26px;letter-spacing:.5px}
 .brand{display:flex;align-items:center;gap:8px}.logo{width:64px;height:36px;flex:none}.ny{color:var(--accent)}
 h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;margin-left:6px}
-.stats{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--muted);text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.clk{position:relative;font-size:30px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-.5px}.clk em{position:absolute;right:0;top:-16px;font:700 13px system-ui,sans-serif;color:var(--l1);opacity:0;font-style:normal;white-space:nowrap}.clk em.go{animation:bon 1.6s ease-out}@keyframes bon{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}#giveup{margin-top:4px;background:none;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent);border-radius:999px;padding:3px 10px;font:600 12px system-ui,sans-serif;cursor:pointer}
+.stats{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--muted);text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.clk{position:relative;font-size:22px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-.5px}.clk em{position:absolute;right:0;top:-16px;font:700 13px system-ui,sans-serif;color:var(--l1);opacity:0;font-style:normal;white-space:nowrap}.clk em.go{animation:bon 1.6s ease-out}@keyframes bon{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}#giveup{margin-top:4px;background:none;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent);border-radius:999px;padding:3px 10px;font:600 12px system-ui,sans-serif;cursor:pointer}
 .stats b{color:var(--ink)}
 .wear{margin:10px 0 6px;display:flex;gap:4px}
 .wear div{flex:1;height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
@@ -50,8 +50,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
   <div class="stats"><div class="clk"><span id="clock">0:00</span><em id="bonus"></em></div><div class="ptsl"><b id="pts">0</b> / 100</div><button id="giveup">🏳️ Me rindo</button></div>
 </header>
 <div class="src" id="src"></div>
-<div class="wear" id="wear"><div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div></div>
-<div class="wearlbl"><span id="wearTxt">Nivel 1 · cada palabra vale 100</span><span id="wearNext"></span></div>
+<div class="wearlbl"><span id="wearTxt">Cada palabra vale 10 · si pides pistas, menos</span><span id="wearNext"></span></div>
 
 <style>
 .gridbox{display:flex;justify-content:center;margin:14px 0 10px}
@@ -137,14 +136,14 @@ a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-d
 </style>
 <div class="modal" id="mRules"><div class="card">
   <h2>Cruciesca<span class="ny">ñ</span>o</h2>
-  <p>Cada día a las 19:00, un crucigrama con la actualidad política del día. Cada palabra empieza con una pista <b>críptica</b>. Cada minuto se añade otra más clara debajo… y la palabra vale menos.</p>
+  <p>Cada día a las 19:00, un crucigrama con la actualidad política del día. Cada palabra empieza con una pista <b>críptica</b>. Si te atascas, pide la siguiente pista de esa palabra… pero valdrá menos.</p>
   <div class="lv">
-    <span class="d" style="background:var(--l1)"></span><span>0:00 – 1:00 · pista críptica</span><b>10</b>
-    <span class="d" style="background:var(--l2)"></span><span>1:00 – 2:00 · se añade una 2.ª pista</span><b>6</b>
-    <span class="d" style="background:var(--l3)"></span><span>2:00 – 3:00 · se añade la definición</span><b>3</b>
-    <span class="d" style="background:var(--l4)"></span><span>desde 3:00 · se revela la 1.ª letra</span><b>1</b>
+    <span class="d" style="background:var(--l1)"></span><span>Con la pista críptica</span><b>10</b>
+    <span class="d" style="background:var(--l2)"></span><span>Con la 2.ª pista (la noticia)</span><b>6</b>
+    <span class="d" style="background:var(--l3)"></span><span>Con la definición</span><b>3</b>
+    <span class="d" style="background:var(--l4)"></span><span>Con la primera letra</span><b>1</b>
   </div>
-  <p>Cada palabra puntúa según el nivel en que la completas. Si te atascas, puedes <b>pedir la siguiente pista</b> de una palabra: esa palabra pasa a valer como el siguiente nivel, sin que corra el reloj. Cada palabra que aciertas te devuelve <b>15 segundos</b> al reloj. Tu puntuación final va sobre 100. Toca una casilla dos veces para cambiar de dirección.</p>
+  <p>Pide pistas con el botón <b>💡 Siguiente pista</b>. Hay 10 palabras: tu puntuación final va sobre 100. El reloj solo cuenta cuánto tardas. Toca una casilla dos veces para cambiar de dirección.</p>
   <div class="btns"><button id="start">Empezar</button></div>
 </div></div>
 
@@ -254,8 +253,8 @@ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=K(r,c),d=document.createElement
   grid.appendChild(d);}
 
 let sel={k:starts[0],d:W[0].d};
-const elapsed=()=>S.startedAt?Math.max(0,Math.floor(((S.endedAt||Date.now())-S.startedAt)/1000)-(S.bonus||0)):0;
-const level=()=>{const t=elapsed();return t>=180?4:t>=120?3:t>=60?2:1;};
+const elapsed=()=>S.startedAt?Math.max(0,Math.floor(((S.endedAt||Date.now())-S.startedAt)/1000)):0;
+const level=()=>1;
 const finished=()=>!!S.endedAt;
 const lockedCell=k=>Object.values(cells[k].words).some(i=>S.solved[i]!==undefined)||!!S.hints[k];
 const curWord=()=>{const w=cells[sel.k].words;if(w[sel.d]===undefined)sel.d=Object.keys(w)[0];return w[sel.d];};
@@ -280,7 +279,7 @@ function input(ch){if(!S.startedAt||finished())return;const i=curWord(),w=W[i];
   S.letters[sel.k]=ch;const changed=sel.k;
   const n=w.cells.findIndex((k,j)=>j>idx&&!lockedCell(k));if(n>=0)sel.k=w.cells[n];
   const before=Object.keys(S.solved).length;checkCell(changed);
-  if(Object.keys(S.solved).length>before&&!finished()){const real=Math.floor((Date.now()-S.startedAt)/1000);S.bonus=Math.min(real,(S.bonus||0)+BONUS);const b=$("bonus");b.textContent="+"+BONUS+" s";b.classList.remove("go");void b.offsetWidth;b.classList.add("go");tick();}
+  if(Object.keys(S.solved).length>before&&!finished()){const real=Math.floor((Date.now()-S.startedAt)/1000);tick();}
   save();render();}
 function back(){if(!S.startedAt||finished())return;const w=W[curWord()];let idx=w.cells.indexOf(sel.k);
   if(S.letters[sel.k]&&!lockedCell(sel.k)){delete S.letters[sel.k];}
@@ -325,11 +324,8 @@ function render(){const lv=level(),i=curWord(),w=W[i];
 
 function tick(){const t=elapsed(),lv=level();
   $("clock").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
-  const bars=$("wear").querySelectorAll("i");const cols=["var(--l1)","var(--l2)","var(--l3)","var(--l4)"];
-  bars.forEach((b,j)=>{const a=LEVEL_AT[j],z=j<3?LEVEL_AT[j+1]:a+1;const f=j<3?Math.max(0,Math.min(1,(t-a)/(z-a))):(t>=a?1:0);b.style.width=(f*100)+"%";b.style.background=cols[j];});
-  $("wearTxt").textContent=`Nivel ${lv} · cada palabra vale ${PTS[lv]}`;
-  $("wearNext").textContent=finished()?"":(lv<4&&S.startedAt?`nueva pista en ${LEVEL_AT[lv]-t}s`:lv===4?"primeras letras reveladas":"");
-  if(S.startedAt&&!finished()){if(lv===4)revealHints();if(lv!==lastLv){lastLv=lv;render();}}}
+  $("wearNext").textContent=finished()?"":(S.startedAt?`${Object.keys(S.solved).length} de ${W.length} palabras`:"");
+}
 
 function streak(){let n=0,prev=null;
   for(const b of BOARDS.filter(x=>x.news)){const f=b.pz.fecha;
