@@ -259,7 +259,14 @@ const clueLines=(i,lv)=>W[i].p.slice(0,Math.min(lv,3));
 const clueText=(i,lv)=>clueLines(i,lv).join(" · ");
 
 function tapCell(k){if(sel.k===k){const w=cells[k].words;if(w.A!==undefined&&w.D!==undefined)sel.d=sel.d==="A"?"D":"A";}
-  else{sel.k=k;if(cells[k].words[sel.d]===undefined)sel.d=Object.keys(cells[k].words)[0];}render();}
+  else{const ws=cells[k].words,cw=W[curWord()];
+    if(cw.cells.includes(k)&&ws[sel.d]!==undefined){/* misma palabra: se mantiene la dirección */}
+    else if(ws.A!==undefined&&ws.D!==undefined){
+      const open=d=>S.solved[ws[d]]===undefined,starts=d=>W[ws[d]].cells[0]===k;
+      if(open("A")!==open("D"))sel.d=open("A")?"A":"D";
+      else if(starts("A")!==starts("D"))sel.d=starts("A")?"A":"D";
+    }else sel.d=Object.keys(ws)[0];
+    sel.k=k;}render();}
 function selectWord(i){const w=W[i];sel.d=w.d;sel.k=w.cells.find(k=>!S.letters[k]&&!lockedCell(k))||w.cells[0];render();}
 
 function input(ch){if(!S.startedAt||finished())return;const i=curWord(),w=W[i];
