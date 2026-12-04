@@ -17,6 +17,7 @@ El juego solo muestra el tablero de hoy a partir de las **19:00 (hora de Madrid)
 
 - 6–8 palabras de 3 a 9 letras, en MAYÚSCULAS, solo A–Z y Ñ, sin tildes. Por ejemplo, "Torró" se escribe TORRO.
 - Prioriza apellidos de protagonistas, siglas o conceptos clave de la noticia.
+- **Nunca repitas una palabra que ya haya salido en un tablero anterior.** Antes de elegirlas, lista todas las palabras usadas en `noticias.json`. Si el protagonista ya salió, usa otra palabra de la noticia (su cargo, el lugar, el organismo…). El validador lo comprueba.
 
 ## 3. Pistas (`p`, siempre 3, de difícil a fácil)
 
