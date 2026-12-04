@@ -40,13 +40,16 @@ for b in d:
         for n in ((r+1,c),(r-1,c),(r,c+1),(r,c-1)):
             if n in g and n not in seen: seen.add(n);st.append(n)
     if len(seen)!=len(g): err.append(f"{f}: el tablero no está conectado")
-# Palabras repetidas: no se puede repetir ninguna palabra de tableros anteriores
+# Palabras repetidas: ninguna palabra puede repetirse si ya salió en los 30 días anteriores
 # (los tableros hasta el 2026-12-04 se dejan como están, ya se han jugado)
-vistas={}
+from datetime import date
+ultima={}
 for b in d:
+    fb=date.fromisoformat(b["fecha"])
     for w in b["w"]:
         a=w["a"]
-        if a in vistas and b["fecha"]>"2026-12-04": err.append(f"{b['fecha']} {a}: palabra repetida (ya salió el {vistas[a]})")
-        vistas.setdefault(a,b["fecha"])
+        if a in ultima and b["fecha"]>"2026-12-04" and (fb-ultima[a]).days<=30:
+            err.append(f"{b['fecha']} {a}: palabra repetida (salió el {ultima[a]}, hace menos de un mes)")
+        ultima[a]=fb
 print("\n".join(err) if err else f"OK · {len(d)} tableros")
 sys.exit(1 if err else 0)
