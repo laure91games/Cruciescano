@@ -199,7 +199,7 @@ const LEVEL_AT=[0,60,120,180], PTS=[0,100,60,30,10], EMO=["⬛","🟩","🟨","�
 
 const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
 const BOARDS=[];
-const SITE="https://bit.ly/Ccruciescano"; // pon aquí tu dominio (p. ej. "desgaste.es") para que salga al compartir
+const SITE="https://laure91games.github.io/Cruciescano/"; // pon aquí tu dominio (p. ej. "desgaste.es") para que salga al compartir
 fetch("noticias.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]).then(n=>main(Array.isArray(n)?n:[]));
 function main(NEWS){
 const RELEASE_H=19;const afterRelease=new Date().getHours()>=RELEASE_H;
@@ -336,7 +336,7 @@ function drawCard(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht
   x.fillStyle="#1f1a14";x.font="bold 150px ui-sans-serif,system-ui,sans-serif";x.fillText(pts,Wd/2,1080);
   x.fillStyle="#7a6e5f";x.font="44px ui-sans-serif,system-ui,sans-serif";
   x.fillText("de 600 puntos  ·  "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+(rk>1?"  ·  racha "+rk:""),Wd/2,1150);
-  x.fillStyle="#c2562b";x.font="bold 40px Georgia,serif";x.fillText(SITE||"El crucigrama que se aclara",Wd/2,1270);
+  x.fillStyle="#c2562b";x.font="bold 40px Georgia,serif";x.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,"")||"El crucigrama que se aclara",Wd/2,1270);
   return cv.toDataURL("image/png");}
 function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
