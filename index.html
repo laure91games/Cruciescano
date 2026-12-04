@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="description" content="El crucigrama diario de la actualidad política española. Las pistas se aclaran con el tiempo… y valen menos. Nuevo cada día a las 19:00.">
+<meta property="og:title" content="Cruciescaño · el crucigrama de la actualidad">
+<meta property="og:description" content="Nuevo cada día a las 19:00. ¿Cuánto sabes de lo que ha pasado hoy?">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>Cruciescaño · el crucigrama de la actualidad</title>
+<style>
+:root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#1f1a14;--muted:#7a6e5f;--line:#d9cfbf;--accent:#c2562b;--sel:#ffe2b8;--word:#fbefd9;--l1:#2f8f5b;--l2:#c9a227;--l3:#e07b2a;--l4:#c23b3b;--bad:#e8a0a0}
+@media (prefers-color-scheme:dark){:root{--bg:#17140f;--paper:#221e18;--ink:#f1eadd;--muted:#a3977f;--line:#3b342a;--sel:#5a4120;--word:#2e271e;--bad:#6b2a2a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,"Times New Roman",serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px 8px;display:flex;flex-direction:column;min-height:100vh}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+h1{margin:0;font-size:26px;letter-spacing:.5px}
+.brand{display:flex;align-items:center;gap:8px}.logo{width:64px;height:36px;flex:none}.ny{color:var(--accent)}
+h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;margin-left:6px}
+.stats{font-family:ui-monospace,Menlo,monospace;font-size:15px;color:var(--muted);text-align:right}
+.stats b{color:var(--ink)}
+.wear{margin:10px 0 6px;display:flex;gap:4px}
+.wear div{flex:1;height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.wear div i{position:absolute;inset:0;width:0;border-radius:4px}
+.src{font-size:13px;color:var(--muted);margin-top:2px}
+.wearlbl{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+</style>
+<div class="wrap">
+<header>
+  <div class="brand"><svg class="logo" viewBox="0 0 240 136" aria-hidden="true"><g transform="translate(70.5 111.9) rotate(-72.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(89.4 85.9) rotate(-36.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#1f1a14" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(120.0 76.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(150.6 85.9) rotate(36.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#1f1a14" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(169.5 111.9) rotate(72.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(44.0 110.6) rotate(-77.1)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(59.0 79.4) rotate(-51.4)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(86.2 57.7) rotate(-25.7)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(120.0 50.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(153.8 57.7) rotate(25.7)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(181.0 79.4) rotate(51.4)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#1f1a14" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(196.0 110.6) rotate(77.1)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(17.6 109.9) rotate(-80.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(29.9 76.0) rotate(-60.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(53.2 48.3) rotate(-40.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#1f1a14" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(84.4 30.3) rotate(-20.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(120.0 24.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#c2562b" stroke="#1f1a14" stroke-width="2"/><text x="0" y="5.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#fff">Ñ</text></g><g transform="translate(155.6 30.3) rotate(20.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(186.8 48.3) rotate(40.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(210.1 76.0) rotate(60.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#1f1a14" stroke="#1f1a14" stroke-width="2"/></g><g transform="translate(222.4 109.9) rotate(80.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#fffdf8" stroke="#1f1a14" stroke-width="2"/></g></svg><h1>Cruciesca<span class="ny">ñ</span>o<small id="num"></small></h1></div>
+  <div class="stats"><span id="clock">0:00</span> · <b id="pts">0</b> pts</div>
+</header>
+<div class="src" id="src"></div>
+<div class="wear" id="wear"><div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div></div>
+<div class="wearlbl"><span id="wearTxt">Nivel 1 · cada palabra vale 100</span><span id="wearNext"></span></div>
+
+<style>
+.gridbox{display:flex;justify-content:center;margin:14px 0 10px}
+.grid{display:grid;gap:3px}
+.cell{width:var(--cs);height:var(--cs);position:relative;border-radius:5px}
+.cell.on{background:var(--paper);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font:bold calc(var(--cs)*.5) ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;transition:background .2s}
+.cell.on.inword{background:var(--word)}
+.cell.on.cur{background:var(--sel);border-color:var(--accent)}
+.cell.on.ok{color:#fff;border-color:transparent}
+.cell.on.ok.k1{background:var(--l1)}.cell.on.ok.k2{background:var(--l2)}.cell.on.ok.k3{background:var(--l3)}.cell.on.ok.k4{background:var(--l4)}.cell.on.ok.k0{background:var(--muted)}
+.cell.on.hint{color:var(--accent)}
+.cell.bad{animation:shake .35s;background:var(--bad)!important}
+.cell .n{position:absolute;top:1px;left:3px;font:10px ui-sans-serif,system-ui,sans-serif;color:var(--muted);font-weight:normal}
+.cell.ok .n{color:rgba(255,255,255,.8)}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+</style>
+<div class="gridbox"><div class="grid" id="grid"></div></div>
+
+<style>
+.clue{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:64px;display:flex;gap:10px;align-items:center}
+.clue .tag{font:bold 13px ui-sans-serif,system-ui,sans-serif;color:var(--accent);white-space:nowrap}
+.clue .txt{flex:1;font-size:17px}
+.clue .txt .fresh{animation:fadein .6s}
+.clue .txt .old{font-size:14px;color:var(--muted)}
+.clue .txt div+div{margin-top:3px}
+.clue .arrow{border:0;background:none;font-size:22px;color:var(--muted);padding:0 4px}
+@keyframes fadein{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+</style>
+<div class="clue" id="clue">
+  <button class="arrow" id="prev" aria-label="Pista anterior">‹</button>
+  <span class="tag" id="clueTag"></span><span class="txt" id="clueTxt"></span>
+  <button class="arrow" id="next" aria-label="Pista siguiente">›</button>
+</div>
+
+<style>
+.kb{margin-top:10px;display:flex;flex-direction:column;gap:6px;user-select:none}
+.kb .row{display:flex;gap:4px;justify-content:center}
+.kb button{flex:1;max-width:44px;height:46px;border:0;border-radius:6px;background:var(--paper);box-shadow:0 1px 0 var(--line);font:600 17px ui-sans-serif,system-ui,sans-serif}
+.kb button.wide{max-width:66px;flex:1.5;font-size:15px}
+.kb button:active{background:var(--sel)}
+</style>
+<div class="kb" id="kb"></div>
+
+<style>
+.lists{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14px}
+@media (max-width:420px){.lists{grid-template-columns:1fr}}
+.lists h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.lists ol{list-style:none;margin:0;padding:0}
+.lists li{padding:6px 8px;border-radius:6px;cursor:pointer;display:flex;gap:6px}
+.lists li.cur{background:var(--word)}
+.lists li.done{color:var(--muted);text-decoration:line-through}
+.lists li b{min-width:18px}
+a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-decoration:none}
+.endnews .pw{margin:0 0 10px;padding:8px 10px;background:var(--bg);border-radius:8px;font-size:13px}.endnews .pw p{margin:2px 0 3px!important;font-size:13px;color:var(--ink)}.endnews h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 0 6px}
+.lists li em{margin-left:auto;font-style:normal;font:12px ui-monospace,monospace;white-space:nowrap}
+.foot{margin:18px 0 10px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.foot button{background:none;border:0;text-decoration:underline;color:var(--muted);padding:0}
+</style>
+<div class="lists"><div><h3>Horizontales</h3><ol id="la"></ol></div><div><h3>Verticales</h3><ol id="ld"></ol></div></div>
+<div class="foot"><button id="rules">Cómo se juega</button><button id="boards">Tableros</button><button id="statsBtn">Estadísticas</button><button id="giveup">Me rindo</button></div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(20,15,10,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal.show{display:flex}
+.card{background:var(--paper);border-radius:14px;padding:22px 20px;max-width:400px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.card h2{margin:0 0 10px;font-size:24px}
+.card p{margin:8px 0;color:var(--ink)}
+.card .lv{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;margin:12px 0;font-size:14px;align-items:center}
+.card .lv span.d{width:14px;height:14px;border-radius:3px;display:inline-block}
+.card .big{font:bold 40px ui-sans-serif,system-ui,sans-serif;margin:6px 0}
+.card .emo{font-size:26px;letter-spacing:2px;margin:6px 0}
+.card .btns{display:flex;gap:8px;margin-top:16px}
+.social{display:flex;gap:8px;margin:14px 0 6px}
+.social a,.social button{flex:1;padding:12px 6px;border:0;border-radius:10px;color:#fff;font-weight:bold;text-decoration:none;text-align:center;font-size:15px}
+.social .wa{background:#1fa855}.social .xx{background:#111}.social .more{background:var(--accent)}
+.card .btns button{flex:1;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:bold}
+.card .btns button.sec{background:var(--line);color:var(--ink)}
+.card textarea{width:100%;height:70px;margin-top:8px;font:13px ui-monospace,monospace;display:none}
+.card .ans{font-size:14px;color:var(--muted)}
+</style>
+<div class="modal" id="mRules"><div class="card">
+  <h2>Cruciesca<span class="ny">ñ</span>o</h2>
+  <p>Cada día a las 19:00, un crucigrama con la actualidad política del día. Cada palabra empieza con una pista <b>críptica</b>. Cada minuto se añade otra más clara debajo… y la palabra vale menos.</p>
+  <div class="lv">
+    <span class="d" style="background:var(--l1)"></span><span>0:00 – 1:00 · pista críptica</span><b>100</b>
+    <span class="d" style="background:var(--l2)"></span><span>1:00 – 2:00 · se añade una 2.ª pista</span><b>60</b>
+    <span class="d" style="background:var(--l3)"></span><span>2:00 – 3:00 · se añade la definición</span><b>30</b>
+    <span class="d" style="background:var(--l4)"></span><span>desde 3:00 · se revela la 1.ª letra</span><b>10</b>
+  </div>
+  <p>Cada palabra puntúa según el nivel en que la completas. Máximo: 600. Toca una casilla dos veces para cambiar de dirección.</p>
+  <div class="btns"><button id="start">Empezar</button></div>
+</div></div>
+
+<div class="modal" id="mEnd"><div class="card">
+  <h2 id="endTitle">¡Hecho!</h2>
+  <div class="big" id="endPts"></div>
+  <div class="emo" id="endEmo"></div>
+  <p id="endTime"></p>
+  <div class="social"><a id="shWa" class="wa" target="_blank" rel="noopener">WhatsApp</a><a id="shX" class="xx" target="_blank" rel="noopener">X / Twitter</a><button id="shMore" class="more">Más…</button></div>
+  <p class="ans" id="endAns"></p>
+  <div id="endNews" class="endnews"></div>
+  <img id="card" alt="Tarjeta con tu resultado">
+  <p class="ans cap">Mantén pulsada la imagen para guardarla o compartirla.</p>
+  <textarea id="shareTxt" readonly></textarea>
+  <div class="btns"><button id="share">Copiar texto</button><button class="sec" id="closeEnd">Ver tablero</button></div>
+  <div class="btns"><button class="sec" id="statsEnd">Estadísticas</button><button class="sec" id="otherBoard">Otro tablero</button></div>
+  <p class="ans">Mañana a las 19:00, nuevo crucigrama con la actualidad del día.</p>
+</div></div>
+
+<style>
+.blist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.blist a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;border:1.5px solid var(--line)}
+.blist a.here{border-color:var(--accent)}
+.blist a small{color:var(--muted);font:13px ui-sans-serif,system-ui,sans-serif}
+</style>
+<div class="modal" id="mBoards"><div class="card">
+  <h2>Tableros</h2>
+  <p class="ans">Cada día a las 19:00, un crucigrama nuevo con la actualidad política del día. Los anteriores se pueden jugar cuando quieras.<span id="nextRel"></span></p>
+  <div class="blist" id="blist"></div>
+  <div class="btns"><button class="sec" id="closeBoards">Cerrar</button></div>
+</div></div>
+
+<style>
+#card{width:100%;border-radius:10px;margin-top:10px;display:block}
+.cap{text-align:center;font-size:12px!important;margin-top:4px!important}
+.card{max-height:92vh;overflow-y:auto}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:4px;margin:10px 0 16px}
+.sgrid b{display:block;font:bold 26px ui-sans-serif,system-ui,sans-serif}
+.sgrid span{font-size:12px;color:var(--muted)}
+.dist{display:grid;grid-template-columns:70px 1fr;gap:6px;align-items:center;font-size:13px}
+.dist .bar{height:20px;border-radius:4px;color:#fff;font:bold 12px ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;justify-content:flex-end;padding:0 6px;min-width:22px}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 0 8px}
+</style>
+<div class="modal" id="mStats"><div class="card">
+  <h2>Estadísticas</h2>
+  <p class="ans">De los crucigramas de actualidad.</p>
+  <div class="sgrid" id="sgrid"></div>
+  <h3>Palabras acertadas por nivel</h3>
+  <div class="dist" id="dist"></div>
+  <h3>Últimas partidas</h3>
+  <div class="dist" id="hist"></div>
+  <div class="btns"><button class="sec" id="closeStats">Cerrar</button></div>
+</div></div>
+
+<div class="modal" id="mGive"><div class="card">
+  <h2>¿Te rindes?</h2>
+  <p>Se mostrarán las soluciones y las palabras pendientes no puntuarán.</p>
+  <div class="btns"><button id="giveYes">Sí, rendirme</button><button class="sec" id="giveNo">Seguir</button></div>
+</div></div>
+
+<script>
+const LEVEL_AT=[0,60,120,180], PTS=[0,100,60,30,10], EMO=["⬛","🟩","🟨","🟧","🟥"];
+
+const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
+const BOARDS=[];
+const SITE="https://bit.ly/Ccruciescano"; // pon aquí tu dominio (p. ej. "desgaste.es") para que salga al compartir
+fetch("noticias.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]).then(n=>main(Array.isArray(n)?n:[]));
+function main(NEWS){
+const RELEASE_H=19;const afterRelease=new Date().getHours()>=RELEASE_H;
+const news=NEWS.filter(x=>x.fecha<today||(x.fecha===today&&afterRelease)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+news.forEach(x=>BOARDS.push({id:"dia-"+x.fecha,label:x.t,pz:x,key:"cruci-n-"+x.fecha,news:true}));
+let IDX=BOARDS.findIndex(b=>b.id===location.hash.slice(1)); if(IDX<0)IDX=0;
+const B=BOARDS[IDX], PZ=B.pz, W=PZ.w, KEY=B.key;
+addEventListener("hashchange",()=>location.reload());
+
+let S={startedAt:null,endedAt:null,letters:{},hints:{},solved:{},gaveUp:false};
+try{const s=localStorage.getItem(KEY); if(s) S=Object.assign(S,JSON.parse(s));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+// --- construir tablero
+const K=(r,c)=>r+","+c;
+const cells={}; let R=0,C=0;
+W.forEach((w,i)=>{[...w.a].forEach((ch,j)=>{const r=w.r+(w.d==="D"?j:0),c=w.c+(w.d==="A"?j:0);const k=K(r,c);
+  cells[k]=cells[k]||{r,c,ch,words:{}}; cells[k].words[w.d]=i; R=Math.max(R,r+1);C=Math.max(C,c+1);});
+  w.cells=[...w.a].map((_,j)=>K(w.r+(w.d==="D"?j:0),w.c+(w.d==="A"?j:0)));});
+const starts=[...new Set(W.map(w=>K(w.r,w.c)))].sort((a,b)=>{const[ar,ac]=a.split(",").map(Number),[br,bc]=b.split(",").map(Number);return ar-br||ac-bc;});
+starts.forEach((k,i)=>cells[k].num=i+1);
+W.forEach(w=>w.num=cells[K(w.r,w.c)].num);
+const order=[...W.keys()].sort((a,b)=>(W[a].d>W[b].d?1:W[a].d<W[b].d?-1:W[a].num-W[b].num));
+
+const $=id=>document.getElementById(id);
+$("num").textContent=B.label;$("src").textContent=PZ.nota||"";
+const grid=$("grid");
+const cs=Math.max(28,Math.min(50,Math.floor((Math.min(innerWidth,520)-40)/C),Math.floor((innerHeight*0.4)/R)));
+grid.style.setProperty("--cs",cs+"px");
+grid.style.gridTemplateColumns=`repeat(${C},${cs}px)`;
+const el={};
+for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=K(r,c),d=document.createElement("div");d.className="cell";
+  if(cells[k]){d.classList.add("on");d.onclick=()=>tapCell(k);if(cells[k].num){const n=document.createElement("span");n.className="n";n.textContent=cells[k].num;d.appendChild(n);}
+    const t=document.createElement("span");t.className="t";d.appendChild(t);el[k]=d;}
+  grid.appendChild(d);}
+
+let sel={k:starts[0],d:W[0].d};
+const elapsed=()=>S.startedAt?Math.floor(((S.endedAt||Date.now())-S.startedAt)/1000):0;
+const level=()=>{const t=elapsed();return t>=180?4:t>=120?3:t>=60?2:1;};
+const finished=()=>!!S.endedAt;
+const lockedCell=k=>Object.values(cells[k].words).some(i=>S.solved[i]!==undefined)||!!S.hints[k];
+const curWord=()=>{const w=cells[sel.k].words;return w[sel.d]!==undefined?w[sel.d]:Object.values(w)[0];};
+const clueLines=(i,lv)=>W[i].p.slice(0,Math.min(lv,3));
+const clueText=(i,lv)=>clueLines(i,lv).join(" · ");
+
+function tapCell(k){if(sel.k===k){const w=cells[k].words;if(w.A!==undefined&&w.D!==undefined)sel.d=sel.d==="A"?"D":"A";}
+  else{sel.k=k;if(cells[k].words[sel.d]===undefined)sel.d=Object.keys(cells[k].words)[0];}render();}
+function selectWord(i){const w=W[i];sel.d=w.d;sel.k=w.cells.find(k=>!S.letters[k]&&!lockedCell(k))||w.cells[0];render();}
+
+function input(ch){if(!S.startedAt||finished())return;const i=curWord(),w=W[i];
+  let idx=w.cells.indexOf(sel.k);
+  if(lockedCell(sel.k)){const n=w.cells.findIndex((k,j)=>j>idx&&!lockedCell(k));if(n<0)return;idx=n;sel.k=w.cells[n];}
+  S.letters[sel.k]=ch;const changed=sel.k;
+  const n=w.cells.findIndex((k,j)=>j>idx&&!lockedCell(k));if(n>=0)sel.k=w.cells[n];
+  checkCell(changed);save();render();}
+function back(){if(!S.startedAt||finished())return;const w=W[curWord()];let idx=w.cells.indexOf(sel.k);
+  if(S.letters[sel.k]&&!lockedCell(sel.k)){delete S.letters[sel.k];}
+  else{for(let j=idx-1;j>=0;j--){if(!lockedCell(w.cells[j])){sel.k=w.cells[j];delete S.letters[sel.k];break;}}}
+  save();render();}
+function checkCell(k){Object.values(cells[k].words).forEach(checkWord);if(W.every((_,i)=>S.solved[i]!==undefined))finish();}
+function checkWord(i){if(S.solved[i]!==undefined)return;const w=W[i];
+  if(!w.cells.every(k=>S.letters[k]))return;
+  if(w.cells.every(k=>S.letters[k]===cells[k].ch)){S.solved[i]=level();}
+  else w.cells.forEach(k=>{if(!lockedCell(k)){el[k].classList.remove("bad");void el[k].offsetWidth;el[k].classList.add("bad");setTimeout(()=>el[k].classList.remove("bad"),600);}});}
+function revealHints(){let any=false;W.forEach((w,i)=>{if(S.solved[i]===undefined){const k=w.cells[0];if(!S.hints[k]){S.hints[k]=1;S.letters[k]=cells[k].ch;any=true;}}});
+  if(any){W.forEach((_,i)=>checkWord(i));if(W.every((_,i)=>S.solved[i]!==undefined))finish();save();}}
+const score=()=>Object.values(S.solved).reduce((s,l)=>s+PTS[l],0);
+function finish(){if(!S.endedAt){S.endedAt=Date.now();save();}render();setTimeout(showEnd,500);}
+
+let lastLv=0,lastClue="";
+function newsLink(w,txt){const a=document.createElement("a");a.href=w.u;a.target="_blank";a.rel="noopener noreferrer";a.className="nl";a.textContent=(txt||"Leer la noticia")+" · "+(w.m||"fuente")+" ↗";return a;}
+function render(){const lv=level(),i=curWord(),w=W[i];
+  for(const k in el){const d=el[k];d.className="cell on";d.querySelector(".t").textContent=S.letters[k]||"";
+    const sw=Object.values(cells[k].words).map(j=>S.solved[j]).filter(x=>x!==undefined);
+    if(sw.length){d.classList.add("ok","k"+Math.min(...sw));}
+    else if(S.hints[k])d.classList.add("hint");
+    if(!finished()&&w.cells.includes(k))d.classList.add("inword");
+    if(!finished()&&k===sel.k)d.classList.add("cur");}
+  $("clueTag").textContent=w.num+(w.d==="A"?"H":"V");
+  const lines=S.solved[i]!==undefined?["✓ "+w.a+" · +"+PTS[S.solved[i]]]:(!S.startedAt?["Pulsa Empezar para ver las pistas"]:clueLines(i,lv));
+  const key=i+"|"+lines.join("|");const ct=$("clueTxt");
+  if(key!==lastClue){const same=lastClue.split("|")[0]===String(i);ct.innerHTML="";
+    lines.forEach((l,j)=>{const d=document.createElement("div");d.textContent=l;if(j<lines.length-1)d.className="old";
+      if(j===lines.length-1&&(!same||lines.length>1))d.classList.add("fresh");ct.appendChild(d);});if(S.solved[i]!==undefined&&w.u){const d=document.createElement("div");d.appendChild(newsLink(w));ct.appendChild(d);}lastClue=key;}
+  ["A","D"].forEach(d=>{const ol=$(d==="A"?"la":"ld");ol.innerHTML="";
+    order.filter(j=>W[j].d===d).forEach(j=>{const li=document.createElement("li");
+      if(j===i)li.classList.add("cur");if(S.solved[j]!==undefined)li.classList.add("done");
+      li.innerHTML=`<b>${W[j].num}</b><span></span>${S.solved[j]!==undefined?`<em>+${PTS[S.solved[j]]}</em>`:""}`;
+      li.querySelector("span").textContent=S.startedAt?(S.gaveUp&&S.solved[j]===undefined?W[j].a:clueText(j,lv)):"···";
+      if(W[j].u&&S.solved[j]!==undefined){const a=newsLink(W[j]);a.onclick=e=>e.stopPropagation();const sp=li.querySelector("span");sp.appendChild(document.createElement("br"));sp.appendChild(a);}
+      li.onclick=()=>selectWord(j);ol.appendChild(li);});});
+  $("pts").textContent=score();$("giveup").style.visibility=finished()||!S.startedAt?"hidden":"visible";}
+
+function tick(){const t=elapsed(),lv=level();
+  $("clock").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+  const bars=$("wear").querySelectorAll("i");const cols=["var(--l1)","var(--l2)","var(--l3)","var(--l4)"];
+  bars.forEach((b,j)=>{const a=LEVEL_AT[j],z=j<3?LEVEL_AT[j+1]:a+1;const f=j<3?Math.max(0,Math.min(1,(t-a)/(z-a))):(t>=a?1:0);b.style.width=(f*100)+"%";b.style.background=cols[j];});
+  $("wearTxt").textContent=`Nivel ${lv} · cada palabra vale ${PTS[lv]}`;
+  $("wearNext").textContent=finished()?"":(lv<4&&S.startedAt?`nueva pista en ${LEVEL_AT[lv]-t}s`:lv===4?"primeras letras reveladas":"");
+  if(S.startedAt&&!finished()){if(lv===4)revealHints();if(lv!==lastLv){lastLv=lv;render();}}}
+
+function streak(){let n=0,prev=null;
+  for(const b of BOARDS.filter(x=>x.news)){const f=b.pz.fecha;
+    if(prev){const d=(new Date(prev)-new Date(f))/864e5;if(d!==1)break;}
+    let o=null;try{o=JSON.parse(localStorage.getItem(b.key)||"null");}catch(e){}
+    if(!(o&&o.endedAt&&!o.gaveUp)){if(n===0&&!prev){prev=f;continue;}break;}
+    n++;prev=f;}
+  return n;}
+function loadB(b){try{return JSON.parse(localStorage.getItem(b.key)||"null");}catch(e){return null;}}
+const ptsOf=o=>Object.values(o.solved||{}).reduce((s,l)=>s+PTS[l],0);
+function maxStreak(){let best=0,cur=0,prev=null;
+  BOARDS.filter(x=>x.news).slice().reverse().forEach(b=>{const o=loadB(b),ok=o&&o.endedAt&&!o.gaveUp;
+    const gap=prev&&(new Date(b.pz.fecha)-new Date(prev))/864e5!==1;
+    cur=ok?(gap?1:cur+1):0;best=Math.max(best,cur);prev=b.pz.fecha;});return best;}
+function showStats(){const nb=BOARDS.filter(x=>x.news);const done=nb.map(b=>[b,loadB(b)]).filter(([b,o])=>o&&o.endedAt);
+  const tot=done.reduce((s,[b,o])=>s+ptsOf(o),0);
+  const cells=[["Jugadas",done.length],["Media",done.length?Math.round(tot/done.length):0],["Racha",streak()],["Máx. racha",maxStreak()]];
+  $("sgrid").innerHTML=cells.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+  const dist=[0,0,0,0,0];done.forEach(([b,o])=>b.pz.w.forEach((_,i)=>dist[o.solved&&o.solved[i]!==undefined?o.solved[i]:0]++));
+  const mx=Math.max(1,...dist),labs=["Sin resolver","Nivel 1","Nivel 2","Nivel 3","Nivel 4"],cols=["var(--muted)","var(--l1)","var(--l2)","var(--l3)","var(--l4)"];
+  $("dist").innerHTML=[1,2,3,4,0].map(i=>`<span>${labs[i]}</span><div class="bar" style="width:${Math.max(6,dist[i]/mx*100)}%;background:${cols[i]}">${dist[i]}</div>`).join("");
+  $("hist").innerHTML=done.slice(0,7).map(([b,o])=>{const p=ptsOf(o);return `<span>${b.label.replace("Actualidad · ","")}</span><div class="bar" style="width:${Math.max(6,p/6)}%;background:${o.gaveUp?"var(--muted)":"var(--accent)"}">${p}</div>`;}).join("")||'<span></span><span class="ans">Aún no has terminado ninguno.</span>';
+  ["mEnd","mBoards","mRules"].forEach(m=>$(m).classList.remove("show"));$("mStats").classList.add("show");}
+$("statsBtn").onclick=showStats;$("statsEnd").onclick=showStats;$("closeStats").onclick=()=>$("mStats").classList.remove("show");
+function drawCard(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht=1350;cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
+  x.fillStyle="#f6f1e7";x.fillRect(0,0,Wd,Ht);
+  x.fillStyle="#1f1a14";x.textAlign="center";x.font="bold 96px Georgia,serif";x.fillText("Cruciescaño",Wd/2,150);
+  x.fillStyle="#7a6e5f";x.font="40px Georgia,serif";x.fillText(B.label,Wd/2,215);
+  const lc=["#9a8f80","#2f8f5b","#c9a227","#e07b2a","#c23b3b"];
+  const gw=820,gh=600,cs2=Math.min(Math.floor(gw/C),Math.floor(gh/R)),ox=(Wd-cs2*C)/2,oy=280+(gh-cs2*R)/2;
+  for(const k in cells){const c=cells[k];const sw=Object.values(c.words).map(j=>S.solved[j]).filter(v=>v!==undefined);
+    x.fillStyle=sw.length?lc[Math.min(...sw)]:"#d9cfbf";const r=10;const px=ox+c.c*cs2+5,py=oy+c.r*cs2+5,w=cs2-10;
+    x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+w,r);x.arcTo(px+w,py+w,px,py+w,r);x.arcTo(px,py+w,px,py,r);x.arcTo(px,py,px+w,py,r);x.fill();}
+  x.fillStyle="#1f1a14";x.font="bold 150px ui-sans-serif,system-ui,sans-serif";x.fillText(pts,Wd/2,1080);
+  x.fillStyle="#7a6e5f";x.font="44px ui-sans-serif,system-ui,sans-serif";
+  x.fillText("de 600 puntos  ·  "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+(rk>1?"  ·  racha "+rk:""),Wd/2,1150);
+  x.fillStyle="#c2562b";x.font="bold 40px Georgia,serif";x.fillText(SITE||"El crucigrama que se aclara",Wd/2,1270);
+  return cv.toDataURL("image/png");}
+function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
+  const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
+  $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
+  $("endPts").textContent=pts+" / 600";$("endEmo").textContent=emo;
+  $("endTime").textContent="Tiempo: "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+  $("endAns").textContent=S.gaveUp?"Soluciones: "+order.map(i=>W[i].num+(W[i].d==="A"?"H ":"V ")+W[i].a).join(" · "):"";
+  const tt=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+  $("shareTxt").value=`🧩 Cruciescaño · ${B.label}\n⭐ ${pts}/600 · ⏱ ${tt}${rk>1?" · 🔥 "+rk+" días":""}\n${emo}${SITE?"\n"+SITE:""}`;
+  const st=$("shareTxt").value, xt=`🧩 Cruciescaño · ${B.label}\n⭐ ${pts}/600 · ⏱ ${tt}\n${emo}\n¿Me superas?`;
+  $("shWa").href="https://wa.me/?text="+encodeURIComponent(st+(SITE?"":"")+"\n¿Me superas?");
+  $("shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(xt)+(SITE?"&url="+encodeURIComponent(SITE):"");
+  try{$("card").src=drawCard(pts,t,rk);}catch(e){}
+  const en=$("endNews");en.innerHTML="";if(W.some(w=>w.res)){const h=document.createElement("h3");h.textContent="Las palabras del día";en.appendChild(h);
+    order.forEach(i=>{const w=W[i];const r=document.createElement("div");r.className="pw";const b=document.createElement("b");b.textContent=w.a;r.appendChild(b);
+      const t=document.createElement("p");t.textContent=w.res||"";r.appendChild(t);if(w.u)r.appendChild(newsLink(w));en.appendChild(r);});}
+  $("endTime").textContent+=rk>1?" · 🔥 racha de "+rk+" días":"";
+  $("mEnd").classList.add("show");}
+
+// teclado
+const rows=["QWERTYUIOP","ASDFGHJKLÑ","↔ZXCVBNM⌫"];
+rows.forEach(r=>{const d=document.createElement("div");d.className="row";[...r].forEach(ch=>{const b=document.createElement("button");b.textContent=ch;
+  if(ch==="↔"||ch==="⌫")b.className="wide";
+  b.onclick=()=>{if(ch==="⌫")back();else if(ch==="↔")tapCell(sel.k);else input(ch);};d.appendChild(b);});$("kb").appendChild(d);});
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;const k=e.key.toUpperCase();
+  if(/^[A-ZÑ]$/.test(k)){input(k);e.preventDefault();}else if(e.key==="Backspace"){back();e.preventDefault();}
+  else if(e.key===" "){tapCell(sel.k);e.preventDefault();}else if(e.key==="ArrowRight"||e.key==="Tab"){step(1);e.preventDefault();}else if(e.key==="ArrowLeft"){step(-1);e.preventDefault();}});
+function step(d){const p=order.indexOf(curWord());selectWord(order[(p+d+order.length)%order.length]);}
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+
+$("start").onclick=()=>{if(!S.startedAt){S.startedAt=Date.now();save();}$("mRules").classList.remove("show");lastClue="";render();tick();};
+$("rules").onclick=()=>$("mRules").classList.add("show");
+$("giveup").onclick=()=>$("mGive").classList.add("show");
+$("giveNo").onclick=()=>$("mGive").classList.remove("show");
+$("giveYes").onclick=()=>{$("mGive").classList.remove("show");S.gaveUp=true;
+  for(const k in cells)if(!S.letters[k]||S.letters[k]!==cells[k].ch){S.letters[k]=cells[k].ch;}
+  finish();};
+function showBoards(){const bl=$("blist");bl.innerHTML="";
+  BOARDS.forEach((b,i)=>{let st="sin jugar";try{const o=JSON.parse(localStorage.getItem(b.key)||"null");
+      if(o&&o.endedAt)st=Object.values(o.solved||{}).reduce((s,l)=>s+PTS[l],0)+" / 600"+(o.gaveUp?" · rendido":"");else if(o&&o.startedAt)st="a medias";}catch(e){}
+    const a=document.createElement("a");a.href="#"+b.id;if(i===IDX)a.className="here";
+    a.innerHTML=`<span><b></b>${i===0?" · el último":""}</span><small>${st}</small>`;a.querySelector("b").textContent=b.label;
+    a.onclick=e=>{e.preventDefault();if(i===IDX){$("mBoards").classList.remove("show");return;}location.hash=b.id;location.reload();};
+    bl.appendChild(a);});
+  $("mEnd").classList.remove("show");$("mRules").classList.remove("show");$("mBoards").classList.add("show");}
+$("boards").onclick=showBoards;if(!afterRelease)$("nextRel").textContent=" El de hoy sale a las 19:00.";$("otherBoard").onclick=showBoards;
+$("closeBoards").onclick=()=>$("mBoards").classList.remove("show");
+$("closeEnd").onclick=()=>$("mEnd").classList.remove("show");
+$("shMore").onclick=async()=>{const txt=$("shareTxt").value+"\n¿Me superas?";
+  try{const f=await(await fetch($("card").src)).blob();const file=new File([f],"cruciescano.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return;}
+    if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==="AbortError")return;}
+  $("share").click();};
+$("share").onclick=async()=>{const txt=$("shareTxt").value;
+  try{await navigator.clipboard.writeText(txt);$("share").textContent="¡Copiado!";}
+  catch(e){const ta=$("shareTxt");ta.style.display="block";ta.select();$("share").textContent="Cópialo a mano";}};
+
+if(!S.startedAt)$("mRules").classList.add("show");
+else if(finished())setTimeout(showEnd,300);
+lastLv=level();render();tick();setInterval(tick,250);
+}
+</script>
+</body>
+</html>
