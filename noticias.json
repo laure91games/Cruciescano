@@ -5,34 +5,66 @@
   "nota": "Noticias del lunes 30 de noviembre de 2026",
   "w": [
    {
+    "a": "DIMISION",
+    "r": 5,
+    "c": 3,
+    "d": "A",
     "p": [
-     "Papel que da derecho a escaño.",
-     "Sánchez renunció a recoger la suya de diputado.",
-     "Documento que acredita a un diputado electo."
+     "Se presenta, pero nadie aplaude.",
+     "Sánchez anunció la suya como secretario general del PSOE.",
+     "Renuncia a un cargo."
     ],
-    "res": "Pedro Sánchez renunció a recoger su acta de diputado tras anunciar su dimisión como secretario general del PSOE.",
+    "res": "Pedro Sánchez comunicó su dimisión como secretario general del PSOE tras el 29N y renunció a recoger su acta de diputado.",
     "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/",
-    "a": "ACTA",
-    "r": 6,
+    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "EURIBOR",
+    "r": 2,
     "c": 4,
-    "d": "A"
+    "d": "D",
+    "p": [
+     "Índice que hace sudar a los hipotecados.",
+     "Subió en noviembre al 3,314 %, su nivel más alto desde julio de 2024.",
+     "Indicador de referencia de la mayoría de las hipotecas."
+    ],
+    "res": "El euríbor subió en noviembre al 3,314 %, su nivel más alto desde julio de 2024.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "OBISPOS",
+    "r": 0,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Llevan mitra y, esta vez, felicitaciones.",
+     "Felicitaron a Feijóo y destacaron la «altísima» participación.",
+     "Prelados que gobiernan las diócesis."
+    ],
+    "res": "Los obispos felicitaron a Feijóo y destacaron la altísima participación en las generales.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
    },
    {
     "a": "MAYORIA",
-    "r": 0,
-    "c": 4,
-    "d": "D",
+    "r": 8,
+    "c": 0,
+    "d": "A",
     "p": [
      "Si es absoluta, no necesita a nadie más.",
      "PP y Vox la lograron en el Congreso y en el Senado.",
      "Más de la mitad de los votos o escaños."
     ],
+    "res": "PP y Vox lograron juntos la mayoría absoluta en el Congreso y en el Senado, con una participación superior al 79 %.",
     "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/",
-    "res": "PP y Vox lograron juntos la mayoría absoluta en el Congreso y en el Senado, con una participación superior al 79 %."
+    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
    },
    {
+    "a": "FEIJOO",
+    "r": 0,
+    "c": 4,
+    "d": "A",
     "p": [
      "Gallego que por fin celebra en Génova.",
      "Netanyahu le felicitó por su victoria en las generales.",
@@ -40,30 +72,68 @@
     ],
     "res": "El presidente del PP, Alberto Núñez Feijóo, recibió felicitaciones como la de Netanyahu tras ganar las elecciones generales.",
     "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/",
-    "a": "FEIJOO",
-    "r": 3,
-    "c": 0,
-    "d": "A"
+    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
    },
    {
-    "a": "DIMISION",
-    "r": 0,
-    "c": 2,
+    "a": "CEOE",
+    "r": 2,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Cuatro letras que mandan en la patronal.",
+     "Tendió la mano al PP tras su victoria en las generales.",
+     "Principal organización empresarial de España (siglas)."
+    ],
+    "res": "La patronal CEOE tendió la mano al PP, mientras UGT defendió el diálogo social con el nuevo Gobierno.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "PODEMOS",
+    "r": 4,
+    "c": 0,
     "d": "D",
     "p": [
-     "Se presenta, pero nadie aplaude.",
-     "Sánchez anunció la suya como secretario general del PSOE.",
-     "Renuncia a un cargo."
+     "Un «sí se puede» convertido en partido.",
+     "Su líder calificó su resultado de «muy malo».",
+     "Partido fundado en 2014 por Pablo Iglesias, entre otros."
     ],
+    "res": "El partido abrió una reflexión interna tras su resultado en las generales del 29 de noviembre.",
     "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/",
-    "res": "Pedro Sánchez comunicó su dimisión como secretario general del PSOE tras el 29N y renunció a recoger su acta de diputado."
+    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "PAC",
+    "r": 4,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Tres letras que riegan de euros el campo.",
+     "El campo pide al nuevo Gobierno defender la futura versión de esta política europea.",
+     "Política Agraria Común (siglas)."
+    ],
+    "res": "El sector agrario pidió al nuevo Gobierno defender la futura PAC y un pacto nacional del agua.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "ACTA",
+    "r": 1,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Papel que da derecho a escaño.",
+     "Sánchez renunció a recoger la suya de diputado.",
+     "Documento que acredita a un diputado electo."
+    ],
+    "res": "Pedro Sánchez renunció a recoger su acta de diputado tras anunciar su dimisión como secretario general del PSOE.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
    },
    {
     "a": "ISRAEL",
-    "r": 3,
-    "c": 7,
+    "r": 5,
+    "c": 6,
     "d": "D",
     "p": [
      "Su nombre empieza por «Isra» y acaba en artículo.",
@@ -73,23 +143,9 @@
     "res": "El primer ministro israelí, Benjamin Netanyahu, felicitó a Feijóo por su victoria y a Abascal por el resultado de Vox.",
     "m": "EFE",
     "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
-   },
-   {
-    "a": "PODEMOS",
-    "r": 0,
-    "c": 0,
-    "d": "A",
-    "p": [
-     "Un «sí se puede» convertido en partido.",
-     "Su líder calificó su resultado de «muy malo».",
-     "Partido fundado en 2014 por Pablo Iglesias, entre otros."
-    ],
-    "res": "El partido abrió una reflexión interna tras su resultado en las generales del 29 de noviembre.",
-    "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/11/30/temas-del-dia-de-efe-espana-del-lunes-30-de-noviembre-de-2026-1330-horas/"
    }
   ],
-  "v": 2
+  "v": 3
  },
  {
   "fecha": "2026-12-01",
@@ -97,24 +153,10 @@
   "nota": "Noticias del martes 1 de diciembre de 2026",
   "w": [
    {
-    "a": "MONTERO",
-    "r": 4,
+    "a": "UCRANIA",
+    "r": 2,
     "c": 0,
     "d": "A",
-    "p": [
-     "Apellido que suena a gorro de torero.",
-     "Descartó suceder a Sánchez, pero seguirá al frente del PSOE andaluz.",
-     "María Jesús ___, exministra de Hacienda."
-    ],
-    "res": "María Jesús Montero descartó optar a suceder a Sánchez, aunque seguirá al frente del PSOE andaluz.",
-    "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
-   },
-   {
-    "a": "UCRANIA",
-    "r": 0,
-    "c": 2,
-    "d": "D",
     "p": [
      "El granero de Europa.",
      "Feijóo reiteró su compromiso con la soberanía de este país.",
@@ -125,10 +167,52 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
    },
    {
-    "a": "ZELENSKI",
-    "r": 1,
+    "a": "PSC",
+    "r": 0,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Socialistas con acento catalán, en siglas.",
+     "Descartó abstenerse para facilitar una investidura de Feijóo sin Vox.",
+     "Partit dels Socialistes de Catalunya (siglas)."
+    ],
+    "res": "Los socialistas catalanes descartaron abstenerse para facilitar una investidura de Feijóo sin los votos de Vox.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "MONTERO",
+    "r": 0,
     "c": 4,
     "d": "D",
+    "p": [
+     "Apellido que suena a gorro de torero.",
+     "Descartó suceder a Sánchez, pero seguirá al frente del PSOE andaluz.",
+     "María Jesús ___, exministra de Hacienda."
+    ],
+    "res": "María Jesús Montero descartó optar a suceder a Sánchez, aunque seguirá al frente del PSOE andaluz.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "CONGRESO",
+    "r": 6,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Federal en Ferraz; de los Diputados en la Carrera de San Jerónimo.",
+     "Chivite quiere celebrar el del PSOE antes de las autonómicas.",
+     "Reunión en la que un partido elige a su dirección."
+    ],
+    "res": "La presidenta navarra, María Chivite, defendió celebrar el Congreso Federal del PSOE antes de las elecciones autonómicas.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "ZELENSKI",
+    "r": 4,
+    "c": 1,
+    "d": "A",
     "p": [
      "Pasó de la comedia al despacho presidencial.",
      "Feijóo habló con él y le invitó a reunirse en España.",
@@ -139,22 +223,50 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
    },
    {
+    "a": "OTEGI",
+    "r": 6,
+    "c": 10,
+    "d": "D",
     "p": [
-     "Federal en Ferraz; de los Diputados en la Carrera de San Jerónimo.",
-     "Chivite quiere celebrar el del PSOE antes de las autonómicas.",
-     "Reunión en la que un partido elige a su dirección."
+     "Convoca en Gernika y amplía la invitación.",
+     "Extendió al PNV y Junts su convocatoria contra PP y Vox.",
+     "Arnaldo ___, líder de EH Bildu."
     ],
-    "res": "La presidenta navarra, María Chivite, defendió celebrar el Congreso Federal del PSOE antes de las elecciones autonómicas.",
+    "res": "Arnaldo Otegi extendió al PNV y Junts su convocatoria de Gernika contra PP y Vox; el PNV no le vio sentido.",
     "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/",
-    "a": "CONGRESO",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "CALVO",
+    "r": 6,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Carmen, sin prisa por el cónclave socialista.",
+     "Sostiene que el Congreso Federal debe celebrarse tras las autonómicas.",
+     "Carmen ___, exvicepresidenta del Gobierno."
+    ],
+    "res": "Carmen Calvo sostuvo que el Congreso Federal del PSOE debe celebrarse después de las elecciones autonómicas.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "RIBERA",
     "r": 3,
-    "c": 6,
-    "d": "D"
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Teresa, mejor en Bruselas que en Ferraz.",
+     "Descartó presentarse a la sucesión de Sánchez.",
+     "Teresa ___, vicepresidenta de la Comisión Europea."
+    ],
+    "res": "Teresa Ribera descartó presentarse a la sucesión de Pedro Sánchez como secretaria general del PSOE.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
    },
    {
     "a": "CHIVITE",
-    "r": 8,
+    "r": 9,
     "c": 0,
     "d": "A",
     "p": [
@@ -167,21 +279,21 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
    },
    {
-    "a": "PSC",
-    "r": 1,
-    "c": 0,
+    "a": "MOSSOS",
+    "r": 0,
+    "c": 4,
     "d": "A",
     "p": [
-     "Socialistas con acento catalán, en siglas.",
-     "Descartó abstenerse para facilitar una investidura de Feijóo sin Vox.",
-     "Partit dels Socialistes de Catalunya (siglas)."
+     "Policías que patrullan en catalán.",
+     "Desde este martes dan escolta oficial a Puigdemont en Bélgica.",
+     "Policía autonómica de Cataluña."
     ],
+    "res": "Carles Puigdemont tiene desde el martes escolta oficial de los Mossos d'Esquadra en Bélgica.",
     "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/",
-    "res": "Los socialistas catalanes descartaron abstenerse para facilitar una investidura de Feijóo sin los votos de Vox."
+    "u": "https://www.infobae.com/espana/agencias/2026/12/01/temas-del-dia-de-efe-espana-del-martes-1-de-diciembre-de-2026-1330-horas/"
    }
   ],
-  "v": 2
+  "v": 3
  },
  {
   "fecha": "2026-12-02",
@@ -190,50 +302,36 @@
   "w": [
    {
     "a": "TELLADO",
-    "r": 0,
+    "r": 7,
     "c": 1,
-    "d": "D",
+    "d": "A",
     "p": [
      "Apellido con tejado incluido.",
      "Dijo que el acuerdo con Vox será sencillo porque sus políticas migratorias se parecen.",
      "Miguel ___, secretario general del PP."
     ],
+    "res": "El secretario general del PP dijo que el acuerdo con Vox será sencillo porque sus políticas migratorias son muy parecidas.",
     "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/",
-    "res": "El secretario general del PP dijo que el acuerdo con Vox será sencillo porque sus políticas migratorias son muy parecidas."
+    "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
    },
    {
-    "a": "TEZANOS",
-    "r": 1,
-    "c": 0,
-    "d": "A",
-    "p": [
-     "Sus encuestas siempre dieron que hablar.",
-     "Dimitió como presidente del CIS.",
-     "José Félix ___, sociólogo que presidía el CIS."
-    ],
-    "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/",
-    "res": "José Félix Tezanos dimitió como presidente del Centro de Investigaciones Sociológicas."
-   },
-   {
-    "a": "VOX",
-    "r": 0,
-    "c": 5,
+    "a": "SIJENA",
+    "r": 4,
+    "c": 2,
     "d": "D",
     "p": [
-     "«Voz», pero en latín.",
-     "Anunció que acudirá a la celebración del Día de la Constitución.",
-     "Partido liderado por Santiago Abascal."
+     "Monasterio que vuelve a juntar su pintura.",
+     "Reúne sus ocho pinturas profanas 66 años después.",
+     "Monasterio aragonés de un largo litigio con Cataluña por su patrimonio."
     ],
-    "res": "El partido de Abascal anunció que vuelve a los actos institucionales y acudirá a la celebración del Día de la Constitución.",
+    "res": "El monasterio de Sijena reunió sus ocho pinturas profanas 66 años después.",
     "m": "EFE",
     "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
    },
    {
     "a": "ARMENGOL",
-    "r": 1,
-    "c": 3,
+    "r": 0,
+    "c": 4,
     "d": "D",
     "p": [
      "Ya preside una cámara y le ofrecen otra presidencia.",
@@ -245,24 +343,10 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
    },
    {
-    "a": "PAGE",
+    "a": "CIS",
     "r": 4,
     "c": 0,
     "d": "A",
-    "p": [
-     "Se ve «más de costalero que de capataz».",
-     "Criticó las encuestas de Tezanos tras el 29N.",
-     "Emiliano García-___, presidente de Castilla-La Mancha."
-    ],
-    "res": "García-Page dijo verse «más de costalero que de capataz» en el PSOE y criticó las encuestas de Tezanos.",
-    "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
-   },
-   {
-    "a": "CIS",
-    "r": 5,
-    "c": 6,
-    "d": "D",
     "p": [
      "Tres letras que miden lo que pensamos.",
      "Organismo cuyo presidente dimitió.",
@@ -273,9 +357,65 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
    },
    {
+    "a": "LEIRE",
+    "r": 3,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Un nombre de pila que da nombre a un caso.",
+     "La UCO ve indicios de que Sánchez tuvo «un papel relevante» en este caso.",
+     "Caso ___, por la exmilitante socialista ___ Díez."
+    ],
+    "res": "La UCO ve indicios de que Pedro Sánchez tuvo un papel relevante en el caso Leire.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
+   },
+   {
+    "a": "TEZANOS",
+    "r": 2,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Sus encuestas siempre dieron que hablar.",
+     "Dimitió como presidente del CIS.",
+     "José Félix ___, sociólogo que presidía el CIS."
+    ],
+    "res": "José Félix Tezanos dimitió como presidente del Centro de Investigaciones Sociológicas.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
+   },
+   {
+    "a": "PARO",
+    "r": 5,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Lo que nadie quiere cobrar.",
+     "Bajó en 4.234 personas en noviembre, aunque se perdieron 11.036 afiliados.",
+     "Desempleo."
+    ],
+    "res": "El paro bajó en 4.234 personas en noviembre, aunque la Seguridad Social perdió 11.036 afiliados.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
+   },
+   {
+    "a": "VOX",
+    "r": 4,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "«Voz», pero en latín.",
+     "Anunció que acudirá a la celebración del Día de la Constitución.",
+     "Partido liderado por Santiago Abascal."
+    ],
+    "res": "El partido de Abascal anunció que vuelve a los actos institucionales y acudirá a la celebración del Día de la Constitución.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
+   },
+   {
     "a": "JOYAS",
-    "r": 7,
-    "c": 2,
+    "r": 0,
+    "c": 1,
     "d": "A",
     "p": [
      "Lo que guarda un joyero.",
@@ -285,8 +425,23 @@
     "res": "El juez citó a Zapatero a declarar el 26 de febrero por las joyas halladas en su oficina, dentro del caso Plus Ultra.",
     "m": "EFE",
     "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
+   },
+   {
+    "a": "PAGE",
+    "r": 9,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Se ve «más de costalero que de capataz».",
+     "Criticó las encuestas de Tezanos tras el 29N.",
+     "Emiliano García-___, presidente de Castilla-La Mancha."
+    ],
+    "res": "García-Page dijo verse «más de costalero que de capataz» en el PSOE y criticó las encuestas de Tezanos.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/02/temas-del-dia-de-efe-espana-del-miercoles-2-de-diciembre-de-2026-1400-horas/"
    }
-  ]
+  ],
+  "v": 3
  },
  {
   "fecha": "2026-12-03",
@@ -294,38 +449,10 @@
   "nota": "Noticias del jueves 3 de diciembre de 2026",
   "w": [
    {
-    "a": "ABASCAL",
-    "r": 4,
-    "c": 0,
-    "d": "A",
-    "p": [
-     "Tres aes y una cita con Feijóo.",
-     "Se reunió con Feijóo para negociar un nuevo Gobierno.",
-     "Santiago ___, líder de Vox."
-    ],
-    "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/",
-    "res": "Feijóo y Abascal celebraron su primera reunión y acordaron crear un equipo negociador reducido para formar Gobierno."
-   },
-   {
-    "a": "ZAPATERO",
-    "r": 1,
-    "c": 5,
-    "d": "D",
-    "p": [
-     "Oficio de quien arregla tacones.",
-     "Expresidente investigado en el caso Plus Ultra.",
-     "José Luis Rodríguez ___, presidente del Gobierno de 2004 a 2011."
-    ],
-    "res": "El expresidente sigue investigado en el caso Plus Ultra; el juez le ha vuelto a citar para febrero.",
-    "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
-   },
-   {
     "a": "CEUTA",
-    "r": 0,
-    "c": 0,
-    "d": "D",
+    "r": 4,
+    "c": 5,
+    "d": "A",
     "p": [
      "Mira a África sin salir de España.",
      "La Fiscalía pidió investigar a la número dos de Interior por la entrada de inmigrantes en esta ciudad.",
@@ -336,10 +463,24 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
    },
    {
+    "a": "UCO",
+    "r": 3,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Tres siglas verdes que firmaron el informe del día.",
+     "Unidad de la Guardia Civil autora del informe sobre Sánchez.",
+     "Unidad Central Operativa (siglas)."
+    ],
+    "res": "Un informe de la UCO atribuye a Sánchez un papel relevante en la trama investigada; la Fiscalía Anticorrupción ve prematuro imputarle.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
+   },
+   {
     "a": "SUPREMO",
-    "r": 6,
-    "c": 1,
-    "d": "A",
+    "r": 3,
+    "c": 7,
+    "d": "D",
     "p": [
      "Lo máximo… también entre tribunales.",
      "Ante él se querelló Vox contra Sánchez y Bolaños.",
@@ -350,23 +491,37 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
    },
    {
-    "a": "AYUSO",
-    "r": 4,
+    "a": "ZAPATERO",
+    "r": 7,
     "c": 2,
+    "d": "A",
+    "p": [
+     "Oficio de quien arregla tacones.",
+     "Expresidente investigado en el caso Plus Ultra.",
+     "José Luis Rodríguez ___, presidente del Gobierno de 2004 a 2011."
+    ],
+    "res": "El expresidente sigue investigado en el caso Plus Ultra; el juez le ha vuelto a citar para febrero.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "GRANADA",
+    "r": 3,
+    "c": 3,
     "d": "D",
     "p": [
-     "Repite candidatura en la casa madrileña de su partido.",
-     "Se presentará a la reelección como presidenta del PP de Madrid.",
-     "Isabel Díaz ___, presidenta de la Comunidad de Madrid."
+     "Fruta, ciudad y, en 2031, capital.",
+     "Elegida Capital Europea de la Cultura 2031.",
+     "Ciudad de la Alhambra."
     ],
-    "res": "Isabel Díaz Ayuso anunció que se presentará a la reelección como presidenta del PP de Madrid.",
+    "res": "Granada fue elegida Capital Europea de la Cultura 2031.",
     "m": "EFE",
     "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
    },
    {
     "a": "SENADO",
-    "r": 2,
-    "c": 2,
+    "r": 5,
+    "c": 0,
     "d": "A",
     "p": [
      "La cámara alta, sin flash.",
@@ -378,20 +533,63 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
    },
    {
-    "a": "UCO",
-    "r": 8,
-    "c": 0,
+    "a": "ROLLAN",
+    "r": 0,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Pedro, que pone fecha a la investidura.",
+     "Espera la investidura de Feijóo entre el 15 y el 20 de enero.",
+     "Pedro ___, dirigente del PP."
+    ],
+    "res": "El dirigente del PP Pedro Rollán espera la investidura de Feijóo entre el 15 y el 20 de enero.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "MAILLO",
+    "r": 9,
+    "c": 2,
     "d": "A",
     "p": [
-     "Tres siglas verdes que firmaron el informe del día.",
-     "Unidad de la Guardia Civil autora del informe sobre Sánchez.",
-     "Unidad Central Operativa (siglas)."
+     "Antonio, que cuenta tres derrotas en una.",
+     "Admitió una «triple derrota» de IU el 29N.",
+     "Antonio ___, coordinador federal de IU."
     ],
+    "res": "El coordinador de IU, Antonio Maíllo, admitió una triple derrota el 29N y pidió reconstruir el proyecto federal.",
     "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/",
-    "res": "Un informe de la UCO atribuye a Sánchez un papel relevante en la trama investigada; la Fiscalía Anticorrupción ve prematuro imputarle."
+    "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "AYUSO",
+    "r": 1,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Repite candidatura en la casa madrileña de su partido.",
+     "Se presentará a la reelección como presidenta del PP de Madrid.",
+     "Isabel Díaz ___, presidenta de la Comunidad de Madrid."
+    ],
+    "res": "Isabel Díaz Ayuso anunció que se presentará a la reelección como presidenta del PP de Madrid.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "ABASCAL",
+    "r": 2,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Tres aes y una cita con Feijóo.",
+     "Se reunió con Feijóo para negociar un nuevo Gobierno.",
+     "Santiago ___, líder de Vox."
+    ],
+    "res": "Feijóo y Abascal celebraron su primera reunión y acordaron crear un equipo negociador reducido para formar Gobierno.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/03/temas-del-dia-de-efe-espana-del-jueves-3-de-diciembre-de-2026-1330-horas/"
    }
-  ]
+  ],
+  "v": 3
  },
  {
   "fecha": "2026-12-04",
@@ -399,64 +597,8 @@
   "nota": "Noticias del viernes 4 de diciembre de 2026",
   "w": [
    {
-    "a": "TORRO",
-    "r": 5,
-    "c": 1,
-    "d": "A",
-    "p": [
-     "Organiza desde Ferraz.",
-     "Coordinará la gestora presidida por Armengol.",
-     "Rebeca ___, secretaria de Organización del PSOE."
-    ],
-    "res": "Rebeca Torró, secretaria de Organización del PSOE, coordinará la gestora presidida por Francina Armengol.",
-    "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
-   },
-   {
-    "a": "BELARRA",
-    "r": 0,
-    "c": 3,
-    "d": "D",
-    "p": [
-     "Se despide de los morados.",
-     "Al dejar el liderazgo, anunció una asamblea de su partido para marzo.",
-     "Ione ___, hasta ahora secretaria general de Podemos."
-    ],
-    "res": "Ione Belarra se despidió del liderazgo de Podemos y anunció una asamblea del partido para marzo.",
-    "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
-   },
-   {
-    "a": "GESTORA",
-    "r": 2,
-    "c": 1,
-    "d": "D",
-    "p": [
-     "Doce mujeres y diez hombres al timón provisional.",
-     "La propuesta de la Ejecutiva la preside Francina Armengol.",
-     "Órgano provisional que dirige un partido hasta su congreso."
-    ],
-    "res": "La Ejecutiva del PSOE propuso una gestora de doce mujeres y diez hombres, presidida por Francina Armengol.",
-    "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
-   },
-   {
-    "a": "ENERO",
-    "r": 1,
-    "c": 5,
-    "d": "D",
-    "p": [
-     "Primer mes y, quizá, primer Gobierno.",
-     "Mes en el que el PP cree que «probablemente» habrá nuevo Gobierno.",
-     "Primer mes del año."
-    ],
-    "res": "El PP aseguró que se dará prisa y que probablemente habrá un nuevo Gobierno en enero; Vox pide un acuerdo y presupuestos para cuatro años.",
-    "m": "EFE",
-    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
-   },
-   {
     "a": "MARLASKA",
-    "r": 8,
+    "r": 9,
     "c": 0,
     "d": "A",
     "p": [
@@ -469,9 +611,51 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
    },
    {
+    "a": "CERA",
+    "r": 6,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "La de las velas… y la del voto desde lejos.",
+     "Siglas del voto desde el extranjero, cuyo recuento empezó hoy.",
+     "Censo Electoral de Residentes Ausentes (siglas)."
+    ],
+    "res": "Empezó el recuento del voto de los residentes en el extranjero; en las primeras circunscripciones difundidas el PSOE supera al PP.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
+   },
+   {
+    "a": "ENERO",
+    "r": 7,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Primer mes y, quizá, primer Gobierno.",
+     "Mes en el que el PP cree que «probablemente» habrá nuevo Gobierno.",
+     "Primer mes del año."
+    ],
+    "res": "El PP aseguró que se dará prisa y que probablemente habrá un nuevo Gobierno en enero; Vox pide un acuerdo y presupuestos para cuatro años.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
+   },
+   {
+    "a": "KOLDO",
+    "r": 3,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Un nombre de pila convertido en caso.",
+     "La Fiscalía investiga si el PP le ofreció pagos tras una denuncia del PSOE.",
+     "___ García, exasesor de Ábalos."
+    ],
+    "res": "La Fiscalía investiga si el PP ofreció pagos a Koldo García tras una denuncia del PSOE.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
+   },
+   {
     "a": "MELILLA",
-    "r": 2,
-    "c": 7,
+    "r": 3,
+    "c": 1,
     "d": "D",
     "p": [
      "La gemela autónoma de Ceuta.",
@@ -483,19 +667,76 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
    },
    {
-    "a": "CERA",
-    "r": 3,
+    "a": "BELARRA",
+    "r": 4,
     "c": 0,
     "d": "A",
     "p": [
-     "La de las velas… y la del voto desde lejos.",
-     "Siglas del voto desde el extranjero, cuyo recuento empezó hoy.",
-     "Censo Electoral de Residentes Ausentes (siglas)."
+     "Se despide de los morados.",
+     "Al dejar el liderazgo, anunció una asamblea de su partido para marzo.",
+     "Ione ___, hasta ahora secretaria general de Podemos."
     ],
-    "res": "Empezó el recuento del voto de los residentes en el extranjero; en las primeras circunscripciones difundidas el PSOE supera al PP.",
+    "res": "Ione Belarra se despidió del liderazgo de Podemos y anunció una asamblea del partido para marzo.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
+   },
+   {
+    "a": "TORRO",
+    "r": 1,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Organiza desde Ferraz.",
+     "Coordinará la gestora presidida por Armengol.",
+     "Rebeca ___, secretaria de Organización del PSOE."
+    ],
+    "res": "Rebeca Torró, secretaria de Organización del PSOE, coordinará la gestora presidida por Francina Armengol.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
+   },
+   {
+    "a": "PEDRAZ",
+    "r": 0,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Juez con apellido de cantera.",
+     "Asumió la querella de Vox contra Leire Díez y el expresidente de Correos.",
+     "Santiago ___, juez de la Audiencia Nacional."
+    ],
+    "res": "El juez Santiago Pedraz asumió la querella de Vox contra Leire Díez y el expresidente de Correos.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
+   },
+   {
+    "a": "GESTORA",
+    "r": 1,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Doce mujeres y diez hombres al timón provisional.",
+     "La propuesta de la Ejecutiva la preside Francina Armengol.",
+     "Órgano provisional que dirige un partido hasta su congreso."
+    ],
+    "res": "La Ejecutiva del PSOE propuso una gestora de doce mujeres y diez hombres, presidida por Francina Armengol.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
+   },
+   {
+    "a": "DGT",
+    "r": 6,
+    "c": 8,
+    "d": "A",
+    "p": [
+     "Tres letras que vigilan la operación salida.",
+     "Prevé 7,5 millones de desplazamientos en el puente de la Constitución.",
+     "Dirección General de Tráfico (siglas)."
+    ],
+    "res": "La DGT inició la operación del puente de la Constitución, con 7,5 millones de desplazamientos previstos hasta el martes.",
     "m": "EFE",
     "u": "https://www.infobae.com/espana/agencias/2026/12/04/temas-del-dia-de-efe-espana-del-viernes-4-de-diciembre-de-2026-1340-horas/"
    }
-  ]
+  ],
+  "v": 3
  }
 ]
