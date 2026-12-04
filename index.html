@@ -378,7 +378,7 @@ function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const tt=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
   $("shareTxt").value=`🧩 Cruciescaño · ${B.label}\n⭐ ${nota(pts)}/100 · ⏱ ${tt}${rk>1?" · 🔥 "+rk+" días":""}\n${emo}${SITE?"\n"+SITE:""}`;
   const st=$("shareTxt").value, xt=`🧩 Cruciescaño · ${B.label}\n⭐ ${nota(pts)}/100 · ⏱ ${tt}\n${emo}\n¿Me superas?`;
-  try{const fk="cruci-fin-"+KEY;if(!localStorage.getItem(fk)){localStorage.setItem(fk,"1");setTimeout(()=>gcEv("terminado"),1500)}}catch(e){}
+  try{const fk="cruci-fin-"+KEY;if(!localStorage.getItem(fk)){localStorage.setItem(fk,"1");setTimeout(()=>{const n=+nota(pts),lo=Math.min(90,Math.floor(n/10)*10);gcEv(S.gaveUp?"rendido":"completado");gcEv("puntuacion-"+String(lo).padStart(2,"0")+"-"+(lo+(lo==90?10:9)))},1500)}}catch(e){}
   $("shWa").onclick=()=>gcEv("compartir-whatsapp");$("shX").onclick=()=>gcEv("compartir-x");
   $("shWa").href="https://wa.me/?text="+encodeURIComponent(st+(SITE?"":"")+"\n¿Me superas?");
   $("shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(xt)+(SITE?"&url="+encodeURIComponent(SITE):"");
