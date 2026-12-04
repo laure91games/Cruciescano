@@ -374,7 +374,7 @@ $("svApply").onclick=()=>{try{const c=$("svTxt").value.trim();if(!c.startsWith("
 let resetArmed=false;
 $("resetStats").onclick=()=>{if(!resetArmed){resetArmed=true;$("resetStats").textContent="¿Seguro? Pulsa otra vez";setTimeout(()=>{resetArmed=false;$("resetStats").textContent="Borrar estadísticas"},4000);return}
   myKeys().forEach(k=>localStorage.removeItem(k));location.reload()};
-$("statsBtn").onclick=showStats;$("statsEnd").onclick=showStats;$("closeStats").onclick=()=>$("mStats").classList.remove("show");
+$("statsBtn").onclick=showStats;$("statsEnd").onclick=()=>{gcEv("boton-dias-anteriores");showStats();};$("closeStats").onclick=()=>$("mStats").classList.remove("show");
 function drawCard(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht=1350;cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
   x.fillStyle="#f3f5f9";x.fillRect(0,0,Wd,Ht);
   x.fillStyle="#14213d";x.textAlign="center";x.font="bold 96px Georgia,serif";x.fillText("Cruciescaño",Wd/2,150);
@@ -402,7 +402,7 @@ function drawSolution(){const pad=30,top=20;const Wd=1080,cs2=Math.floor((Wd-2*p
   let lx=0;const ws=lg.map(([c,t])=>x.measureText(t).width+60);const tot=ws.reduce((a,b)=>a+b,0)-20;lx=(Wd-tot)/2;const ly=Ht-50;
   lg.forEach(([c,t],j)=>{x.fillStyle=c;x.fillRect(lx,ly-15,30,30);x.fillStyle=dark?"#c9d3e6":"#5c6b84";x.fillText(t,lx+40,ly+1);lx+=ws[j];});
   return cv.toDataURL("image/png");}
-const GCT={"empieza":"▶️ Empieza una partida","completado":"✅ Termina el crucigrama","pedir-pista":"💡 Pide una pista","compartir-whatsapp":"📤 Comparte por WhatsApp","compartir-x":"📤 Comparte en X","compartir-mas":"📤 Comparte (otras apps)","compartir-copiar":"📋 Copia el resultado","dia-anterior":"🗓️ Juega un día anterior"};
+const GCT={"empieza":"▶️ Empieza una partida","completado":"✅ Termina el crucigrama","pedir-pista":"💡 Pide una pista","compartir-whatsapp":"📤 Comparte por WhatsApp","compartir-x":"📤 Comparte en X","compartir-mas":"📤 Comparte (otras apps)","compartir-copiar":"📋 Copia el resultado","dia-anterior":"🗓️ Juega un día anterior","boton-jugar-otro-dia":"🗓️ Pulsa «Jugar otro día»","boton-dias-anteriores":"📊 Pulsa «Tus días anteriores»"};
 function gcEv(n,t){let f="";try{f=B.pz.fecha}catch(e){}gcHit((f?f+" · ":"")+n,(f?"Tablero "+f+" · ":"")+(t||GCT[n]||n),true)}
 function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
@@ -461,7 +461,7 @@ function showBoards(){const bl=$("blist");bl.innerHTML="";
     a.onclick=e=>{e.preventDefault();if(i===IDX){$("mBoards").classList.remove("show");return;}location.hash=b.id;location.reload();};
     bl.appendChild(a);});
   $("mEnd").classList.remove("show");$("mRules").classList.remove("show");$("mBoards").classList.add("show");}
-$("boards").onclick=showBoards;if(!afterRelease)$("nextRel").textContent=" El de hoy sale a las 19:00.";$("otherBoard").onclick=showBoards;
+$("boards").onclick=showBoards;if(!afterRelease)$("nextRel").textContent=" El de hoy sale a las 19:00.";$("otherBoard").onclick=()=>{gcEv("boton-jugar-otro-dia");showBoards();};
 $("closeBoards").onclick=()=>$("mBoards").classList.remove("show");
 $("closeEnd").onclick=()=>$("mEnd").classList.remove("show");
 $("shMore").onclick=async()=>{gcEv("compartir-mas");const txt=$("shareTxt").value;
