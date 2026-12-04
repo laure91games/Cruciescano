@@ -403,7 +403,7 @@ function drawSolution(){const pad=30,top=20;const Wd=1080,cs2=Math.floor((Wd-2*p
   lg.forEach(([c,t],j)=>{x.fillStyle=c;x.fillRect(lx,ly-15,30,30);x.fillStyle=dark?"#c9d3e6":"#5c6b84";x.fillText(t,lx+40,ly+1);lx+=ws[j];});
   return cv.toDataURL("image/png");}
 const GCT={"empieza":"▶️ Empieza una partida","completado":"✅ Termina el crucigrama","pedir-pista":"💡 Pide una pista","compartir-whatsapp":"📤 Comparte por WhatsApp","compartir-x":"📤 Comparte en X","compartir-mas":"📤 Comparte (otras apps)","compartir-copiar":"📋 Copia el resultado","dia-anterior":"🗓️ Juega un día anterior"};
-function gcEv(n,t){gcHit(n,t||GCT[n]||n,true)}
+function gcEv(n,t){let f="";try{f=B.pz.fecha}catch(e){}gcHit((f?f+" · ":"")+n,(f?"Tablero "+f+" · ":"")+(t||GCT[n]||n),true)}
 function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
@@ -417,7 +417,7 @@ function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   $("hookT").textContent=hk[0];$("hookS").textContent=hk[1];
   $("shareTxt").value=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}${rk>1?" · 🔥 "+rk+" días":""}\n${emo}\n\n¿Cuánto sabes de lo que ha pasado hoy? 👇${lnk}`;
   const st=$("shareTxt").value.replace(lnk,"")+"\n¿Me superas?"+lnk, xt=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}\n${emo}\n¿Me superas? #Cruciescaño`;
-  try{const fk="cruci-fin-"+KEY;if(!localStorage.getItem(fk)){localStorage.setItem(fk,"1");setTimeout(()=>{const n=+nota(pts),lo=Math.min(90,Math.floor(n/10)*10);gcEv("completado");gcEv("nota-"+String(lo).padStart(2,"0")+"-"+(lo+(lo==90?10:9)),"⭐ Nota "+lo+"–"+(lo+(lo==90?10:9)));gcEv("termina-"+B.pz.fecha,"✅ Termina el tablero del "+B.pz.fecha)},1500)}}catch(e){}
+  try{const fk="cruci-fin-"+KEY;if(!localStorage.getItem(fk)){localStorage.setItem(fk,"1");setTimeout(()=>{const n=+nota(pts),lo=Math.min(90,Math.floor(n/10)*10);gcEv("completado");gcEv("nota "+String(lo).padStart(2,"0")+"-"+(lo+(lo==90?10:9)),"⭐ Nota "+lo+"–"+(lo+(lo==90?10:9)))},1500)}}catch(e){}
   $("shWa").onclick=()=>gcEv("compartir-whatsapp");$("shX").onclick=()=>gcEv("compartir-x");
   $("shWa").href="https://wa.me/?text="+encodeURIComponent(st);
   $("shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(xt)+(SITE?"&url="+encodeURIComponent(SITE):"");
@@ -446,7 +446,7 @@ $("hintBtn").onclick=()=>{if(!S.startedAt||finished())return;const i=curWord(),w
   lastClue="";save();render();gcEv("pedir-pista");};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
-$("start").onclick=()=>{if(!S.startedAt){S.startedAt=Date.now();save();gcEv("empieza");gcEv("empieza-"+B.pz.fecha,"▶️ Empieza el tablero del "+B.pz.fecha);if(IDX!==0)gcEv("dia-anterior");}$("mRules").classList.remove("show");lastClue="";render();tick();};
+$("start").onclick=()=>{if(!S.startedAt){S.startedAt=Date.now();save();gcEv("empieza");if(IDX!==0)gcEv("dia-anterior");}$("mRules").classList.remove("show");lastClue="";render();tick();};
 $("rules").onclick=()=>$("mRules").classList.add("show");
 
 $("giveNo").onclick=()=>$("mGive").classList.remove("show");
