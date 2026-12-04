@@ -107,6 +107,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .lists li.done{color:var(--muted);text-decoration:line-through}
 .lists li b{min-width:18px}
 a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-decoration:none}
+img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{margin:18px 0 6px}.pw .pp{float:right;font:700 13px system-ui,sans-serif;color:#fff;border-radius:999px;padding:2px 9px;margin-left:8px}.pw .pl{display:block;font:12px system-ui,sans-serif;color:var(--muted);margin-top:1px}
 .endnews .pw{margin:0 0 10px;padding:8px 10px;background:var(--bg);border-radius:8px;font-size:13px}.endnews .pw p{margin:2px 0 3px!important;font-size:13px;color:var(--ink)}.endnews h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 0 6px}
 .lists li em{margin-left:auto;font-style:normal;font:12px ui-monospace,monospace;white-space:nowrap}
 .foot{margin:20px 0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -154,15 +155,17 @@ a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-d
   <div class="big" id="endPts"></div>
   <div class="emo" id="endEmo"></div>
   <p id="endTime"></p>
+  <img id="solImg" class="sol" alt="Tablero con la solución">
   <div class="social"><a id="shWa" class="wa" target="_blank" rel="noopener">WhatsApp</a><a id="shX" class="xx" target="_blank" rel="noopener">X / Twitter</a><button id="shMore" class="more">Más…</button></div>
   <p class="ans" id="endAns"></p>
-  <div id="endNews" class="endnews"></div>
+  <h3 class="cardh">Tu tarjeta para compartir (sin spoilers)</h3>
   <img id="card" alt="Tarjeta con tu resultado">
   <p class="ans cap">Mantén pulsada la imagen para guardarla o compartirla.</p>
   <textarea id="shareTxt" readonly></textarea>
   <div class="btns"><button id="share">Copiar texto</button><button class="sec" id="closeEnd">Ver tablero</button></div>
   <div class="btns"><button class="sec" id="statsEnd">Estadísticas</button><button class="sec" id="otherBoard">Otro tablero</button></div>
   <p class="ans">Mañana a las 19:00, nuevo crucigrama con la actualidad del día.</p>
+  <div id="endNews" class="endnews"></div>
 </div></div>
 
 <style>
@@ -381,6 +384,19 @@ function drawCard(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht
   x.fillText("sobre 100  ·  "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+(rk>1?"  ·  racha "+rk:""),Wd/2,1150);
   x.fillStyle="#d62839";x.font="bold 40px Georgia,serif";x.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,"")||"El crucigrama que se aclara",Wd/2,1270);
   return cv.toDataURL("image/png");}
+function drawSolution(){const pad=30,top=20;const Wd=1080,cs2=Math.floor((Wd-2*pad)/C),Ht=top+cs2*R+pad+70;
+  const cv=document.createElement("canvas");cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
+  const dark=matchMedia("(prefers-color-scheme:dark)").matches;x.fillStyle=dark?"#16203a":"#ffffff";x.fillRect(0,0,Wd,Ht);
+  const lc=["#8391ab","#2f8f5b","#c9a227","#e07b2a","#7b61c9","#8391ab"];const ox=(Wd-cs2*C)/2;
+  for(const k in cells){const c=cells[k];const sw=Object.values(c.words).map(j=>S.solved[j]).filter(v=>v!==undefined);
+    const px=ox+c.c*cs2+4,py=top+c.r*cs2+4,w=cs2-8,r=10;x.fillStyle=sw.length?lc[Math.min(...sw)]:"#d3dae6";
+    x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+w,r);x.arcTo(px+w,py+w,px,py+w,r);x.arcTo(px,py+w,px,py,r);x.arcTo(px,py,px+w,py,r);x.fill();
+    x.fillStyle="#fff";x.textAlign="center";x.textBaseline="middle";x.font="bold "+Math.floor(w*.55)+"px ui-sans-serif,system-ui,sans-serif";x.fillText(c.ch,px+w/2,py+w/2+2);
+    if(c.num){x.textAlign="left";x.textBaseline="top";x.font=Math.floor(w*.24)+"px ui-sans-serif,system-ui,sans-serif";x.fillStyle="rgba(255,255,255,.85)";x.fillText(c.num,px+5,py+4);}}
+  const lg=[["#2f8f5b","+10 a la primera"],["#c9a227","+6"],["#e07b2a","+3"],["#7b61c9","+1"],["#8391ab","0"]];x.font="30px ui-sans-serif,system-ui,sans-serif";x.textBaseline="middle";x.textAlign="left";
+  let lx=0;const ws=lg.map(([c,t])=>x.measureText(t).width+60);const tot=ws.reduce((a,b)=>a+b,0)-20;lx=(Wd-tot)/2;const ly=Ht-50;
+  lg.forEach(([c,t],j)=>{x.fillStyle=c;x.fillRect(lx,ly-15,30,30);x.fillStyle=dark?"#c9d3e6":"#5c6b84";x.fillText(t,lx+40,ly+1);lx+=ws[j];});
+  return cv.toDataURL("image/png");}
 function gcEv(n){gcHit(n,n,true)}
 function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
@@ -389,15 +405,19 @@ function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
   $("endTime").textContent="Tiempo: "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
   $("endAns").textContent=S.gaveUp?"Soluciones: "+order.map(i=>W[i].num+(W[i].d==="A"?"H ":"V ")+W[i].a).join(" · "):"";
   const tt=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
-  $("shareTxt").value=`🧩 Cruciescaño · ${B.label}\n⭐ ${nota(pts)}/100 · ⏱ ${tt}${rk>1?" · 🔥 "+rk+" días":""}\n${emo}${SITE?"\n"+SITE:""}`;
-  const st=$("shareTxt").value, xt=`🧩 Cruciescaño · ${B.label}\n⭐ ${nota(pts)}/100 · ⏱ ${tt}\n${emo}\n¿Me superas?`;
+  const nn=+nota(pts),frase=nn>=90?"¡Me sé toda la actualidad! 🏆":nn>=70?"Bastante al día 😎":nn>=40?"Me he defendido 😅":"Hoy la actualidad me ha pillado 🙈";
+  const lnk=SITE?"\n"+SITE:"";
+  $("shareTxt").value=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}${rk>1?" · 🔥 "+rk+" días":""}\n${emo}\n\n¿Cuánto sabes de lo que ha pasado hoy? 👇${lnk}`;
+  const st=$("shareTxt").value.replace(lnk,"")+"\n¿Me superas?"+lnk, xt=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}\n${emo}\n¿Me superas? #Cruciescaño`;
   try{const fk="cruci-fin-"+KEY;if(!localStorage.getItem(fk)){localStorage.setItem(fk,"1");setTimeout(()=>{const n=+nota(pts),lo=Math.min(90,Math.floor(n/10)*10);gcEv(S.gaveUp?"rendido":"completado");gcEv("puntuacion-"+String(lo).padStart(2,"0")+"-"+(lo+(lo==90?10:9)))},1500)}}catch(e){}
   $("shWa").onclick=()=>gcEv("compartir-whatsapp");$("shX").onclick=()=>gcEv("compartir-x");
-  $("shWa").href="https://wa.me/?text="+encodeURIComponent(st+(SITE?"":"")+"\n¿Me superas?");
+  $("shWa").href="https://wa.me/?text="+encodeURIComponent(st);
   $("shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(xt)+(SITE?"&url="+encodeURIComponent(SITE):"");
-  try{$("card").src=drawCard(pts,t,rk);}catch(e){}
-  const en=$("endNews");en.innerHTML="";if(W.some(w=>w.res)){const h=document.createElement("h3");h.textContent="Las palabras del día";en.appendChild(h);
-    order.forEach(i=>{const w=W[i];const r=document.createElement("div");r.className="pw";const b=document.createElement("b");b.textContent=w.a;r.appendChild(b);
+  try{$("card").src=drawCard(pts,t,rk);}catch(e){}try{$("solImg").src=drawSolution();}catch(e){}
+  const en=$("endNews");en.innerHTML="";if(W.some(w=>w.res)){const h=document.createElement("h3");h.textContent="Palabra a palabra";en.appendChild(h);
+    order.forEach(i=>{const w=W[i];const r=document.createElement("div");r.className="pw";const b=document.createElement("b");b.textContent=w.a;r.appendChild(b);const lv=S.solved[i];const pp=document.createElement("span");pp.className="pp";
+      pp.textContent=lv!==undefined?"+"+PTS[lv]:"0";pp.style.background=["#8391ab","#2f8f5b","#c9a227","#e07b2a","#7b61c9","#8391ab"][lv||0];r.insertBefore(pp,b);
+      const pl=document.createElement("span");pl.className="pl";pl.textContent=["sin resolver","a la primera","con la 2.ª pista","con la definición","con la primera letra","desvelada"][lv||0];r.appendChild(pl);
       const t=document.createElement("p");t.textContent=w.res||"";r.appendChild(t);if(w.u)r.appendChild(newsLink(w));en.appendChild(r);});}
   $("endTime").textContent+=rk>1?" · 🔥 racha de "+rk+" días":"";
   $("mEnd").classList.add("show");}
@@ -436,7 +456,7 @@ function showBoards(){const bl=$("blist");bl.innerHTML="";
 $("boards").onclick=showBoards;if(!afterRelease)$("nextRel").textContent=" El de hoy sale a las 19:00.";$("otherBoard").onclick=showBoards;
 $("closeBoards").onclick=()=>$("mBoards").classList.remove("show");
 $("closeEnd").onclick=()=>$("mEnd").classList.remove("show");
-$("shMore").onclick=async()=>{gcEv("compartir-mas");const txt=$("shareTxt").value+"\n¿Me superas?";
+$("shMore").onclick=async()=>{gcEv("compartir-mas");const txt=$("shareTxt").value;
   try{const f=await(await fetch($("card").src)).blob();const file=new File([f],"cruciescano.png",{type:"image/png"});
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return;}
     if(navigator.share){await navigator.share({text:txt});return;}}catch(e){if(e&&e.name==="AbortError")return;}
