@@ -186,7 +186,13 @@ a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-d
   <div class="dist" id="dist"></div>
   <h3>Últimas partidas</h3>
   <div class="dist" id="hist"></div>
-  <div class="btns"><button class="sec" id="closeStats">Cerrar</button></div>
+  <h3>Tu partida guardada</h3>
+  <p class="ans" style="margin:0 0 8px">Tus datos se guardan en este móvil. Para pasarlos a otro dispositivo, copia tu código y pégalo allí.</p>
+  <div class="btns"><button class="sec" id="svCopy">Copiar mi código</button><button class="sec" id="svLoadBtn">Cargar un código</button></div>
+  <div id="svBox" style="display:none;margin-top:8px"><textarea id="svTxt" rows="3" style="display:block;height:80px;width:100%;box-sizing:border-box;font:12px monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)" placeholder="Pega aquí tu código"></textarea>
+  <div class="btns"><button id="svApply">Cargar</button></div></div>
+  <p class="ans" id="svMsg" style="margin:6px 0 0;min-height:1em"></p>
+  <div class="btns"><button class="sec" id="resetStats" style="color:var(--accent)">Borrar estadísticas</button><button class="sec" id="closeStats">Cerrar</button></div>
 </div></div>
 
 <div class="modal" id="mGive"><div class="card">
@@ -324,6 +330,21 @@ function showStats(){const nb=BOARDS.filter(x=>x.news);const done=nb.map(b=>[b,l
   $("dist").innerHTML=[1,2,3,4,0].map(i=>`<span>${labs[i]}</span><div class="bar" style="width:${Math.max(6,dist[i]/mx*100)}%;background:${cols[i]}">${dist[i]}</div>`).join("");
   $("hist").innerHTML=done.slice(0,7).map(([b,o])=>{const p=ptsOf(o);return `<span>${b.label.replace("Actualidad · ","")}</span><div class="bar" style="width:${Math.max(6,p/6)}%;background:${o.gaveUp?"var(--muted)":"var(--accent)"}">${p}</div>`;}).join("")||'<span></span><span class="ans">Aún no has terminado ninguno.</span>';
   ["mEnd","mBoards","mRules"].forEach(m=>$(m).classList.remove("show"));$("mStats").classList.add("show");}
+
+function myKeys(){const k=[];for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(x&&x.startsWith("cruci-"))k.push(x)}return k}
+function svMsg(t){$("svMsg").textContent=t}
+$("svCopy").onclick=async()=>{try{const o={};myKeys().forEach(k=>o[k]=localStorage.getItem(k));
+  const code="CRUCI1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  $("svBox").style.display="block";$("svTxt").value=code;$("svApply").style.display="none";
+  try{await navigator.clipboard.writeText(code);svMsg("Código copiado. Guárdalo en una nota o mándatelo por WhatsApp.")}catch(e){$("svTxt").select();svMsg("Cópialo a mano desde el cuadro.")}}catch(e){svMsg("No se pudo crear el código.")}};
+$("svLoadBtn").onclick=()=>{$("svBox").style.display="block";$("svTxt").value="";$("svApply").style.display="";$("svTxt").focus();svMsg("")};
+$("svApply").onclick=()=>{try{const c=$("svTxt").value.trim();if(!c.startsWith("CRUCI1:"))throw 0;
+  const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(7)))));let n=0;
+  for(const k in o){if(k.startsWith("cruci-")&&typeof o[k]==="string"){localStorage.setItem(k,o[k]);n++}}
+  svMsg("Partida cargada ("+n+" datos). Recargando…");setTimeout(()=>location.reload(),900)}catch(e){svMsg("Ese código no es válido.")}};
+let resetArmed=false;
+$("resetStats").onclick=()=>{if(!resetArmed){resetArmed=true;$("resetStats").textContent="¿Seguro? Pulsa otra vez";setTimeout(()=>{resetArmed=false;$("resetStats").textContent="Borrar estadísticas"},4000);return}
+  myKeys().forEach(k=>localStorage.removeItem(k));location.reload()};
 $("statsBtn").onclick=showStats;$("statsEnd").onclick=showStats;$("closeStats").onclick=()=>$("mStats").classList.remove("show");
 function drawCard(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht=1350;cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
   x.fillStyle="#f3f5f9";x.fillRect(0,0,Wd,Ht);
