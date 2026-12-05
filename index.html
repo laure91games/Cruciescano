@@ -160,7 +160,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div class="btns"><button id="start">Empezar</button></div>
 </div></div>
 
-<div class="modal" id="mEnd"><div class="card">
+<div class="modal" id="mEnd"><div class="card"><button class="xclose" id="closeEnd" aria-label="Cerrar">✕</button>
   <h2 id="endTitle">¡Hecho!</h2>
   <div id="nickRow" class="nickrow" hidden><p>✏️ Elige un apodo para salir en el ranking:</p><div><input id="nickIn" type="text" maxlength="20" placeholder="Tu apodo" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button id="nickSave">Guardar</button></div></div>
   <div class="big" id="endPts"></div>
@@ -175,7 +175,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <button class="nb nbmain" id="playPrev"><span class="ic">▶️</span><span><b id="ppT">Jugar el día anterior</b><small id="ppS"></small></span><span class="ar">›</span></button>
   <button class="nb" id="otherBoard"><span class="ic">🗓️</span><span><b>Ver todos los días</b><small>Elige el crucigrama que quieras</small></span><span class="ar">›</span></button>
   <button class="nb" id="statsEnd"><span class="ic">📊</span><span><b>Tus días anteriores</b><small>Notas, racha y partidas guardadas</small></span><span class="ar">›</span></button>
-  <button class="nb-link" id="closeEnd">Volver al tablero</button><p class="nb-f">🕖 Mañana a las 19:00, nuevo crucigrama.</p></div>
+  <p class="nb-f">🕖 Mañana a las 19:00, nuevo crucigrama.</p></div>
   <img id="solImg" class="sol" alt="Tablero con la solución">
   <p class="ans" id="endAns"></p>
   <img id="card" alt="" hidden>
@@ -232,10 +232,16 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .rankbox li .p,.rhead .p{width:34px;text-align:right;color:var(--muted);font-size:13px}.rhead .v{width:40px;text-align:right}.rankbox li .s{width:40px;text-align:right;font-weight:700}
 .rper{font:13px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
 </style>
+<style>.xclose{position:sticky;top:0;float:right;margin:-10px -8px 0 8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font:700 18px system-ui,sans-serif;z-index:3;display:flex;align-items:center;justify-content:center}
+.rankbox li.gap{justify-content:center;color:var(--muted);padding:2px;border:0}
+.ryou{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--word);font:600 15px system-ui,sans-serif;color:var(--ink)}
+.rsel{width:100%;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}</style>
 <div class="modal" id="mRank"><div class="card">
   <h2>🏆 Ranking</h2>
-  <div class="rtabs" id="rTabs"><button data-p="dia">Hoy</button><button data-p="semana" class="on">Semana</button><button data-p="mes">Mes</button><button data-p="total">Total</button></div>
+  <div class="rtabs" id="rTabs"><button data-p="dia">Puzle</button><button data-p="semana" class="on">Semana</button><button data-p="mes">Mes</button><button data-p="total">Total</button></div>
+  <select class="rsel" id="rSel" hidden aria-label="Elige crucigrama"></select>
   <p class="rper" id="rPer"></p>
+  <p class="ryou" id="rYou" hidden></p>
   <div class="rankbox" style="margin:0"><div class="rhead"><span class="n" style="width:26px">#</span><span class="a">Jugador</span><span class="p" id="rHp">Días</span><span class="v" id="rHv">Puntos</span></div>
    <ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
   <p class="ans" id="rNote" style="margin-top:10px"></p>
@@ -463,7 +469,10 @@ async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me
   const ol=$("rankList");ol.innerHTML="";top.forEach((r,i)=>{const li=document.createElement("li");if(r.user_id===uid)li.className="me";
     li.innerHTML='<span class="n"></span><span class="a"></span><span class="v"></span><span class="t"></span>';li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
     li.querySelector(".a").textContent=(r.user_id===uid?(names[r.user_id]||myNick()||"Tú"):(names[r.user_id]||"Anónimo"));li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);});
-  $("rankMe").textContent=pos>=10?`Tú: puesto ${pos+1} con ${rows[pos].nota} puntos`:"";
+  if(pos>=10){const g=document.createElement("li");g.className="gap";g.textContent="⋯";ol.appendChild(g);const r=rows[pos],li=document.createElement("li");li.className="me";
+    li.innerHTML='<span class="n"></span><span class="a"></span><span class="v"></span><span class="t"></span>';li.querySelector(".n").textContent=(pos+1)+".";
+    li.querySelector(".a").textContent=names[uid]||myNick()||"Tú";li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);}
+  $("rankMe").textContent=pos<0?"Aún no estás en este ranking.":"";
   $("nickRow").hidden=!!(names[uid]||myNick());box.hidden=false;}
 async function rankFlow(){$("nickRow").hidden=!!myNick();try{if(finished())await sendResult();}catch(e){}try{await loadRank();}catch(e){$("rankMe").textContent="No se ha podido cargar el ranking.";}}
 $("nickSave").onclick=async()=>{const v=$("nickIn").value.trim().replace(/\s+/g," ").slice(0,20);if(v.length<2){$("nickIn").focus();return;}
@@ -473,35 +482,41 @@ const madridHoy=()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europ
 const isoAdd=(f,n)=>{const d=new Date(f+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const fCorta=f=>+f.slice(8)+" "+MESES[+f.slice(5,7)-1].slice(0,3);
-let rPer="semana";const rCache={};
+let rPer="semana",rFecha=null;const rCache={};
 function rRango(per){let h=madridHoy();
-  if(per==="dia"){const b=BOARDS&&BOARDS[0]&&BOARDS[0].pz?BOARDS[0].pz.fecha:h;return {from:b,to:b,txt:"Crucigrama del "+fCorta(b)};}
+  if(per==="dia"){const b=rFecha||h;const bb=BOARDS.find(x=>x.pz&&x.pz.fecha===b);return {from:b,to:b,txt:bb&&bb.pz.nota?bb.pz.nota:"Crucigrama del "+fCorta(b)};}
   if(per==="semana"){const dw=(new Date(h+"T12:00:00Z").getUTCDay()+6)%7,f=isoAdd(h,-dw);return {from:f,to:isoAdd(f,6),txt:"Semana del "+fCorta(f)+" al "+fCorta(isoAdd(f,6))};}
   if(per==="mes"){const f=h.slice(0,8)+"01";return {from:f,to:h.slice(0,8)+"31",txt:MESES[+h.slice(5,7)-1].replace(/^./,c=>c.toUpperCase())+" de "+h.slice(0,4)};}
   return {from:"2000-01-01",to:"2999-12-31",txt:"Desde el primer crucigrama"};}
-async function rDatos(per){const k=per+madridHoy();if(rCache[k]&&Date.now()-rCache[k].t<60000)return rCache[k].d;const g=rRango(per);let all=[],off=0;
+async function rDatos(per){const k=per+(per==="dia"?rFecha:madridHoy());if(rCache[k]&&Date.now()-rCache[k].t<60000)return rCache[k].d;const g=rRango(per);let all=[],off=0;
   while(true){const rows=await sbGet(`resultados?fecha=gte.${g.from}&fecha=lte.${g.to}&select=user_id,nota,segundos&order=fecha.asc,user_id.asc&limit=1000&offset=${off}`);all=all.concat(rows);if(rows.length<1000||off>=50000)break;off+=1000;}
   rCache[k]={t:Date.now(),d:all};return all;}
 async function showRankPer(per){rPer=per;[...$("rTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.p===per));
-  const g=rRango(per),ol=$("rList");$("rPer").textContent=g.txt;ol.innerHTML="";$("rMe").textContent="Cargando ranking…";
-  const dia=per==="dia";$("rHp").textContent=dia?"Tiempo":"Días";$("rHv").textContent=dia?"Nota":"Puntos";
+  const dia=per==="dia";$("rSel").hidden=!dia;$("rYou").hidden=true;
+  const g=rRango(per),ol=$("rList");$("rPer").textContent=g.txt;ol.innerHTML="";$("rMe").textContent="Cargando ranking…";const key=per+(dia?rFecha:"");$("rHp").textContent=dia?"Tiempo":"Días";$("rHv").textContent=dia?"Nota":"Puntos";
   $("rNote").textContent=dia?"Ordenado por nota y, a igualdad, por tiempo.":"Suma de las notas de cada crucigrama del periodo (máx. 100 por día): cuantos más días juegues, más sumas. A igualdad de puntos, gana la mejor media.";
-  let rows;try{rows=await rDatos(per);}catch(e){if(rPer===per)$("rMe").textContent="No se ha podido cargar el ranking. Inténtalo de nuevo más tarde.";return;}
-  if(rPer!==per)return;let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}const uid=me&&me.uid;
+  const vig=()=>rPer===per&&(!dia||per+rFecha===key);
+  let rows;try{rows=await rDatos(per);}catch(e){if(vig())$("rMe").textContent="No se ha podido cargar el ranking. Inténtalo de nuevo más tarde.";return;}
+  if(!vig())return;let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}const uid=me&&me.uid;
   const m={};rows.forEach(r=>{const x=m[r.user_id]||(m[r.user_id]={id:r.user_id,pts:0,n:0,seg:0});x.pts+=+r.nota||0;x.n++;x.seg+=+r.segundos||0;});
   const L=Object.values(m).sort((a,b)=>b.pts-a.pts||(b.pts/b.n)-(a.pts/a.n)||a.seg-b.seg);
   if(!L.length){$("rMe").textContent="Aún no hay resultados en este periodo. ¡Sé el primero!";return;}
   const pos=L.findIndex(x=>x.id===uid),top=L.slice(0,20),ids=[...new Set(top.map(x=>x.id).concat(uid?[uid]:[]))];
   let names={};try{(await sbGet(`perfiles?select=id,apodo&id=in.(${ids.join(",")})`)).forEach(p=>names[p.id]=p.apodo);}catch(e){}
-  if(rPer!==per)return;
-  top.forEach((x,i)=>{const li=document.createElement("li");if(x.id===uid)li.className="me";
+  if(!vig())return;
+  const fila=(x,i)=>{const li=document.createElement("li");if(x.id===uid)li.className="me";
     li.innerHTML='<span class="n"></span><span class="a"></span><span class="p"></span><span class="s"></span>';
     li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
     li.querySelector(".a").textContent=x.id===uid?(names[x.id]||myNick()||"Tú"):(names[x.id]||"Anónimo");
-    li.querySelector(".p").textContent=dia?fmtT(x.seg):x.n;li.querySelector(".s").textContent=x.pts;ol.appendChild(li);});
+    li.querySelector(".p").textContent=dia?fmtT(x.seg):x.n;li.querySelector(".s").textContent=x.pts;return li;};
+  top.forEach((x,i)=>ol.appendChild(fila(x,i)));
+  if(pos>=20){const gp=document.createElement("li");gp.className="gap";gp.textContent="⋯";ol.appendChild(gp);ol.appendChild(fila(L[pos],pos));}
   const tot=`${L.length} ${L.length===1?"jugador":"jugadores"}`;
-  $("rMe").textContent=pos>=20?`Tú: puesto ${pos+1} de ${tot} con ${L[pos].pts} puntos`:pos>=0?`Tú: puesto ${pos+1} de ${tot}`:`${tot}. Termina un crucigrama de este periodo para aparecer.`;}
-function showRank(){["mEnd","mBoards","mRules","mStats"].forEach(m=>$(m).classList.remove("show"));$("mRank").classList.add("show");gcEv("abre-ranking","🏆 Abre el ranking");showRankPer(rPer);}
+  if(pos>=0){$("rYou").textContent=`📍 Vas ${pos+1}.º de ${tot} · ${L[pos].pts} ${dia?"puntos":"puntos en "+L[pos].n+(L[pos].n===1?" día":" días")}`;$("rYou").hidden=false;}
+  $("rMe").textContent=pos>=0?"":`${tot}. Aún no estás: ${dia?"termina este crucigrama":"termina un crucigrama de este periodo"} para aparecer.`;}
+function rFillSel(){const sl=$("rSel");if(sl.options.length)return;BOARDS.forEach(b=>{if(!b.pz)return;const o=document.createElement("option");o.value=b.pz.fecha;o.textContent=(b.pz.nota||b.label).replace(/^Noticias del /,"");sl.appendChild(o);});
+  if(!rFecha)rFecha=(B&&B.pz&&B.pz.fecha)||(BOARDS[0]&&BOARDS[0].pz.fecha);sl.value=rFecha;sl.onchange=()=>{rFecha=sl.value;showRankPer("dia");};}
+function showRank(){rFillSel();["mEnd","mBoards","mRules","mStats"].forEach(m=>$(m).classList.remove("show"));$("mRank").classList.add("show");gcEv("abre-ranking","🏆 Abre el ranking");showRankPer(rPer);}
 $("rankBtn").onclick=showRank;$("closeRank").onclick=()=>$("mRank").classList.remove("show");
 [...$("rTabs").children].forEach(b=>b.onclick=()=>showRankPer(b.dataset.p));
 function showEnd(){rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
