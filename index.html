@@ -482,7 +482,7 @@ const rows=["QWERTYUIOP","ASDFGHJKLÑ","↔ZXCVBNM⌫"];
 rows.forEach(r=>{const d=document.createElement("div");d.className="row";[...r].forEach(ch=>{const b=document.createElement("button");b.textContent=ch;
   if(ch==="↔"||ch==="⌫")b.className="wide";
   b.onclick=()=>{if(ch==="⌫")back();else if(ch==="↔")tapCell(sel.k);else input(ch);};d.appendChild(b);});$("kb").appendChild(d);});
-addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;const k=e.key.toUpperCase();
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;const tg=e.target;if(tg&&(tg.tagName==="INPUT"||tg.tagName==="TEXTAREA"||tg.isContentEditable)){if(tg.id==="nickIn"&&e.key==="Enter")$("nickSave").click();return;}const k=e.key.toUpperCase();
   if(/^[A-ZÑ]$/.test(k)){input(k);e.preventDefault();}else if(e.key==="Backspace"){back();e.preventDefault();}
   else if(e.key===" "){tapCell(sel.k);e.preventDefault();}else if(e.key==="ArrowRight"||e.key==="Tab"){step(1);e.preventDefault();}else if(e.key==="ArrowLeft"){step(-1);e.preventDefault();}});
 function step(d){const p=order.indexOf(curWord());selectWord(order[(p+d+order.length)%order.length]);}
