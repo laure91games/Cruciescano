@@ -36,7 +36,7 @@ function drawUsers(){const tb=$("tu").querySelector("tbody");tb.innerHTML="";
     c[1].textContent=u.n;c[2].textContent=u.media;c[3].textContent=u.mejor;c[4].textContent=u.racha>1?"🔥 "+u.racha:u.racha;c[5].textContent=fmtD(u.ultimo);tb.appendChild(tr);});}
 document.querySelectorAll("#tu th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD*=-1;else{sortK=k;sortD=k==="nombre"?1:-1;}drawUsers();});
 async function load(){$("upd").textContent="Cargando…";
-  try{const [res,per]=await Promise.all([get("resultados?select=user_id,fecha,nota,segundos,pistas,creado"),get("perfiles?select=id,apodo")]);
+  try{const [res,per]=await Promise.all([get("resultados?select=user_id,fecha,nota,segundos,pistas,creado&fecha=gte.2026-01-01"),get("perfiles?select=id,apodo")]);
     const nick={};per.forEach(p=>nick[p.id]=p.apodo);const by={},days={};
     res.splice(0,res.length,...res.filter(r=>r.fecha>="2026-01-01"));res.forEach(r=>{(by[r.user_id]=by[r.user_id]||[]).push(r);(days[r.fecha]=days[r.fecha]||[]).push(r);});
     let anonN=0;USERS=Object.entries(by).map(([id,rs])=>{const fs=rs.map(r=>r.fecha).sort();let best=1,cur=1;for(let i=1;i<fs.length;i++){cur=dayDiff(fs[i-1],fs[i])===1?cur+1:1;best=Math.max(best,cur);}

@@ -487,7 +487,7 @@ function rRango(per){let h=madridHoy();
   if(per==="dia"){const b=rFecha||h;const bb=BOARDS.find(x=>x.pz&&x.pz.fecha===b);return {from:b,to:b,txt:bb&&bb.pz.nota?bb.pz.nota:"Crucigrama del "+fCorta(b)};}
   if(per==="semana"){const dw=(new Date(h+"T12:00:00Z").getUTCDay()+6)%7,f=isoAdd(h,-dw);return {from:f,to:isoAdd(f,6),txt:"Semana del "+fCorta(f)+" al "+fCorta(isoAdd(f,6))};}
   if(per==="mes"){const f=h.slice(0,8)+"01";return {from:f,to:h.slice(0,8)+"31",txt:MESES[+h.slice(5,7)-1].replace(/^./,c=>c.toUpperCase())+" de "+h.slice(0,4)};}
-  return {from:"2000-01-01",to:"2999-12-31",txt:"Desde el primer crucigrama"};}
+  const pf=BOARDS.reduce((m,b)=>b.pz&&b.pz.fecha<m?b.pz.fecha:m,"9999");return {from:pf<"9999"?pf:"2026-01-01",to:"2999-12-31",txt:"Desde el primer crucigrama"};}
 async function rDatos(per){const k=per+(per==="dia"?rFecha:madridHoy());if(rCache[k]&&Date.now()-rCache[k].t<60000)return rCache[k].d;const g=rRango(per);let all=[],off=0;
   while(true){const rows=await sbGet(`resultados?fecha=gte.${g.from}&fecha=lte.${g.to}&select=user_id,nota,segundos&order=fecha.asc,user_id.asc&limit=1000&offset=${off}`);all=all.concat(rows);if(rows.length<1000||off>=50000)break;off+=1000;}
   rCache[k]={t:Date.now(),d:all};return all;}
