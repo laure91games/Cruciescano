@@ -7,11 +7,12 @@ El juego solo muestra el tablero de hoy a partir de las **19:00 (hora de Madrid)
 ## 1. Noticias
 
 - Usa **solo noticias del mismo día**, de política y actualidad española.
-- Medios permitidos, y ningún otro: **ABC, El Mundo y El País**. Para buscarlos, pon el nombre del medio en la búsqueda.
-- **EFE no se usa** (ni la agencia ni sus resúmenes «Temas del día» en Infobae u otras webs). Tampoco otros medios que reproduzcan teletipos.
+- Medios permitidos, y ningún otro: **ABC, El Mundo, El País y EFE**. Para buscarlos, pon el nombre del medio en la búsqueda.
 - Escoge las 10 noticias (o protagonistas) más relevantes y variadas: Gobierno, oposición, autonomías, tribunales, Congreso…
-- Cada palabra lleva un enlace al artículo concreto (`u`) en abc.es, elmundo.es o elpais.com, y el medio (`m`), escrito exactamente "ABC", "El Mundo" o "El País".
-  - Si no encuentras el artículo de uno de esos tres medios para una noticia, cambia de noticia. Si no reúnes 10 palabras con artículos de esos medios, no publiques y avisa.
+- Cada palabra lleva un enlace a **la noticia completa** (`u`) y el medio (`m`), escrito exactamente "ABC", "El Mundo", "El País" o "EFE".
+  - **Nunca** se enlaza la página resumen «Temas del día de EFE» (ni «Hoy será noticia», agendas o resúmenes parecidos). Sirven para descubrir los temas, pero luego hay que buscar el artículo de cada noticia, por ejemplo buscando su titular.
+  - Las noticias completas de EFE pueden estar en efe.com o reproducidas en infobae.com/espana/agencias/… Comprueba que el texto es de EFE (lleva «(EFE)» al principio o la firma de EFE); Infobae también publica teletipos de Europa Press, y esos no valen.
+  - Si no encuentras la noticia completa de una palabra, cambia de noticia.
 - Neutralidad política estricta: describe hechos, sin opiniones ni burlas.
 
 ## 2. Palabras
