@@ -237,6 +237,8 @@ addEventListener("hashchange",()=>location.reload());
 
 let S={startedAt:null,endedAt:null,letters:{},hints:{},solved:{},gaveUp:false,bonus:0};const BONUS=15;
 try{const s=localStorage.getItem(KEY); if(s) S=Object.assign(S,JSON.parse(s));}catch(e){}
+if(S.startedAt&&S.acc===undefined)S.acc=S.endedAt?S.endedAt-S.startedAt:0;let runFrom=(S.startedAt&&!S.endedAt)?Date.now():null;
+function pauseClock(){if(runFrom){S.acc=(S.acc||0)+Date.now()-runFrom;runFrom=null;}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 // --- construir tablero
@@ -263,7 +265,9 @@ for(let r=0;r<R;r++)for(let c=0;c<C;c++){const k=K(r,c),d=document.createElement
   grid.appendChild(d);}
 
 let sel={k:starts[0],d:W[0].d};
-const elapsed=()=>S.startedAt?Math.max(0,Math.floor(((S.endedAt||Date.now())-S.startedAt)/1000)):0;
+const elapsed=()=>S.startedAt?Math.max(0,Math.floor(((S.acc||0)+(runFrom&&!S.endedAt?Date.now()-runFrom:0))/1000)):0;
+document.addEventListener("visibilitychange",()=>{if(!S.startedAt||S.endedAt)return;if(document.hidden){pauseClock();save();}else if(!runFrom){runFrom=Date.now();}});
+addEventListener("pagehide",()=>{if(S.startedAt&&!S.endedAt){pauseClock();save();runFrom=Date.now();}});
 const level=()=>1;
 const finished=()=>!!S.endedAt;
 const lockedCell=k=>Object.values(cells[k].words).some(i=>S.solved[i]!==undefined)||!!S.hints[k];
@@ -306,7 +310,7 @@ const wp=(st,i)=>PTS[st.solved[i]];
 const ptsOf=o=>Object.keys(o.solved||{}).reduce((s,i)=>s+wp(o,i),0);
 const score=()=>ptsOf(S);
 const nota=(p,n)=>String(Math.round(p/((n||W.length)*PTS[1])*100));
-function finish(){if(!S.endedAt){S.endedAt=Date.now();save();}render();setTimeout(showEnd,500);}
+function finish(){if(!S.endedAt){pauseClock();S.endedAt=Date.now();save();}render();setTimeout(showEnd,500);}
 
 let lastLv=0,lastClue="";
 function newsLink(w,txt){const a=document.createElement("a");a.href=w.u;a.target="_blank";a.rel="noopener noreferrer";a.className="nl";a.textContent=(txt||"Leer la noticia")+" · "+(w.m||"fuente")+" ↗";return a;}
@@ -446,7 +450,7 @@ $("hintBtn").onclick=()=>{if(!S.startedAt||finished())return;const i=curWord(),w
   lastClue="";save();render();gcEv("pedir-pista");};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
-$("start").onclick=()=>{if(!S.startedAt){S.startedAt=Date.now();save();gcEv("empieza");if(IDX!==0)gcEv("dia-anterior");}$("mRules").classList.remove("show");lastClue="";render();tick();};
+$("start").onclick=()=>{if(!S.startedAt){S.startedAt=Date.now();S.acc=0;runFrom=Date.now();save();gcEv("empieza");if(IDX!==0)gcEv("dia-anterior");}$("mRules").classList.remove("show");lastClue="";render();tick();};
 $("rules").onclick=()=>$("mRules").classList.add("show");
 
 $("giveNo").onclick=()=>$("mGive").classList.remove("show");
