@@ -12,8 +12,8 @@
 <title>Cruciescaño · el crucigrama de la actualidad</title>
 <style>
 html,body,button,.cell,.kb,.grid{touch-action:manipulation}button,.cell{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-:root{--bg:#f3f5f9;--paper:#ffffff;--ink:#14213d;--muted:#5c6b84;--line:#d3dae6;--accent:#d62839;--sel:#ffe08a;--word:#e3ecfa;--l1:#2f8f5b;--l2:#c9a227;--l3:#e07b2a;--l4:#7b61c9;--bad:#e8a0a0}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1424;--paper:#16203a;--ink:#e8edf7;--muted:#93a1bd;--line:#2a3757;--sel:#6b5414;--word:#1c2a4a;--bad:#6b2a2a}}
+:root{--bg:#f3f5f9;--paper:#ffffff;--ink:#14213d;--muted:#5c6b84;--line:#d3dae6;--accent:#d62839;--sel:#ffe08a;--word:#e3ecfa;--whl:#b9d0f4;--wring:#2c5fb8;--l1:#2f8f5b;--l2:#c9a227;--l3:#e07b2a;--l4:#7b61c9;--bad:#e8a0a0}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1424;--paper:#16203a;--ink:#e8edf7;--muted:#93a1bd;--line:#2a3757;--sel:#6b5414;--word:#1c2a4a;--whl:#30508f;--wring:#7fa6ee;--bad:#6b2a2a}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Georgia,"Times New Roman",serif;min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -59,7 +59,8 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .grid{display:grid;gap:3px}
 .cell{width:var(--cs);height:var(--cs);position:relative;border-radius:5px}
 .cell.on{background:var(--paper);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font:bold calc(var(--cs)*.5) ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;transition:background .2s}
-.cell.on.inword{background:var(--word)}
+.cell.on.inword{background:var(--whl);border-color:var(--wring)}.cell.on.ok.inword{box-shadow:inset 0 0 0 3px var(--wring)}
+.cell.on.cur::after{position:absolute;right:2px;bottom:0;font:700 calc(var(--cs)*.28) system-ui,sans-serif;color:var(--accent);line-height:1}.cell.on.cur.dA::after{content:"→"}.cell.on.cur.dD::after{content:"↓"}
 .cell.on.cur{background:var(--sel);border-color:var(--accent)}
 .cell.on.ok{color:#fff;border-color:transparent}
 .cell.on.ok.k1{background:var(--l1)}.cell.on.ok.k2{background:var(--l2)}.cell.on.ok.k3{background:var(--l3)}.cell.on.ok.k4{background:var(--l4)}.cell.on.ok.k0{background:var(--muted)}.cell.on.ok.k5{background:var(--muted)}
@@ -354,7 +355,7 @@ function render(){const lv=level(),i=curWord(),w=W[i];
     if(sw.length){d.classList.add("ok","k"+Math.min(...sw));}
     else if(S.hints[k])d.classList.add("hint");
     if(!finished()&&w.cells.includes(k))d.classList.add("inword");
-    if(!finished()&&k===sel.k)d.classList.add("cur");}
+    if(!finished()&&k===sel.k)d.classList.add("cur","d"+w.d);}
   $("clueTag").textContent=w.num+(w.d==="A"?"H":"V");
   const lines=S.solved[i]!==undefined?["✓ "+w.a+" · +"+wp(S,i)]:(!S.startedAt?["Pulsa Empezar para ver las pistas"]:clueLines(i,lv));
   const key=i+"|"+lines.join("|");const ct=$("clueTxt");
