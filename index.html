@@ -49,7 +49,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
   <div class="brand"><svg class="logo" viewBox="0 0 240 136" aria-hidden="true"><g transform="translate(70.5 111.9) rotate(-72.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(89.4 85.9) rotate(-36.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(120.0 76.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(150.6 85.9) rotate(36.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(169.5 111.9) rotate(72.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(44.0 110.6) rotate(-77.1)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(59.0 79.4) rotate(-51.4)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(86.2 57.7) rotate(-25.7)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(120.0 50.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(153.8 57.7) rotate(25.7)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(181.0 79.4) rotate(51.4)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(196.0 110.6) rotate(77.1)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(17.6 109.9) rotate(-80.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(29.9 76.0) rotate(-60.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(53.2 48.3) rotate(-40.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(84.4 30.3) rotate(-20.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(120.0 24.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#d62839" stroke="#14213d" stroke-width="2"/><text x="0" y="5.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#fff">Ñ</text></g><g transform="translate(155.6 30.3) rotate(20.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(186.8 48.3) rotate(40.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(210.1 76.0) rotate(60.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(222.4 109.9) rotate(80.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g></svg><h1>Cruciesca<span class="ny">ñ</span>o<small id="num"></small></h1></div>
   <div class="stats"><div class="clk"><span id="clock">0:00</span><em id="bonus"></em></div><div class="ptsl"><b id="pts">0</b> / 100</div></div>
   <div class="mwrap"><button id="menuBtn" aria-label="Menú" aria-expanded="false">☰</button>
-  <div id="menu" class="menu" hidden><button id="boards"><span class="ic">🗓️</span>Jugar otros días</button><button id="statsBtn"><span class="ic">📊</span>Estadísticas</button><button id="rules"><span class="ic">📖</span>Cómo se juega</button></div></div>
+  <div id="menu" class="menu" hidden><button id="boards"><span class="ic">🗓️</span>Jugar otros días</button><button id="rankBtn"><span class="ic">🏆</span>Ranking</button><button id="statsBtn"><span class="ic">📊</span>Estadísticas</button><button id="rules"><span class="ic">📖</span>Cómo se juega</button></div></div>
 </header>
 <div class="src" id="src"></div>
 <div class="wearlbl"><span id="wearTxt">Cada palabra vale 10 · si pides pistas, menos</span><span id="wearNext"></span></div>
@@ -223,6 +223,23 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div class="btns"><button id="svApply">Cargar</button></div></div>
   <p class="ans" id="svMsg" style="margin:6px 0 0;min-height:1em"></p>
   <div class="btns"><button class="sec" id="resetStats" style="color:var(--accent)">Borrar estadísticas</button><button class="sec" id="closeStats">Cerrar</button></div>
+</div></div>
+
+<style>
+.rtabs{display:flex;gap:6px;margin:4px 0 10px}.rtabs button{flex:1;padding:9px 4px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:600 14px system-ui,sans-serif}
+.rtabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rhead{display:flex;gap:10px;font:12px system-ui,sans-serif;color:var(--muted);padding:0 4px 4px;border-bottom:1px solid var(--line)}.rhead .a{flex:1}
+.rankbox li .p,.rhead .p{width:34px;text-align:right;color:var(--muted);font-size:13px}.rhead .v{width:40px;text-align:right}.rankbox li .s{width:40px;text-align:right;font-weight:700}
+.rper{font:13px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
+</style>
+<div class="modal" id="mRank"><div class="card">
+  <h2>🏆 Ranking</h2>
+  <div class="rtabs" id="rTabs"><button data-p="dia">Hoy</button><button data-p="semana" class="on">Semana</button><button data-p="mes">Mes</button><button data-p="total">Total</button></div>
+  <p class="rper" id="rPer"></p>
+  <div class="rankbox" style="margin:0"><div class="rhead"><span class="n" style="width:26px">#</span><span class="a">Jugador</span><span class="p" id="rHp">Días</span><span class="v" id="rHv">Puntos</span></div>
+   <ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
+  <p class="ans" id="rNote" style="margin-top:10px"></p>
+  <div class="btns"><button class="sec" id="closeRank">Cerrar</button></div>
 </div></div>
 
 <div class="modal" id="mGive"><div class="card">
@@ -451,6 +468,42 @@ async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me
 async function rankFlow(){$("nickRow").hidden=!!myNick();try{if(finished())await sendResult();}catch(e){}try{await loadRank();}catch(e){$("rankMe").textContent="No se ha podido cargar el ranking.";}}
 $("nickSave").onclick=async()=>{const v=$("nickIn").value.trim().replace(/\s+/g," ").slice(0,20);if(v.length<2){$("nickIn").focus();return;}
   $("nickSave").disabled=true;try{const s=await sbPost("perfiles",{id:(await sbSess()).uid,apodo:v},true);try{localStorage.setItem("crucinick",v)}catch(e){}$("nickIn").blur();$("nickRow").hidden=true;gcEv("pone-apodo","✏️ Pone su apodo");try{await loadRank();}catch(e){}}catch(e){$("nickSave").textContent="Reintentar";}$("nickSave").disabled=false;};
+// ranking por periodos
+const madridHoy=()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
+const isoAdd=(f,n)=>{const d=new Date(f+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fCorta=f=>+f.slice(8)+" "+MESES[+f.slice(5,7)-1].slice(0,3);
+let rPer="semana";const rCache={};
+function rRango(per){let h=madridHoy();
+  if(per==="dia"){const b=BOARDS&&BOARDS[0]&&BOARDS[0].pz?BOARDS[0].pz.fecha:h;return {from:b,to:b,txt:"Crucigrama del "+fCorta(b)};}
+  if(per==="semana"){const dw=(new Date(h+"T12:00:00Z").getUTCDay()+6)%7,f=isoAdd(h,-dw);return {from:f,to:isoAdd(f,6),txt:"Semana del "+fCorta(f)+" al "+fCorta(isoAdd(f,6))};}
+  if(per==="mes"){const f=h.slice(0,8)+"01";return {from:f,to:h.slice(0,8)+"31",txt:MESES[+h.slice(5,7)-1].replace(/^./,c=>c.toUpperCase())+" de "+h.slice(0,4)};}
+  return {from:"2000-01-01",to:"2999-12-31",txt:"Desde el primer crucigrama"};}
+async function rDatos(per){const k=per+madridHoy();if(rCache[k]&&Date.now()-rCache[k].t<60000)return rCache[k].d;const g=rRango(per);let all=[],off=0;
+  while(true){const rows=await sbGet(`resultados?fecha=gte.${g.from}&fecha=lte.${g.to}&select=user_id,nota,segundos&order=fecha.asc,user_id.asc&limit=1000&offset=${off}`);all=all.concat(rows);if(rows.length<1000||off>=50000)break;off+=1000;}
+  rCache[k]={t:Date.now(),d:all};return all;}
+async function showRankPer(per){rPer=per;[...$("rTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.p===per));
+  const g=rRango(per),ol=$("rList");$("rPer").textContent=g.txt;ol.innerHTML="";$("rMe").textContent="Cargando ranking…";
+  const dia=per==="dia";$("rHp").textContent=dia?"Tiempo":"Días";$("rHv").textContent=dia?"Nota":"Puntos";
+  $("rNote").textContent=dia?"Ordenado por nota y, a igualdad, por tiempo.":"Suma de las notas de cada crucigrama del periodo (máx. 100 por día): cuantos más días juegues, más sumas. A igualdad de puntos, gana la mejor media.";
+  let rows;try{rows=await rDatos(per);}catch(e){if(rPer===per)$("rMe").textContent="No se ha podido cargar el ranking. Inténtalo de nuevo más tarde.";return;}
+  if(rPer!==per)return;let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}const uid=me&&me.uid;
+  const m={};rows.forEach(r=>{const x=m[r.user_id]||(m[r.user_id]={id:r.user_id,pts:0,n:0,seg:0});x.pts+=+r.nota||0;x.n++;x.seg+=+r.segundos||0;});
+  const L=Object.values(m).sort((a,b)=>b.pts-a.pts||(b.pts/b.n)-(a.pts/a.n)||a.seg-b.seg);
+  if(!L.length){$("rMe").textContent="Aún no hay resultados en este periodo. ¡Sé el primero!";return;}
+  const pos=L.findIndex(x=>x.id===uid),top=L.slice(0,20),ids=[...new Set(top.map(x=>x.id).concat(uid?[uid]:[]))];
+  let names={};try{(await sbGet(`perfiles?select=id,apodo&id=in.(${ids.join(",")})`)).forEach(p=>names[p.id]=p.apodo);}catch(e){}
+  if(rPer!==per)return;
+  top.forEach((x,i)=>{const li=document.createElement("li");if(x.id===uid)li.className="me";
+    li.innerHTML='<span class="n"></span><span class="a"></span><span class="p"></span><span class="s"></span>';
+    li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
+    li.querySelector(".a").textContent=x.id===uid?(names[x.id]||myNick()||"Tú"):(names[x.id]||"Anónimo");
+    li.querySelector(".p").textContent=dia?fmtT(x.seg):x.n;li.querySelector(".s").textContent=x.pts;ol.appendChild(li);});
+  const tot=`${L.length} ${L.length===1?"jugador":"jugadores"}`;
+  $("rMe").textContent=pos>=20?`Tú: puesto ${pos+1} de ${tot} con ${L[pos].pts} puntos`:pos>=0?`Tú: puesto ${pos+1} de ${tot}`:`${tot}. Termina un crucigrama de este periodo para aparecer.`;}
+function showRank(){["mEnd","mBoards","mRules","mStats"].forEach(m=>$(m).classList.remove("show"));$("mRank").classList.add("show");gcEv("abre-ranking","🏆 Abre el ranking");showRankPer(rPer);}
+$("rankBtn").onclick=showRank;$("closeRank").onclick=()=>$("mRank").classList.remove("show");
+[...$("rTabs").children].forEach(b=>b.onclick=()=>showRankPer(b.dataset.p));
 function showEnd(){rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
