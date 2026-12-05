@@ -242,11 +242,13 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .pfh b{display:block;font:700 20px system-ui,sans-serif}.pfh small{color:var(--muted);font:13px system-ui,sans-serif}
 .pfpos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:0 0 6px}.pfpos div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
 .pfpos b{display:block;font:700 22px system-ui,sans-serif}.pfpos span{font:12px system-ui,sans-serif;color:var(--muted)}.pfpos small{display:block;font:11px system-ui,sans-serif;color:var(--muted);margin-top:2px}
+.pfid{font:13px system-ui,sans-serif;color:var(--muted);margin:-4px 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pfid code{font:600 14px ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 7px}.pfid button{padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font:600 12px system-ui,sans-serif}
 .pfmsg{font:13px system-ui,sans-serif;color:var(--muted);min-height:1em;margin:4px 0 0}
 </style>
 <div class="modal" id="mProf"><div class="card"><button class="xclose" id="closeProf" aria-label="Cerrar">✕</button>
   <h2>Mi perfil</h2>
   <div class="pfh"><div class="pfav" id="pfAv">?</div><div><b id="pfName">Sin apodo</b><small id="pfSub"></small></div></div>
+  <p class="pfid">ID de jugador: <code id="pfId">—</code> <button id="pfIdCopy" class="sec">Copiar</button></p>
   <h3>Apodo en el ranking</h3>
   <div class="nickrow"><div><input id="pfIn" type="text" maxlength="20" placeholder="Tu apodo" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button id="pfSave">Guardar</button></div></div>
   <p class="pfmsg" id="pfMsg"></p>
@@ -547,7 +549,10 @@ async function showProf(){["mEnd","mBoards","mRules","mStats","mRank"].forEach(m
   const best=done.reduce((a,[b,o])=>Math.max(a,Math.round(n10(b,o))),0);
   $("pfGrid").innerHTML=[["Jugadas",done.length],["Media",done.length?Math.round(tot/done.length):"–"],["Mejor",done.length?best:"–"],["Racha",streak()]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
   const per=[["semana","Semana"],["mes","Mes"],["total","Total"]];$("pfPos").innerHTML=per.map(([k,l])=>`<div id="pfp-${k}"><b>…</b><span>${l}</span><small></small></div>`).join("");
-  let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}const uid=me&&me.uid;
+  let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}let uid=me&&me.uid;
+  if(!uid){try{uid=(await sbSess()).uid}catch(e){}}
+  $("pfId").textContent=uid?uid.slice(0,8):"sin conexión";$("pfIdCopy").hidden=!uid;
+  $("pfIdCopy").onclick=async()=>{try{await navigator.clipboard.writeText(uid);$("pfIdCopy").textContent="¡Copiado!";}catch(e){$("pfIdCopy").textContent=uid;}setTimeout(()=>$("pfIdCopy").textContent="Copiar",2500);};
   for(const [k] of per){const c=$("pfp-"+k);try{const L=rOrden(await rDatos(k)),i=L.findIndex(x=>x.id===uid);
       c.querySelector("b").textContent=i>=0?(i+1)+".º":"–";c.querySelector("small").textContent=i>=0?`de ${L.length} · ${L[i].pts} pts`:(L.length?`${L.length} jugando`:"sin datos");}
     catch(e){c.querySelector("b").textContent="–";c.querySelector("small").textContent="sin conexión";}}}
