@@ -738,5 +738,152 @@
    }
   ],
   "v": 3
+ },
+ {
+  "fecha": "2026-12-05",
+  "t": "Actualidad · 5 dic",
+  "nota": "Noticias del sábado 5 de diciembre de 2026",
+  "w": [
+   {
+    "a": "PRAT",
+    "r": 1,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Aeropuerto con nombre de llanura.",
+     "Sus vigilantes de seguridad están en huelga en pleno puente de diciembre.",
+     "El ___, aeropuerto de Barcelona."
+    ],
+    "res": "Los vigilantes de seguridad del aeropuerto de Barcelona-El Prat mantienen su huelga en el primer día del puente de diciembre.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/05/temas-del-dia-de-efe-espana-del-sabado-5-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "CABRERA",
+    "r": 0,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Isla con nombre de pastora.",
+     "Rescatan a 13 migrantes en una patera a cinco millas al oeste de esta isla.",
+     "Isla balear al sur de Mallorca, parque nacional marítimo-terrestre."
+    ],
+    "res": "Salvamento rescató a 13 migrantes en una patera al oeste de Cabrera y otros 7 llegaron a la costa sur de Mallorca.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/05/temas-del-dia-de-efe-espana-del-sabado-5-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "PARED",
+    "r": 1,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Donde se apoya el pie para no ceder.",
+     "Armengol pide una oposición así ante la ultraderecha: «nos tendrán enfrente».",
+     "Oposición de «pie en ___», la que reclama Armengol."
+    ],
+    "res": "Francina Armengol, presidenta de la gestora del PSOE, pidió una oposición firme ante la ultraderecha: «nos tendrán enfrente».",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/05/temas-del-dia-de-efe-espana-del-sabado-5-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "GERNIKA",
+    "r": 2,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Villa del árbol con cita política.",
+     "Otegi aboga por acordar aquí «un programa para una ruptura democrática».",
+     "Villa vizcaína de la Casa de Juntas y su célebre árbol."
+    ],
+    "res": "Arnaldo Otegi abogó por acordar en Gernika, con otras fuerzas, «un programa para una ruptura democrática».",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/05/temas-del-dia-de-efe-espana-del-sabado-5-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "COMITE",
+    "r": 4,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Federal y unánime este sábado en Ferraz.",
+     "Aprobó por unanimidad la gestora del PSOE presidida por Armengol.",
+     "___ Federal, máximo órgano del PSOE entre congresos."
+    ],
+    "res": "El Comité Federal del PSOE aprobó por unanimidad la gestora y el partido aparcó por ahora el debate sobre el congreso y el líder.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/05/temas-del-dia-de-efe-espana-del-sabado-5-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "RURAL",
+    "r": 3,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Del campo, y del 40 % de una dolorosa estadística.",
+     "Las mujeres de este entorno suman el 40 % de los feminicidios en España.",
+     "Propio del campo, por oposición a urbano."
+    ],
+    "res": "EFE aborda el reto de proteger del maltrato a la mujer del medio rural, que suma el 40 % de los feminicidios en España.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/05/temas-del-dia-de-efe-espana-del-sabado-5-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "CARGOS",
+    "r": 0,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Pesan en el recibo y no son ministros.",
+     "El Gobierno propone rebajarlos un 5,6 % de media en 2027 en la factura eléctrica.",
+     "Costes regulados de la factura de la luz, además de los peajes."
+    ],
+    "res": "El Gobierno abrió a consulta una orden que propone rebajar los cargos eléctricos un 5,6 % de media en 2027.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/05/temas-del-dia-de-efe-espana-del-sabado-5-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "INFORME",
+    "r": 4,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Papel de la UCO que se escapó.",
+     "Montero critica que su filtración sirva para sembrar dudas sobre inocentes.",
+     "Documento de la UCO en el caso Leire cuya filtración critica Montero."
+    ],
+    "res": "María Jesús Montero criticó la filtración del informe de la UCO del caso Leire por sembrar dudas sobre personas inocentes.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/05/temas-del-dia-de-efe-espana-del-sabado-5-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "HIERRO",
+    "r": 8,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Metal y meridiano en el Atlántico.",
+     "Salvamento auxilió a 365 migrantes en siete embarcaciones aquí y en Lanzarote.",
+     "El ___, la isla más occidental de Canarias."
+    ],
+    "res": "Salvamento Marítimo auxilió a 365 migrantes en siete embarcaciones en El Hierro y Lanzarote, y triplica sus salvamares en la isla.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/05/temas-del-dia-de-efe-espana-del-sabado-5-de-diciembre-de-2026-1330-horas/"
+   },
+   {
+    "a": "NIETOS",
+    "r": 10,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Ley de los descendientes de segunda generación.",
+     "Abascal asegura que Sánchez habría ganado si Vox no hubiera frenado su ley.",
+     "Ley de ___, que facilitó la nacionalidad a descendientes de españoles."
+    ],
+    "res": "Santiago Abascal aseguró que Sánchez habría ganado las elecciones si Vox no hubiera detenido la llamada ley de nietos.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/05/temas-del-dia-de-efe-espana-del-sabado-5-de-diciembre-de-2026-1330-horas/"
+   }
+  ]
  }
 ]
