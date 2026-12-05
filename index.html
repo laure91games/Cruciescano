@@ -49,7 +49,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
   <div class="brand"><svg class="logo" viewBox="0 0 240 136" aria-hidden="true"><g transform="translate(70.5 111.9) rotate(-72.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(89.4 85.9) rotate(-36.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(120.0 76.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(150.6 85.9) rotate(36.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(169.5 111.9) rotate(72.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(44.0 110.6) rotate(-77.1)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(59.0 79.4) rotate(-51.4)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(86.2 57.7) rotate(-25.7)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(120.0 50.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(153.8 57.7) rotate(25.7)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(181.0 79.4) rotate(51.4)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(196.0 110.6) rotate(77.1)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(17.6 109.9) rotate(-80.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(29.9 76.0) rotate(-60.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(53.2 48.3) rotate(-40.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(84.4 30.3) rotate(-20.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(120.0 24.0) rotate(0.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#d62839" stroke="#14213d" stroke-width="2"/><text x="0" y="5.5" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="14" fill="#fff">Ñ</text></g><g transform="translate(155.6 30.3) rotate(20.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(186.8 48.3) rotate(40.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g><g transform="translate(210.1 76.0) rotate(60.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#14213d" stroke="#14213d" stroke-width="2"/></g><g transform="translate(222.4 109.9) rotate(80.0)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffffff" stroke="#14213d" stroke-width="2"/></g></svg><h1>Cruciesca<span class="ny">ñ</span>o<small id="num"></small></h1></div>
   <div class="stats"><div class="clk"><span id="clock">0:00</span><em id="bonus"></em></div><div class="ptsl"><b id="pts">0</b> / 100</div></div>
   <div class="mwrap"><button id="menuBtn" aria-label="Menú" aria-expanded="false">☰</button>
-  <div id="menu" class="menu" hidden><button id="boards"><span class="ic">🗓️</span>Jugar otros días</button><button id="rankBtn"><span class="ic">🏆</span>Ranking</button><button id="statsBtn"><span class="ic">📊</span>Estadísticas</button><button id="rules"><span class="ic">📖</span>Cómo se juega</button></div></div>
+  <div id="menu" class="menu" hidden><button id="profBtn"><span class="ic">👤</span>Mi perfil</button><button id="boards"><span class="ic">🗓️</span>Jugar otros días</button><button id="rankBtn"><span class="ic">🏆</span>Ranking</button><button id="statsBtn"><span class="ic">📊</span>Estadísticas</button><button id="rules"><span class="ic">📖</span>Cómo se juega</button></div></div>
 </header>
 <div class="src" id="src"></div>
 <div class="wearlbl"><span id="wearTxt">Cada palabra vale 10 · si pides pistas, menos</span><span id="wearNext"></span></div>
@@ -237,6 +237,25 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .rankbox li.gap{justify-content:center;color:var(--muted);padding:2px;border:0}
 .ryou{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--word);font:600 15px system-ui,sans-serif;color:var(--ink)}
 .rsel{width:100%;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}</style>
+<style>
+.pfh{display:flex;align-items:center;gap:12px;margin:0 0 12px}.pfav{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font:700 24px system-ui,sans-serif;flex:none}
+.pfh b{display:block;font:700 20px system-ui,sans-serif}.pfh small{color:var(--muted);font:13px system-ui,sans-serif}
+.pfpos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:0 0 6px}.pfpos div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
+.pfpos b{display:block;font:700 22px system-ui,sans-serif}.pfpos span{font:12px system-ui,sans-serif;color:var(--muted)}.pfpos small{display:block;font:11px system-ui,sans-serif;color:var(--muted);margin-top:2px}
+.pfmsg{font:13px system-ui,sans-serif;color:var(--muted);min-height:1em;margin:4px 0 0}
+</style>
+<div class="modal" id="mProf"><div class="card"><button class="xclose" id="closeProf" aria-label="Cerrar">✕</button>
+  <h2>Mi perfil</h2>
+  <div class="pfh"><div class="pfav" id="pfAv">?</div><div><b id="pfName">Sin apodo</b><small id="pfSub"></small></div></div>
+  <h3>Apodo en el ranking</h3>
+  <div class="nickrow"><div><input id="pfIn" type="text" maxlength="20" placeholder="Tu apodo" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button id="pfSave">Guardar</button></div></div>
+  <p class="pfmsg" id="pfMsg"></p>
+  <h3>Tu puesto en el ranking</h3>
+  <div class="pfpos" id="pfPos"></div>
+  <h3>Tus partidas</h3>
+  <div class="sgrid" id="pfGrid"></div>
+  <div class="btns"><button class="sec" id="pfRank">🏆 Ver ranking</button><button class="sec" id="pfStats">📊 Estadísticas</button></div>
+</div></div>
 <div class="modal" id="mRank"><div class="card">
   <h2>🏆 Ranking</h2>
   <div class="rtabs" id="rTabs"><button data-p="dia">Puzle</button><button data-p="semana" class="on">Semana</button><button data-p="mes">Mes</button><button data-p="total">Total</button></div>
@@ -517,6 +536,29 @@ async function showRankPer(per){rPer=per;[...$("rTabs").children].forEach(b=>b.c
   $("rMe").textContent=pos>=0?"":`${tot}. Aún no estás: ${dia?"termina este crucigrama":"termina un crucigrama de este periodo"} para aparecer.`;}
 function rFillSel(){const sl=$("rSel");if(sl.options.length)return;BOARDS.forEach(b=>{if(!b.pz)return;const o=document.createElement("option");o.value=b.pz.fecha;o.textContent=(b.pz.nota||b.label).replace(/^Noticias del /,"");sl.appendChild(o);});
   if(!rFecha)rFecha=(B&&B.pz&&B.pz.fecha)||(BOARDS[0]&&BOARDS[0].pz.fecha);sl.value=rFecha;sl.onchange=()=>{rFecha=sl.value;showRankPer("dia");};}
+// perfil
+function rOrden(rows){const m={};rows.forEach(r=>{const x=m[r.user_id]||(m[r.user_id]={id:r.user_id,pts:0,n:0,seg:0});x.pts+=+r.nota||0;x.n++;x.seg+=+r.segundos||0;});
+  return Object.values(m).sort((a,b)=>b.pts-a.pts||(b.pts/b.n)-(a.pts/a.n)||a.seg-b.seg);}
+function pfPinta(){const n=myNick();$("pfName").textContent=n||"Sin apodo";$("pfAv").textContent=n?n.trim()[0].toUpperCase():"?";
+  $("pfSub").textContent=n?"Así apareces en el ranking":"Ponte un apodo para salir con tu nombre en el ranking";if(document.activeElement!==$("pfIn"))$("pfIn").value=n;}
+async function showProf(){["mEnd","mBoards","mRules","mStats","mRank"].forEach(m=>$(m).classList.remove("show"));$("mProf").classList.add("show");gcEv("abre-perfil","👤 Abre su perfil");
+  pfPinta();$("pfMsg").textContent="";
+  const nb=BOARDS.filter(x=>x.news),done=nb.map(b=>[b,loadB(b)]).filter(([b,o])=>o&&o.endedAt),tot=done.reduce((a,[b,o])=>a+n10(b,o),0);
+  const best=done.reduce((a,[b,o])=>Math.max(a,Math.round(n10(b,o))),0);
+  $("pfGrid").innerHTML=[["Jugadas",done.length],["Media",done.length?Math.round(tot/done.length):"–"],["Mejor",done.length?best:"–"],["Racha",streak()]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+  const per=[["semana","Semana"],["mes","Mes"],["total","Total"]];$("pfPos").innerHTML=per.map(([k,l])=>`<div id="pfp-${k}"><b>…</b><span>${l}</span><small></small></div>`).join("");
+  let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}const uid=me&&me.uid;
+  for(const [k] of per){const c=$("pfp-"+k);try{const L=rOrden(await rDatos(k)),i=L.findIndex(x=>x.id===uid);
+      c.querySelector("b").textContent=i>=0?(i+1)+".º":"–";c.querySelector("small").textContent=i>=0?`de ${L.length} · ${L[i].pts} pts`:(L.length?`${L.length} jugando`:"sin datos");}
+    catch(e){c.querySelector("b").textContent="–";c.querySelector("small").textContent="sin conexión";}}}
+$("pfSave").onclick=async()=>{const v=$("pfIn").value.trim().replace(/\s+/g," ").slice(0,20);if(v.length<2){$("pfMsg").textContent="El apodo necesita al menos 2 letras.";$("pfIn").focus();return;}
+  if(v===myNick()){$("pfMsg").textContent="Ese ya es tu apodo.";return;}
+  $("pfSave").disabled=true;$("pfMsg").textContent="Guardando…";
+  try{await sbPost("perfiles",{id:(await sbSess()).uid,apodo:v},true);try{localStorage.setItem("crucinick",v)}catch(e){}$("pfIn").blur();pfPinta();$("pfMsg").textContent="✅ Apodo guardado";$("nickRow").hidden=true;gcEv("cambia-apodo","✏️ Cambia su apodo");}
+  catch(e){$("pfMsg").textContent="No se ha podido guardar. Inténtalo de nuevo.";}$("pfSave").disabled=false;};
+$("pfIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("pfSave").click();});
+$("profBtn").onclick=showProf;$("closeProf").onclick=()=>$("mProf").classList.remove("show");
+$("pfRank").onclick=()=>{$("mProf").classList.remove("show");showRank();};$("pfStats").onclick=()=>{$("mProf").classList.remove("show");showStats();};
 function showRank(){rFillSel();["mEnd","mBoards","mRules","mStats"].forEach(m=>$(m).classList.remove("show"));$("mRank").classList.add("show");gcEv("abre-ranking","🏆 Abre el ranking");showRankPer(rPer);}
 $("rankBtn").onclick=showRank;$("closeRank").onclick=()=>$("mRank").classList.remove("show");
 [...$("rTabs").children].forEach(b=>b.onclick=()=>showRankPer(b.dataset.p));
