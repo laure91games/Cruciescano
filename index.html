@@ -70,7 +70,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 <div class="gridbox"><div class="grid" id="grid"></div></div>
 
 <style>
-.hintrow{display:flex;justify-content:flex-end;margin:6px 0 0}#hintBtn{background:none;border:1px dashed var(--line);border-radius:999px;padding:4px 12px;font:600 13px system-ui,sans-serif;color:var(--ink);cursor:pointer}#hintBtn small{font-weight:400;color:var(--muted)}#hintBtn:disabled{opacity:.4;cursor:default}
+.hintrow{display:flex;justify-content:flex-end;margin:6px 0 0}#hintBtn{background:none;border:1px dashed var(--line);border-radius:999px;padding:4px 12px;font:600 13px system-ui,sans-serif;color:var(--ink);cursor:pointer}#hintBtn{display:inline-flex;align-items:center;gap:6px}#hintBtn .hic{font-size:26px;line-height:1}#hintBtn small{font-weight:400;color:var(--muted)}#hintBtn:disabled{opacity:.4;cursor:default}
 .clue .res{font-size:14px;line-height:1.35;color:var(--muted);margin:3px 0 2px}
 .clue{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:64px;display:flex;gap:10px;align-items:center}
 .clue .tag{font:bold 13px ui-sans-serif,system-ui,sans-serif;color:var(--accent);white-space:nowrap}
@@ -86,7 +86,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
   <span class="tag" id="clueTag"></span><span class="txt" id="clueTxt"></span>
   <button class="arrow" id="next" aria-label="Pista siguiente">›</button>
 </div>
-<div class="hintrow"><button id="hintBtn">💡 Siguiente pista</button></div>
+<div class="hintrow"><button id="hintBtn"><span class="hic">💡</span> Siguiente pista</button></div>
 
 <style>
 .kb{margin-top:10px;display:flex;flex-direction:column;gap:6px;user-select:none}
@@ -330,7 +330,7 @@ function render(){const lv=level(),i=curWord(),w=W[i];
       li.querySelector("span").textContent=S.startedAt?(S.gaveUp&&S.solved[j]===undefined?W[j].a:clueText(j,lv)):"···";
       if(W[j].u&&S.solved[j]!==undefined){const a=newsLink(W[j]);a.onclick=e=>e.stopPropagation();const sp=li.querySelector("span");sp.appendChild(document.createElement("br"));sp.appendChild(a);}
       li.onclick=()=>selectWord(j);ol.appendChild(li);});});
-  $("pts").textContent=nota(score());{const hi=curWord(),hl=wLv(hi,lv),hb=$("hintBtn");hb.disabled=!S.startedAt||finished()||S.solved[hi]!==undefined||hl>=5;hb.innerHTML=hl>=5?"💡 Ya no quedan más pistas":`💡 ${hl===4?"Ver la palabra":hl===3?"Ver la primera letra":"Siguiente pista"} <small>· esta palabra pasa a valer ${PTS[hl+1]}</small>`;}}
+  $("pts").textContent=nota(score());{const hi=curWord(),hl=wLv(hi,lv),hb=$("hintBtn");hb.disabled=!S.startedAt||finished()||S.solved[hi]!==undefined||hl>=5;hb.innerHTML=hl>=5?"<span class=\"hic\">💡</span> Ya no quedan más pistas":`<span class="hic">💡</span> ${hl===4?"Ver la palabra":hl===3?"Ver la primera letra":"Siguiente pista"} <small>· esta palabra pasa a valer ${PTS[hl+1]}</small>`;}}
 
 function tick(){const t=elapsed(),lv=level();
   $("clock").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
