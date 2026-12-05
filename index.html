@@ -587,12 +587,16 @@ function showEnd(){rankFlow();const pts=score(),t=elapsed();const rk=B.news?stre
   const st=$("shareTxt").value.replace(lnk,"")+"\n¿Me superas?"+lnk, xt=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}\n${emo}\n¿Me superas? #Cruciescaño`;
   try{const fk="cruci-fin-"+KEY;if(!localStorage.getItem(fk)){localStorage.setItem(fk,"1");setTimeout(()=>{const n=+nota(pts),lo=Math.min(90,Math.floor(n/10)*10);gcEv("completado");gcEv("nota "+String(lo).padStart(2,"0")+"-"+(lo+(lo==90?10:9)),"⭐ Nota "+lo+"–"+(lo+(lo==90?10:9)))},1500)}}catch(e){}
   $("shWa").onclick=()=>gcEv("compartir-whatsapp");
+  let igFile=null,igBlob=null;const igUrl=SITE||location.href.split("#")[0];
+  try{drawStory(pts,t,rk).toBlob(bl=>{igBlob=bl;try{igFile=new File([bl],"cruciescano-historia.png",{type:"image/png"});}catch(e){}},"image/png");}catch(e){}
   $("shIg").onclick=async()=>{gcEv("compartir-instagram");const m=$("igMsg");m.textContent="";
-    try{const cv=drawStory(pts,t,rk);const blob=await new Promise(r=>cv.toBlob(r,"image/png"));const file=new File([blob],"cruciescano-historia.png",{type:"image/png"});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});m.textContent="Elige Instagram y súbela a tu historia 📸";}catch(e){if(e&&e.name!=="AbortError")throw e;}return;}
-      const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cruciescano-historia.png";document.body.appendChild(a);a.click();a.remove();
-      m.textContent="Imagen descargada: súbela a tu historia o publicación de Instagram 📸";}
-    catch(e){m.textContent="No se ha podido crear la imagen.";}};$("shX").onclick=()=>gcEv("compartir-x");
+    let copied=false;try{if(navigator.clipboard){navigator.clipboard.writeText(igUrl).catch(()=>{});copied=true;}}catch(e){}
+    const tip=copied?"🔗 Enlace al juego copiado: en Instagram añade la pegatina «Enlace» y pégalo.":"🔗 En Instagram añade la pegatina «Enlace» con "+igUrl;
+    try{if(!igBlob){igBlob=await new Promise(r=>drawStory(pts,t,rk).toBlob(r,"image/png"));igFile=new File([igBlob],"cruciescano-historia.png",{type:"image/png"});}
+      if(igFile&&navigator.canShare&&navigator.canShare({files:[igFile]})){m.textContent=tip;try{await navigator.share({files:[igFile]});}catch(e){if(e&&e.name!=="AbortError")throw e;}return;}
+      const a=document.createElement("a");a.href=URL.createObjectURL(igBlob);a.download="cruciescano-historia.png";document.body.appendChild(a);a.click();a.remove();
+      m.textContent="Imagen descargada: súbela a Instagram. "+tip;}
+    catch(e){m.textContent="No se ha podido crear la imagen. "+tip;}};$("shX").onclick=()=>gcEv("compartir-x");
   $("shWa").href="https://wa.me/?text="+encodeURIComponent(st);
   $("shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(xt)+(SITE?"&url="+encodeURIComponent(SITE):"");
   try{$("card").src=drawCard(pts,t,rk);}catch(e){}try{$("solImg").src=drawSolution();}catch(e){}try{setPrev();}catch(e){}
