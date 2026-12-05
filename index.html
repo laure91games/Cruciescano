@@ -139,7 +139,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .card .big{font:bold 40px ui-sans-serif,system-ui,sans-serif;margin:6px 0}
 .card .emo{font-size:26px;letter-spacing:2px;margin:6px 0}
 .card .btns{display:flex;gap:8px;margin-top:16px}
-.social{display:flex;gap:8px;margin:14px 0 6px}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}.social .ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}.igmsg{font:13px system-ui,sans-serif;color:var(--muted);text-align:center;margin:0 0 6px;min-height:0}
 .social a,.social button{flex:1;padding:12px 6px;border:0;border-radius:10px;color:#fff;font-weight:bold;text-decoration:none;text-align:center;font-size:15px}
 .social .wa{background:#1fa855}.social .xx{background:#111}.social .more{background:var(--accent)}
 .card .btns button{flex:1;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:bold}
@@ -171,7 +171,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div id="rankBox" class="rankbox"><h3>🏆 Ranking de este crucigrama</h3>
    <ol id="rankList"></ol><p id="rankMe" class="rankme">Cargando ranking…</p></div>
   <div class="hook"><b id="hookT"></b><span id="hookS"></span></div>
-  <div class="social"><a id="shWa" class="wa" target="_blank" rel="noopener">WhatsApp</a><a id="shX" class="xx" target="_blank" rel="noopener">X / Twitter</a><button id="shMore" class="more">Más…</button></div>
+  <div class="social"><a id="shWa" class="wa" target="_blank" rel="noopener">WhatsApp</a><button id="shIg" class="ig">Instagram</button><a id="shX" class="xx" target="_blank" rel="noopener">X / Twitter</a><button id="shMore" class="more">Más…</button></div><p class="igmsg" id="igMsg"></p>
   <div class="nextbox"><p class="nb-t">¿Te has quedado con ganas? 👇</p>
   <button class="nb nbmain" id="playPrev"><span class="ic">▶️</span><span><b id="ppT">Jugar el día anterior</b><small id="ppS"></small></span><span class="ar">›</span></button>
   <button class="nb" id="otherBoard"><span class="ic">🗓️</span><span><b>Ver todos los días</b><small>Elige el crucigrama que quieras</small></span><span class="ar">›</span></button>
@@ -433,7 +433,16 @@ let resetArmed=false;
 $("resetStats").onclick=()=>{if(!resetArmed){resetArmed=true;$("resetStats").textContent="¿Seguro? Pulsa otra vez";setTimeout(()=>{resetArmed=false;$("resetStats").textContent="Borrar estadísticas"},4000);return}
   myKeys().forEach(k=>localStorage.removeItem(k));location.reload()};
 $("statsBtn").onclick=showStats;$("statsEnd").onclick=()=>{gcEv("boton-dias-anteriores");showStats();};$("closeStats").onclick=()=>$("mStats").classList.remove("show");
-function drawCard(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht=1350;cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
+function drawStory(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht=1920;cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
+  const g=x.createLinearGradient(0,0,Wd,Ht);g.addColorStop(0,"#d62839");g.addColorStop(1,"#14213d");x.fillStyle=g;x.fillRect(0,0,Wd,Ht);
+  x.fillStyle="#fff";x.textAlign="center";x.font="bold 64px Georgia,serif";x.fillText("¿Cuánto sabes de",Wd/2,180);x.fillText("la actualidad?",Wd/2,260);
+  x.save();const sc=.86,cw=1080*sc,chh=1350*sc,cx=(Wd-cw)/2,cy=340,r=40;
+  x.beginPath();x.moveTo(cx+r,cy);x.arcTo(cx+cw,cy,cx+cw,cy+chh,r);x.arcTo(cx+cw,cy+chh,cx,cy+chh,r);x.arcTo(cx,cy+chh,cx,cy,r);x.arcTo(cx,cy,cx+cw,cy,r);x.closePath();
+  x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=40;x.fillStyle="#f3f5f9";x.fill();x.shadowColor="transparent";x.clip();
+  x.translate(cx,cy);x.scale(sc,sc);drawCard(pts,t,rk,x);x.restore();
+  x.fillStyle="#fff";x.font="bold 60px Georgia,serif";x.fillText("¿Me superas? 👇",Wd/2,1660);
+  return cv;}
+function drawCard(pts,t,rk,ctx){const Wd=1080,Ht=1350;let cv=null,x=ctx;if(!x){cv=document.createElement("canvas");cv.width=Wd;cv.height=Ht;x=cv.getContext("2d");}
   x.fillStyle="#f3f5f9";x.fillRect(0,0,Wd,Ht);
   x.fillStyle="#14213d";x.textAlign="center";x.font="bold 96px Georgia,serif";x.fillText("Cruciescaño",Wd/2,150);
   x.fillStyle="#5c6b84";x.font="40px Georgia,serif";x.fillText(B.label,Wd/2,215);
@@ -446,7 +455,7 @@ function drawCard(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht
   x.fillStyle="#5c6b84";x.font="44px ui-sans-serif,system-ui,sans-serif";
   x.fillText("sobre 100  ·  "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+(rk>1?"  ·  racha "+rk:""),Wd/2,1150);
   x.fillStyle="#d62839";x.font="bold 40px Georgia,serif";x.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,"")||"El crucigrama que se aclara",Wd/2,1270);
-  return cv.toDataURL("image/png");}
+  return cv?cv.toDataURL("image/png"):null;}
 function drawSolution(){const pad=30,top=20;const Wd=1080,cs2=Math.floor((Wd-2*pad)/C),Ht=top+cs2*R+pad+70;
   const cv=document.createElement("canvas");cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
   const dark=matchMedia("(prefers-color-scheme:dark)").matches;x.fillStyle=dark?"#16203a":"#ffffff";x.fillRect(0,0,Wd,Ht);
@@ -460,7 +469,7 @@ function drawSolution(){const pad=30,top=20;const Wd=1080,cs2=Math.floor((Wd-2*p
   let lx=0;const ws=lg.map(([c,t])=>x.measureText(t).width+60);const tot=ws.reduce((a,b)=>a+b,0)-20;lx=(Wd-tot)/2;const ly=Ht-50;
   lg.forEach(([c,t],j)=>{x.fillStyle=c;x.fillRect(lx,ly-15,30,30);x.fillStyle=dark?"#c9d3e6":"#5c6b84";x.fillText(t,lx+40,ly+1);lx+=ws[j];});
   return cv.toDataURL("image/png");}
-const GCT={"empieza":"▶️ Empieza una partida","completado":"✅ Termina el crucigrama","pedir-pista":"💡 Pide una pista","compartir-whatsapp":"📤 Comparte por WhatsApp","compartir-x":"📤 Comparte en X","compartir-mas":"📤 Comparte (otras apps)","compartir-copiar":"📋 Copia el resultado","dia-anterior":"🗓️ Juega un día anterior","boton-jugar-otro-dia":"🗓️ Pulsa «Ver todos los días»","boton-jugar-anterior":"▶️ Pulsa «Jugar el día anterior»","boton-dias-anteriores":"📊 Pulsa «Tus días anteriores»"};
+const GCT={"empieza":"▶️ Empieza una partida","completado":"✅ Termina el crucigrama","pedir-pista":"💡 Pide una pista","compartir-whatsapp":"📤 Comparte por WhatsApp","compartir-x":"📤 Comparte en X","compartir-instagram":"📤 Comparte en Instagram","compartir-mas":"📤 Comparte (otras apps)","compartir-copiar":"📋 Copia el resultado","dia-anterior":"🗓️ Juega un día anterior","boton-jugar-otro-dia":"🗓️ Pulsa «Ver todos los días»","boton-jugar-anterior":"▶️ Pulsa «Jugar el día anterior»","boton-dias-anteriores":"📊 Pulsa «Tus días anteriores»"};
 function gcEv(n,t){let f="";try{f=B.pz.fecha}catch(e){}gcHit((f?f+" · ":"")+n,(f?"Tablero "+f+" · ":"")+(t||GCT[n]||n),true)}
 const SB="https://kqceattxpviwufgognio.supabase.co",SBK="sb_publishable_9ZEGzokPGI-aRMUy0D7Upg_eSq4lx-U",SBS="crucisb";
 const sbH=(tok)=>Object.assign({apikey:SBK,"Content-Type":"application/json"},tok?{Authorization:"Bearer "+tok}:{});
@@ -577,7 +586,13 @@ function showEnd(){rankFlow();const pts=score(),t=elapsed();const rk=B.news?stre
   $("shareTxt").value=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}${rk>1?" · 🔥 "+rk+" días":""}\n${emo}\n\n¿Cuánto sabes de lo que ha pasado hoy? 👇${lnk}`;
   const st=$("shareTxt").value.replace(lnk,"")+"\n¿Me superas?"+lnk, xt=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}\n${emo}\n¿Me superas? #Cruciescaño`;
   try{const fk="cruci-fin-"+KEY;if(!localStorage.getItem(fk)){localStorage.setItem(fk,"1");setTimeout(()=>{const n=+nota(pts),lo=Math.min(90,Math.floor(n/10)*10);gcEv("completado");gcEv("nota "+String(lo).padStart(2,"0")+"-"+(lo+(lo==90?10:9)),"⭐ Nota "+lo+"–"+(lo+(lo==90?10:9)))},1500)}}catch(e){}
-  $("shWa").onclick=()=>gcEv("compartir-whatsapp");$("shX").onclick=()=>gcEv("compartir-x");
+  $("shWa").onclick=()=>gcEv("compartir-whatsapp");
+  $("shIg").onclick=async()=>{gcEv("compartir-instagram");const m=$("igMsg");m.textContent="";
+    try{const cv=drawStory(pts,t,rk);const blob=await new Promise(r=>cv.toBlob(r,"image/png"));const file=new File([blob],"cruciescano-historia.png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});m.textContent="Elige Instagram y súbela a tu historia 📸";}catch(e){if(e&&e.name!=="AbortError")throw e;}return;}
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cruciescano-historia.png";document.body.appendChild(a);a.click();a.remove();
+      m.textContent="Imagen descargada: súbela a tu historia o publicación de Instagram 📸";}
+    catch(e){m.textContent="No se ha podido crear la imagen.";}};$("shX").onclick=()=>gcEv("compartir-x");
   $("shWa").href="https://wa.me/?text="+encodeURIComponent(st);
   $("shX").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(xt)+(SITE?"&url="+encodeURIComponent(SITE):"");
   try{$("card").src=drawCard(pts,t,rk);}catch(e){}try{$("solImg").src=drawSolution();}catch(e){}try{setPrev();}catch(e){}
