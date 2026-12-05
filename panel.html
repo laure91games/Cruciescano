@@ -38,7 +38,7 @@ document.querySelectorAll("#tu th").forEach(th=>th.onclick=()=>{const k=th.datas
 async function load(){$("upd").textContent="Cargando…";
   try{const [res,per]=await Promise.all([get("resultados?select=user_id,fecha,nota,segundos,pistas,creado"),get("perfiles?select=id,apodo")]);
     const nick={};per.forEach(p=>nick[p.id]=p.apodo);const by={},days={};
-    res.forEach(r=>{(by[r.user_id]=by[r.user_id]||[]).push(r);(days[r.fecha]=days[r.fecha]||[]).push(r);});
+    res.splice(0,res.length,...res.filter(r=>r.fecha>="2026-01-01"));res.forEach(r=>{(by[r.user_id]=by[r.user_id]||[]).push(r);(days[r.fecha]=days[r.fecha]||[]).push(r);});
     let anonN=0;USERS=Object.entries(by).map(([id,rs])=>{const fs=rs.map(r=>r.fecha).sort();let best=1,cur=1;for(let i=1;i<fs.length;i++){cur=dayDiff(fs[i-1],fs[i])===1?cur+1:1;best=Math.max(best,cur);}
       const ap=nick[id];return {id,apodo:ap,nombre:ap||("Anónimo "+id.slice(0,4)),n:rs.length,media:Math.round(rs.reduce((a,r)=>a+r.nota,0)/rs.length),mejor:Math.max(...rs.map(r=>r.nota)),racha:best,ultimo:fs[fs.length-1]};});
     const today=new Date().toISOString().slice(0,10),week=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
