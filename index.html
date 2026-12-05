@@ -162,10 +162,13 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 
 <div class="modal" id="mEnd"><div class="card">
   <h2 id="endTitle">¡Hecho!</h2>
+  <div id="nickRow" class="nickrow" hidden><p>✏️ Elige un apodo para salir en el ranking:</p><div><input id="nickIn" type="text" maxlength="20" placeholder="Tu apodo" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button id="nickSave">Guardar</button></div></div>
   <div class="big" id="endPts"></div>
   <div class="emo" id="endEmo"></div>
   <p id="endTime"></p>
   <p id="rankLine" class="rankline"></p>
+  <div id="rankBox" class="rankbox"><h3>🏆 Ranking de este crucigrama</h3>
+   <ol id="rankList"></ol><p id="rankMe" class="rankme">Cargando ranking…</p></div>
   <div class="hook"><b id="hookT"></b><span id="hookS"></span></div>
   <div class="social"><a id="shWa" class="wa" target="_blank" rel="noopener">WhatsApp</a><a id="shX" class="xx" target="_blank" rel="noopener">X / Twitter</a><button id="shMore" class="more">Más…</button></div>
   <div class="nextbox"><p class="nb-t">¿Te has quedado con ganas? 👇</p>
@@ -173,9 +176,6 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <button class="nb" id="otherBoard"><span class="ic">🗓️</span><span><b>Ver todos los días</b><small>Elige el crucigrama que quieras</small></span><span class="ar">›</span></button>
   <button class="nb" id="statsEnd"><span class="ic">📊</span><span><b>Tus días anteriores</b><small>Notas, racha y partidas guardadas</small></span><span class="ar">›</span></button>
   <button class="nb-link" id="closeEnd">Volver al tablero</button><p class="nb-f">🕖 Mañana a las 19:00, nuevo crucigrama.</p></div>
-  <div id="rankBox" class="rankbox" hidden><h3>🏆 Ranking de este crucigrama</h3>
-   <div id="nickRow" class="nickrow" hidden><p>Elige un apodo para salir en el ranking:</p><div><input id="nickIn" maxlength="20" placeholder="Tu apodo" autocomplete="nickname"><button id="nickSave">Guardar</button></div></div>
-   <ol id="rankList"></ol><p id="rankMe" class="rankme"></p></div>
   <img id="solImg" class="sol" alt="Tablero con la solución">
   <p class="ans" id="endAns"></p>
   <img id="card" alt="" hidden>
@@ -438,7 +438,7 @@ async function sendResult(){const f=B.pz.fecha;if(S.sentRes)return;
   await sbPost("resultados",{fecha:f,nota:+nota(score()),segundos:elapsed(),pistas:Math.min(50,pistas)});S.sentRes=1;save();gcEv("ranking-enviado","🏆 Guarda su nota en el ranking");}
 async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}
   const rows=await sbGet(`resultados?fecha=eq.${f}&select=user_id,nota,segundos&order=nota.desc,segundos.asc&limit=1000`);
-  if(!rows.length)return;const uid=me&&me.uid;const pos=rows.findIndex(r=>r.user_id===uid);
+  if(!rows.length){$("rankMe").textContent="Aún no hay resultados. ¡Sé el primero!";return;}const uid=me&&me.uid;const pos=rows.findIndex(r=>r.user_id===uid);
   const top=rows.slice(0,10);const ids=[...new Set(top.map(r=>r.user_id).concat(uid?[uid]:[]))];
   let names={};try{(await sbGet(`perfiles?select=id,apodo&id=in.(${ids.join(",")})`)).forEach(p=>names[p.id]=p.apodo);}catch(e){}
   const avg=Math.round(rows.reduce((a,r)=>a+r.nota,0)/rows.length);
@@ -447,10 +447,10 @@ async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me
     li.innerHTML='<span class="n"></span><span class="a"></span><span class="v"></span><span class="t"></span>';li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
     li.querySelector(".a").textContent=(r.user_id===uid?(names[r.user_id]||myNick()||"Tú"):(names[r.user_id]||"Anónimo"));li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);});
   $("rankMe").textContent=pos>=10?`Tú: puesto ${pos+1} con ${rows[pos].nota} puntos`:"";
-  $("nickRow").hidden=!!(names[uid]||myNick())||pos<0;box.hidden=false;}
-async function rankFlow(){try{if(finished())await sendResult();}catch(e){}try{await loadRank();}catch(e){}}
+  $("nickRow").hidden=!!(names[uid]||myNick());box.hidden=false;}
+async function rankFlow(){$("nickRow").hidden=!!myNick();try{if(finished())await sendResult();}catch(e){}try{await loadRank();}catch(e){$("rankMe").textContent="No se ha podido cargar el ranking.";}}
 $("nickSave").onclick=async()=>{const v=$("nickIn").value.trim().replace(/\s+/g," ").slice(0,20);if(v.length<2){$("nickIn").focus();return;}
-  $("nickSave").disabled=true;try{const s=await sbPost("perfiles",{id:(await sbSess()).uid,apodo:v},true);localStorage.setItem("crucinick",v);gcEv("pone-apodo","✏️ Pone su apodo");await loadRank();}catch(e){$("nickSave").textContent="Reintentar";}$("nickSave").disabled=false;};
+  $("nickSave").disabled=true;try{const s=await sbPost("perfiles",{id:(await sbSess()).uid,apodo:v},true);try{localStorage.setItem("crucinick",v)}catch(e){}$("nickIn").blur();$("nickRow").hidden=true;gcEv("pone-apodo","✏️ Pone su apodo");try{await loadRank();}catch(e){}}catch(e){$("nickSave").textContent="Reintentar";}$("nickSave").disabled=false;};
 function showEnd(){rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
