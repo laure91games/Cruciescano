@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Cruciescaño</title>
+<style>
+:root{--bg:#f3f5f9;--paper:#fff;--ink:#14213d;--muted:#5c6b84;--line:#d3dae6;--accent:#d62839;--word:#e3ecfa}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1830;--paper:#16203a;--ink:#e8edf7;--muted:#9aa8c2;--line:#2a3756;--word:#1f2d4f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,sans-serif}
+main{max-width:900px;margin:0 auto;padding:18px 14px 40px}h1{font:700 24px Georgia,serif;margin:0 0 4px}h1 b{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 16px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.k{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}.k b{display:block;font-size:26px}.k span{color:var(--muted);font-size:13px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px;overflow-x:auto}h2{font-size:17px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600;cursor:pointer}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{display:inline-block;height:10px;background:var(--accent);border-radius:3px;vertical-align:middle;margin-right:6px}
+.anon{color:var(--muted)}button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
+.err{color:var(--accent)}
+</style></head><body><main>
+<h1>Cruciesca<b>ñ</b>o · panel</h1>
+<p class="sub" id="upd">Cargando…</p>
+<div class="kpis" id="kpis"></div>
+<section><h2>Jugadores</h2><table id="tu"><thead><tr><th data-k="nombre">Jugador</th><th data-k="n">Completados</th><th data-k="media">Media</th><th data-k="mejor">Mejor</th><th data-k="racha">Racha</th><th data-k="ultimo">Último día</th></tr></thead><tbody></tbody></table></section>
+<section><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
+<p><button id="re">Actualizar</button></p>
+</main>
+<script>
+const SB="https://kqceattxpviwufgognio.supabase.co",SBK="sb_publishable_9ZEGzokPGI-aRMUy0D7Upg_eSq4lx-U";
+const $=id=>document.getElementById(id);
+async function get(q){const all=[];for(let off=0;;off+=1000){const r=await fetch(SB+"/rest/v1/"+q+(q.includes("?")?"&":"?")+"limit=1000&offset="+off,{headers:{apikey:SBK}});if(!r.ok)throw new Error(q+": "+r.status+" "+await r.text());const j=await r.json();all.push(...j);if(j.length<1000)break;}return all;}
+const fmtT=x=>x==null?"–":Math.floor(x/60)+":"+String(Math.round(x)%60).padStart(2,"0");
+const fmtD=d=>new Date(d+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"});
+const dayDiff=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+let USERS=[],sortK="n",sortD=-1;
+function drawUsers(){const tb=$("tu").querySelector("tbody");tb.innerHTML="";
+  [...USERS].sort((a,b)=>{const x=a[sortK],y=b[sortK];return (x>y?1:x<y?-1:0)*sortD;}).forEach(u=>{const tr=document.createElement("tr");
+    tr.innerHTML="<td></td><td></td><td></td><td></td><td></td><td></td>";const c=tr.children;c[0].textContent=u.nombre;if(!u.apodo)c[0].className="anon";
+    c[1].textContent=u.n;c[2].textContent=u.media;c[3].textContent=u.mejor;c[4].textContent=u.racha>1?"🔥 "+u.racha:u.racha;c[5].textContent=fmtD(u.ultimo);tb.appendChild(tr);});}
+document.querySelectorAll("#tu th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD*=-1;else{sortK=k;sortD=k==="nombre"?1:-1;}drawUsers();});
+async function load(){$("upd").textContent="Cargando…";
+  try{const [res,per]=await Promise.all([get("resultados?select=user_id,fecha,nota,segundos,pistas,creado"),get("perfiles?select=id,apodo")]);
+    const nick={};per.forEach(p=>nick[p.id]=p.apodo);const by={},days={};
+    res.forEach(r=>{(by[r.user_id]=by[r.user_id]||[]).push(r);(days[r.fecha]=days[r.fecha]||[]).push(r);});
+    let anonN=0;USERS=Object.entries(by).map(([id,rs])=>{const fs=rs.map(r=>r.fecha).sort();let best=1,cur=1;for(let i=1;i<fs.length;i++){cur=dayDiff(fs[i-1],fs[i])===1?cur+1:1;best=Math.max(best,cur);}
+      const ap=nick[id];return {id,apodo:ap,nombre:ap||("Anónimo "+id.slice(0,4)),n:rs.length,media:Math.round(rs.reduce((a,r)=>a+r.nota,0)/rs.length),mejor:Math.max(...rs.map(r=>r.nota)),racha:best,ultimo:fs[fs.length-1]};});
+    const today=new Date().toISOString().slice(0,10),week=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
+    const actHoy=new Set(res.filter(r=>(r.creado||"").slice(0,10)===today).map(r=>r.user_id)).size;
+    const actSem=new Set(res.filter(r=>(r.creado||"").slice(0,10)>=week).map(r=>r.user_id)).size;
+    const repes=USERS.filter(u=>u.n>1).length;
+    const K=[[USERS.length,"jugadores en total"],[actHoy,"han jugado hoy"],[actSem,"últimos 7 días"],[res.length,"crucigramas completados"],[repes,"han repetido (2+ días)"],[res.length?Math.round(res.reduce((a,r)=>a+r.nota,0)/res.length):"–","nota media"]];
+    $("kpis").innerHTML="";K.forEach(([v,t])=>{const d=document.createElement("div");d.className="k";d.innerHTML="<b></b><span></span>";d.children[0].textContent=v;d.children[1].textContent=t;$("kpis").appendChild(d);});
+    drawUsers();
+    const tb=$("td").querySelector("tbody");tb.innerHTML="";const mx=Math.max(1,...Object.values(days).map(d=>d.length));
+    Object.keys(days).sort().reverse().forEach(f=>{const d=days[f],tr=document.createElement("tr");tr.innerHTML="<td></td><td></td><td></td><td></td><td></td>";const c=tr.children;
+      c[0].textContent=fmtD(f);c[1].innerHTML='<span class="bar"></span>';c[1].firstChild.style.width=Math.max(4,60*d.length/mx)+"px";c[1].append(String(d.length));
+      c[2].textContent=Math.round(d.reduce((a,r)=>a+r.nota,0)/d.length);c[3].textContent=Math.max(...d.map(r=>r.nota));
+      const ts=d.map(r=>r.segundos).filter(x=>x!=null);c[4].textContent=ts.length?fmtT(ts.reduce((a,b)=>a+b,0)/ts.length):"–";tb.appendChild(tr);});
+    $("upd").textContent="Actualizado "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+" · datos desde que se activó el ranking";
+  }catch(e){$("upd").innerHTML='<span class="err"></span>';$("upd").firstChild.textContent="No se pudo cargar: "+e.message;}}
+$("re").onclick=load;load();
+</script></body></html>

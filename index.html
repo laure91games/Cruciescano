@@ -111,6 +111,13 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-decoration:none}
 .nextbox{margin:18px 0 6px;padding:14px;border-radius:16px;background:var(--word)}.nb-t{margin:0 0 10px;font-weight:700;color:var(--ink)}.nb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px;font:inherit;cursor:pointer}.nb .ic{font-size:26px}.nb b{display:block;font-size:17px}.nb small{display:block;color:var(--muted);font:13px system-ui,sans-serif;margin-top:2px}.nb .ar{margin-left:auto;font-size:26px;color:var(--accent)}.nbmain{background:var(--accent);color:#fff;border-color:var(--accent)}.nbmain small{color:rgba(255,255,255,.85)!important}.nbmain .ar{color:#fff!important}.nb-f{margin:4px 0 0;text-align:center;font:13px system-ui,sans-serif;color:var(--muted)}.nb-link{background:none;border:0;color:var(--muted);text-decoration:underline;font:14px system-ui,sans-serif;width:100%;padding:6px;cursor:pointer}
 .hook{margin:18px 0 10px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#14213d);color:#fff;text-align:center}.hook b{display:block;font-size:20px;line-height:1.25}.hook span{display:block;font:14px system-ui,sans-serif;opacity:.9;margin-top:4px}
+.rankline{margin:2px 0 0;font:600 15px system-ui,sans-serif;color:var(--accent)}.rankline:empty{display:none}
+.rankbox{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.rankbox h3{margin:0 0 8px}
+.rankbox ol{margin:0;padding:0;list-style:none;font:15px system-ui,sans-serif}.rankbox li{display:flex;gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line)}.rankbox li:last-child{border:0}
+.rankbox li .n{width:26px;font-weight:700;color:var(--muted)}.rankbox li .a{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rankbox li .v{font-weight:700}.rankbox li .t{color:var(--muted);font-size:13px;width:44px;text-align:right}
+.rankbox li.me{background:var(--word);border-radius:8px}.rankme{margin:8px 0 0;font:14px system-ui,sans-serif;color:var(--muted)}
+.nickrow p{margin:0 0 6px;font:14px system-ui,sans-serif}.nickrow div{display:flex;gap:8px;margin-bottom:10px}.nickrow input{flex:1;min-width:0;font:16px system-ui,sans-serif;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.nickrow button{padding:10px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:700 15px system-ui,sans-serif}
+#card[hidden]{display:none!important}
 img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{margin:18px 0 6px}.pw .pp{float:right;font:700 13px system-ui,sans-serif;color:#fff;border-radius:999px;padding:2px 9px;margin-left:8px}.pw .pl{display:block;font:12px system-ui,sans-serif;color:var(--muted);margin-top:1px}
 .endnews .pw{margin:0 0 10px;padding:8px 10px;background:var(--bg);border-radius:8px;font-size:13px}.endnews .pw p{margin:2px 0 3px!important;font-size:13px;color:var(--ink)}.endnews h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 0 6px}
 .lists li em{margin-left:auto;font-style:normal;font:12px ui-monospace,monospace;white-space:nowrap}
@@ -158,6 +165,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div class="big" id="endPts"></div>
   <div class="emo" id="endEmo"></div>
   <p id="endTime"></p>
+  <p id="rankLine" class="rankline"></p>
   <div class="hook"><b id="hookT"></b><span id="hookS"></span></div>
   <div class="social"><a id="shWa" class="wa" target="_blank" rel="noopener">WhatsApp</a><a id="shX" class="xx" target="_blank" rel="noopener">X / Twitter</a><button id="shMore" class="more">Más…</button></div>
   <div class="nextbox"><p class="nb-t">¿Te has quedado con ganas? 👇</p>
@@ -165,6 +173,9 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <button class="nb" id="otherBoard"><span class="ic">🗓️</span><span><b>Ver todos los días</b><small>Elige el crucigrama que quieras</small></span><span class="ar">›</span></button>
   <button class="nb" id="statsEnd"><span class="ic">📊</span><span><b>Tus días anteriores</b><small>Notas, racha y partidas guardadas</small></span><span class="ar">›</span></button>
   <button class="nb-link" id="closeEnd">Volver al tablero</button><p class="nb-f">🕖 Mañana a las 19:00, nuevo crucigrama.</p></div>
+  <div id="rankBox" class="rankbox" hidden><h3>🏆 Ranking de este crucigrama</h3>
+   <div id="nickRow" class="nickrow" hidden><p>Elige un apodo para salir en el ranking:</p><div><input id="nickIn" maxlength="20" placeholder="Tu apodo" autocomplete="nickname"><button id="nickSave">Guardar</button></div></div>
+   <ol id="rankList"></ol><p id="rankMe" class="rankme"></p></div>
   <img id="solImg" class="sol" alt="Tablero con la solución">
   <p class="ans" id="endAns"></p>
   <img id="card" alt="" hidden>
@@ -408,7 +419,39 @@ function drawSolution(){const pad=30,top=20;const Wd=1080,cs2=Math.floor((Wd-2*p
   return cv.toDataURL("image/png");}
 const GCT={"empieza":"▶️ Empieza una partida","completado":"✅ Termina el crucigrama","pedir-pista":"💡 Pide una pista","compartir-whatsapp":"📤 Comparte por WhatsApp","compartir-x":"📤 Comparte en X","compartir-mas":"📤 Comparte (otras apps)","compartir-copiar":"📋 Copia el resultado","dia-anterior":"🗓️ Juega un día anterior","boton-jugar-otro-dia":"🗓️ Pulsa «Ver todos los días»","boton-jugar-anterior":"▶️ Pulsa «Jugar el día anterior»","boton-dias-anteriores":"📊 Pulsa «Tus días anteriores»"};
 function gcEv(n,t){let f="";try{f=B.pz.fecha}catch(e){}gcHit((f?f+" · ":"")+n,(f?"Tablero "+f+" · ":"")+(t||GCT[n]||n),true)}
-function showEnd(){const pts=score(),t=elapsed();const rk=B.news?streak():0;
+const SB="https://kqceattxpviwufgognio.supabase.co",SBK="sb_publishable_9ZEGzokPGI-aRMUy0D7Upg_eSq4lx-U",SBS="crucisb";
+const sbH=(tok)=>Object.assign({apikey:SBK,"Content-Type":"application/json"},tok?{Authorization:"Bearer "+tok}:{});
+async function sbSess(){let s=null;try{s=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}const now=Date.now()/1000;
+  if(s&&s.access_token&&s.expires_at>now+60)return s;let r;
+  if(s&&s.refresh_token){r=await fetch(SB+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:sbH(),body:JSON.stringify({refresh_token:s.refresh_token})});
+    if(!r.ok&&r.status<500){r=null;}else if(!r.ok)throw new Error("auth "+r.status);}
+  if(!r){if(s&&s.uid&&s.refresh_token&&!s.lost){}r=await fetch(SB+"/auth/v1/signup",{method:"POST",headers:sbH(),body:"{}"});if(!r.ok)throw new Error("signup "+r.status);}
+  const j=await r.json();s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(now)+(j.expires_in||3600),uid:j.user.id};
+  try{localStorage.setItem(SBS,JSON.stringify(s))}catch(e){}return s;}
+async function sbGet(q){const r=await fetch(SB+"/rest/v1/"+q,{headers:sbH()});if(!r.ok)throw new Error(r.status);return r.json();}
+async function sbPost(t,body,upsert){const s=await sbSess();const h=sbH(s.access_token);h.Prefer="return=minimal"+(upsert?",resolution=merge-duplicates":"");
+  const r=await fetch(SB+"/rest/v1/"+t+(upsert?"?on_conflict=id":""),{method:"POST",headers:h,body:JSON.stringify(body)});if(!r.ok&&r.status!==409)throw new Error(t+" "+r.status);return s;}
+const myNick=()=>{try{return localStorage.getItem("crucinick")||""}catch(e){return""}};
+const fmtT=x=>x==null?"":Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
+async function sendResult(){const f=B.pz.fecha;if(S.sentRes)return;
+  const pistas=Object.values(S.help||{}).reduce((a,b)=>a+(+b||0),0);
+  await sbPost("resultados",{fecha:f,nota:+nota(score()),segundos:elapsed(),pistas:Math.min(50,pistas)});S.sentRes=1;save();gcEv("ranking-enviado","🏆 Guarda su nota en el ranking");}
+async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}
+  const rows=await sbGet(`resultados?fecha=eq.${f}&select=user_id,nota,segundos&order=nota.desc,segundos.asc&limit=1000`);
+  if(!rows.length)return;const uid=me&&me.uid;const pos=rows.findIndex(r=>r.user_id===uid);
+  const top=rows.slice(0,10);const ids=[...new Set(top.map(r=>r.user_id).concat(uid?[uid]:[]))];
+  let names={};try{(await sbGet(`perfiles?select=id,apodo&id=in.(${ids.join(",")})`)).forEach(p=>names[p.id]=p.apodo);}catch(e){}
+  const avg=Math.round(rows.reduce((a,r)=>a+r.nota,0)/rows.length);
+  $("rankLine").textContent=pos>=0?`🏆 Puesto ${pos+1} de ${rows.length} · media ${avg}/100`:`👥 ${rows.length} ${rows.length===1?"jugador":"jugadores"} · media ${avg}/100`;
+  const ol=$("rankList");ol.innerHTML="";top.forEach((r,i)=>{const li=document.createElement("li");if(r.user_id===uid)li.className="me";
+    li.innerHTML='<span class="n"></span><span class="a"></span><span class="v"></span><span class="t"></span>';li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
+    li.querySelector(".a").textContent=(r.user_id===uid?(names[r.user_id]||myNick()||"Tú"):(names[r.user_id]||"Anónimo"));li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);});
+  $("rankMe").textContent=pos>=10?`Tú: puesto ${pos+1} con ${rows[pos].nota} puntos`:"";
+  $("nickRow").hidden=!!(names[uid]||myNick())||pos<0;box.hidden=false;}
+async function rankFlow(){try{if(finished())await sendResult();}catch(e){}try{await loadRank();}catch(e){}}
+$("nickSave").onclick=async()=>{const v=$("nickIn").value.trim().replace(/\s+/g," ").slice(0,20);if(v.length<2){$("nickIn").focus();return;}
+  $("nickSave").disabled=true;try{const s=await sbPost("perfiles",{id:(await sbSess()).uid,apodo:v},true);localStorage.setItem("crucinick",v);gcEv("pone-apodo","✏️ Pone su apodo");await loadRank();}catch(e){$("nickSave").textContent="Reintentar";}$("nickSave").disabled=false;};
+function showEnd(){rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
   $("endPts").textContent=nota(pts)+" / 100";$("endEmo").textContent=emo;
