@@ -1,6 +1,7 @@
 """Valida noticias.json. Uso: python3 tools/validar.py [noticias.json]"""
 import json,sys,re
-MEDIOS={"ABC","El Mundo","El País","EFE"}
+MEDIOS={"ABC","El Mundo","El País","EFE"}  # EFE solo en tableros antiguos
+CORTE_EFE="2026-12-05"  # desde el día siguiente, EFE no se admite
 d=json.load(open(sys.argv[1] if len(sys.argv)>1 else "noticias.json"))
 err=[];fechas=[x["fecha"] for x in d]
 if fechas!=sorted(fechas) or len(set(fechas))!=len(fechas): err.append("fechas desordenadas o repetidas")
@@ -15,6 +16,8 @@ for b in d:
         for k in ("res","m","u"):
             if not w.get(k): err.append(f"{f} {a}: falta {k}")
         if w.get("m") and w["m"] not in MEDIOS: err.append(f"{f} {a}: medio no permitido {w['m']}")
+        if f>CORTE_EFE and (w.get("m")=="EFE" or re.search(r"infobae|efe\.com|agencias",w.get("u",""))): err.append(f"{f} {a}: EFE ya no está permitido; usa ABC, El Mundo o El País")
+        if f>CORTE_EFE and w.get("u") and not re.match(r"https://(www\.)?(abc\.es|elmundo\.es|elpais\.com)/",w["u"]): err.append(f"{f} {a}: el enlace debe ser de abc.es, elmundo.es o elpais.com")
         if w.get("u") and not w["u"].startswith("https://"): err.append(f"{f} {a}: enlace no https")
         if a.lower() in " ".join(w.get("p",[])).lower(): err.append(f"{f} {a}: la palabra aparece en sus pistas")
         dr,dc=(0,1) if w["d"]=="A" else (1,0)
