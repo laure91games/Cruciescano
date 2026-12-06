@@ -137,7 +137,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 <style>
 .modal{position:fixed;inset:0;background:rgba(20,15,10,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
 .modal.show{display:flex}
-.avmsg{text-align:center;font:14px system-ui,sans-serif;color:var(--muted);margin:10px 0 0;min-height:1em}.avios{background:var(--word);border-radius:10px;padding:12px 14px;margin-top:12px;font:14px/1.45 system-ui,sans-serif}.avios ol{margin:8px 0;padding-left:20px}.avios li{margin:4px 0}.avios small{color:var(--muted)}
+.gtxt{font:14px/1.45 system-ui,sans-serif;color:var(--muted);margin:4px 0 0}#pfG h3 small{font-weight:normal;color:var(--muted)}#pfG .btns{margin-top:8px}.avmsg{text-align:center;font:14px system-ui,sans-serif;color:var(--muted);margin:10px 0 0;min-height:1em}.avios{background:var(--word);border-radius:10px;padding:12px 14px;margin-top:12px;font:14px/1.45 system-ui,sans-serif}.avios ol{margin:8px 0;padding-left:20px}.avios li{margin:4px 0}.avios small{color:var(--muted)}
 .card{background:var(--paper);border-radius:14px;padding:22px 20px;max-width:400px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .card h2{margin:0 0 10px;font-size:24px}
 .card p{margin:8px 0;color:var(--ink)}
@@ -258,6 +258,9 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <h3>Apodo en el ranking</h3>
   <div class="nickrow"><div><input id="pfIn" type="text" maxlength="20" placeholder="Tu apodo" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button id="pfSave">Guardar</button></div></div>
   <p class="pfmsg" id="pfMsg"></p>
+  <div id="pfG" hidden><h3>Sincronizar con Google <small>(opcional)</small></h3><p class="gtxt" id="gTxt"></p>
+   <div class="btns" id="gB1"><button id="gLink">Sincronizar con Google</button></div><div class="btns" id="gB2"><button class="sec" id="gIn">Ya tengo cuenta: entrar con Google</button></div><div class="btns" id="gB3" hidden><button class="sec" id="gOut">Cerrar sesión</button></div>
+   <p class="pfmsg" id="gMsg"></p></div>
   <h3>Tu puesto en el ranking</h3>
   <div class="pfpos" id="pfPos"></div>
   <h3>Tus partidas</h3>
@@ -297,7 +300,20 @@ const LEVEL_AT=[0,60,120,180], PTS=[0,10,6,3,1,0], EMO=["⬛","🟩","🟨","�
 const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
 const BOARDS=[];
 const SITE="https://laure91games.github.io/Cruciescano/"; // pon aquí tu dominio (p. ej. "desgaste.es") para que salga al compartir
-fetch("noticias.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>[]).then(n=>main(Array.isArray(n)?n:[]));
+async function handleAuth(){
+  const SB="https://kqceattxpviwufgognio.supabase.co",SBK="sb_publishable_9ZEGzokPGI-aRMUy0D7Upg_eSq4lx-U";
+  try{const raw=(location.hash||"").replace(/^#/,""),qs=new URLSearchParams(raw.includes("=")?raw:""),qq=new URLSearchParams(location.search);
+    const err=qs.get("error_code")||qq.get("error_code")||qs.get("error")||qq.get("error");
+    if(!qs.get("access_token")&&!err)return;
+    history.replaceState(null,"",location.pathname);
+    if(err){sessionStorage.setItem("cruciaut","err:"+err);return;}
+    const at=qs.get("access_token"),rt=qs.get("refresh_token");if(!at||!rt)return;
+    const r=await fetch(SB+"/auth/v1/user",{headers:{apikey:SBK,Authorization:"Bearer "+at}});if(!r.ok)return;const u=await r.json();
+    localStorage.setItem("crucisb",JSON.stringify({access_token:at,refresh_token:rt,expires_at:Number(qs.get("expires_at"))||Math.floor(Date.now()/1000)+3600,uid:u.id}));
+    try{const p=await(await fetch(SB+"/rest/v1/perfiles?select=apodo&id=eq."+u.id,{headers:{apikey:SBK,Authorization:"Bearer "+at}})).json();if(p[0]&&p[0].apodo)localStorage.setItem("crucinick",p[0].apodo);}catch(e){}
+    sessionStorage.setItem("cruciaut","ok");
+  }catch(e){}}
+handleAuth().then(()=>fetch("noticias.json",{cache:"no-store"})).then(r=>r.json()).catch(()=>[]).then(n=>main(Array.isArray(n)?n:[]));
 function main(NEWS){
 const RELEASE_H=19;const afterRelease=new Date().getHours()>=RELEASE_H;
 const news=NEWS.filter(x=>x.fecha<today||(x.fecha===today&&afterRelease)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
@@ -568,7 +584,7 @@ function rOrden(rows){const m={};rows.forEach(r=>{const x=m[r.user_id]||(m[r.use
 function pfPinta(){const n=myNick();$("pfName").textContent=n||"Sin apodo";$("pfAv").textContent=n?n.trim()[0].toUpperCase():"?";
   $("pfSub").textContent=n?"Así apareces en el ranking":"Ponte un apodo para salir con tu nombre en el ranking";if(document.activeElement!==$("pfIn"))$("pfIn").value=n;}
 async function showProf(){["mEnd","mBoards","mRules","mStats","mRank"].forEach(m=>$(m).classList.remove("show"));$("mProf").classList.add("show");gcEv("abre-perfil","👤 Abre su perfil");
-  pfPinta();$("pfMsg").textContent="";
+  pfPinta();$("pfMsg").textContent="";gPinta();
   const nb=BOARDS.filter(x=>x.news),done=nb.map(b=>[b,loadB(b)]).filter(([b,o])=>o&&o.endedAt),tot=done.reduce((a,[b,o])=>a+n10(b,o),0);
   const best=done.reduce((a,[b,o])=>Math.max(a,Math.round(n10(b,o))),0);
   $("pfGrid").innerHTML=[["Jugadas",done.length],["Media",done.length?Math.round(tot/done.length):"–"],["Mejor",done.length?best:"–"],["Racha",streak()]].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
@@ -676,6 +692,23 @@ $("share").onclick=async()=>{gcEv("compartir-copiar");const txt=$("shareTxt").va
   try{await navigator.clipboard.writeText(txt);$("shMore").textContent="¡Copiado!";setTimeout(()=>$("shMore").textContent="Más…",2000);}
   catch(e){const ta=$("shareTxt");ta.style.display="block";ta.select();}};
 
+/* ---- Google (sincronizar, opcional) ---- */
+let gOn=null;
+async function gHabilitado(){if(gOn!==null)return gOn;try{const r=await fetch(SB+"/auth/v1/settings",{headers:{apikey:SBK}});gOn=!!(await r.json()).external.google;}catch(e){gOn=false;}return gOn;}
+async function gPinta(){const box=$("pfG");if(!(await gHabilitado())){box.hidden=true;return;}box.hidden=false;
+  let u=null;try{const s=JSON.parse(localStorage.getItem(SBS)||"null");if(s&&s.access_token){const r=await fetch(SB+"/auth/v1/user",{headers:sbH((await sbSess()).access_token)});if(r.ok)u=await r.json();}}catch(e){}
+  const lig=u&&(u.identities||[]).some(i=>i.provider==="google");
+  $("gTxt").textContent=lig?"✅ Sincronizado con "+(u.email||"Google")+". Tu ranking y tu apodo te acompañan en cualquier móvil u ordenador.":"Vincula tu cuenta de Google para conservar tu ranking y tu apodo si cambias de móvil o borras los datos del navegador. No publicamos nada ni se ve tu correo.";
+  $("gB1").hidden=$("gB2").hidden=lig;$("gB3").hidden=!lig;}
+async function gLink(){const m=$("gMsg");m.textContent="Abriendo Google…";
+  try{const s=await sbSess();const r=await fetch(SB+"/auth/v1/user/identities/authorize?provider=google&skip_http_redirect=true&redirect_to="+encodeURIComponent(SITE),{headers:sbH(s.access_token)});const j=await r.json();
+    if(!j.url)throw new Error(j.msg||j.error_code||r.status);gcEv("google-vincula","🔗 Vincula Google");location.href=j.url;}
+  catch(e){m.textContent="No se ha podido abrir Google. Inténtalo más tarde.";}}
+function gEntrar(){gcEv("google-entra","🔑 Entra con Google");location.href=SB+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(SITE);}
+async function gSalir(){try{const s=JSON.parse(localStorage.getItem(SBS)||"null");if(s&&s.access_token)await fetch(SB+"/auth/v1/logout",{method:"POST",headers:sbH(s.access_token)});}catch(e){}
+  try{localStorage.removeItem(SBS);localStorage.removeItem("crucinick");}catch(e){}location.reload();}
+$("gLink").onclick=gLink;$("gIn").onclick=gEntrar;$("gOut").onclick=gSalir;
+
 /* ---- Avisos (web push) ---- */
 const VAPID="BOpF4b4iSLhX8Fo67u1yKVHqZFUfAE2I20BjlO0RmlsuC1mFShxEmBzS4kxO71ThL9h4bM_TKHFqY5Muv2Qeqdg";
 const avIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -709,6 +742,10 @@ if(avOK()&&Notification.permission==="granted")navigator.serviceWorker.getRegist
 
 if(!S.startedAt)$("mRules").classList.add("show");
 else if(finished())setTimeout(showEnd,300);
+try{const f=sessionStorage.getItem("cruciaut");if(f){sessionStorage.removeItem("cruciaut");showProf();
+  const M={ok:"✅ Listo: tu cuenta de Google está conectada.",err:"No se ha podido completar con Google."};
+  const t=f==="ok"?M.ok:/identity_already_exists/.test(f)?"Esa cuenta de Google ya está vinculada a otro jugador. Usa «Ya tengo cuenta: entrar con Google».":/manual_linking/.test(f)?"La sincronización aún no está activada en el servidor.":M.err;
+  setTimeout(()=>{$("gMsg").textContent=t;},50);}}catch(e){}
 lastLv=level();render();tick();setInterval(tick,250);
 }
 </script>
