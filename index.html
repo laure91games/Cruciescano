@@ -808,13 +808,11 @@ try{const f=sessionStorage.getItem("cruciaut");if(f){sessionStorage.removeItem("
   const t=f==="ok"?M.ok:/identity_already_exists/.test(f)?"Esa cuenta de Google ya está vinculada a otro jugador. Usa «Ya tengo cuenta: entrar con Google».":/manual_linking/.test(f)?"La sincronización aún no está activada en el servidor.":M.err;
   setTimeout(()=>{$("gMsg").textContent=t;},50);}}catch(e){}
 lastLv=level();render();tick();setInterval(tick,250);
-}
-
 /* día ya completado en otro navegador: se muestra resuelto, sin poder rejugar */
 function yaHecho(){try{if(S.startedAt||S.endedAt||S.cloudNota!==undefined)return;const n=cloudDone()[PZ.fecha];if(n===undefined)return;
   try{localStorage.setItem("cruci-fin-"+KEY,"1")}catch(e){}S.startedAt=S.endedAt=Date.now();S.acc=0;S.cloudNota=n;S.sentRes=true;W.forEach((w,i)=>{S.solved[i]=1;});
   for(const k in cells)S.letters[k]=cells[k].ch;
-  render();showEnd();
+  $("mRules").classList.remove("show");render();showEnd();
   $("endPts").textContent=n+" / 100";$("endEmo").textContent="";$("endTime").textContent="Ya lo completaste en otro navegador";$("endTitle").textContent="Crucigrama ya completado";
   }catch(e){}}
 setTimeout(yaHecho,300);
@@ -824,6 +822,8 @@ const X_USER="Cruciescano";
 (function(){if(!X_USER)return;const u="https://x.com/"+X_USER;$("xSeguirEnd").hidden=false;$("xSeguirEndA").href=u;
   $("xSeguirMenu").hidden=false;$("xSeguirMenu").onclick=()=>{gcEv("x-seguir","𝕏 Seguir en X");window.open(u,"_blank","noopener");};
   $("xSeguirEndA").onclick=()=>gcEv("x-seguir-fin","𝕏 Seguir en X (final)");})();
+}
+
 </script>
 </body>
 </html>
