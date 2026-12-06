@@ -137,6 +137,11 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 <style>
 .modal{position:fixed;inset:0;background:rgba(20,15,10,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
 .modal.show{display:flex}
+#inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 40px 12px 12px;font:14px/1.35 system-ui,sans-serif;max-width:460px;margin:0 auto}
+#inst .it{display:flex;gap:10px;align-items:center}#inst img{border-radius:10px}#inst b{display:block;font-size:15px}#inst span{color:var(--muted)}
+#inst #instX{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:14px}
+#inst #instGo{margin-top:10px;width:100%;padding:11px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:bold;font-size:15px}
+#inst .iar{text-align:center;font-size:26px;margin-top:2px;animation:ib 1s ease-in-out infinite}@keyframes ib{50%{transform:translateY(6px)}}
 .gtxt{font:14px/1.45 system-ui,sans-serif;color:var(--muted);margin:4px 0 0}#pfG h3 small{font-weight:normal;color:var(--muted)}#pfG .btns{margin-top:8px}.avmsg{text-align:center;font:14px system-ui,sans-serif;color:var(--muted);margin:10px 0 0;min-height:1em}.avios{background:var(--word);border-radius:10px;padding:12px 14px;margin-top:12px;font:14px/1.45 system-ui,sans-serif}.avios ol{margin:8px 0;padding-left:20px}.avios li{margin:4px 0}.avios small{color:var(--muted)}
 .card{background:var(--paper);border-radius:14px;padding:22px 20px;max-width:400px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .card h2{margin:0 0 10px;font-size:24px}
@@ -165,6 +170,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
     <span class="d" style="background:var(--muted)"></span><span>Si pides ver la palabra</span><b>0</b>
   </div>
   <p>Pide pistas con el botón <b>💡 Siguiente pista</b>. Hay 10 palabras: tu puntuación final va sobre 100. El reloj solo cuenta cuánto tardas. Toca una casilla dos veces para cambiar de dirección.</p>
+  <div id="rNick" class="nickrow" hidden><p>✏️ Tu apodo para el ranking <small>(puedes cambiarlo)</small>:</p><div><input id="rNickIn" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="rNickDice" type="button" aria-label="Otro apodo">🎲</button></div></div>
   <div class="btns"><button id="start">Empezar</button></div>
 </div></div>
 
@@ -267,6 +273,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div class="sgrid" id="pfGrid"></div>
   <div class="btns"><button class="sec" id="pfRank">🏆 Ver ranking</button><button class="sec" id="pfStats">📊 Estadísticas</button></div>
 </div></div>
+<div id="inst" hidden><button id="instX" aria-label="Cerrar">✕</button><div class="it"><img src="icon-192.png" alt="" width="44" height="44"><div><b>Instala el Cruciescaño</b><span id="instT"></span></div></div><button id="instGo" hidden>Instalar</button><div class="iar" id="instAr" hidden>⬇️</div></div>
 <div class="modal" id="mAv"><div class="card"><button class="xclose" id="closeAv" aria-label="Cerrar">✕</button>
   <h2>🔔 Avisos</h2>
   <p>Te avisamos cada día a las <b>19:00</b>, cuando sale el nuevo crucigrama. Puedes quitarlos cuando quieras.</p>
@@ -300,6 +307,12 @@ const LEVEL_AT=[0,60,120,180], PTS=[0,10,6,3,1,0], EMO=["⬛","🟩","🟨","�
 const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
 const BOARDS=[];
 const SITE="https://laure91games.github.io/Cruciescano/"; // pon aquí tu dominio (p. ej. "desgaste.es") para que salga al compartir
+const CP={prog:o=>!o?-1:(o.endedAt?1e6:0)+Object.keys(o.letters||{}).length+Object.keys(o.solved||{}).length*5,
+  ok:k=>/^cruci-n-\d{4}-\d{2}-\d{2}(-v\d+)?$/.test(k),
+  async pull(SB,SBK,tok){let n=0;try{const r=await fetch(SB+"/rest/v1/partidas?select=key,estado&limit=500",{headers:{apikey:SBK,Authorization:"Bearer "+tok}});if(!r.ok)return 0;
+    for(const x of await r.json()){if(!CP.ok(x.key)||!x.estado)continue;let l=null;try{l=JSON.parse(localStorage.getItem(x.key)||"null")}catch(e){}
+      if(CP.prog(x.estado)>CP.prog(l)){localStorage.setItem(x.key,JSON.stringify(x.estado));n++;}}}catch(e){}return n;}};
+window.__ip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__ip=e;});
 async function handleAuth(){
   const SB="https://kqceattxpviwufgognio.supabase.co",SBK="sb_publishable_9ZEGzokPGI-aRMUy0D7Upg_eSq4lx-U";
   try{const raw=(location.hash||"").replace(/^#/,""),qs=new URLSearchParams(raw.includes("=")?raw:""),qq=new URLSearchParams(location.search);
@@ -311,6 +324,7 @@ async function handleAuth(){
     const r=await fetch(SB+"/auth/v1/user",{headers:{apikey:SBK,Authorization:"Bearer "+at}});if(!r.ok)return;const u=await r.json();
     localStorage.setItem("crucisb",JSON.stringify({access_token:at,refresh_token:rt,expires_at:Number(qs.get("expires_at"))||Math.floor(Date.now()/1000)+3600,uid:u.id}));
     try{const p=await(await fetch(SB+"/rest/v1/perfiles?select=apodo&id=eq."+u.id,{headers:{apikey:SBK,Authorization:"Bearer "+at}})).json();if(p[0]&&p[0].apodo)localStorage.setItem("crucinick",p[0].apodo);}catch(e){}
+    await CP.pull(SB,SBK,at);
     sessionStorage.setItem("cruciaut","ok");
   }catch(e){}}
 handleAuth().then(()=>fetch("noticias.json",{cache:"no-store"})).then(r=>r.json()).catch(()=>[]).then(n=>main(Array.isArray(n)?n:[]));
@@ -326,7 +340,7 @@ let S={startedAt:null,endedAt:null,letters:{},hints:{},solved:{},gaveUp:false,bo
 try{const s=localStorage.getItem(KEY); if(s) S=Object.assign(S,JSON.parse(s));}catch(e){}
 if(S.startedAt&&S.acc===undefined)S.acc=S.endedAt?S.endedAt-S.startedAt:0;let runFrom=(S.startedAt&&!S.endedAt)?Date.now():null;
 function pauseClock(){if(runFrom){S.acc=(S.acc||0)+Date.now()-runFrom;runFrom=null;}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var cloudT=null;function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(()=>{if(typeof cloudPush==="function")cloudPush([KEY]);},3000);}
 
 // --- construir tablero
 const K=(r,c)=>r+","+c;
@@ -516,6 +530,7 @@ async function sbSess(){let s=null;try{s=JSON.parse(localStorage.getItem(SBS)||"
 async function sbGet(q){const r=await fetch(SB+"/rest/v1/"+q,{headers:sbH()});if(!r.ok)throw new Error(r.status);return r.json();}
 async function sbPost(t,body,upsert){const s=await sbSess();const h=sbH(s.access_token);h.Prefer="return=minimal"+(upsert?",resolution=merge-duplicates":"");
   const r=await fetch(SB+"/rest/v1/"+t+(upsert?"?on_conflict=id":""),{method:"POST",headers:h,body:JSON.stringify(body)});if(!r.ok&&r.status!==409)throw new Error(t+" "+r.status);return s;}
+const anonN=id=>"Jugador "+(parseInt(String(id).replace(/-/g,"").slice(0,5),16)%900+100);
 const myNick=()=>{try{return localStorage.getItem("crucinick")||""}catch(e){return""}};
 const fmtT=x=>x==null?"":Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
 async function sendResult(){const f=B.pz.fecha;if(S.sentRes)return;
@@ -530,7 +545,7 @@ async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me
   $("rankLine").textContent=pos>=0?`🏆 Puesto ${pos+1} de ${rows.length} · media ${avg}/100`:`👥 ${rows.length} ${rows.length===1?"jugador":"jugadores"} · media ${avg}/100`;
   const ol=$("rankList");ol.innerHTML="";top.forEach((r,i)=>{const li=document.createElement("li");if(r.user_id===uid)li.className="me";
     li.innerHTML='<span class="n"></span><span class="a"></span><span class="v"></span><span class="t"></span>';li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
-    li.querySelector(".a").textContent=(r.user_id===uid?(names[r.user_id]||myNick()||"Tú"):(names[r.user_id]||"Anónimo"));li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);});
+    li.querySelector(".a").textContent=(r.user_id===uid?(names[r.user_id]||myNick()||"Tú"):(names[r.user_id]||anonN(r.user_id)));li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);});
   if(pos>=10){const g=document.createElement("li");g.className="gap";g.textContent="⋯";ol.appendChild(g);const r=rows[pos],li=document.createElement("li");li.className="me";
     li.innerHTML='<span class="n"></span><span class="a"></span><span class="v"></span><span class="t"></span>';li.querySelector(".n").textContent=(pos+1)+".";
     li.querySelector(".a").textContent=names[uid]||myNick()||"Tú";li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);}
@@ -569,7 +584,7 @@ async function showRankPer(per){rPer=per;[...$("rTabs").children].forEach(b=>b.c
   const fila=(x,i)=>{const li=document.createElement("li");if(x.id===uid)li.className="me";
     li.innerHTML='<span class="n"></span><span class="a"></span><span class="p"></span><span class="s"></span>';
     li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
-    li.querySelector(".a").textContent=x.id===uid?(names[x.id]||myNick()||"Tú"):(names[x.id]||"Anónimo");
+    li.querySelector(".a").textContent=x.id===uid?(names[x.id]||myNick()||"Tú"):(names[x.id]||anonN(x.id));
     li.querySelector(".p").textContent=dia?fmtT(x.seg):x.n;li.querySelector(".s").textContent=x.pts;return li;};
   top.forEach((x,i)=>ol.appendChild(fila(x,i)));
   if(pos>=20){const gp=document.createElement("li");gp.className="gap";gp.textContent="⋯";ol.appendChild(gp);ol.appendChild(fila(L[pos],pos));}
@@ -658,7 +673,13 @@ $("hintBtn").onclick=()=>{if(!S.startedAt||finished())return;const i=curWord(),w
   lastClue="";save();render();gcEv("pedir-pista");};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
-$("start").onclick=()=>{if(!S.startedAt){S.startedAt=Date.now();S.acc=0;runFrom=Date.now();save();gcEv("empieza");if(IDX!==0)gcEv("dia-anterior");}$("mRules").classList.remove("show");lastClue="";render();tick();};
+const ANI=["Lince","Búho","Zorro","Oso","Lobo","Gato","Tejón","Erizo","Mapache","Pingüino","Koala","Delfín","Halcón","Cuervo","Conejo","Camaleón"],ADJ=["Despistado","Veloz","Curioso","Astuto","Valiente","Sabio","Travieso","Listo","Sereno","Bromista","Intrépido","Tranquilo","Audaz","Genial"];
+const randNick=()=>ANI[Math.random()*ANI.length|0]+" "+ADJ[Math.random()*ADJ.length|0];
+function rNickInit(){const on=!myNick();$("rNick").hidden=!on;if(on&&!$("rNickIn").value)$("rNickIn").value=randNick();}
+$("rNickDice").onclick=()=>{$("rNickIn").value=randNick();};$("rNickIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("start").click();});
+$("start").onclick=()=>{if(!$("rNick").hidden&&!myNick()){const v=$("rNickIn").value.trim().replace(/\s+/g," ").slice(0,20)||randNick();try{localStorage.setItem("crucinick",v)}catch(e){}
+  sbSess().then(s=>sbPost("perfiles",{id:s.uid,apodo:v},true)).catch(()=>{});gcEv("apodo-inicio","✏️ Elige apodo al empezar");}
+  if(!S.startedAt){S.startedAt=Date.now();S.acc=0;runFrom=Date.now();save();gcEv("empieza");if(IDX!==0)gcEv("dia-anterior");}$("mRules").classList.remove("show");lastClue="";render();tick();};
 $("rules").onclick=()=>$("mRules").classList.add("show");
 
 $("giveNo").onclick=()=>$("mGive").classList.remove("show");
@@ -709,6 +730,28 @@ async function gSalir(){try{const s=JSON.parse(localStorage.getItem(SBS)||"null"
   try{localStorage.removeItem(SBS);localStorage.removeItem("crucinick");}catch(e){}location.reload();}
 $("gLink").onclick=gLink;$("gIn").onclick=gEntrar;$("gOut").onclick=gSalir;
 
+/* ---- Instalar en pantalla de inicio ---- */
+const instOff=()=>{try{return Date.now()-Number(localStorage.getItem("cruciinst")||0)<14*864e5}catch(e){return false}};
+function instShow(){if(avApp||instOff()||document.querySelector(".modal.show"))return;const ip=window.__ip;
+  if(ip){$("instT").textContent="Ponlo en tu pantalla de inicio y recibe el aviso diario del nuevo crucigrama.";$("instGo").hidden=false;$("instAr").hidden=true;}
+  else if(avIOS){$("instT").textContent="Pulsa Compartir y luego «Añadir a pantalla de inicio». Así tendrás el icono y podrás recibir el aviso diario.";$("instGo").hidden=true;$("instAr").hidden=/iPad/.test(navigator.userAgent);}
+  else return;$("inst").hidden=false;gcEv("ve-instalar");}
+$("instX").onclick=()=>{$("inst").hidden=true;try{localStorage.setItem("cruciinst",String(Date.now()))}catch(e){}};
+$("instGo").onclick=async()=>{const ip=window.__ip;if(!ip)return;ip.prompt();try{const r=await ip.userChoice;gcEv(r.outcome==="accepted"?"instala-app":"rechaza-instalar");}catch(e){}window.__ip=null;$("inst").hidden=true;};
+addEventListener("appinstalled",()=>{$("inst").hidden=true;});
+if(S.startedAt)setTimeout(instShow,5000);
+
+/* ---- Partidas en la nube ---- */
+const cloudKeys=()=>{const k=[];for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(CP.ok(x))k.push(x);}return k;};
+async function cloudTok(){try{if(!localStorage.getItem(SBS))return null;return(await sbSess()).access_token;}catch(e){return null;}}
+async function cloudPush(keys){const t=await cloudTok();if(!t)return;const rows=[];
+  for(const k of keys){let o=null;try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(o&&o.startedAt)rows.push({key:k,estado:o,actualizado:new Date().toISOString()});}
+  if(!rows.length)return;try{await fetch(SB+"/rest/v1/partidas?on_conflict=user_id,key",{method:"POST",headers:Object.assign(sbH(t),{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(rows)});}catch(e){}}
+(async()=>{await new Promise(r=>setTimeout(r,1500));const t=await cloudTok();if(!t)return;
+  const n=await CP.pull(SB,SBK,t);if(n>0&&!sessionStorage.getItem("crucipull")){sessionStorage.setItem("crucipull","1");location.reload();return;}
+  if(myNick())sbPost("perfiles",{id:(await sbSess()).uid,apodo:myNick()},true).catch(()=>{});
+  cloudPush(cloudKeys());})();
+
 /* ---- Avisos (web push) ---- */
 const VAPID="BOpF4b4iSLhX8Fo67u1yKVHqZFUfAE2I20BjlO0RmlsuC1mFShxEmBzS4kxO71ThL9h4bM_TKHFqY5Muv2Qeqdg";
 const avIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -740,7 +783,7 @@ $("avBtnM").onclick=showAv;$("endAv").onclick=showAv;$("closeAv").onclick=()=>$(
 avPinta();
 if(avOK()&&Notification.permission==="granted")navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{});
 
-if(!S.startedAt)$("mRules").classList.add("show");
+rNickInit();if(!S.startedAt)$("mRules").classList.add("show");
 else if(finished())setTimeout(showEnd,300);
 try{const f=sessionStorage.getItem("cruciaut");if(f){sessionStorage.removeItem("cruciaut");showProf();
   const M={ok:"✅ Listo: tu cuenta de Google está conectada.",err:"No se ha podido completar con Google."};
