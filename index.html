@@ -820,7 +820,7 @@ function yaHecho(){try{if(S.startedAt||S.endedAt||S.cloudNota!==undefined)return
 setTimeout(yaHecho,300);
 
 /* seguir en X: rellena X_USER (sin @) y aparecen los botones */
-const X_USER="";
+const X_USER="Cruciescano";
 (function(){if(!X_USER)return;const u="https://x.com/"+X_USER;$("xSeguirEnd").hidden=false;$("xSeguirEndA").href=u;
   $("xSeguirMenu").hidden=false;$("xSeguirMenu").onclick=()=>{gcEv("x-seguir","𝕏 Seguir en X");window.open(u,"_blank","noopener");};
   $("xSeguirEndA").onclick=()=>gcEv("x-seguir-fin","𝕏 Seguir en X (final)");})();
