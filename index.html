@@ -809,11 +809,13 @@ try{const f=sessionStorage.getItem("cruciaut");if(f){sessionStorage.removeItem("
 lastLv=level();render();tick();setInterval(tick,250);
 }
 
-/* aviso: día ya completado en otro navegador */
-function yaHecho(){try{if(S.startedAt||S.endedAt)return;const n=cloudDone()[PZ.fecha];if(n===undefined||document.getElementById("yaHecho"))return;
-  const d=document.createElement("div");d.id="yaHecho";d.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:#fff;border:2px solid #1a7f4b;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 14px/1.35 system-ui;color:#111";
-  d.innerHTML='✅ <b>Ya completaste este día</b> con <b>'+n+' / 100</b> y está en tu ranking. Lo jugaste en otro navegador, por eso aquí aparece en blanco. Puedes rejugarlo por diversión (la nota no cambia).<div style="margin-top:8px;display:flex;gap:8px"><button id="yhOk" style="flex:1;padding:9px;border-radius:10px;border:0;background:#1a7f4b;color:#fff;font-weight:700">Rejugar</button><button id="yhOtro" style="flex:1;padding:9px;border-radius:10px;border:1px solid #bbb;background:#fff;font-weight:700">Otro día</button></div>';
-  document.body.appendChild(d);$("yhOk").onclick=()=>d.remove();$("yhOtro").onclick=()=>{d.remove();showBoards();};}catch(e){}}
+/* día ya completado en otro navegador: se muestra resuelto, sin poder rejugar */
+function yaHecho(){try{if(S.startedAt||S.endedAt||S.cloudNota!==undefined)return;const n=cloudDone()[PZ.fecha];if(n===undefined)return;
+  try{localStorage.setItem("cruci-fin-"+KEY,"1")}catch(e){}S.startedAt=S.endedAt=Date.now();S.acc=0;S.cloudNota=n;S.sentRes=true;W.forEach((w,i)=>{S.solved[i]=1;});
+  for(const k in cells)S.letters[k]=cells[k].ch;
+  render();showEnd();
+  $("endPts").textContent=n+" / 100";$("endEmo").textContent="";$("endTime").textContent="Ya lo completaste en otro navegador";$("endTitle").textContent="Crucigrama ya completado";
+  }catch(e){}}
 setTimeout(yaHecho,300);
 </script>
 </body>
