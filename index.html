@@ -531,7 +531,7 @@ async function sbSess(){let s=null;try{s=JSON.parse(localStorage.getItem(SBS)||"
   try{localStorage.setItem(SBS,JSON.stringify(s))}catch(e){}return s;}
 async function sbGet(q){const r=await fetch(SB+"/rest/v1/"+q,{headers:sbH()});if(!r.ok)throw new Error(r.status);return r.json();}
 async function sbPost(t,body,upsert){const s=await sbSess();const h=sbH(s.access_token);h.Prefer="return=minimal"+(upsert?",resolution=merge-duplicates":"");
-  const r=await fetch(SB+"/rest/v1/"+t+(upsert?"?on_conflict=id":""),{method:"POST",headers:h,body:JSON.stringify(body)});if(!r.ok&&r.status!==409)throw new Error(t+" "+r.status);return s;}
+  const r=await fetch(SB+"/rest/v1/"+t+(upsert?"?on_conflict=id":""),{method:"POST",headers:h,body:JSON.stringify(body)});if(!r.ok&&!(r.status===409&&t==="resultados"))throw new Error(r.status===409?"dup":t+" "+r.status);return s;}
 const TICK='<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Verificado con Google"><title>Verificado con Google</title><circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M7 12.500l3.200 3.200L17 9" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 async function verSet(ids){try{const t=await cloudTok().catch(()=>null);const r=await fetch(SB+"/rest/v1/rpc/verificados",{method:"POST",headers:sbH(t),body:JSON.stringify({p_ids:ids})});if(!r.ok)return new Set();return new Set(await r.json());}catch(e){return new Set();}}
 const nameEl=(el,txt,v)=>{el.textContent=txt;if(v)el.insertAdjacentHTML("beforeend",TICK);};
@@ -559,7 +559,7 @@ async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me
   $("nickRow").hidden=!!(names[uid]||myNick());box.hidden=false;}
 async function rankFlow(){$("nickRow").hidden=!!myNick();try{if(finished())await sendResult();}catch(e){}try{await loadRank();}catch(e){$("rankMe").textContent="No se ha podido cargar el ranking.";}}
 $("nickSave").onclick=async()=>{const v=$("nickIn").value.trim().replace(/\s+/g," ").slice(0,20);if(v.length<2){$("nickIn").focus();return;}
-  $("nickSave").disabled=true;try{const s=await sbPost("perfiles",{id:(await sbSess()).uid,apodo:v},true);try{localStorage.setItem("crucinick",v)}catch(e){}$("nickIn").blur();$("nickRow").hidden=true;gcEv("pone-apodo","✏️ Pone su apodo");try{await loadRank();}catch(e){}}catch(e){$("nickSave").textContent="Reintentar";}$("nickSave").disabled=false;};
+  $("nickSave").disabled=true;try{const s=await sbPost("perfiles",{id:(await sbSess()).uid,apodo:v},true);try{localStorage.setItem("crucinick",v)}catch(e){}$("nickIn").blur();$("nickRow").hidden=true;gcEv("pone-apodo","✏️ Pone su apodo");try{await loadRank();}catch(e){}}catch(e){if(e.message==="dup"){$("nickIn").value="";$("nickIn").placeholder="Ese apodo ya existe, elige otro";}else $("nickSave").textContent="Reintentar";$("nickIn").focus();}$("nickSave").disabled=false;};
 // ranking por periodos
 const madridHoy=()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
 const isoAdd=(f,n)=>{const d=new Date(f+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
