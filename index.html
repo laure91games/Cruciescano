@@ -698,7 +698,7 @@ $("giveYes").onclick=()=>{$("mGive").classList.remove("show");S.gaveUp=true;
 const cloudDone=()=>{try{return JSON.parse(localStorage.getItem("crucidone")||"{}")}catch(e){return{}}};
 async function syncCloud(){try{const me=JSON.parse(localStorage.getItem(SBS)||"null");if(!me||!me.uid)return;
   const rows=await sbGet(`resultados?user_id=eq.${me.uid}&select=fecha,nota`);const m={};rows.forEach(r=>m[r.fecha]=r.nota);localStorage.setItem("crucidone",JSON.stringify(m));}catch(e){}}
-syncCloud();
+syncCloud().then(yaHecho,yaHecho);
 function showBoards(){const bl=$("blist");bl.innerHTML="";
   BOARDS.forEach((b,i)=>{let st="sin jugar";try{const o=JSON.parse(localStorage.getItem(b.key)||"null");
       if(o&&o.endedAt)st=nota(ptsOf(o),b.pz.w.length)+" / 100"+(o.gaveUp?" · rendido":"");else if(o&&o.startedAt)st="a medias";}catch(e){}
@@ -808,6 +808,13 @@ try{const f=sessionStorage.getItem("cruciaut");if(f){sessionStorage.removeItem("
   setTimeout(()=>{$("gMsg").textContent=t;},50);}}catch(e){}
 lastLv=level();render();tick();setInterval(tick,250);
 }
+
+/* aviso: día ya completado en otro navegador */
+function yaHecho(){try{if(S.startedAt||S.endedAt)return;const n=cloudDone()[PZ.fecha];if(n===undefined||document.getElementById("yaHecho"))return;
+  const d=document.createElement("div");d.id="yaHecho";d.style.cssText="position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:#fff;border:2px solid #1a7f4b;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);font:600 14px/1.35 system-ui;color:#111";
+  d.innerHTML='✅ <b>Ya completaste este día</b> con <b>'+n+' / 100</b> y está en tu ranking. Lo jugaste en otro navegador, por eso aquí aparece en blanco. Puedes rejugarlo por diversión (la nota no cambia).<div style="margin-top:8px;display:flex;gap:8px"><button id="yhOk" style="flex:1;padding:9px;border-radius:10px;border:0;background:#1a7f4b;color:#fff;font-weight:700">Rejugar</button><button id="yhOtro" style="flex:1;padding:9px;border-radius:10px;border:1px solid #bbb;background:#fff;font-weight:700">Otro día</button></div>';
+  document.body.appendChild(d);$("yhOk").onclick=()=>d.remove();$("yhOtro").onclick=()=>{d.remove();showBoards();};}catch(e){}}
+setTimeout(yaHecho,300);
 </script>
 </body>
 </html>
