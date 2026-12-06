@@ -153,7 +153,8 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .card .btns{display:flex;gap:8px;margin-top:16px}
 .social{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}.social .ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}.igmsg{font:13px system-ui,sans-serif;color:var(--muted);text-align:center;margin:0 0 6px;min-height:0}
 .social a,.social button{flex:1;padding:12px 6px;border:0;border-radius:10px;color:#fff;font-weight:bold;text-decoration:none;text-align:center;font-size:15px}
-.social .wa{background:#1fa855}.social .xx{background:#111}.social .more{background:var(--accent);grid-column:1/-1}.social .fb{background:#1877f2}
+.social .wa{background:#1fa855}.social .xx{background:#111}.social .more{background:var(--accent);grid-column:1/-1}.social .fb{background:#1877f2}.social svg.lg{width:20px;height:20px;vertical-align:-4px;margin-right:8px}svg.lg{flex:none}.card .btns button.gg{background:#fff;color:#3c4043;border:1px solid #c9d1de;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-family:system-ui,sans-serif}.btns .gg svg{width:20px;height:20px}
+.tick{width:15px;height:15px;vertical-align:-2px;margin-left:5px;flex:none}
 .card .btns button{flex:1;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:bold}
 .card .btns button.sec{background:var(--line);color:var(--ink)}
 .card textarea{width:100%;height:70px;margin-top:8px;font:13px ui-monospace,monospace;display:none}
@@ -184,7 +185,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div id="rankBox" class="rankbox"><h3>🏆 Ranking de este crucigrama</h3>
    <ol id="rankList"></ol><p id="rankMe" class="rankme">Cargando ranking…</p></div>
   <div class="hook"><b id="hookT"></b><span id="hookS"></span></div>
-  <div class="social"><a id="shWa" class="wa" target="_blank" rel="noopener">WhatsApp</a><button id="shIg" class="ig">Instagram</button><a id="shX" class="xx" target="_blank" rel="noopener">X / Twitter</a><a id="shFb" class="fb" target="_blank" rel="noopener">Facebook</a><button id="shMore" class="more">Más…</button></div><p class="igmsg" id="igMsg"></p>
+  <div class="social"><a id="shWa" class="wa" target="_blank" rel="noopener"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z"/><path fill="#1fa855" d="M8.600 7.500c-.4 0-.8.200-1 .6-.3.700-.5 1.500 0 2.600 1 2.300 3 4.200 5.200 5 1.100.4 1.900.2 2.400-.3.3-.3.5-.7.4-1.100l-.1-.3-1.900-.9c-.3-.1-.6 0-.8.2l-.5.6c-.9-.4-2-1.400-2.500-2.400l.5-.5c.2-.2.3-.5.2-.8l-.9-1.900z"/></svg>WhatsApp</a><button id="shIg" class="ig"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.500" cy="6.500" r="1.100" fill="#fff" stroke="none"/></svg>Instagram</button><a id="shX" class="xx" target="_blank" rel="noopener"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.500 3h3l-6.600 7.500L21.500 21h-6l-4.700-6.200L5.300 21h-3l7.100-8.100L2 3h6.100l4.200 5.600L17.500 3zm-1 16.200h1.700L7.100 4.700H5.300l11.200 14.500z"/></svg>X / Twitter</a><a id="shFb" class="fb" target="_blank" rel="noopener"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8.500V7c0-.7.2-1 1.100-1H17V3h-2.600C11.600 3 10.500 4.700 10.500 6.800V8.500H8v3h2.500V21H14v-9.500h2.400l.4-3H14z"/></svg>Facebook</a><button id="shMore" class="more">Más…</button></div><p class="igmsg" id="igMsg"></p>
   <div class="nextbox"><p class="nb-t">¿Te has quedado con ganas? 👇</p>
   <button class="nb nbmain" id="playPrev"><span class="ic">▶️</span><span><b id="ppT">Jugar el día anterior</b><small id="ppS"></small></span><span class="ar">›</span></button>
   <button class="nb" id="otherBoard"><span class="ic">🗓️</span><span><b>Ver todos los días</b><small>Elige el crucigrama que quieras</small></span><span class="ar">›</span></button>
@@ -253,6 +254,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .rsel{width:100%;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}</style>
 <style>
 .pfh{display:flex;align-items:center;gap:12px;margin:0 0 12px}.pfav{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font:700 24px system-ui,sans-serif;flex:none}
+.pfav{position:relative;overflow:hidden}.pfav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pfver{display:inline-flex;align-items:center;margin-top:4px;font:600 12px system-ui,sans-serif;color:#1d9bf0}.pfver .tick{margin:0 5px 0 0}.gcard{background:var(--word);border-radius:12px;padding:2px 14px 12px;margin:12px 0}.gcard h3{margin-top:12px}
 .pfh b{display:block;font:700 20px system-ui,sans-serif}.pfh small{color:var(--muted);font:13px system-ui,sans-serif}
 .pfpos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:0 0 6px}.pfpos div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px}
 .pfpos b{display:block;font:700 22px system-ui,sans-serif}.pfpos span{font:12px system-ui,sans-serif;color:var(--muted)}.pfpos small{display:block;font:11px system-ui,sans-serif;color:var(--muted);margin-top:2px}
@@ -260,12 +262,12 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 </style>
 <div class="modal" id="mProf"><div class="card"><button class="xclose" id="closeProf" aria-label="Cerrar">✕</button>
   <h2>Mi perfil</h2>
-  <div class="pfh"><div class="pfav" id="pfAv">?</div><div><b id="pfName">Sin apodo</b><small id="pfSub"></small></div></div>
+  <div class="pfh"><div class="pfav" id="pfAv"><span id="pfAvT">?</span><img id="pfImg" alt="" hidden referrerpolicy="no-referrer"></div><div><b id="pfName">Sin apodo</b><small id="pfSub"></small><span class="pfver" id="pfVer" hidden><svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Verificado con Google"><title>Verificado con Google</title><circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M7 12.500l3.200 3.200L17 9" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Verificado con Google</span></div></div>
   <h3>Apodo en el ranking</h3>
   <div class="nickrow"><div><input id="pfIn" type="text" maxlength="20" placeholder="Tu apodo" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"><button id="pfSave">Guardar</button></div></div>
   <p class="pfmsg" id="pfMsg"></p>
-  <div id="pfG" hidden><h3>Sincronizar con Google <small>(opcional)</small></h3><p class="gtxt" id="gTxt"></p>
-   <div class="btns" id="gB1"><button id="gLink">Sincronizar con Google</button></div><div class="btns" id="gB2"><button class="sec" id="gIn">Ya tengo cuenta: entrar con Google</button></div><div class="btns" id="gB3" hidden><button class="sec" id="gOut">Cerrar sesión</button></div>
+  <div id="pfG" class="gcard" hidden><h3 id="gH">Sincronizar con Google <small>(opcional)</small></h3><p class="gtxt" id="gTxt"></p>
+   <div class="btns" id="gB1"><button id="gLink" class="gg"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.3 5.7c4.3-4 6.7-9.8 6.7-17.4z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.300-5.700c-2 1.400-4.600 2.300-8.600 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>Sincronizar con Google</button></div><div class="btns" id="gB2"><button class="sec gg" id="gIn"><svg class="lg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.3 5.7c4.3-4 6.7-9.8 6.7-17.4z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.300-5.700c-2 1.400-4.600 2.300-8.600 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>Ya tengo cuenta: entrar con Google</button></div><div class="btns" id="gB3" style="display:none"><button class="sec" id="gOut">Cerrar sesión</button></div>
    <p class="pfmsg" id="gMsg"></p></div>
   <h3>Tu puesto en el ranking</h3>
   <div class="pfpos" id="pfPos"></div>
@@ -530,6 +532,9 @@ async function sbSess(){let s=null;try{s=JSON.parse(localStorage.getItem(SBS)||"
 async function sbGet(q){const r=await fetch(SB+"/rest/v1/"+q,{headers:sbH()});if(!r.ok)throw new Error(r.status);return r.json();}
 async function sbPost(t,body,upsert){const s=await sbSess();const h=sbH(s.access_token);h.Prefer="return=minimal"+(upsert?",resolution=merge-duplicates":"");
   const r=await fetch(SB+"/rest/v1/"+t+(upsert?"?on_conflict=id":""),{method:"POST",headers:h,body:JSON.stringify(body)});if(!r.ok&&r.status!==409)throw new Error(t+" "+r.status);return s;}
+const TICK='<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Verificado con Google"><title>Verificado con Google</title><circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M7 12.500l3.200 3.200L17 9" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+async function verSet(ids){try{const t=await cloudTok().catch(()=>null);const r=await fetch(SB+"/rest/v1/rpc/verificados",{method:"POST",headers:sbH(t),body:JSON.stringify({p_ids:ids})});if(!r.ok)return new Set();return new Set(await r.json());}catch(e){return new Set();}}
+const nameEl=(el,txt,v)=>{el.textContent=txt;if(v)el.insertAdjacentHTML("beforeend",TICK);};
 const anonN=id=>"Jugador "+(parseInt(String(id).replace(/-/g,"").slice(0,5),16)%900+100);
 const myNick=()=>{try{return localStorage.getItem("crucinick")||""}catch(e){return""}};
 const fmtT=x=>x==null?"":Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
@@ -541,14 +546,15 @@ async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me
   if(!rows.length){$("rankMe").textContent="Aún no hay resultados. ¡Sé el primero!";return;}const uid=me&&me.uid;const pos=rows.findIndex(r=>r.user_id===uid);
   const top=rows.slice(0,10);const ids=[...new Set(top.map(r=>r.user_id).concat(uid?[uid]:[]))];
   let names={};try{(await sbGet(`perfiles?select=id,apodo&id=in.(${ids.join(",")})`)).forEach(p=>names[p.id]=p.apodo);}catch(e){}
+  const ver=await verSet(ids);
   const avg=Math.round(rows.reduce((a,r)=>a+r.nota,0)/rows.length);
   $("rankLine").textContent=pos>=0?`🏆 Puesto ${pos+1} de ${rows.length} · media ${avg}/100`:`👥 ${rows.length} ${rows.length===1?"jugador":"jugadores"} · media ${avg}/100`;
   const ol=$("rankList");ol.innerHTML="";top.forEach((r,i)=>{const li=document.createElement("li");if(r.user_id===uid)li.className="me";
     li.innerHTML='<span class="n"></span><span class="a"></span><span class="v"></span><span class="t"></span>';li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
-    li.querySelector(".a").textContent=(r.user_id===uid?(names[r.user_id]||myNick()||"Tú"):(names[r.user_id]||anonN(r.user_id)));li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);});
+    nameEl(li.querySelector(".a"),(r.user_id===uid?(names[r.user_id]||myNick()||"Tú"):(names[r.user_id]||anonN(r.user_id))),ver.has(r.user_id));li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);});
   if(pos>=10){const g=document.createElement("li");g.className="gap";g.textContent="⋯";ol.appendChild(g);const r=rows[pos],li=document.createElement("li");li.className="me";
     li.innerHTML='<span class="n"></span><span class="a"></span><span class="v"></span><span class="t"></span>';li.querySelector(".n").textContent=(pos+1)+".";
-    li.querySelector(".a").textContent=names[uid]||myNick()||"Tú";li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);}
+    nameEl(li.querySelector(".a"),names[uid]||myNick()||"Tú",ver.has(uid));li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);}
   $("rankMe").textContent=pos<0?"Aún no estás en este ranking.":"";
   $("nickRow").hidden=!!(names[uid]||myNick());box.hidden=false;}
 async function rankFlow(){$("nickRow").hidden=!!myNick();try{if(finished())await sendResult();}catch(e){}try{await loadRank();}catch(e){$("rankMe").textContent="No se ha podido cargar el ranking.";}}
@@ -580,11 +586,11 @@ async function showRankPer(per){rPer=per;[...$("rTabs").children].forEach(b=>b.c
   if(!L.length){$("rMe").textContent="Aún no hay resultados en este periodo. ¡Sé el primero!";return;}
   const pos=L.findIndex(x=>x.id===uid),top=L.slice(0,20),ids=[...new Set(top.map(x=>x.id).concat(uid?[uid]:[]))];
   let names={};try{(await sbGet(`perfiles?select=id,apodo&id=in.(${ids.join(",")})`)).forEach(p=>names[p.id]=p.apodo);}catch(e){}
-  if(!vig())return;
+  const ver=await verSet(ids);if(!vig())return;
   const fila=(x,i)=>{const li=document.createElement("li");if(x.id===uid)li.className="me";
     li.innerHTML='<span class="n"></span><span class="a"></span><span class="p"></span><span class="s"></span>';
     li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
-    li.querySelector(".a").textContent=x.id===uid?(names[x.id]||myNick()||"Tú"):(names[x.id]||anonN(x.id));
+    nameEl(li.querySelector(".a"),x.id===uid?(names[x.id]||myNick()||"Tú"):(names[x.id]||anonN(x.id)),ver.has(x.id));
     li.querySelector(".p").textContent=dia?fmtT(x.seg):x.n;li.querySelector(".s").textContent=x.pts;return li;};
   top.forEach((x,i)=>ol.appendChild(fila(x,i)));
   if(pos>=20){const gp=document.createElement("li");gp.className="gap";gp.textContent="⋯";ol.appendChild(gp);ol.appendChild(fila(L[pos],pos));}
@@ -596,8 +602,11 @@ function rFillSel(){const sl=$("rSel");if(sl.options.length)return;BOARDS.forEac
 // perfil
 function rOrden(rows){const m={};rows.forEach(r=>{const x=m[r.user_id]||(m[r.user_id]={id:r.user_id,pts:0,n:0,seg:0});x.pts+=+r.nota||0;x.n++;x.seg+=+r.segundos||0;});
   return Object.values(m).sort((a,b)=>b.pts-a.pts||(b.pts/b.n)-(a.pts/a.n)||a.seg-b.seg);}
-function pfPinta(){const n=myNick();$("pfName").textContent=n||"Sin apodo";$("pfAv").textContent=n?n.trim()[0].toUpperCase():"?";
-  $("pfSub").textContent=n?"Así apareces en el ranking":"Ponte un apodo para salir con tu nombre en el ranking";if(document.activeElement!==$("pfIn"))$("pfIn").value=n;}
+let gUser=null;
+function pfPinta(){const n=myNick(),lig=!!(gUser&&(gUser.identities||[]).some(i=>i.provider==="google")),md=(gUser&&gUser.user_metadata)||{},pic=lig&&(md.avatar_url||md.picture);$("pfName").textContent=n||"Sin apodo";$("pfAvT").textContent=n?n.trim()[0].toUpperCase():"?";
+  const im=$("pfImg");if(pic){if(im.getAttribute("src")!==pic)im.src=pic;im.hidden=false;im.onerror=()=>{im.hidden=true;};}else im.hidden=true;
+  if(lig)$("pfName").insertAdjacentHTML("beforeend",'<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Verificado con Google"><title>Verificado con Google</title><circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M7 12.500l3.200 3.200L17 9" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');$("pfVer").hidden=!lig;
+  $("pfSub").textContent=lig?(gUser.email||""):n?"Así apareces en el ranking":"Ponte un apodo para salir con tu nombre en el ranking";if(document.activeElement!==$("pfIn"))$("pfIn").value=n;}
 async function showProf(){["mEnd","mBoards","mRules","mStats","mRank"].forEach(m=>$(m).classList.remove("show"));$("mProf").classList.add("show");gcEv("abre-perfil","👤 Abre su perfil");
   pfPinta();$("pfMsg").textContent="";gPinta();
   const nb=BOARDS.filter(x=>x.news),done=nb.map(b=>[b,loadB(b)]).filter(([b,o])=>o&&o.endedAt),tot=done.reduce((a,[b,o])=>a+n10(b,o),0);
@@ -718,9 +727,9 @@ let gOn=null;
 async function gHabilitado(){if(gOn!==null)return gOn;try{const r=await fetch(SB+"/auth/v1/settings",{headers:{apikey:SBK}});gOn=!!(await r.json()).external.google;}catch(e){gOn=false;}return gOn;}
 async function gPinta(){const box=$("pfG");if(!(await gHabilitado())){box.hidden=true;return;}box.hidden=false;
   let u=null;try{const s=JSON.parse(localStorage.getItem(SBS)||"null");if(s&&s.access_token){const r=await fetch(SB+"/auth/v1/user",{headers:sbH((await sbSess()).access_token)});if(r.ok)u=await r.json();}}catch(e){}
-  const lig=u&&(u.identities||[]).some(i=>i.provider==="google");
-  $("gTxt").textContent=lig?"✅ Sincronizado con "+(u.email||"Google")+". Tu ranking y tu apodo te acompañan en cualquier móvil u ordenador.":"Vincula tu cuenta de Google para conservar tu ranking y tu apodo si cambias de móvil o borras los datos del navegador. No publicamos nada ni se ve tu correo.";
-  $("gB1").hidden=$("gB2").hidden=lig;$("gB3").hidden=!lig;}
+  gUser=u;const lig=u&&(u.identities||[]).some(i=>i.provider==="google");pfPinta();$("gH").innerHTML=lig?"Cuenta de Google":"Sincronizar con Google <small>(opcional)</small>";
+  $("gTxt").textContent=lig?"✅ Sincronizada. Tu ranking, tu apodo y tus partidas te acompañan en cualquier móvil u ordenador, y sales en los rankings con el tick azul.":"Vincula tu cuenta de Google para conservar tu ranking y tu apodo si cambias de móvil o borras los datos del navegador. No publicamos nada ni se ve tu correo.";
+  $("gB1").style.display=$("gB2").style.display=lig?"none":"";$("gB3").style.display=lig?"":"none";}
 async function gLink(){const m=$("gMsg");m.textContent="Abriendo Google…";
   try{const s=await sbSess();const r=await fetch(SB+"/auth/v1/user/identities/authorize?provider=google&skip_http_redirect=true&redirect_to="+encodeURIComponent(SITE),{headers:sbH(s.access_token)});const j=await r.json();
     if(!j.url)throw new Error(j.msg||j.error_code||r.status);gcEv("google-vincula","🔗 Vincula Google");location.href=j.url;}
