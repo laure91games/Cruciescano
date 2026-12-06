@@ -735,11 +735,14 @@ async function gPinta(){const box=$("pfG");if(!(await gHabilitado())){box.hidden
   gUser=u;const lig=u&&(u.identities||[]).some(i=>i.provider==="google");pfPinta();$("gH").innerHTML=lig?"Cuenta de Google":"Sincronizar con Google <small>(opcional)</small>";
   $("gTxt").textContent=lig?"✅ Sincronizada. Tu ranking, tu apodo y tus partidas te acompañan en cualquier móvil u ordenador, y sales en los rankings con el tick azul.":"Vincula tu cuenta de Google para conservar tu ranking y tu apodo si cambias de móvil o borras los datos del navegador. No publicamos nada ni se ve tu correo.";
   $("gB1").style.display=$("gB2").style.display=lig?"none":"";$("gB3").style.display=lig?"":"none";}
-async function gLink(){const m=$("gMsg");m.textContent="Abriendo Google…";
+const gNoOK=()=>{const u=navigator.userAgent,ios=/iP(hone|ad|od)/.test(u);const st=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;const wv=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Twitter|MicroMessenger|GSA\//.test(u)||(ios&&!/Safari/.test(u));return st||wv;};
+function gBloq(){const m=$("gMsg");m.innerHTML='Google no deja iniciar sesión desde esta app. Abre <b>Safari</b>, entra en la web y pulsa aquí allí. <button id="gCopia" style="margin-top:8px;display:block">Copiar enlace</button>';
+  $("gCopia").onclick=async()=>{try{await navigator.clipboard.writeText(SITE);$("gCopia").textContent="¡Copiado! Pégalo en Safari";}catch(e){$("gCopia").textContent=SITE;}};}
+async function gLink(){if(gNoOK())return gBloq();const m=$("gMsg");m.textContent="Abriendo Google…";
   try{const s=await sbSess();const r=await fetch(SB+"/auth/v1/user/identities/authorize?provider=google&skip_http_redirect=true&redirect_to="+encodeURIComponent(SITE),{headers:sbH(s.access_token)});const j=await r.json();
     if(!j.url)throw new Error(j.msg||j.error_code||r.status);gcEv("google-vincula","🔗 Vincula Google");location.href=j.url;}
   catch(e){m.textContent="No se ha podido abrir Google. Inténtalo más tarde.";}}
-function gEntrar(){gcEv("google-entra","🔑 Entra con Google");location.href=SB+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(SITE);}
+function gEntrar(){if(gNoOK())return gBloq();gcEv("google-entra","🔑 Entra con Google");location.href=SB+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(SITE);}
 async function gSalir(){try{const s=JSON.parse(localStorage.getItem(SBS)||"null");if(s&&s.access_token)await fetch(SB+"/auth/v1/logout",{method:"POST",headers:sbH(s.access_token)});}catch(e){}
   try{localStorage.removeItem(SBS);localStorage.removeItem("crucinick");}catch(e){}location.reload();}
 $("gLink").onclick=gLink;$("gIn").onclick=gEntrar;$("gOut").onclick=gSalir;
