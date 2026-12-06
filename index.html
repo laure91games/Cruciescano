@@ -695,15 +695,20 @@ $("giveNo").onclick=()=>$("mGive").classList.remove("show");
 $("giveYes").onclick=()=>{$("mGive").classList.remove("show");S.gaveUp=true;
   for(const k in cells)if(!S.letters[k]||S.letters[k]!==cells[k].ch){S.letters[k]=cells[k].ch;}
   finish();};
+const cloudDone=()=>{try{return JSON.parse(localStorage.getItem("crucidone")||"{}")}catch(e){return{}}};
+async function syncCloud(){try{const me=JSON.parse(localStorage.getItem(SBS)||"null");if(!me||!me.uid)return;
+  const rows=await sbGet(`resultados?user_id=eq.${me.uid}&select=fecha,nota`);const m={};rows.forEach(r=>m[r.fecha]=r.nota);localStorage.setItem("crucidone",JSON.stringify(m));}catch(e){}}
+syncCloud();
 function showBoards(){const bl=$("blist");bl.innerHTML="";
   BOARDS.forEach((b,i)=>{let st="sin jugar";try{const o=JSON.parse(localStorage.getItem(b.key)||"null");
       if(o&&o.endedAt)st=nota(ptsOf(o),b.pz.w.length)+" / 100"+(o.gaveUp?" · rendido":"");else if(o&&o.startedAt)st="a medias";}catch(e){}
+    if(st==="sin jugar"||st==="a medias"){const cd=cloudDone()[b.pz.fecha];if(cd!==undefined)st=cd+" / 100 ✓";}
     const a=document.createElement("a");a.href="#"+b.id;if(i===IDX)a.className="here";
     a.innerHTML=`<span><b></b>${i===0?" · el último":""}</span><small>${st}</small>`;a.querySelector("b").textContent=b.label;
     a.onclick=e=>{e.preventDefault();if(i===IDX){$("mBoards").classList.remove("show");return;}location.hash=b.id;location.reload();};
     bl.appendChild(a);});
   $("mEnd").classList.remove("show");$("mRules").classList.remove("show");$("mBoards").classList.add("show");}
-function pendingBoards(){return BOARDS.map((b,i)=>({b,i})).filter(({b,i})=>{if(i===IDX)return false;try{const o=JSON.parse(localStorage.getItem(b.key)||"null");return !(o&&o.endedAt);}catch(e){return true;}});}
+function pendingBoards(){return BOARDS.map((b,i)=>({b,i})).filter(({b,i})=>{if(i===IDX)return false;try{const o=JSON.parse(localStorage.getItem(b.key)||"null");return !(o&&o.endedAt)&&cloudDone()[b.pz.fecha]===undefined;}catch(e){return true;}});}
 function setPrev(){const pb=pendingBoards(),bt=$("playPrev");if(!pb.length){bt.hidden=true;return;}bt.hidden=false;const x=pb[0];
   $("ppT").textContent="Jugar: "+x.b.label.replace("Actualidad · ","");$("ppS").textContent=pb.length===1?"Te queda 1 crucigrama por jugar":"Te quedan "+pb.length+" crucigramas por jugar";
   bt.onclick=()=>{gcEv("boton-jugar-anterior");location.hash=x.b.id;location.reload();};}
