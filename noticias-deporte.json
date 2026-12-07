@@ -1,0 +1,129 @@
+[
+ {
+  "fecha": "2026-12-07",
+  "t": "Deporte · PRUEBA",
+  "nota": "Tablero de PRUEBA de Crucisport (no es una noticia real)",
+  "w": [
+   {
+    "a": "PENALTI",
+    "r": 4,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Se pita cuando el área se vuelve peligrosa.",
+     "Se lanza desde once metros, solo con el portero delante.",
+     "Máxima ___, tiro desde el punto fatídico."
+    ],
+    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+   },
+   {
+    "a": "GOL",
+    "r": 2,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Lo que todos quieren y pocos celebran en silencio.",
+     "Se consigue cuando el balón cruza por completo la línea de meta.",
+     "Tanto en el fútbol: marcar un ___."
+    ],
+    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+   },
+   {
+    "a": "BALON",
+    "r": 0,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Rueda más que nadie y siempre se lleva patadas.",
+     "Lo persiguen veintidós jugadores durante noventa minutos.",
+     "Esférico con el que se juega al fútbol: el ___."
+    ],
+    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+   },
+   {
+    "a": "COPA",
+    "r": 1,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Se levanta al cielo, pero no se bebe en ella tras ganar.",
+     "Trofeo que se entrega al campeón de un torneo.",
+     "Torneo de eliminatorias: la ___ del Rey."
+    ],
+    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+   },
+   {
+    "a": "ARBITRO",
+    "r": 4,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Siempre tiene la culpa, gane quien gane.",
+     "Lleva silbato y tarjetas amarilla y roja.",
+     "Dirige el partido y aplica el reglamento: el ___."
+    ],
+    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+   },
+   {
+    "a": "CORNER",
+    "r": 9,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Se saca desde la esquina y huele a remate.",
+     "Saque desde la esquina del campo tras tocar el balón un defensa.",
+     "Saque de ___: tiro desde la esquina."
+    ],
+    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+   },
+   {
+    "a": "PORTERO",
+    "r": 4,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "El único que puede usar las manos sin que le piten falta.",
+     "Defiende la portería y viste distinto al resto.",
+     "Guardameta: el ___."
+    ],
+    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+   },
+   {
+    "a": "ESTADIO",
+    "r": 7,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Donde se junta mucha gente para gritar a la vez.",
+     "Recinto con gradas donde se juegan los partidos.",
+     "Campo y gradas: el ___ de fútbol."
+    ],
+    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+   },
+   {
+    "a": "FICHAJE",
+    "r": 3,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Se paga mucho y a veces se arrepiente uno.",
+     "Incorporación de un jugador a un club nuevo.",
+     "Operación de compra de un jugador: el ___."
+    ],
+    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+   },
+   {
+    "a": "LIGA",
+    "r": 2,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Se juega por jornadas y se decide en primavera.",
+     "Campeonato que enfrenta a todos los equipos entre sí.",
+     "Primera División: la ___ española."
+    ],
+    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+   }
+  ]
+ }
+]

@@ -316,7 +316,7 @@ const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMont
 const BOARDS=[];
 const SITE="https://laure91games.github.io/Cruciescano/"; // pon aquí tu dominio (p. ej. "desgaste.es") para que salga al compartir
 const CP={prog:o=>!o?-1:(o.endedAt?1e6:0)+Object.keys(o.letters||{}).length+Object.keys(o.solved||{}).length*5,
-  ok:k=>/^cruci-n-\d{4}-\d{2}-\d{2}(-v\d+)?$/.test(k),
+  ok:k=>/^cruci-[nd]-\d{4}-\d{2}-\d{2}(-v\d+)?$/.test(k),
   async pull(SB,SBK,tok){let n=0;try{const r=await fetch(SB+"/rest/v1/partidas?select=key,estado&limit=500",{headers:{apikey:SBK,Authorization:"Bearer "+tok}});if(!r.ok)return 0;
     for(const x of await r.json()){if(!CP.ok(x.key)||!x.estado)continue;let l=null;try{l=JSON.parse(localStorage.getItem(x.key)||"null")}catch(e){}
       if(CP.prog(x.estado)>CP.prog(l)){localStorage.setItem(x.key,JSON.stringify(x.estado));n++;}}}catch(e){}return n;}};
@@ -335,11 +335,15 @@ async function handleAuth(){
     await CP.pull(SB,SBK,at);
     sessionStorage.setItem("cruciaut","ok");
   }catch(e){}}
-handleAuth().then(()=>fetch("noticias.json",{cache:"no-store"})).then(r=>r.json()).catch(()=>[]).then(n=>main(Array.isArray(n)?n:[]));
+/* Crucisport (solo con bandera): ?crucisport=1 la activa en este navegador, ?crucisport=0 la quita */
+try{if(/[?&]crucisport=1/.test(location.search))localStorage.setItem("crucisport","1");if(/[?&]crucisport=0/.test(location.search)){localStorage.removeItem("crucisport");localStorage.removeItem("cruciModo");}}catch(e){}
+const DEVSP=(()=>{try{return localStorage.getItem("crucisport")==="1"}catch(e){return false}})();
+const DEP=DEVSP&&(()=>{try{return localStorage.getItem("cruciModo")==="dep"}catch(e){return false}})();
+handleAuth().then(()=>fetch(DEP?"noticias-deporte.json":"noticias.json",{cache:"no-store"})).then(r=>r.json()).catch(()=>[]).then(n=>main(Array.isArray(n)?n:[]));
 function main(NEWS){
-const RELEASE_H=19;const afterRelease=new Date().getHours()>=RELEASE_H;
+const RELEASE_H=DEP?10:19;const afterRelease=new Date().getHours()>=RELEASE_H;
 const news=NEWS.filter(x=>x.fecha<today||(x.fecha===today&&afterRelease)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
-news.forEach(x=>BOARDS.push({id:"dia-"+x.fecha,label:x.t,pz:x,key:"cruci-n-"+x.fecha+(x.v?"-v"+x.v:""),news:true}));
+news.forEach(x=>BOARDS.push({id:"dia-"+x.fecha,label:x.t,pz:x,key:(DEP?"cruci-d-":"cruci-n-")+x.fecha+(x.v?"-v"+x.v:""),news:true}));
 let IDX=BOARDS.findIndex(b=>b.id===location.hash.slice(1)); if(IDX<0)IDX=0;
 const B=BOARDS[IDX], PZ=B.pz, W=PZ.w, KEY=B.key;
 addEventListener("hashchange",()=>location.reload());
@@ -558,10 +562,10 @@ const nameEl=(el,txt,v)=>{el.textContent=txt;if(v)el.insertAdjacentHTML("beforee
 const anonN=id=>"Jugador "+(parseInt(String(id).replace(/-/g,"").slice(0,5),16)%900+100);
 const myNick=()=>{try{return localStorage.getItem("crucinick")||""}catch(e){return""}};
 const fmtT=x=>x==null?"":Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
-async function sendResult(){const f=B.pz.fecha;if(S.sentRes)return;
+async function sendResult(){const f=B.pz.fecha;if(S.sentRes||DEP)return;
   const pistas=Object.values(S.help||{}).reduce((a,b)=>a+(+b||0),0);
   await sbPost("resultados",{fecha:f,nota:+nota(score()),segundos:elapsed(),pistas:Math.min(50,pistas)});S.sentRes=1;save();gcEv("ranking-enviado","🏆 Guarda su nota en el ranking");}
-async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}
+async function loadRank(){if(DEP){$("rankMe").textContent="El ranking de Deporte llegará pronto.";return;}const f=B.pz.fecha,box=$("rankBox");let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}
   const rows=await sbGet(`resultados?fecha=eq.${f}&select=user_id,nota,segundos&order=nota.desc,segundos.asc&limit=1000`);
   if(!rows.length){$("rankMe").textContent="Aún no hay resultados. ¡Sé el primero!";return;}const uid=me&&me.uid;const pos=rows.findIndex(r=>r.user_id===uid);
   const top=rows.slice(0,10);const ids=[...new Set(top.map(r=>r.user_id).concat(uid?[uid]:[]))];
@@ -722,7 +726,7 @@ $("giveNo").onclick=()=>$("mGive").classList.remove("show");
 $("giveYes").onclick=()=>{$("mGive").classList.remove("show");S.gaveUp=true;
   for(const k in cells)if(!S.letters[k]||S.letters[k]!==cells[k].ch){S.letters[k]=cells[k].ch;}
   finish();};
-const cloudDone=()=>{try{return JSON.parse(localStorage.getItem("crucidone")||"{}")}catch(e){return{}}};
+const cloudDone=()=>{if(DEP)return{};try{return JSON.parse(localStorage.getItem("crucidone")||"{}")}catch(e){return{}}};
 async function syncCloud(){try{const me=JSON.parse(localStorage.getItem(SBS)||"null");if(!me||!me.uid)return;
   const rows=await sbGet(`resultados?user_id=eq.${me.uid}&select=fecha,nota`);const m={};rows.forEach(r=>m[r.fecha]=r.nota);localStorage.setItem("crucidone",JSON.stringify(m));}catch(e){}}
 syncCloud().then(yaHecho,yaHecho);
@@ -834,6 +838,27 @@ try{const f=sessionStorage.getItem("cruciaut");if(f){sessionStorage.removeItem("
   const t=f==="ok"?M.ok:/identity_already_exists/.test(f)?"Ya tenías una cuenta con ese Google. Te la recuperamos…":/manual_linking/.test(f)?"La sincronización aún no está activada en el servidor.":M.err;
   setTimeout(()=>{$("gMsg").textContent=t;},50);if(/identity_already_exists/.test(f))setTimeout(gEntrar,1200);}}catch(e){}
 lastLv=level();render();tick();setInterval(tick,250);
+if(DEVSP){try{
+  const mk=()=>{const bar=document.createElement("div");bar.className="modoSel";
+    bar.style.cssText="display:flex;gap:8px;margin:8px 0 6px";
+    [["pol","🏛️ Política","#d62839"],["dep","⚽ Deporte","#1a7f4b"]].forEach(([m,t,c])=>{const on=(DEP?"dep":"pol")===m;
+      const b=document.createElement("button");b.textContent=t;
+      b.style.cssText="flex:1;padding:9px 6px;border-radius:12px;font:700 15px system-ui,sans-serif;cursor:pointer;border:2px solid "+c+";background:"+(on?c:"transparent")+";color:"+(on?"#fff":c);
+      b.onclick=()=>{if(on)return;try{localStorage.setItem("cruciModo",m)}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload();};
+      bar.appendChild(b);});return bar;};
+  const hd=document.querySelector("header");if(hd)hd.insertAdjacentElement("afterend",mk());
+  const rc=document.querySelector("#mRules .card");if(rc)rc.insertBefore(mk(),rc.firstChild);
+}catch(e){}}
+if(DEP){try{
+  const reHora=t=>t.replace(/19:00/g,"10:00").replace(/la actualidad política del día/g,"la actualidad deportiva del día").replace(/la actualidad política/g,"la actualidad deportiva");
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodos=[];while(w.nextNode())nodos.push(w.currentNode);
+  nodos.forEach(n=>{if(/19:00|actualidad política/.test(n.nodeValue))n.nodeValue=reHora(n.nodeValue);});
+  document.documentElement.style.setProperty("--accent","#1a7f4b");
+  const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content","#1a7f4b");
+  const h1=document.querySelector("h1");if(h1&&h1.childNodes.length>=3){h1.childNodes[0].textContent="Cruci";const ny=h1.querySelector(".ny");if(ny)ny.textContent="sport";h1.childNodes[2].textContent="";}
+  document.title="Crucisport · el crucigrama del deporte";
+}catch(e){}}
+
 /* día ya completado en otro navegador: se muestra resuelto, sin poder rejugar */
 function yaHecho(){try{if(S.startedAt||S.endedAt||S.cloudNota!==undefined)return;const n=cloudDone()[PZ.fecha];if(n===undefined)return;
   try{localStorage.setItem("cruci-fin-"+KEY,"1")}catch(e){}S.startedAt=S.endedAt=Date.now();S.acc=0;S.cloudNota=n;S.sentRes=true;W.forEach((w,i)=>{S.solved[i]=1;});
