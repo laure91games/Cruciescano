@@ -309,6 +309,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 <p style="margin:0"><a href="privacidad.html" style="color:inherit">Política de privacidad</a> · <a href="condiciones.html" style="color:inherit">Condiciones del servicio</a></p>
 </footer>
 <script>
+let hArm=0,hTm=0;
 const LEVEL_AT=[0,60,120,180], PTS=[0,10,6,3,1,0], EMO=["⬛","🟩","🟨","🟧","🟪","⬜"];
 
 const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
@@ -453,7 +454,7 @@ function render(){const lv=level(),i=curWord(),w=W[i];
       li.querySelector("span").textContent=S.startedAt?(S.gaveUp&&S.solved[j]===undefined?W[j].a:clueText(j,lv)):"···";
       if(W[j].u&&S.solved[j]!==undefined){const a=newsLink(W[j]);a.onclick=e=>e.stopPropagation();const sp=li.querySelector("span");sp.appendChild(document.createElement("br"));sp.appendChild(a);}
       li.onclick=()=>selectWord(j);ol.appendChild(li);});});
-  {const cb=$("chkBtn");cb.hidden=!PENAL();const ci=curWord();cb.disabled=!S.startedAt||finished()||S.solved[ci]!==undefined||!W[ci].cells.every(k=>S.letters[k]);}$("pts").textContent=nota(score());{const hi=curWord(),hl=wLv(hi,lv),hb=$("hintBtn");hb.disabled=!S.startedAt||finished()||S.solved[hi]!==undefined||hl>=5;hb.innerHTML=hl>=5?"<span class=\"hic\">💡</span> Ya no quedan más pistas":`<span class="hic">💡</span> ${hl===4?"Ver la palabra":hl===3?"Ver la primera letra":"Siguiente pista"} <small>· esta palabra pasa a valer ${PTS[hl+1]}</small>`;}}
+  {const cb=$("chkBtn");cb.hidden=!PENAL();const ci=curWord();cb.disabled=!S.startedAt||finished()||S.solved[ci]!==undefined||!W[ci].cells.every(k=>S.letters[k]);}$("pts").textContent=nota(score());{const hi=curWord(),hl=wLv(hi,lv),hb=$("hintBtn");hb.disabled=!S.startedAt||finished()||S.solved[hi]!==undefined||hl>=5;hb.innerHTML=(hArm===hi+1&&hl<5)?`<span class="hic">⚠️</span> Toca otra vez para confirmar <small>· pasa a valer ${PTS[hl+1]}</small>`:hl>=5?"<span class=\"hic\">💡</span> Ya no quedan más pistas":`<span class="hic">💡</span> ${hl===4?"Ver la palabra":hl===3?"Ver la primera letra":"Siguiente pista"} <small>· esta palabra pasa a valer ${PTS[hl+1]}</small>`;}}
 
 function tick(){const t=elapsed(),lv=level();
   $("clock").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
@@ -691,11 +692,14 @@ addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey)return;const tg=e.target;
   if(/^[A-ZÑ]$/.test(k)){input(k);e.preventDefault();}else if(e.key==="Backspace"){back();e.preventDefault();}
   else if(e.key===" "){tapCell(sel.k);e.preventDefault();}else if(e.key==="ArrowRight"||e.key==="Tab"){step(1);e.preventDefault();}else if(e.key==="ArrowLeft"){step(-1);e.preventDefault();}});
 function step(d){const p=order.indexOf(curWord());selectWord(order[(p+d+order.length)%order.length]);}
-$("hintBtn").onclick=()=>{if(!S.startedAt||finished())return;const i=curWord(),w=W[i];if(S.solved[i]!==undefined)return;
+const doHint=()=>{if(!S.startedAt||finished())return;const i=curWord(),w=W[i];if(S.solved[i]!==undefined)return;
   const nl=wLv(i,level())+1;if(nl>5)return;S.help=S.help||{};S.help[i]=nl-1;
   if(nl===5){w.cells.forEach(k=>{if(!lockedCell(k)){S.hints[k]=1;S.letters[k]=cells[k].ch;}});checkCell(w.cells[0]);}
   if(nl===4){const k=w.cells[0];if(!S.hints[k]){S.hints[k]=1;S.letters[k]=cells[k].ch;}const n=w.cells.findIndex(c=>!lockedCell(c));if(n>=0)sel.k=w.cells[n];checkCell(k);}
   lastClue="";save();render();gcEv("pedir-pista");};
+$("hintBtn").onclick=()=>{if(!S.startedAt||finished())return;const i=curWord(),hb=$("hintBtn");if(S.solved[i]!==undefined)return;
+  if(hArm!==i+1){hArm=i+1;clearTimeout(hTm);hb.style.background="#ffe08a";hTm=setTimeout(()=>{hArm=0;hb.style.background="";render();},3000);render();return;}
+  clearTimeout(hTm);hArm=0;hb.style.background="";doHint();};
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
 const ANI=["Lince","Búho","Zorro","Oso","Lobo","Gato","Tejón","Erizo","Mapache","Pingüino","Koala","Delfín","Halcón","Cuervo","Conejo","Camaleón"],ADJ=["Despistado","Veloz","Curioso","Astuto","Valiente","Sabio","Travieso","Listo","Sereno","Bromista","Intrépido","Tranquilo","Audaz","Genial"];
