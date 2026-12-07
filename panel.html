@@ -14,7 +14,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;t
 th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{display:inline-block;height:10px;background:var(--accent);border-radius:3px;vertical-align:middle;margin-right:6px}
 .anon{color:var(--muted)}button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
 .err{color:var(--accent)}.row{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0}.row i{display:inline-block;width:46px;color:var(--muted);font-style:normal;text-align:right}.row .bar{margin:0}
-</style></head><body><main>
+</style></head><body><main id="pm" hidden>
 <h1>Cruciesca<b>ñ</b>o · panel</h1>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
@@ -27,7 +27,7 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 <section><h2>Registrados que no han completado ninguno</h2><p id="sinj" class="sub"></p></section>
 <p><button id="re">Actualizar</button></p>
 </main>
-<script>
+<script>function iniciar(){
 const SB="https://kqceattxpviwufgognio.supabase.co",SBK="sb_publishable_9ZEGzokPGI-aRMUy0D7Upg_eSq4lx-U";
 const $=id=>document.getElementById(id);
 async function get(q){const all=[];for(let off=0;;off+=1000){const r=await fetch(SB+"/rest/v1/"+q+(q.includes("?")?"&":"?")+"limit=1000&offset="+off,{headers:{apikey:SBK}});if(!r.ok)throw new Error(q+": "+r.status+" "+await r.text());const j=await r.json();all.push(...j);if(j.length<1000)break;}return all;}
@@ -82,4 +82,14 @@ async function load(){$("upd").textContent="Cargando…";
     $("upd").textContent="Actualizado "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+" · datos desde que se activó el ranking";
   }catch(e){$("upd").innerHTML='<span class="err"></span>';$("upd").firstChild.textContent="No se pudo cargar: "+e.message;}}
 $("re").onclick=load;load();
+}
+(function(){const H="703a45507e3e883a865bcb260c0cb4c1cc109036c33c6b67cbaf5b2d53f87e88";
+ const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+ const abrir=()=>{document.getElementById("pg").remove();document.getElementById("pm").hidden=false;iniciar();};
+ if(sessionStorage.getItem("pnl")===H){abrir();return;}
+ const g=document.createElement("div");g.id="pg";g.style.cssText="position:fixed;inset:0;background:#14213d;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99";
+ g.innerHTML='<form style="background:#fff;border-radius:16px;padding:22px;width:100%;max-width:320px;font:600 15px system-ui"><div style="font-size:18px;margin-bottom:12px">🔒 Panel Cruciescaño</div><input id="pp" type="password" placeholder="Contraseña" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;border-radius:10px;font-size:16px"><button style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#d62839;color:#fff;font-weight:700;font-size:16px">Entrar</button><div id="pe" style="color:#d62839;margin-top:8px;font-size:13px"></div></form>';
+ document.body.appendChild(g);
+ g.querySelector("form").onsubmit=async e=>{e.preventDefault();const h=await sha(document.getElementById("pp").value);if(h===H){sessionStorage.setItem("pnl",H);abrir();}else document.getElementById("pe").textContent="Contraseña incorrecta";};
+})();
 </script></body></html>
