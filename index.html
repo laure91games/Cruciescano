@@ -416,7 +416,7 @@ function checkWord(i,manual){if(S.solved[i]!==undefined)return;const w=W[i];
   w.cells.forEach(k=>{if(!lockedCell(k)){el[k].classList.remove("bad");void el[k].offsetWidth;el[k].classList.add("bad");setTimeout(()=>el[k].classList.remove("bad"),600);}});}
 function revealHints(){let any=false;W.forEach((w,i)=>{if(S.solved[i]===undefined){const k=w.cells[0];if(!S.hints[k]){S.hints[k]=1;S.letters[k]=cells[k].ch;any=true;}}});
   if(any){W.forEach((_,i)=>checkWord(i));if(W.every((_,i)=>S.solved[i]!==undefined))finish();save();}}
-const PENAL=()=>PZ.fecha>="2026-12-07";
+const PENAL=()=>true;
 $("chkBtn").onclick=()=>{if(!S.startedAt||finished())return;checkWord(curWord(),true);if(W.every((_,i)=>S.solved[i]!==undefined))finish();save();render();};
 const wp=(st,i)=>Math.max(0,PTS[st.solved[i]]-2*((st.fails&&st.fails[i])||0));
 function flashMsg(m){const t=$("wearTxt");if(!t)return;if(!flashMsg.o)flashMsg.o=t.textContent;t.textContent=m;clearTimeout(flashMsg.t);flashMsg.t=setTimeout(()=>{t.textContent=flashMsg.o;flashMsg.o=null;},2600);}
