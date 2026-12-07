@@ -58,7 +58,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
   <div id="menu" class="menu" hidden><button id="profBtn"><span class="ic">👤</span>Mi perfil</button><button id="boards"><span class="ic">🗓️</span>Jugar otros días</button><button id="rankBtn"><span class="ic">🏆</span>Ranking</button><button id="avBtnM"><span class="ic">🔔</span>Avisos</button><button id="statsBtn"><span class="ic">📊</span>Estadísticas</button><button id="rules"><span class="ic">📖</span>Cómo se juega</button><a id="xSeguirMenu" hidden href="https://x.com/Cruciescano" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:inherit;font-weight:700;padding:10px 12px"><span class="ic" style="width:1.6em;text-align:center">𝕏</span>Síguenos en X</a></div></div>
 </header>
 <div class="src" id="src"></div>
-<div class="wearlbl"><span id="wearTxt">Cada palabra vale 10 · pistas y fallos restan</span><span id="wearNext"></span></div>
+<div class="wearlbl"><span id="wearTxt">Cada palabra vale 10 · pistas y fallos restan · rellena y pulsa Comprobar</span><span id="wearNext"></span></div>
 
 <style>
 .gridbox{display:flex;justify-content:center;margin:14px 0 10px}
@@ -79,7 +79,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 <div class="gridbox"><div class="grid" id="grid"></div></div>
 
 <style>
-.hintrow{display:flex;justify-content:flex-end;margin:6px 0 0}#hintBtn{background:none;border:1px dashed var(--line);border-radius:999px;padding:4px 12px;font:600 13px system-ui,sans-serif;color:var(--ink);cursor:pointer}#hintBtn{display:inline-flex;align-items:center;gap:6px}#hintBtn .hic{font-size:26px;line-height:1}#hintBtn small{font-weight:400;color:var(--muted)}#hintBtn:disabled{opacity:.4;cursor:default}
+.hintrow{display:flex;justify-content:flex-end;gap:8px;margin:6px 0 0}#chkBtn{background:var(--accent,#d62839);color:#fff;border:0;border-radius:999px;padding:6px 14px;font:700 14px system-ui,sans-serif}#chkBtn:disabled{background:#cfd4de;color:#8a93a6}#hintBtn{background:none;border:1px dashed var(--line);border-radius:999px;padding:4px 12px;font:600 13px system-ui,sans-serif;color:var(--ink);cursor:pointer}#hintBtn{display:inline-flex;align-items:center;gap:6px}#hintBtn .hic{font-size:26px;line-height:1}#hintBtn small{font-weight:400;color:var(--muted)}#hintBtn:disabled{opacity:.4;cursor:default}
 .clue .res{font-size:14px;line-height:1.35;color:var(--muted);margin:3px 0 2px}
 .clue{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:64px;display:flex;gap:10px;align-items:center}
 .clue .tag{font:bold 13px ui-sans-serif,system-ui,sans-serif;color:var(--accent);white-space:nowrap}
@@ -95,7 +95,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
   <span class="tag" id="clueTag"></span><span class="txt" id="clueTxt"></span>
   <button class="arrow" id="next" aria-label="Pista siguiente">›</button>
 </div>
-<div class="hintrow"><button id="hintBtn"><span class="hic">💡</span> Siguiente pista</button></div>
+<div class="hintrow"><button id="chkBtn" hidden>✔ Comprobar palabra</button><button id="hintBtn"><span class="hic">💡</span> Siguiente pista</button></div>
 
 <style>
 .kb{margin-top:10px;display:flex;flex-direction:column;gap:6px;user-select:none}
@@ -170,7 +170,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
     <span class="d" style="background:var(--l4)"></span><span>Con la primera letra</span><b>1</b>
     <span class="d" style="background:var(--muted)"></span><span>Si pides ver la palabra</span><b>0</b>
   </div>
-  <p>Pide pistas con el botón <b>💡 Siguiente pista</b>. <b>Cada vez que rellenes una palabra mal, pierdes 2 puntos de esa palabra</b> (nunca baja de 0). Hay 10 palabras: tu puntuación final va sobre 100. El reloj solo cuenta cuánto tardas. Toca una casilla dos veces para cambiar de dirección.</p>
+  <p>Pide pistas con el botón <b>💡 Siguiente pista</b>. Cuando rellenes una palabra, pulsa <b>✔ Comprobar palabra</b>: te dirá si es correcta y cuánto puntúa. <b>Cada vez que compruebes una palabra mal, pierde 2 puntos</b> (nunca baja de 0). Hay 10 palabras: tu puntuación final va sobre 100. El reloj solo cuenta cuánto tardas. Toca una casilla dos veces para cambiar de dirección.</p>
   <div id="rNick" class="nickrow" hidden><p>✏️ Tu apodo para el ranking <small>(puedes cambiarlo)</small>:</p><div><input id="rNickIn" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="rNickDice" type="button" aria-label="Otro apodo">🎲</button></div></div>
   <div class="btns"><button id="start">Empezar</button></div>
 </div></div>
@@ -404,17 +404,22 @@ function back(){if(!S.startedAt||finished())return;const w=W[curWord()];let idx=
   else{for(let j=idx-1;j>=0;j--){if(!lockedCell(w.cells[j])){sel.k=w.cells[j];delete S.letters[sel.k];break;}}}
   save();render();}
 function checkCell(k){Object.values(cells[k].words).forEach(checkWord);if(W.every((_,i)=>S.solved[i]!==undefined))finish();}
-const failT={};
-function checkWord(i){if(S.solved[i]!==undefined)return;const w=W[i];
+function checkWord(i,manual){if(S.solved[i]!==undefined)return;const w=W[i];
   if(!w.cells.every(k=>S.letters[k]))return;
-  if(w.cells.every(k=>S.letters[k]===cells[k].ch)){S.solved[i]=wLv(i,level());}
-  else{if(PENAL()){clearTimeout(failT[i]);failT[i]=setTimeout(()=>{if(S.solved[i]!==undefined||S.endedAt)return;if(!w.cells.every(k=>S.letters[k]))return;const g=w.cells.map(k=>S.letters[k]).join("");if(g===w.a)return;S.lastBad=S.lastBad||{};if(S.lastBad[i]===g)return;S.lastBad[i]=g;S.fails=S.fails||{};S.fails[i]=(S.fails[i]||0)+1;flashFail();save();render();},800);}
-   w.cells.forEach(k=>{if(!lockedCell(k)){el[k].classList.remove("bad");void el[k].offsetWidth;el[k].classList.add("bad");setTimeout(()=>el[k].classList.remove("bad"),600);}});}}
+  const ok=w.cells.every(k=>S.letters[k]===cells[k].ch);
+  if(PENAL()&&!manual){if(ok&&w.cells.every(k=>S.hints[k]))S.solved[i]=wLv(i,level());return;}
+  if(ok){S.solved[i]=wLv(i,level());if(manual)flashMsg("✅ Correcta · +"+wp(S,i)+" puntos");return;}
+  if(manual&&PENAL()){const g=w.cells.map(k=>S.letters[k]).join("");S.lastBad=S.lastBad||{};
+    if(S.lastBad[i]===g){flashMsg("Ya comprobaste esta respuesta. Cámbiala antes de volver a comprobar");return;}
+    S.lastBad[i]=g;S.fails=S.fails||{};S.fails[i]=(S.fails[i]||0)+1;
+    flashMsg("❌ Incorrecta · −2 · esta palabra vale ahora "+Math.max(0,PTS[wLv(i,level())]-2*S.fails[i]));}
+  w.cells.forEach(k=>{if(!lockedCell(k)){el[k].classList.remove("bad");void el[k].offsetWidth;el[k].classList.add("bad");setTimeout(()=>el[k].classList.remove("bad"),600);}});}
 function revealHints(){let any=false;W.forEach((w,i)=>{if(S.solved[i]===undefined){const k=w.cells[0];if(!S.hints[k]){S.hints[k]=1;S.letters[k]=cells[k].ch;any=true;}}});
   if(any){W.forEach((_,i)=>checkWord(i));if(W.every((_,i)=>S.solved[i]!==undefined))finish();save();}}
 const PENAL=()=>PZ.fecha>="2026-12-07";
+$("chkBtn").onclick=()=>{if(!S.startedAt||finished())return;checkWord(curWord(),true);if(W.every((_,i)=>S.solved[i]!==undefined))finish();save();render();};
 const wp=(st,i)=>Math.max(0,PTS[st.solved[i]]-2*((st.fails&&st.fails[i])||0));
-function flashFail(){const t=$("wearTxt");if(!t)return;if(!flashFail.o)flashFail.o=t.textContent;t.textContent="❌ Palabra errónea · −2 puntos";clearTimeout(flashFail.t);flashFail.t=setTimeout(()=>{t.textContent=flashFail.o;flashFail.o=null;},1800);}
+function flashMsg(m){const t=$("wearTxt");if(!t)return;if(!flashMsg.o)flashMsg.o=t.textContent;t.textContent=m;clearTimeout(flashMsg.t);flashMsg.t=setTimeout(()=>{t.textContent=flashMsg.o;flashMsg.o=null;},2600);}
 const ptsOf=o=>Object.keys(o.solved||{}).reduce((s,i)=>s+wp(o,i),0);
 const score=()=>ptsOf(S);
 const nota=(p,n)=>String(Math.round(p/((n||W.length)*PTS[1])*100));
@@ -442,7 +447,7 @@ function render(){const lv=level(),i=curWord(),w=W[i];
       li.querySelector("span").textContent=S.startedAt?(S.gaveUp&&S.solved[j]===undefined?W[j].a:clueText(j,lv)):"···";
       if(W[j].u&&S.solved[j]!==undefined){const a=newsLink(W[j]);a.onclick=e=>e.stopPropagation();const sp=li.querySelector("span");sp.appendChild(document.createElement("br"));sp.appendChild(a);}
       li.onclick=()=>selectWord(j);ol.appendChild(li);});});
-  $("pts").textContent=nota(score());{const hi=curWord(),hl=wLv(hi,lv),hb=$("hintBtn");hb.disabled=!S.startedAt||finished()||S.solved[hi]!==undefined||hl>=5;hb.innerHTML=hl>=5?"<span class=\"hic\">💡</span> Ya no quedan más pistas":`<span class="hic">💡</span> ${hl===4?"Ver la palabra":hl===3?"Ver la primera letra":"Siguiente pista"} <small>· esta palabra pasa a valer ${PTS[hl+1]}</small>`;}}
+  {const cb=$("chkBtn");cb.hidden=!PENAL();const ci=curWord();cb.disabled=!S.startedAt||finished()||S.solved[ci]!==undefined||!W[ci].cells.every(k=>S.letters[k]);}$("pts").textContent=nota(score());{const hi=curWord(),hl=wLv(hi,lv),hb=$("hintBtn");hb.disabled=!S.startedAt||finished()||S.solved[hi]!==undefined||hl>=5;hb.innerHTML=hl>=5?"<span class=\"hic\">💡</span> Ya no quedan más pistas":`<span class="hic">💡</span> ${hl===4?"Ver la palabra":hl===3?"Ver la primera letra":"Siguiente pista"} <small>· esta palabra pasa a valer ${PTS[hl+1]}</small>`;}}
 
 function tick(){const t=elapsed(),lv=level();
   $("clock").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
