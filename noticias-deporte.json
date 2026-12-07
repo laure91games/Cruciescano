@@ -2,127 +2,137 @@
  {
   "fecha": "2026-12-07",
   "t": "Deporte · PRUEBA",
-  "nota": "Tablero de PRUEBA de Crucisport (no es una noticia real)",
+  "nota": "Tablero de PRUEBA de Crucisport con titulares de EFE del 7 dic",
   "w": [
    {
-    "a": "PENALTI",
-    "r": 4,
+    "a": "LANDALUCE",
+    "r": 7,
     "c": 2,
     "d": "A",
     "p": [
-     "Se pita cuando el área se vuelve peligrosa.",
-     "Se lanza desde once metros, solo con el portero delante.",
-     "Máxima ___, tiro desde el punto fatídico."
+     "Primer cabeza de serie de las Finales Next Gen, que juega por segundo año seguido.",
+     "Tenista madrileño de 20 años, número 62 del ranking ATP, encuadrado en el Grupo Rojo.",
+     "Martín ___, favorito en Reggio Calabria."
     ],
-    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+    "res": "Martín Landaluce, primer favorito, ha quedado en el Grupo Rojo de las Finales Next Gen junto a Cina, Blanch y Schwaerzler.",
+    "m": "EFE"
    },
    {
-    "a": "GOL",
-    "r": 2,
-    "c": 6,
-    "d": "D",
-    "p": [
-     "Lo que todos quieren y pocos celebran en silencio.",
-     "Se consigue cuando el balón cruza por completo la línea de meta.",
-     "Tanto en el fútbol: marcar un ___."
-    ],
-    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
-   },
-   {
-    "a": "BALON",
-    "r": 0,
-    "c": 4,
-    "d": "D",
-    "p": [
-     "Rueda más que nadie y siempre se lleva patadas.",
-     "Lo persiguen veintidós jugadores durante noventa minutos.",
-     "Esférico con el que se juega al fútbol: el ___."
-    ],
-    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
-   },
-   {
-    "a": "COPA",
+    "a": "SCHEFFLER",
     "r": 1,
-    "c": 1,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Golfista estadounidense ganador del torneo de Bahamas.",
+     "Cameron Young, segundo en el Hero World Challenge, regresa al podio del ranking mundial tras él.",
+     "Scottie ___, golfista."
+    ],
+    "res": "Scottie Scheffler ganó el torneo de Bahamas y Cameron Young, segundo, vuelve al podio de la clasificación mundial de golf tras él.",
+    "m": "EFE"
+   },
+   {
+    "a": "ROBINHO",
+    "r": 3,
+    "c": 2,
     "d": "A",
     "p": [
-     "Se levanta al cielo, pero no se bebe en ella tras ganar.",
-     "Trofeo que se entrega al campeón de un torneo.",
-     "Torneo de eliminatorias: la ___ del Rey."
+     "Exfutbolista brasileño de 42 años que cumple nueve años de cárcel en Brasil.",
+     "Podrá pedir permisos para trabajar fuera de prisión tras pasar al régimen semiabierto.",
+     "Exjugador de Real Madrid, Manchester City y Milan condenado en Italia."
     ],
-    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+    "res": "Robinho, que cumple nueve años de cárcel, podrá pedir permisos para trabajar fuera y salidas temporales tras pasar al régimen semiabierto.",
+    "m": "EFE"
    },
    {
-    "a": "ARBITRO",
-    "r": 4,
+    "a": "MBAPPE",
+    "r": 5,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Delantero francés del Real Madrid con molestias musculares la víspera del 1-1 ante el Athletic.",
+     "Mourinho contó que no podía disputar el partido completo en San Mamés.",
+     "Kylian ___, delantero del Real Madrid."
+    ],
+    "res": "Mourinho desveló tras el 1-1 en San Mamés que Mbappé había sentido molestias musculares que le impedían jugar el partido completo.",
+    "m": "EFE"
+   },
+   {
+    "a": "DOHA",
+    "r": 7,
     "c": 5,
     "d": "D",
     "p": [
-     "Siempre tiene la culpa, gane quien gane.",
-     "Lleva silbato y tarjetas amarilla y roja.",
-     "Dirige el partido y aplica el reglamento: el ___."
+     "Capital a la que viajó Palmeiras en un avión chárter de lujo desde Brasilia.",
+     "Allí intentará el club brasileño conquistar la Copa Intercontinental.",
+     "Capital de Catar, sede de la Copa Intercontinental: ___."
     ],
-    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+    "res": "Palmeiras embarcó en Brasilia rumbo a Doha para disputar la Copa Intercontinental tras ganar su cuarta Libertadores.",
+    "m": "EFE"
    },
    {
-    "a": "CORNER",
-    "r": 9,
+    "a": "SENEGAL",
+    "r": 10,
     "c": 0,
     "d": "A",
     "p": [
-     "Se saca desde la esquina y huele a remate.",
-     "Saque desde la esquina del campo tras tocar el balón un defensa.",
-     "Saque de ___: tiro desde la esquina."
+     "Selección africana que ganó en los penaltis a Mali y espera a España en semifinales.",
+     "Lleva a los leones de la Teranga a las semifinales del Mundial sub-17 en Catar.",
+     "Rival de España en las semifinales del Mundial sub-17: ___."
     ],
-    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+    "res": "España superó a Argentina en penaltis (4-3) en los cuartos del Mundial sub-17 y se medirá en semifinales con Senegal.",
+    "m": "EFE"
    },
    {
     "a": "PORTERO",
-    "r": 4,
+    "r": 3,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Puesto de Courtois, a quien Van Bommel considera de los mejores del mundo.",
+     "El seleccionador belga no le garantiza la titularidad si vuelve a la selección en marzo.",
+     "Jugador que defiende la meta: el ___."
+    ],
+    "res": "El seleccionador de Bélgica, Mark van Bommel, dijo que Courtois sigue siendo uno de los mejores porteros del mundo, aunque no le garantiza la titularidad.",
+    "m": "EFE"
+   },
+   {
+    "a": "RODRI",
+    "r": 0,
     "c": 2,
     "d": "D",
     "p": [
-     "El único que puede usar las manos sin que le piten falta.",
-     "Defiende la portería y viste distinto al resto.",
-     "Guardameta: el ___."
+     "Centrocampista del Barcelona convencido de que su equipo siempre puede mejorar.",
+     "Lo dijo la víspera de recibir al Manchester City en la Liga de Campeones.",
+     "Apodo de Hernández, mediocentro del Barça: ___."
     ],
-    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+    "res": "Rodri se mostró convencido este lunes de que el Barcelona siempre puede mejorar antes de recibir al Manchester City.",
+    "m": "EFE"
    },
    {
-    "a": "ESTADIO",
-    "r": 7,
+    "a": "BERNAL",
+    "r": 0,
     "c": 0,
     "d": "A",
     "p": [
-     "Donde se junta mucha gente para gritar a la vez.",
-     "Recinto con gradas donde se juegan los partidos.",
-     "Campo y gradas: el ___ de fútbol."
+     "Centrocampista del Barcelona que se ha entrenado con normalidad este lunes.",
+     "Todo apunta a que recibirá el alta médica para estar disponible ante el Manchester City.",
+     "Marc ___, centrocampista azulgrana."
     ],
-    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+    "res": "Marc Bernal se entrenó con normalidad y todo apunta a que recibirá el alta para jugar ante el Manchester City en la Champions.",
+    "m": "EFE"
    },
    {
-    "a": "FICHAJE",
+    "a": "FACTURAS",
     "r": 3,
-    "c": 8,
+    "c": 0,
     "d": "D",
     "p": [
-     "Se paga mucho y a veces se arrepiente uno.",
-     "Incorporación de un jugador a un club nuevo.",
-     "Operación de compra de un jugador: el ___."
+     "Documentos por los que la Fiscalía de Roma investiga a un candidato a presidir la federación italiana de fútbol.",
+     "Presuntamente corresponden a operaciones inexistentes en un fichaje de 2022.",
+     "Papeles de cobro: Galliani, investigado por usar ___ falsas."
     ],
-    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
-   },
-   {
-    "a": "LIGA",
-    "r": 2,
-    "c": 4,
-    "d": "A",
-    "p": [
-     "Se juega por jornadas y se decide en primavera.",
-     "Campeonato que enfrenta a todos los equipos entre sí.",
-     "Primera División: la ___ española."
-    ],
-    "res": "Tablero de prueba de Crucisport: esta palabra no corresponde a ninguna noticia real."
+    "res": "La Fiscalía de Roma investiga a Adriano Galliani, candidato a presidir la FIGC, por el presunto uso de facturas de operaciones inexistentes en un fichaje de 2022.",
+    "m": "EFE"
    }
   ]
  }
