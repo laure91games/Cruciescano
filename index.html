@@ -403,7 +403,7 @@ function back(){if(!S.startedAt||finished())return;const w=W[curWord()];let idx=
   if(S.letters[sel.k]&&!lockedCell(sel.k)){delete S.letters[sel.k];}
   else{for(let j=idx-1;j>=0;j--){if(!lockedCell(w.cells[j])){sel.k=w.cells[j];delete S.letters[sel.k];break;}}}
   save();render();}
-function checkCell(k){Object.values(cells[k].words).forEach(checkWord);if(W.every((_,i)=>S.solved[i]!==undefined))finish();}
+function checkCell(k){Object.values(cells[k].words).forEach(i=>checkWord(i));if(W.every((_,i)=>S.solved[i]!==undefined))finish();}
 function checkWord(i,manual){if(S.solved[i]!==undefined)return;const w=W[i];
   if(!w.cells.every(k=>S.letters[k]))return;
   const ok=w.cells.every(k=>S.letters[k]===cells[k].ch);
