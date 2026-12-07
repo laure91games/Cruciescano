@@ -171,7 +171,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
     <span class="d" style="background:var(--muted)"></span><span>Si pides ver la palabra</span><b>0</b>
   </div>
   <p>Pide pistas con el botón <b>💡 Siguiente pista</b>. Cuando rellenes una palabra, pulsa <b>✔ Comprobar palabra</b>: te dirá si es correcta y cuánto puntúa. <b>Cada vez que compruebes una palabra mal, pierde 2 puntos</b> (nunca baja de 0). Hay 10 palabras: tu puntuación final va sobre 100. El reloj solo cuenta cuánto tardas. Toca una casilla dos veces para cambiar de dirección.</p>
-  <div id="rNick" class="nickrow" hidden><p>✏️ Tu apodo para el ranking <small>(puedes cambiarlo)</small>:</p><div><input id="rNickIn" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="rNickDice" type="button" aria-label="Otro apodo">🎲</button></div></div>
+  <div id="rNick" class="nickrow" hidden><p>✏️ <b>Elige tu apodo para empezar</b> <small>(sale en el ranking; puedes cambiarlo)</small>:</p><div><input id="rNickIn" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="rNickDice" type="button" aria-label="Otro apodo">🎲</button></div><p id="rNickErr" hidden style="color:#d62839;font:700 14px system-ui;margin:6px 0 0"></p></div>
   <div class="btns"><button id="start">Empezar</button></div>
 </div></div>
 
@@ -694,10 +694,14 @@ $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
 const ANI=["Lince","Búho","Zorro","Oso","Lobo","Gato","Tejón","Erizo","Mapache","Pingüino","Koala","Delfín","Halcón","Cuervo","Conejo","Camaleón"],ADJ=["Despistado","Veloz","Curioso","Astuto","Valiente","Sabio","Travieso","Listo","Sereno","Bromista","Intrépido","Tranquilo","Audaz","Genial"];
 const randNick=()=>ANI[Math.random()*ANI.length|0]+" "+ADJ[Math.random()*ADJ.length|0];
-function rNickInit(){const on=!myNick();$("rNick").hidden=!on;if(on&&!$("rNickIn").value)$("rNickIn").value=randNick();}
+function rNickInit(){const on=!myNick();$("rNick").hidden=!on;$("rNickIn").placeholder="Tu apodo (obligatorio)";}
 $("rNickDice").onclick=()=>{$("rNickIn").value=randNick();};$("rNickIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("start").click();});
-$("start").onclick=()=>{if(!$("rNick").hidden&&!myNick()){const v=$("rNickIn").value.trim().replace(/\s+/g," ").slice(0,20)||randNick();try{localStorage.setItem("crucinick",v)}catch(e){}
-  sbSess().then(s=>sbPost("perfiles",{id:s.uid,apodo:v},true)).catch(()=>{});gcEv("apodo-inicio","✏️ Elige apodo al empezar");}
+$("start").onclick=async()=>{if(!$("rNick").hidden&&!myNick()){const er=$("rNickErr"),v=$("rNickIn").value.trim().replace(/\s+/g," ").slice(0,20);er.hidden=true;
+    if(v.length<2){er.textContent="Escribe un apodo (mínimo 2 letras) para empezar.";er.hidden=false;$("rNickIn").focus();return;}
+    $("start").disabled=true;let dup=false;try{const s=await sbSess();await sbPost("perfiles",{id:s.uid,apodo:v},true);}catch(e){dup=/dup/.test(String(e&&e.message||e));}
+    $("start").disabled=false;
+    if(dup){er.textContent="Ese apodo ya existe, elige otro.";er.hidden=false;$("rNickIn").focus();return;}
+    try{localStorage.setItem("crucinick",v)}catch(e){}gcEv("apodo-inicio","✏️ Elige apodo al empezar");}
   if(!S.startedAt){S.startedAt=Date.now();S.acc=0;runFrom=Date.now();save();gcEv("empieza");if(IDX!==0)gcEv("dia-anterior");}$("mRules").classList.remove("show");lastClue="";render();tick();};
 $("rules").onclick=()=>$("mRules").classList.add("show");
 
