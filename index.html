@@ -344,11 +344,14 @@ let IDX=BOARDS.findIndex(b=>b.id===location.hash.slice(1)); if(IDX<0)IDX=0;
 const B=BOARDS[IDX], PZ=B.pz, W=PZ.w, KEY=B.key;
 addEventListener("hashchange",()=>location.reload());
 
+/* Compensación: la pista críptica de MIRAS (7 dic) estaba mal; vale 10 para todos, sin ayudas ni fallos */
+const fixMiras=(k,o)=>{if(k==="cruci-n-2026-12-07"&&o&&o.solved&&o.solved[4]!==undefined){o.solved[4]=1;if(o.help)delete o.help[4];if(o.fails)delete o.fails[4];}return o;};
 let S={startedAt:null,endedAt:null,letters:{},hints:{},solved:{},gaveUp:false,bonus:0};const BONUS=15;
 try{const s=localStorage.getItem(KEY); if(s) S=Object.assign(S,JSON.parse(s));}catch(e){}
+fixMiras(KEY,S);
 if(S.startedAt&&S.acc===undefined)S.acc=S.endedAt?S.endedAt-S.startedAt:0;let runFrom=(S.startedAt&&!S.endedAt)?Date.now():null;
 function pauseClock(){if(runFrom){S.acc=(S.acc||0)+Date.now()-runFrom;runFrom=null;}}
-var cloudT=null;function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(()=>{if(typeof cloudPush==="function")cloudPush([KEY]);},3000);}
+var cloudT=null;function save(){fixMiras(KEY,S);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(()=>{if(typeof cloudPush==="function")cloudPush([KEY]);},3000);}
 
 // --- construir tablero
 const K=(r,c)=>r+","+c;
@@ -468,7 +471,7 @@ function streak(){let n=0,prev=null;
     if(!(o&&o.endedAt&&!o.gaveUp)){if(n===0&&!prev){prev=f;continue;}break;}
     n++;prev=f;}
   return n;}
-function loadB(b){try{return JSON.parse(localStorage.getItem(b.key)||"null");}catch(e){return null;}}
+function loadB(b){try{return fixMiras(b.key,JSON.parse(localStorage.getItem(b.key)||"null"));}catch(e){return null;}}
 const n10=(b,o)=>ptsOf(o)/(b.pz.w.length*PTS[1])*100;
 function maxStreak(){let best=0,cur=0,prev=null;
   BOARDS.filter(x=>x.news).slice().reverse().forEach(b=>{const o=loadB(b),ok=o&&o.endedAt&&!o.gaveUp;
