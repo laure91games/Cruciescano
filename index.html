@@ -58,7 +58,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
   <div id="menu" class="menu" hidden><button id="profBtn"><span class="ic">👤</span>Mi perfil</button><button id="boards"><span class="ic">🗓️</span>Jugar otros días</button><button id="rankBtn"><span class="ic">🏆</span>Ranking</button><button id="avBtnM"><span class="ic">🔔</span>Avisos</button><button id="statsBtn"><span class="ic">📊</span>Estadísticas</button><button id="rules"><span class="ic">📖</span>Cómo se juega</button><a id="xSeguirMenu" hidden href="https://x.com/Cruciescano" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font:inherit;font-weight:700;padding:10px 12px"><span class="ic" style="width:1.6em;text-align:center">𝕏</span>Síguenos en X</a></div></div>
 </header>
 <div class="src" id="src"></div>
-<div class="wearlbl"><span id="wearTxt">Cada palabra vale 10 · si pides pistas, menos</span><span id="wearNext"></span></div>
+<div class="wearlbl"><span id="wearTxt">Cada palabra vale 10 · pistas y fallos restan</span><span id="wearNext"></span></div>
 
 <style>
 .gridbox{display:flex;justify-content:center;margin:14px 0 10px}
@@ -170,7 +170,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
     <span class="d" style="background:var(--l4)"></span><span>Con la primera letra</span><b>1</b>
     <span class="d" style="background:var(--muted)"></span><span>Si pides ver la palabra</span><b>0</b>
   </div>
-  <p>Pide pistas con el botón <b>💡 Siguiente pista</b>. Hay 10 palabras: tu puntuación final va sobre 100. El reloj solo cuenta cuánto tardas. Toca una casilla dos veces para cambiar de dirección.</p>
+  <p>Pide pistas con el botón <b>💡 Siguiente pista</b>. <b>Cada vez que rellenes una palabra mal, pierdes 2 puntos de esa palabra</b> (nunca baja de 0). Hay 10 palabras: tu puntuación final va sobre 100. El reloj solo cuenta cuánto tardas. Toca una casilla dos veces para cambiar de dirección.</p>
   <div id="rNick" class="nickrow" hidden><p>✏️ Tu apodo para el ranking <small>(puedes cambiarlo)</small>:</p><div><input id="rNickIn" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="rNickDice" type="button" aria-label="Otro apodo">🎲</button></div></div>
   <div class="btns"><button id="start">Empezar</button></div>
 </div></div>
@@ -404,13 +404,17 @@ function back(){if(!S.startedAt||finished())return;const w=W[curWord()];let idx=
   else{for(let j=idx-1;j>=0;j--){if(!lockedCell(w.cells[j])){sel.k=w.cells[j];delete S.letters[sel.k];break;}}}
   save();render();}
 function checkCell(k){Object.values(cells[k].words).forEach(checkWord);if(W.every((_,i)=>S.solved[i]!==undefined))finish();}
+const failT={};
 function checkWord(i){if(S.solved[i]!==undefined)return;const w=W[i];
   if(!w.cells.every(k=>S.letters[k]))return;
   if(w.cells.every(k=>S.letters[k]===cells[k].ch)){S.solved[i]=wLv(i,level());}
-  else w.cells.forEach(k=>{if(!lockedCell(k)){el[k].classList.remove("bad");void el[k].offsetWidth;el[k].classList.add("bad");setTimeout(()=>el[k].classList.remove("bad"),600);}});}
+  else{if(PENAL()){clearTimeout(failT[i]);failT[i]=setTimeout(()=>{if(S.solved[i]!==undefined||S.endedAt)return;if(!w.cells.every(k=>S.letters[k]))return;const g=w.cells.map(k=>S.letters[k]).join("");if(g===w.a)return;S.lastBad=S.lastBad||{};if(S.lastBad[i]===g)return;S.lastBad[i]=g;S.fails=S.fails||{};S.fails[i]=(S.fails[i]||0)+1;flashFail();save();render();},800);}
+   w.cells.forEach(k=>{if(!lockedCell(k)){el[k].classList.remove("bad");void el[k].offsetWidth;el[k].classList.add("bad");setTimeout(()=>el[k].classList.remove("bad"),600);}});}}
 function revealHints(){let any=false;W.forEach((w,i)=>{if(S.solved[i]===undefined){const k=w.cells[0];if(!S.hints[k]){S.hints[k]=1;S.letters[k]=cells[k].ch;any=true;}}});
   if(any){W.forEach((_,i)=>checkWord(i));if(W.every((_,i)=>S.solved[i]!==undefined))finish();save();}}
-const wp=(st,i)=>PTS[st.solved[i]];
+const PENAL=()=>PZ.fecha>="2026-12-07";
+const wp=(st,i)=>Math.max(0,PTS[st.solved[i]]-2*((st.fails&&st.fails[i])||0));
+function flashFail(){const t=$("wearTxt");if(!t)return;if(!flashFail.o)flashFail.o=t.textContent;t.textContent="❌ Palabra errónea · −2 puntos";clearTimeout(flashFail.t);flashFail.t=setTimeout(()=>{t.textContent=flashFail.o;flashFail.o=null;},1800);}
 const ptsOf=o=>Object.keys(o.solved||{}).reduce((s,i)=>s+wp(o,i),0);
 const score=()=>ptsOf(S);
 const nota=(p,n)=>String(Math.round(p/((n||W.length)*PTS[1])*100));
