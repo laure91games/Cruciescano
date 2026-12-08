@@ -88,6 +88,23 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .hmiss{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 4px;font-size:13px;color:var(--muted)}
 .hmiss button{border:1.5px solid var(--c);color:var(--c);background:var(--paper);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .hmiss.ok{color:#1a7f4b;font-weight:600}
+.hct{display:flex;align-items:center;gap:10px}.hct h2{margin:0;font:700 24px Georgia,serif;color:var(--ink)}
+.hback{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.cnav{display:flex;align-items:center;justify-content:space-between;font-size:17px}.cnav b{font-family:Georgia,serif}
+.cnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:20px;color:var(--ink);cursor:pointer}.cnav button:disabled{opacity:.3}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cg>i{font-style:normal;text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding-bottom:2px}
+.cd{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid transparent;background:transparent;font:inherit;color:var(--ink);padding:0;box-sizing:border-box}
+.cd b{font-size:16px}.cd small{font-size:11px;font-weight:700;line-height:1}
+.cd.none{color:#b4bccb}.cd.none b{font-weight:500}.cd.wait{color:var(--muted);border:1.5px dashed var(--line)}
+button.cd{cursor:pointer}
+.cd.pend{border-color:var(--c);background:var(--paper);color:var(--c)}
+.cd.mid{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,white);color:var(--c)}
+.cd.done{background:linear-gradient(135deg,#fff8dc,#ffe29a);border-color:#e0a800;color:#8a5d00}
+.cd.gave{background:#e9ecf2;border-color:#c5ccd9;color:#5c6b84}
+.cd.hoy{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
+.cleg{margin:4px 0 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+.cleg .lg{display:inline-block;min-width:20px;padding:0 5px;border-radius:6px;font-weight:700;border:1.5px solid var(--c);color:var(--c)}
+.cleg .lg.done{background:#ffe29a;border-color:#e0a800;color:#8a5d00}.cleg .lg.gave{background:#e9ecf2;border-color:#c5ccd9;color:#5c6b84}.cleg .lg.mid{background:color-mix(in srgb,var(--c) 14%,white)}
 .hmb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
 .hmb button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-size:22px;color:var(--ink);cursor:pointer}.hmb span{font-size:12px;font-weight:600}
 .hmr{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}
@@ -592,8 +609,26 @@ var LIST={};LIST[DEP?"dep":"pol"]=NEWS;
 fetch(DEP?"noticias.json":"noticias-deporte.json",{cache:"no-store"}).then(r=>r.json()).then(l=>{if(Array.isArray(l)){LIST[DEP?"pol":"dep"]=l;DASH[DEP?"pol":"dep"]=dEntry(l,DEP?"pol":"dep");updDash();}}).catch(()=>{}).then(()=>homeDecide());
 setTimeout(()=>homeDecide(),2500);
 /* ---- menú de entrada ---- */
-let homeDone=false;
-function showHome(){try{if(S.startedAt&&!S.endedAt){pauseClock();save();}}catch(e){}
+let homeDone=false;var homeView=null,calYM=null;
+function homeCal(m){const nm=m==="pol"?"Política":"Deporte",ico=m==="pol"?"🏛️":"⚽",col=m==="pol"?"#d62839":"#1a7f4b",list=LIST[m]||[];
+  const rel=relOf(list,m),by={};rel.forEach(x=>by[x.fecha]=x);
+  let cd={};try{if(m==="pol")cd=JSON.parse(localStorage.getItem("crucidone2")||"{}")}catch(e){}
+  const meses=[...new Set(rel.map(x=>x.fecha.slice(0,7)).concat(today.slice(0,7)))].sort();
+  if(!calYM||!meses.includes(calYM))calYM=today.slice(0,7);
+  const [y,mo]=calYM.split("-").map(Number),lead=(new Date(y,mo-1,1).getDay()+6)%7,nd=new Date(y,mo,0).getDate(),ix=meses.indexOf(calYM);
+  const tit=(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date(y,mo-1,1).toLocaleDateString("es-ES",{month:"long",year:"numeric"}));
+  let cells="";for(let i=0;i<lead;i++)cells+='<span class="cd none"></span>';
+  for(let d=1;d<=nd;d++){const f=calYM+"-"+String(d).padStart(2,"0"),x=by[f],hoy=f===today?" hoy":"";
+    if(!x){cells+=f===today?`<span class="cd wait${hoy}"><b>${d}</b><small>⏳</small></span>`:`<span class="cd none"><b>${d}</b></span>`;continue;}
+    const k=keyOf(x,m);let o=null;try{o=JSON.parse(localStorage.getItem(k.key)||"null")}catch(e){}
+    const n=k.pz.w.length,sol=o&&o.solved?Object.keys(o.solved).length:0,fin=!!(o&&o.endedAt)||cd[f]!==undefined,gave=!!(o&&o.endedAt&&o.gaveUp)&&cd[f]===undefined;
+    let cl="pend",tx="·";if(fin&&!gave){cl="done";tx="✓";}else if(gave){cl="gave";tx=Math.round(sol/n*100)+"%";}else if(o&&(o.startedAt||sol)){cl="mid";tx=Math.round(sol/n*100)+"%";}
+    cells+=`<button type="button" class="cd ${cl}${hoy}" data-m="${m}" data-d="${f}"><b>${d}</b><small>${tx}</small></button>`;}
+  $("home").innerHTML=`<div class="hm" style="--c:${col}"><div class="hct"><button type="button" class="hback" data-back="1">‹ Menú</button><h2>${ico} ${nm}</h2></div>
+  <div class="cnav"><button type="button" data-nav="-1" ${ix<=0?"disabled":""}>‹</button><b>${tit}</b><button type="button" data-nav="1" ${ix>=meses.length-1?"disabled":""}>›</button></div>
+  <div class="cg">${["L","M","X","J","V","S","D"].map(t=>`<i>${t}</i>`).join("")}${cells}</div>
+  <p class="cleg"><span class="lg done">✓</span> completado · <span class="lg gave">%</span> rendido · <span class="lg mid">%</span> a medias · <span class="lg pend">·</span> pendiente</p></div>`;}
+function showHome(){homeView=null;try{if(S.startedAt&&!S.endedAt){pauseClock();save();}}catch(e){}
   homeRender();$("home").classList.add("show");$("home").scrollTop=0;try{gcEv("menu-inicio","🏠 Abre el menú de inicio")}catch(e){}}
 function hideHome(){$("home").classList.remove("show");if(S.startedAt&&!S.endedAt&&!runFrom)runFrom=Date.now();}
 function homeGo(m){const cur=DEP?"dep":"pol";hideHome();
@@ -603,14 +638,14 @@ function homeGo(m){const cur=DEP?"dep":"pol";hideHome();
   history.replaceState(null,"",location.pathname+location.search);location.reload();}
 function homeDay(m,f){try{gcEv("menu-dia-pendiente","📅 Juega un día pendiente desde el menú");sessionStorage.setItem("cruciGo","1");if(m!==(DEP?"dep":"pol"))localStorage.setItem("cruciModo",m)}catch(e){}
   history.replaceState(null,"",location.pathname+location.search+"#dia-"+f);location.reload();}
-function homeRender(){const cur=DEP?"dep":"pol";let nick="";try{nick=localStorage.getItem("crucinick")||""}catch(e){}
+function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"pol";let nick="";try{nick=localStorage.getItem("crucinick")||""}catch(e){}
   const dia=(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}));let first=false;try{first=!localStorage.getItem("crucihome1");localStorage.setItem("crucihome1","1")}catch(e){}
   const card=(m,nm,ico,col,H)=>{const p=dProg(DASH[m]),sk=LIST[m]?strkOf(LIST[m],m):0,risk=sk>0&&!p.wait&&!p.fin;
     const sub=p.wait?`El de hoy sale a las ${H}:00`:p.done?"¡Completado hoy! 🎉":p.gave?`Te rendiste · ${p.sol} de ${p.n} palabras`:p.started?`Te faltan ${p.n-p.sol} palabras`:"Un crucigrama nuevo te espera";
     const go=p.wait?"Ver el último":p.fin?"Ver resultado":p.started?"Continuar":"Jugar";
     const ms=LIST[m]?missOf(LIST[m],m):null,mx=ms&&ms.slice(0,8);
     const miss=ms===null?"":ms.length?`<div class="hmiss" style="--c:${col}"><span>Te faltan:</span>${mx.map(f=>`<button type="button" data-m="${m}" data-d="${f}">${fmtD(f)}</button>`).join("")}${ms.length>8?`<span>+${ms.length-8} más</span>`:""}</div>`:`<div class="hmiss ok">✅ Estás al día</div>`;
-    return `<div class="hcw"><button type="button" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-m="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}</span><span class="go">${go} ›</span></button>${miss}</div>`;};
+    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}</span><span class="go" data-m="${m}">${go} ›</span></div>${miss}</div>`;};
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
@@ -631,8 +666,12 @@ function homeEnd(){try{const oth=DEP?"pol":"dep",p=dProg(DASH[oth]),b=$("endOthe
   $("eoT").textContent="Ahora, a por "+(oth==="dep"?"Deporte ⚽":"Política 🏛️");$("eoS").textContent=p.started?`Te faltan ${p.n-p.sol} palabras`:"Te falta el de hoy";}catch(e){}}
 {const h=document.createElement("div");h.id="home";document.body.appendChild(h);
   h.addEventListener("click",ev=>{const dd=ev.target.closest("[data-d]");if(dd){homeDay(dd.dataset.m,dd.dataset.d);return;}
+    if(ev.target.closest("[data-back]")){homeView=null;homeRender();$("home").scrollTop=0;return;}
+    const nv=ev.target.closest("[data-nav]");if(nv){const [yy,mm]=calYM.split("-").map(Number),t=new Date(yy,mm-1+Number(nv.dataset.nav),1);calYM=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");homeRender();return;}
     const c=ev.target.closest("[data-m]");if(c){homeGo(c.dataset.m);return;}
+    const cv=ev.target.closest("[data-cal]");if(cv){homeView=cv.dataset.cal;calYM=null;try{gcEv("menu-calendario","🗓️ Abre el calendario de un juego")}catch(e){}homeRender();$("home").scrollTop=0;return;}
     const a=ev.target.closest("[data-a]");if(!a)return;const id=a.dataset.a;if(id==="rules"){$("mRules").classList.add("show");return;}const el=$(id);if(el)el.click();});
+  h.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[data-cal]")){ev.preventDefault();ev.target.click();}});
   const br=document.querySelector(".brand");if(br){br.style.cursor="pointer";br.addEventListener("click",()=>showHome());}
   $("homeBtn").onclick=()=>showHome();$("endHome").onclick=()=>{$("mEnd").classList.remove("show");showHome();};
   $("endOther").onclick=()=>{$("mEnd").classList.remove("show");homeGo(DEP?"pol":"dep");};}
