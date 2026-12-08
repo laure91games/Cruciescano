@@ -1,5 +1,142 @@
 [
  {
+  "fecha": "2026-12-01",
+  "t": "Deporte · PRUEBA",
+  "nota": "Tablero de PRUEBA de Crucisport: 5 titulares de EFE + 5 de trivial",
+  "w": [
+   {
+    "a": "MONZA",
+    "r": 2,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Circuito italiano conocido como el Templo de la Velocidad.",
+     "Gran Premio de F1 con parque real y curva Parabolica.",
+     "Autódromo cercano a Milán."
+    ],
+    "res": "Monza, el Templo de la Velocidad de la F1.",
+    "m": "Trivial"
+   },
+   {
+    "a": "SENNA",
+    "r": 0,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Piloto brasileño tricampeón del mundo de F1.",
+     "Falleció en Imola en 1994 con casco amarillo.",
+     "Ayrton ___, ídolo brasileño de la Fórmula 1."
+    ],
+    "res": "Ayrton Senna, tres veces campeón de F1.",
+    "m": "Trivial"
+   },
+   {
+    "a": "WIMBLEDON",
+    "r": 0,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Torneo sobre césped que se juega en un club de Londres.",
+     "Grand Slam donde la tradición exige vestir de blanco.",
+     "Tenis: torneo de la hierba más famoso."
+    ],
+    "res": "Wimbledon es el Grand Slam de hierba en Londres.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ALCARAZ",
+    "r": 4,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Un tenista italiano lo ha criticado con dureza y lo ha llamado \"buey\".",
+     "Número uno español del tenis, objeto de comentarios polémicos desde Italia.",
+     "Carlos ___, murciano del tenis."
+    ],
+    "res": "Desde Italia surgieron comentarios polémicos sobre Alcaraz que levantaron revuelo.",
+    "m": "EFE"
+   },
+   {
+    "a": "BOLT",
+    "r": 7,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Velocista jamaicano, recordman de los 100 y 200 metros.",
+     "Ocho oros olímpicos en atletismo, célebre por su pose del rayo.",
+     "Usain ___, el hombre más rápido."
+    ],
+    "res": "Usain Bolt posee los récords mundiales de 100 y 200 m.",
+    "m": "Trivial"
+   },
+   {
+    "a": "MARATON",
+    "r": 1,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Prueba atlética de 42,195 kilómetros.",
+     "Su nombre recuerda a una batalla y a un mensajero griego.",
+     "Carrera de fondo más larga de los Juegos."
+    ],
+    "res": "El maratón mide 42,195 km.",
+    "m": "Trivial"
+   },
+   {
+    "a": "TOPURIA",
+    "r": 6,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Un excampeón de UFC opina que podría ganar nueve veces más a su rival.",
+     "Luchador hispano-georgiano de UFC, posible revancha con Gaethje.",
+     "Ilia ___, \"El Matador\"."
+    ],
+    "res": "Un excampeón de UFC cree que Ilia Topuria vencería a Gaethje en una hipotética revancha.",
+    "m": "EFE"
+   },
+   {
+    "a": "RAMOS",
+    "r": 6,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Defiende que hay que diferenciar entre comer y alimentarse.",
+     "Exdefensa del Real Madrid y de la selección, campeón del mundo en 2010.",
+     "Sergio ___, el 15 blanco."
+    ],
+    "res": "Sergio Ramos explica su dieta: hay que diferenciar entre comer y alimentarte.",
+    "m": "EFE"
+   },
+   {
+    "a": "FEIJOO",
+    "r": 9,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Lleva a la mesa de la FIFA su exigencia electoral sobre la final de 2030.",
+     "Líder del PP que pide la final del Mundial 2030 \"en España o nada\".",
+     "Alberto Núñez ___, presidente del PP."
+    ],
+    "res": "Feijóo defiende ante la FIFA que la final del Mundial 2030 sea en España.",
+    "m": "EFE"
+   },
+   {
+    "a": "CARVAJAL",
+    "r": 0,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Cruzó mensajes con Bellerín tras el 29-N.",
+     "Lateral del Real Madrid, capitán y canterano.",
+     "Dani ___, lateral derecho madridista."
+    ],
+    "res": "Revuelo en el fútbol español tras el 29-N: cruce entre Carvajal y Bellerín y queja de Borja Iglesias por insultos.",
+    "m": "EFE"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-07",
   "t": "Deporte · PRUEBA",
   "nota": "Tablero de PRUEBA de Crucisport con titulares de EFE del 7 dic",
