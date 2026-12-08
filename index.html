@@ -111,8 +111,9 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 @media (max-width:420px){.lists{grid-template-columns:1fr}}
 .lists h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
 .lists ol{list-style:none;margin:0;padding:0}
-.lists li{padding:6px 8px;border-radius:6px;cursor:pointer;display:flex;gap:6px}
+.lists li{padding:6px 8px;border-radius:6px;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px}
 .lists li.cur{background:var(--word)}
+.tries{color:#d62839;font:600 13px system-ui,sans-serif;margin-top:4px;word-break:break-word}.lists li .tries{flex-basis:100%;margin:0 0 0 24px;font-size:12px}.lists li.done.hastr{text-decoration:none}.lists li.done.hastr>span{text-decoration:line-through}.lists li.done.hastr>em{text-decoration:none}
 .lists li.done{color:var(--muted);text-decoration:line-through}
 .lists li b{min-width:18px}
 a.nl{color:var(--accent);font:600 12px ui-sans-serif,system-ui,sans-serif;text-decoration:none}
@@ -425,7 +426,7 @@ function checkWord(i,manual){if(S.solved[i]!==undefined)return;const w=W[i];
   if(ok){S.solved[i]=wLv(i,level());if(manual)flashMsg("✅ Correcta · +"+wp(S,i)+" puntos");return;}
   if(manual&&PENAL()){const g=w.cells.map(k=>S.letters[k]).join("");S.lastBad=S.lastBad||{};
     if(S.lastBad[i]===g){flashMsg("Ya comprobaste esta respuesta. Cámbiala antes de volver a comprobar");return;}
-    S.lastBad[i]=g;S.fails=S.fails||{};S.fails[i]=(S.fails[i]||0)+1;
+    S.lastBad[i]=g;S.tries=S.tries||{};(S.tries[i]=S.tries[i]||[]).push(g);S.fails=S.fails||{};S.fails[i]=(S.fails[i]||0)+1;
     flashMsg("❌ Incorrecta · −2 · esta palabra vale ahora "+Math.max(0,PTS[wLv(i,level())]-2*S.fails[i]));}
   w.cells.forEach(k=>{if(!lockedCell(k)){el[k].classList.remove("bad");void el[k].offsetWidth;el[k].classList.add("bad");setTimeout(()=>el[k].classList.remove("bad"),600);}});}
 function revealHints(){let any=false;W.forEach((w,i)=>{if(S.solved[i]===undefined){const k=w.cells[0];if(!S.hints[k]){S.hints[k]=1;S.letters[k]=cells[k].ch;any=true;}}});
@@ -452,16 +453,17 @@ function render(){const lv=level(),i=curWord(),w=W[i];
     if(!finished()&&k===sel.k)d.classList.add("cur","d"+w.d);}
   $("clueTag").textContent=w.num+(w.d==="A"?"H":"V");
   const lines=S.solved[i]!==undefined?["✓ "+w.a+" · +"+wp(S,i)]:(!S.startedAt?["Pulsa Empezar para ver las pistas"]:clueLines(i,lv));
-  const key=i+"|"+lines.join("|");const ct=$("clueTxt");
+  const trs=(S.tries&&S.tries[i])||[];const key=i+"|"+lines.join("|")+"|"+trs.join(",");const ct=$("clueTxt");
   if(key!==lastClue){const same=lastClue.split("|")[0]===String(i);ct.innerHTML="";
     lines.forEach((l,j)=>{const d=document.createElement("div");d.textContent=l;if(j<lines.length-1)d.className="old";
-      if(j===lines.length-1&&(!same||lines.length>1))d.classList.add("fresh");ct.appendChild(d);});if(S.solved[i]!==undefined&&w.res){const r=document.createElement("div");r.className="res";r.textContent=w.res;ct.appendChild(r);}if(S.solved[i]!==undefined&&w.u){const d=document.createElement("div");d.appendChild(newsLink(w));ct.appendChild(d);}lastClue=key;}
+      if(j===lines.length-1&&(!same||lines.length>1))d.classList.add("fresh");ct.appendChild(d);});if(S.solved[i]!==undefined&&w.res){const r=document.createElement("div");r.className="res";r.textContent=w.res;ct.appendChild(r);}if(trs.length){const t=document.createElement("div");t.className="tries";t.textContent="❌ Intentos fallidos: "+trs.join(" · ");ct.appendChild(t);}if(S.solved[i]!==undefined&&w.u){const d=document.createElement("div");d.appendChild(newsLink(w));ct.appendChild(d);}lastClue=key;}
   ["A","D"].forEach(d=>{const ol=$(d==="A"?"la":"ld");ol.innerHTML="";
     order.filter(j=>W[j].d===d).forEach(j=>{const li=document.createElement("li");
       if(j===i)li.classList.add("cur");if(S.solved[j]!==undefined)li.classList.add("done");
       li.innerHTML=`<b>${W[j].num}</b><span></span>${S.solved[j]!==undefined?`<em>+${wp(S,j)}</em>`:""}`;
       li.querySelector("span").textContent=S.startedAt?(S.gaveUp&&S.solved[j]===undefined?W[j].a:clueText(j,lv)):"···";
       if(W[j].u&&S.solved[j]!==undefined){const a=newsLink(W[j]);a.onclick=e=>e.stopPropagation();const sp=li.querySelector("span");sp.appendChild(document.createElement("br"));sp.appendChild(a);}
+      {const tj=(S.tries&&S.tries[j])||[];if(tj.length){const t=document.createElement("small");t.className="tries";t.textContent="❌ "+tj.join(" · ");li.classList.add("hastr");li.appendChild(t);}}
       li.onclick=()=>selectWord(j);ol.appendChild(li);});});
   {const cb=$("chkBtn");cb.hidden=!PENAL();const ci=curWord();cb.disabled=!S.startedAt||finished()||S.solved[ci]!==undefined||!W[ci].cells.every(k=>S.letters[k]);}$("pts").textContent=nota(score());{const hi=curWord(),hl=wLv(hi,lv),hb=$("hintBtn");hb.disabled=!S.startedAt||finished()||S.solved[hi]!==undefined||hl>=5;hb.innerHTML=(hArm===hi+1&&hl<5)?`<span class="hic">⚠️</span> Toca otra vez para confirmar <small>· pasa a valer ${PTS[hl+1]}</small>`:hl>=5?"<span class=\"hic\">💡</span> Ya no quedan más pistas":`<span class="hic">💡</span> ${hl===4?"Ver la palabra":hl===3?"Ver la primera letra":"Siguiente pista"} <small>· esta palabra pasa a valer ${PTS[hl+1]}</small>`;}}
 
