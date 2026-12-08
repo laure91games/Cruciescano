@@ -416,36 +416,10 @@
   "nota": "Deporte del viernes 4 de diciembre de 2026",
   "w": [
    {
-    "a": "VUELTA",
-    "r": 5,
-    "c": 0,
-    "d": "A",
-    "p": [
-     "Grande ciclista española de finales de verano.",
-     "Su líder se viste de rojo.",
-     "Carrera por etapas que sale de distintas ciudades españolas."
-    ],
-    "res": "La Vuelta es la gran vuelta española.",
-    "m": "Trivial"
-   },
-   {
-    "a": "TOUR",
-    "r": 5,
-    "c": 4,
-    "d": "D",
-    "p": [
-     "Gran vuelta ciclista que se disputa en julio.",
-     "Su líder viste de amarillo.",
-     "Termina en los Campos Elíseos de París."
-    ],
-    "res": "El Tour de Francia es la gran vuelta de julio.",
-    "m": "Trivial"
-   },
-   {
     "a": "LIGA",
-    "r": 2,
+    "r": 6,
     "c": 5,
-    "d": "D",
+    "d": "A",
     "p": [
      "Competición de todos contra todos a doble vuelta.",
      "Campeonato que se disputa de agosto a mayo.",
@@ -455,9 +429,22 @@
     "m": "Trivial"
    },
    {
+    "a": "PADEL",
+    "r": 5,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Deporte de pala que se juega por parejas en una pista con paredes.",
+     "Se puntúa como el tenis y la pelota puede rebotar en el cristal.",
+     "Pista cerrada, pala y pelota: muy popular en España."
+    ],
+    "res": "El pádel se juega por parejas con pala y paredes.",
+    "m": "Trivial"
+   },
+   {
     "a": "BEISBOL",
-    "r": 4,
-    "c": 2,
+    "r": 0,
+    "c": 5,
     "d": "D",
     "p": [
      "Deporte de bate y guante con cuatro bases.",
@@ -468,22 +455,9 @@
     "m": "Trivial"
    },
    {
-    "a": "VOLEY",
-    "r": 5,
-    "c": 0,
-    "d": "D",
-    "p": [
-     "Deporte con red alta en el que no puede caer el balón.",
-     "Se juega con tres toques por equipo.",
-     "Su versión de playa es olímpica."
-    ],
-    "res": "El vóley se juega con red y tres toques por equipo.",
-    "m": "Trivial"
-   },
-   {
     "a": "SQUASH",
-    "r": 7,
-    "c": 2,
+    "r": 3,
+    "c": 5,
     "d": "A",
     "p": [
      "Deporte de raqueta contra una pared.",
@@ -494,23 +468,23 @@
     "m": "Trivial"
    },
    {
-    "a": "CRICKET",
-    "r": 3,
-    "c": 3,
-    "d": "A",
+    "a": "TOUR",
+    "r": 1,
+    "c": 7,
+    "d": "D",
     "p": [
-     "Deporte de bate y bola muy popular en India y Reino Unido.",
-     "Un partido puede durar varios días.",
-     "Los wickets son sus porterías."
+     "Gran vuelta ciclista que se disputa en julio.",
+     "Su líder viste de amarillo.",
+     "Termina en los Campos Elíseos de París."
     ],
-    "res": "El críquet es un deporte de bate y bola.",
+    "res": "El Tour de Francia es la gran vuelta de julio.",
     "m": "Trivial"
    },
    {
     "a": "BASKET",
-    "r": 0,
-    "c": 7,
-    "d": "D",
+    "r": 8,
+    "c": 4,
+    "d": "A",
     "p": [
      "Deporte de equipo con aro a 3,05 metros.",
      "Abreviatura inglesa del baloncesto.",
@@ -520,22 +494,35 @@
     "m": "Trivial"
    },
    {
-    "a": "TRIATLON",
-    "r": 3,
-    "c": 9,
+    "a": "VUELTA",
+    "r": 1,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Grande ciclista española de finales de verano.",
+     "Su líder se viste de rojo.",
+     "Carrera por etapas que sale de distintas ciudades españolas."
+    ],
+    "res": "La Vuelta es la gran vuelta española.",
+    "m": "Trivial"
+   },
+   {
+    "a": "VOLEY",
+    "r": 1,
+    "c": 3,
     "d": "D",
     "p": [
-     "Deporte que une natación, ciclismo y carrera.",
-     "Prueba de tres disciplinas seguidas.",
-     "Su versión más dura es el Ironman."
+     "Deporte con red alta en el que no puede caer el balón.",
+     "Se juega con tres toques por equipo.",
+     "Su versión de playa es olímpica."
     ],
-    "res": "El triatlón une natación, ciclismo y carrera a pie.",
+    "res": "El vóley se juega con red y tres toques por equipo.",
     "m": "Trivial"
    },
    {
     "a": "GIRO",
-    "r": 9,
-    "c": 6,
+    "r": 2,
+    "c": 0,
     "d": "A",
     "p": [
      "Vuelta ciclista cuyo líder viste de rosa.",
@@ -543,6 +530,19 @@
      "Gran vuelta italiana."
     ],
     "res": "El Giro es la vuelta ciclista a Italia.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CRICKET",
+    "r": 0,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Deporte de bate y bola muy popular en India y Reino Unido.",
+     "Un partido puede durar varios días.",
+     "Los wickets son sus porterías."
+    ],
+    "res": "El críquet es un deporte de bate y bola.",
     "m": "Trivial"
    }
   ]
@@ -553,61 +553,9 @@
   "nota": "Deporte del sábado 5 de diciembre de 2026",
   "w": [
    {
-    "a": "BETIS",
-    "r": 3,
-    "c": 0,
-    "d": "A",
-    "p": [
-     "Ganó en el último minuto en el Metropolitano.",
-     "Club sevillano de verde y blanco.",
-     "Real ___, el de Heliópolis."
-    ],
-    "res": "El Betis ganó in extremis al Atlético en el Metropolitano.",
-    "m": "EFE"
-   },
-   {
-    "a": "SAQUE",
-    "r": 3,
-    "c": 4,
-    "d": "D",
-    "p": [
-     "Golpe con el que se inicia un punto de tenis.",
-     "También se hace de banda o de esquina en fútbol.",
-     "Inicio del juego en voleibol."
-    ],
-    "res": "El saque inicia el juego.",
-    "m": "Trivial"
-   },
-   {
-    "a": "ALONSO",
-    "r": 4,
-    "c": 4,
-    "d": "A",
-    "p": [
-     "Ocupa el ranking de F1 junto a Sainz en la actualidad de EFE.",
-     "Piloto asturiano bicampeón del mundo de F1.",
-     "Fernando ___, el veterano de Oviedo."
-    ],
-    "res": "EFE recoge el ranking de F1 de Alonso y Sainz.",
-    "m": "EFE"
-   },
-   {
-    "a": "PELE",
-    "r": 0,
-    "c": 1,
-    "d": "D",
-    "p": [
-     "Brasileño que ganó tres Mundiales.",
-     "Rey del fútbol, estrella del Santos.",
-     "Edson Arantes do Nascimento, conocido como ___."
-    ],
-    "res": "Pelé ganó los Mundiales de 1958, 1962 y 1970.",
-    "m": "Trivial"
-   },
-   {
     "a": "HELGUERA",
-    "r": 6,
-    "c": 0,
+    "r": 3,
+    "c": 1,
     "d": "A",
     "p": [
      "Habla de negocios en un titular de EFE.",
@@ -619,8 +567,8 @@
    },
    {
     "a": "MOURINHO",
-    "r": 3,
-    "c": 6,
+    "r": 0,
+    "c": 7,
     "d": "D",
     "p": [
      "Criticó el arbitraje tras el partido ante el Athletic.",
@@ -631,10 +579,88 @@
     "m": "EFE"
    },
    {
-    "a": "NADAL",
-    "r": 8,
+    "a": "BETIS",
+    "r": 2,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Ganó en el último minuto en el Metropolitano.",
+     "Club sevillano de verde y blanco.",
+     "Real ___, el de Heliópolis."
+    ],
+    "res": "El Betis ganó in extremis al Atlético en el Metropolitano.",
+    "m": "EFE"
+   },
+   {
+    "a": "SAQUE",
+    "r": 0,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Golpe con el que se inicia un punto de tenis.",
+     "También se hace de banda o de esquina en fútbol.",
+     "Inicio del juego en voleibol."
+    ],
+    "res": "El saque inicia el juego.",
+    "m": "Trivial"
+   },
+   {
+    "a": "HOEK",
+    "r": 7,
     "c": 6,
     "d": "A",
+    "p": [
+     "Nadador protagonista de un titular de EFE.",
+     "Deportista que compite en piscina.",
+     "Luca ___, nadador."
+    ],
+    "res": "EFE publica una información sobre el nadador Luca Hoek.",
+    "m": "EFE"
+   },
+   {
+    "a": "ALONSO",
+    "r": 1,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Ocupa el ranking de F1 junto a Sainz en la actualidad de EFE.",
+     "Piloto asturiano bicampeón del mundo de F1.",
+     "Fernando ___, el veterano de Oviedo."
+    ],
+    "res": "EFE recoge el ranking de F1 de Alonso y Sainz.",
+    "m": "EFE"
+   },
+   {
+    "a": "PISTA",
+    "r": 6,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Superficie donde se juega un partido de tenis o baloncesto.",
+     "Puede ser de tierra batida, hierba o dura.",
+     "Terreno de juego del tenis y del pádel."
+    ],
+    "res": "La pista es el terreno de juego de muchos deportes.",
+    "m": "Trivial"
+   },
+   {
+    "a": "GOLF",
+    "r": 0,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Deporte de 18 hoyos.",
+     "Se juega con palos y bola pequeña.",
+     "Se mide en golpes bajo el par."
+    ],
+    "res": "El golf se juega en 18 hoyos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "NADAL",
+    "r": 5,
+    "c": 4,
+    "d": "D",
     "p": [
      "Tenista manacorí con catorce Roland Garros.",
      "Zurdo español, rey de la tierra batida.",
@@ -645,9 +671,9 @@
    },
    {
     "a": "TENIS",
-    "r": 5,
+    "r": 0,
     "c": 1,
-    "d": "D",
+    "d": "A",
     "p": [
      "Deporte de raqueta con sets y juegos.",
      "Se juega en pista de tierra, hierba o dura.",
@@ -655,32 +681,6 @@
     ],
     "res": "El tenis se juega con raqueta en sets.",
     "m": "Trivial"
-   },
-   {
-    "a": "GOLF",
-    "r": 10,
-    "c": 5,
-    "d": "A",
-    "p": [
-     "Deporte de 18 hoyos.",
-     "Se juega con palos y bola pequeña.",
-     "Se mide en golpes bajo el par."
-    ],
-    "res": "El golf se juega en 18 hoyos.",
-    "m": "Trivial"
-   },
-   {
-    "a": "HOEK",
-    "r": 3,
-    "c": 9,
-    "d": "D",
-    "p": [
-     "Nadador protagonista de un titular de EFE.",
-     "Deportista que compite en piscina.",
-     "Luca ___, nadador."
-    ],
-    "res": "EFE publica una información sobre el nadador Luca Hoek.",
-    "m": "EFE"
    }
   ]
  },
@@ -690,99 +690,34 @@
   "nota": "Deporte del domingo 6 de diciembre de 2026",
   "w": [
    {
-    "a": "ATHLETIC",
-    "r": 6,
-    "c": 1,
-    "d": "A",
-    "p": [
-     "Empató con el Real Madrid en el partido más comentado del fin de semana.",
-     "Club bilbaíno de rojo y blanco.",
-     "___ Club, el de San Mamés."
-    ],
-    "res": "El Real Madrid empató con el Athletic.",
-    "m": "EFE"
-   },
-   {
-    "a": "JORDAN",
-    "r": 2,
-    "c": 1,
-    "d": "D",
-    "p": [
-     "Ganó seis anillos con los Chicago Bulls.",
-     "Leyenda del baloncesto con el número 23.",
-     "Michael ___, \"Air\"."
-    ],
-    "res": "Michael Jordan ganó seis títulos de la NBA con los Bulls.",
-    "m": "Trivial"
-   },
-   {
-    "a": "PENALTI",
-    "r": 2,
+    "a": "MEDALLA",
+    "r": 7,
     "c": 4,
-    "d": "D",
-    "p": [
-     "Se lanza desde once metros.",
-     "Castigo máximo por falta dentro del área.",
-     "Tanda que decide empates en las finales."
-    ],
-    "res": "El penalti se lanza desde once metros.",
-    "m": "Trivial"
-   },
-   {
-    "a": "GOL",
-    "r": 3,
-    "c": 0,
     "d": "A",
     "p": [
-     "Tanto en fútbol.",
-     "Hace estallar los estadios.",
-     "Lo celebran los delanteros."
+     "Premio de metal que se cuelga al cuello del podio.",
+     "Puede ser de oro, plata o bronce.",
+     "Se entrega en los Juegos Olímpicos."
     ],
-    "res": "El gol es el tanto del fútbol.",
+    "res": "Las medallas premian a los tres primeros.",
     "m": "Trivial"
    },
    {
-    "a": "ALCARAZ",
-    "r": 4,
+    "a": "CERUNDOLO",
+    "r": 0,
     "c": 8,
     "d": "D",
     "p": [
-     "Es elogiado por un rival: \"iba a ser un fuera de serie\".",
-     "Número uno español del tenis.",
-     "Carlos ___, murciano del tenis."
+     "Reconoció la superioridad de Alcaraz con una predicción de hace años.",
+     "Tenista argentino hermano de otro tenista.",
+     "Francisco o Juan Manuel, apellido de dos hermanos argentinos."
     ],
-    "res": "Cerúndolo elogia a Alcaraz como un fuera de serie.",
+    "res": "Cerúndolo admite que predijo que Alcaraz sería un fuera de serie.",
     "m": "EFE"
    },
    {
-    "a": "PORTERO",
-    "r": 2,
-    "c": 4,
-    "d": "A",
-    "p": [
-     "Único jugador que puede usar las manos en el área.",
-     "Guardián de la meta.",
-     "Su premio en el fútbol es el Yashin."
-    ],
-    "res": "El portero defiende la meta.",
-    "m": "Trivial"
-   },
-   {
-    "a": "DERBY",
-    "r": 0,
-    "c": 6,
-    "d": "D",
-    "p": [
-     "Partido entre vecinos o rivales locales.",
-     "Sevilla-Betis o Atlético-Madrid lo son.",
-     "Carrera de caballos clásica, también un duelo local."
-    ],
-    "res": "Un derbi es un duelo entre rivales de la misma ciudad.",
-    "m": "Trivial"
-   },
-   {
     "a": "BARCA",
-    "r": 8,
+    "r": 2,
     "c": 6,
     "d": "A",
     "p": [
@@ -794,10 +729,49 @@
     "m": "EFE"
    },
    {
-    "a": "OLIMPIA",
+    "a": "ATHLETIC",
+    "r": 3,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Empató con el Real Madrid en el partido más comentado del fin de semana.",
+     "Club bilbaíno de rojo y blanco.",
+     "___ Club, el de San Mamés."
+    ],
+    "res": "El Real Madrid empató con el Athletic.",
+    "m": "EFE"
+   },
+   {
+    "a": "PENALTI",
+    "r": 4,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Se lanza desde once metros.",
+     "Castigo máximo por falta dentro del área.",
+     "Tanda que decide empates en las finales."
+    ],
+    "res": "El penalti se lanza desde once metros.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ALCARAZ",
     "r": 2,
     "c": 10,
     "d": "D",
+    "p": [
+     "Es elogiado por un rival: \"iba a ser un fuera de serie\".",
+     "Número uno español del tenis.",
+     "Carlos ___, murciano del tenis."
+    ],
+    "res": "Cerúndolo elogia a Alcaraz como un fuera de serie.",
+    "m": "EFE"
+   },
+   {
+    "a": "OLIMPIA",
+    "r": 9,
+    "c": 0,
+    "d": "A",
     "p": [
      "Lugar griego donde nacieron los Juegos.",
      "Allí se encendía la llama de los Juegos.",
@@ -807,17 +781,43 @@
     "m": "Trivial"
    },
    {
-    "a": "CERUNDOLO",
-    "r": 0,
+    "a": "DERBY",
+    "r": 3,
     "c": 1,
-    "d": "A",
+    "d": "D",
     "p": [
-     "Reconoció la superioridad de Alcaraz con una predicción de hace años.",
-     "Tenista argentino hermano de otro tenista.",
-     "Francisco o Juan Manuel, apellido de dos hermanos argentinos."
+     "Partido entre vecinos o rivales locales.",
+     "Sevilla-Betis o Atlético-Madrid lo son.",
+     "Carrera de caballos clásica, también un duelo local."
     ],
-    "res": "Cerúndolo admite que predijo que Alcaraz sería un fuera de serie.",
-    "m": "EFE"
+    "res": "Un derbi es un duelo entre rivales de la misma ciudad.",
+    "m": "Trivial"
+   },
+   {
+    "a": "GOL",
+    "r": 8,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Tanto en fútbol.",
+     "Hace estallar los estadios.",
+     "Lo celebran los delanteros."
+    ],
+    "res": "El gol es el tanto del fútbol.",
+    "m": "Trivial"
+   },
+   {
+    "a": "JORDAN",
+    "r": 0,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Ganó seis anillos con los Chicago Bulls.",
+     "Leyenda del baloncesto con el número 23.",
+     "Michael ___, \"Air\"."
+    ],
+    "res": "Michael Jordan ganó seis títulos de la NBA con los Bulls.",
+    "m": "Trivial"
    }
   ]
  },
@@ -964,23 +964,10 @@
   "nota": "Deporte del martes 8 de diciembre de 2026",
   "w": [
    {
-    "a": "CHOLO",
-    "r": 3,
-    "c": 5,
-    "d": "A",
-    "p": [
-     "Apodo del técnico del Atlético de Madrid.",
-     "Récords negativos de su equipo: seis goles recibidos al comienzo.",
-     "Diego Pablo Simeone, conocido como el ___."
-    ],
-    "res": "El Atlético con el Cholo bate récords tras recibir sus primeros seis goles.",
-    "m": "EFE"
-   },
-   {
     "a": "MCENROE",
-    "r": 2,
-    "c": 5,
-    "d": "D",
+    "r": 4,
+    "c": 0,
+    "d": "A",
     "p": [
      "Extenista estadounidense que pide estudiar lo que pasa en España.",
      "Excampeón de Wimbledon y comentarista, habla de Alcaraz y Jódar.",
@@ -990,87 +977,35 @@
     "m": "EFE"
    },
    {
-    "a": "PELE",
-    "r": 1,
-    "c": 8,
+    "a": "CHOLO",
+    "r": 4,
+    "c": 1,
     "d": "D",
     "p": [
-     "Brasileño que ganó tres Mundiales.",
-     "Rey del fútbol, estrella del Santos.",
-     "Edson Arantes do Nascimento, conocido como ___."
+     "Apodo del técnico del Atlético de Madrid.",
+     "Récords negativos de su equipo: seis goles recibidos al comienzo.",
+     "Diego Pablo Simeone, conocido como el ___."
     ],
-    "res": "Pelé ganó los Mundiales de 1958, 1962 y 1970.",
-    "m": "Trivial"
-   },
-   {
-    "a": "BOLT",
-    "r": 7,
-    "c": 4,
-    "d": "A",
-    "p": [
-     "Velocista jamaicano, recordman de los 100 y 200 metros.",
-     "Ocho oros olímpicos en atletismo, célebre por su pose del rayo.",
-     "Usain ___, el hombre más rápido."
-    ],
-    "res": "Usain Bolt posee los récords mundiales de 100 y 200 m.",
-    "m": "Trivial"
-   },
-   {
-    "a": "SLALOM",
-    "r": 2,
-    "c": 0,
-    "d": "A",
-    "p": [
-     "Prueba de esquí o piragüismo que se supera esquivando puertas.",
-     "Descenso en zigzag entre banderas.",
-     "Esquí alpino: modalidad de giros cortos."
-    ],
-    "res": "El eslalon es una prueba de esquí de giros entre puertas.",
-    "m": "Trivial"
-   },
-   {
-    "a": "ULTRAS",
-    "r": 5,
-    "c": 7,
-    "d": "D",
-    "p": [
-     "Se pelearon cerca del Sánchez-Pizjuán antes de un partido de LaLiga.",
-     "Aficionados radicales de Sevilla y Málaga protagonizaron la reyerta.",
-     "Hinchas violentos de un club."
-    ],
-    "res": "Ultras del Sevilla y del Málaga se pelearon en el entorno del Sánchez-Pizjuán.",
+    "res": "El Atlético con el Cholo bate récords tras recibir sus primeros seis goles.",
     "m": "EFE"
    },
    {
-    "a": "GOLF",
+    "a": "PODIO",
     "r": 0,
-    "c": 3,
+    "c": 5,
     "d": "D",
     "p": [
-     "Deporte de 18 hoyos.",
-     "Se juega con palos y bola pequeña.",
-     "Se mide en golpes bajo el par."
+     "Estrado de tres escalones donde se premia a los mejores.",
+     "En él se celebra el oro, la plata y el bronce.",
+     "Lugar de los tres primeros clasificados."
     ],
-    "res": "El golf se juega en 18 hoyos.",
+    "res": "El podio premia a los tres primeros.",
     "m": "Trivial"
-   },
-   {
-    "a": "VINICIUS",
-    "r": 10,
-    "c": 0,
-    "d": "A",
-    "p": [
-     "Su encaje en el Real Madrid es el dilema de Mourinho.",
-     "Extremo brasileño madridista, con el 7.",
-     "___ Júnior, delantero del Real Madrid."
-    ],
-    "res": "Mourinho tiene el dilema de cómo encajar a Vinicius en el Real Madrid.",
-    "m": "EFE"
    },
    {
     "a": "SINNER",
-    "r": 2,
-    "c": 0,
+    "r": 1,
+    "c": 3,
     "d": "D",
     "p": [
      "Rival habitual de Alcaraz, citado por Etcheverry.",
@@ -1081,17 +1016,82 @@
     "m": "EFE"
    },
    {
-    "a": "MARATON",
+    "a": "DISCO",
+    "r": 1,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Objeto circular que se lanza en atletismo.",
+     "Se arroja girando sobre sí mismo dentro de un círculo.",
+     "Prueba de lanzamiento, junto al peso y el martillo."
+    ],
+    "res": "El lanzamiento de disco es una prueba de atletismo.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ESQUI",
     "r": 4,
-    "c": 2,
+    "c": 6,
     "d": "D",
     "p": [
-     "Prueba atlética de 42,195 kilómetros.",
-     "Su nombre recuerda a una batalla y a un mensajero griego.",
-     "Carrera de fondo más larga de los Juegos."
+     "Deporte de invierno con dos tablas largas en los pies.",
+     "Se practica en pistas nevadas de montaña.",
+     "Sierra Nevada y Baqueira lo ofrecen."
     ],
-    "res": "El maratón mide 42,195 km.",
+    "res": "El esquí se practica sobre la nieve.",
     "m": "Trivial"
+   },
+   {
+    "a": "VINICIUS",
+    "r": 8,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Su encaje en el Real Madrid es el dilema de Mourinho.",
+     "Extremo brasileño madridista, con el 7.",
+     "___ Júnior, delantero del Real Madrid."
+    ],
+    "res": "Mourinho tiene el dilema de cómo encajar a Vinicius en el Real Madrid.",
+    "m": "EFE"
+   },
+   {
+    "a": "JABALINA",
+    "r": 3,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Lanza ligera que se arroja en atletismo.",
+     "Prueba de lanzamiento con carrerilla previa.",
+     "Neeraj Chopra la lanzó hasta el oro olímpico."
+    ],
+    "res": "La jabalina es una prueba de lanzamiento de atletismo.",
+    "m": "Trivial"
+   },
+   {
+    "a": "REMATE",
+    "r": 10,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Golpe final con el que se intenta terminar una jugada.",
+     "En voleibol se hace con fuerza sobre la red.",
+     "Tiro a puerta tras un centro, de cabeza o con el pie."
+    ],
+    "res": "El remate busca acabar la jugada.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ULTRAS",
+    "r": 3,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Se pelearon cerca del Sánchez-Pizjuán antes de un partido de LaLiga.",
+     "Aficionados radicales de Sevilla y Málaga protagonizaron la reyerta.",
+     "Hinchas violentos de un club."
+    ],
+    "res": "Ultras del Sevilla y del Málaga se pelearon en el entorno del Sánchez-Pizjuán.",
+    "m": "EFE"
    }
   ]
  }
