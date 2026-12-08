@@ -85,6 +85,10 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .hc.ok{background:linear-gradient(135deg,#fff8dc,#ffe9a8);border-color:#e0a800}.hc.ok .rg{background:#f5b301}.hc.ok .rg i{background:#fff8dc;color:#8a5d00;font-size:24px}.hc.ok .go{background:#b7791f}
 .hc.wait{opacity:.7}.hc.wait .go{background:#8a94a8}
 .hcw{display:flex;flex-direction:column;gap:6px}
+.hcp{display:flex;flex-direction:column;gap:3px;margin-top:5px}
+.hcp .bar{display:block;height:7px;border-radius:99px;background:#e6eaf2;overflow:hidden}.hcp .bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.hcp small{font-size:12px!important}.hcp small b{color:var(--c)}
+.hcs{margin:0;text-align:center;font-size:14px;color:var(--muted)}.hcs b{color:var(--c);font-size:18px}
 .hmiss{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 4px;font-size:13px;color:var(--muted)}
 .hmiss button{border:1.5px solid var(--c);color:var(--c);background:var(--paper);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .hmiss.ok{color:#1a7f4b;font-weight:600}
@@ -588,6 +592,10 @@ function strkOf(list,modo){let n=0,prev=null;
   return n;}
 function missOf(list,m){let cd={};try{if(m==="pol")cd=JSON.parse(localStorage.getItem("crucidone2")||"{}")}catch(e){}
   return relOf(list,m).filter(x=>{if(x.fecha>=today)return false;if(cd[x.fecha]!==undefined)return false;let o=null;try{o=JSON.parse(localStorage.getItem(keyOf(x,m).key)||"null")}catch(e){}return !(o&&o.endedAt);}).map(x=>x.fecha);}
+function compOf(list,m){let cd={};try{if(m==="pol")cd=JSON.parse(localStorage.getItem("crucidone2")||"{}")}catch(e){}
+  const rel=relOf(list,m);let n=0;
+  rel.forEach(x=>{let o=null;try{o=JSON.parse(localStorage.getItem(keyOf(x,m).key)||"null")}catch(e){}if((o&&o.endedAt&&!o.gaveUp)||cd[x.fecha]!==undefined)n++;});
+  return{n,t:rel.length,pct:rel.length?Math.round(n/rel.length*100):0};}
 const fmtD=f=>new Date(f+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}).replace(".","");
 function dProg(e){if(!e)return{wait:0};if(e.wait)return{wait:e.wait};let o=null;try{o=JSON.parse(localStorage.getItem(e.key)||"null")}catch(x){}
   let cl=false;try{cl=e.modo==="pol"&&JSON.parse(localStorage.getItem("crucidone2")||"{}")[e.fecha]!==undefined}catch(x){}
@@ -610,7 +618,7 @@ fetch(DEP?"noticias.json":"noticias-deporte.json",{cache:"no-store"}).then(r=>r.
 setTimeout(()=>homeDecide(),2500);
 /* ---- menú de entrada ---- */
 let homeDone=false;var homeView=null,calYM=null;
-function homeCal(m){const nm=m==="pol"?"Política":"Deporte",ico=m==="pol"?"🏛️":"⚽",col=m==="pol"?"#d62839":"#1a7f4b",list=LIST[m]||[];
+function homeCal(m){const nm=m==="pol"?"Política":"Deporte",ico=m==="pol"?"🏛️":"⚽",col=m==="pol"?"#d62839":"#1a7f4b",list=LIST[m]||[],cpC=LIST[m]?compOf(LIST[m],m):null;
   const rel=relOf(list,m),by={};rel.forEach(x=>by[x.fecha]=x);
   let cd={};try{if(m==="pol")cd=JSON.parse(localStorage.getItem("crucidone2")||"{}")}catch(e){}
   const meses=[...new Set(rel.map(x=>x.fecha.slice(0,7)).concat(today.slice(0,7)))].sort();
@@ -625,6 +633,7 @@ function homeCal(m){const nm=m==="pol"?"Política":"Deporte",ico=m==="pol"?"🏛
     let cl="pend",tx="·";if(fin&&!gave){cl="done";tx="✓";}else if(gave){cl="gave";tx=Math.round(sol/n*100)+"%";}else if(o&&(o.startedAt||sol)){cl="mid";tx=Math.round(sol/n*100)+"%";}
     cells+=`<button type="button" class="cd ${cl}${hoy}" data-m="${m}" data-d="${f}"><b>${d}</b><small>${tx}</small></button>`;}
   $("home").innerHTML=`<div class="hm" style="--c:${col}"><div class="hct"><button type="button" class="hback" data-back="1">‹ Menú</button><h2>${ico} ${nm}</h2></div>
+  ${cpC?`<p class="hcs"><b>${cpC.pct}%</b> completados · ${cpC.n} de ${cpC.t} crucigramas</p>`:""}
   <div class="cnav"><button type="button" data-nav="-1" ${ix<=0?"disabled":""}>‹</button><b>${tit}</b><button type="button" data-nav="1" ${ix>=meses.length-1?"disabled":""}>›</button></div>
   <div class="cg">${["L","M","X","J","V","S","D"].map(t=>`<i>${t}</i>`).join("")}${cells}</div>
   <p class="cleg"><span class="lg done">✓</span> completado · <span class="lg gave">%</span> rendido · <span class="lg mid">%</span> a medias · <span class="lg pend">·</span> pendiente</p></div>`;}
@@ -643,9 +652,9 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
   const card=(m,nm,ico,col,H)=>{const p=dProg(DASH[m]),sk=LIST[m]?strkOf(LIST[m],m):0,risk=sk>0&&!p.wait&&!p.fin;
     const sub=p.wait?`El de hoy sale a las ${H}:00`:p.done?"¡Completado hoy! 🎉":p.gave?`Te rendiste · ${p.sol} de ${p.n} palabras`:p.started?`Te faltan ${p.n-p.sol} palabras`:"Un crucigrama nuevo te espera";
     const go=(p.wait||p.fin)?"Elegir día":p.started?"Continuar":"Jugar",gm=(p.wait||p.fin)?"":` data-m="${m}"`;
-    const ms=LIST[m]?missOf(LIST[m],m):null,mx=ms&&ms.slice(0,8);
+    const ms=LIST[m]?missOf(LIST[m],m):null,mx=ms&&ms.slice(0,8),cp=LIST[m]?compOf(LIST[m],m):null;
     const miss=ms===null?"":ms.length?`<div class="hmiss" style="--c:${col}"><span>Te faltan:</span>${mx.map(f=>`<button type="button" data-m="${m}" data-d="${f}">${fmtD(f)}</button>`).join("")}${ms.length>8?`<span>+${ms.length-8} más</span>`:""}</div>`:`<div class="hmiss ok">✅ Estás al día</div>`;
-    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}</span><span class="go"${gm}>${go} ›</span></div>${miss}</div>`;};
+    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}${cp?`<span class="hcp"><span class="bar"><i style="width:${cp.pct}%"></i></span><small><b>${cp.pct}%</b> completados · ${cp.n} de ${cp.t}</small></span>`:""}</span><span class="go"${gm}>${go} ›</span></div>${miss}</div>`;};
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
