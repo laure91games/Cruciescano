@@ -363,6 +363,7 @@ async function handleAuth(){
   }catch(e){}}
 /* Crucisport (solo con bandera): ?crucisport=1 la activa en este navegador, ?crucisport=0 la quita */
 try{if(/[?&]crucisport=1/.test(location.search))localStorage.setItem("crucisport","1");if(/[?&]crucisport=0/.test(location.search)){localStorage.removeItem("crucisport");localStorage.removeItem("cruciModo");}}catch(e){}
+try{if(/[?&]modo=dep/.test(location.search))localStorage.setItem("cruciModo","dep");}catch(e){}
 const DEVSP=true;
 const DEP=DEVSP&&(()=>{try{return localStorage.getItem("cruciModo")==="dep"}catch(e){return false}})();
 handleAuth().then(()=>fetch(DEP?"noticias-deporte.json":"noticias.json",{cache:"no-store"})).then(r=>r.json()).catch(()=>[]).then(n=>main(Array.isArray(n)?n:[]));
