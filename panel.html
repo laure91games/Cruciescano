@@ -19,6 +19,7 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 <div class="tabs" id="tabs"><button data-t="pol" class="on">🏛️ Política</button><button data-t="dep">⚽ Deporte</button></div>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
+<section><h2>Última actividad</h2><table id="ua"><thead><tr><th>Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></section>
 <section><h2>Jugadores</h2><table id="tu"><thead><tr><th data-k="nombre">Jugador</th><th data-k="n">Completados</th><th data-k="media">Media</th><th data-k="mejor">Mejor</th><th data-k="racha">Racha</th><th data-k="ultimo">Último día</th><th data-k="seg">Tiempo medio</th><th data-k="pistas">Pistas</th><th data-k="hora">Hora habitual</th><th data-k="alta">Alta</th></tr></thead><tbody></tbody></table></section>
 <section><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
 <section><h2>Altas y retención por día</h2><table id="tr"><thead><tr><th>Día</th><th>Altas nuevas</th><th>Jugaron</th><th>Nuevos que jugaron</th><th>Volvieron (ya jugaban antes)</th></tr></thead><tbody></tbody></table></section>
@@ -30,7 +31,7 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 <section><h2>Embudo de jugadores</h2><div id="fn"></div></section>
 <section><h2>Clasificaciones</h2><p class="sub" style="margin:0 0 4px">Mejores por nota media (2+ días)</p><div id="t1"></div><p class="sub" style="margin:10px 0 4px">Más rápidos (tiempo medio, 2+ días)</p><div id="t2"></div><p class="sub" style="margin:10px 0 4px">Más constantes (días jugados)</p><div id="t3"></div></section>
 <section><h2>Tiempos y pistas</h2><p class="sub" style="margin:0 0 4px">Tiempo en completar</p><div id="tt"></div><p class="sub" style="margin:10px 0 4px">Pistas usadas por partida</p><div id="pp2"></div></section>
-<section><h2>Última actividad</h2><table id="ua"><thead><tr><th>Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></section>
+
 <p><button id="re">Actualizar</button> <button id="csv">Descargar CSV de jugadores</button></p>
 </main>
 <script>function iniciar(){
