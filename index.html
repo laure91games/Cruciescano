@@ -84,6 +84,10 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .hc .go{flex:none;font-weight:700;font-size:13px;color:#fff;background:var(--c);padding:8px 12px;border-radius:999px;white-space:nowrap}
 .hc.ok{background:linear-gradient(135deg,#fff8dc,#ffe9a8);border-color:#e0a800}.hc.ok .rg{background:#f5b301}.hc.ok .rg i{background:#fff8dc;color:#8a5d00;font-size:24px}.hc.ok .go{background:#b7791f}
 .hc.wait{opacity:.7}.hc.wait .go{background:#8a94a8}
+.hcw{display:flex;flex-direction:column;gap:6px}
+.hmiss{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 4px;font-size:13px;color:var(--muted)}
+.hmiss button{border:1.5px solid var(--c);color:var(--c);background:var(--paper);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.hmiss.ok{color:#1a7f4b;font-weight:600}
 .hmb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
 .hmb button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-size:22px;color:var(--ink);cursor:pointer}.hmb span{font-size:12px;font-weight:600}
 .hmr{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}
@@ -565,6 +569,9 @@ function strkOf(list,modo){let n=0,prev=null;
     let o=null;try{o=JSON.parse(localStorage.getItem(keyOf(x,modo).key)||"null")}catch(e){}
     if(!okDia(o,f)){if(n===0&&!prev){prev=f;continue;}break;}n++;prev=f;}
   return n;}
+function missOf(list,m){let cd={};try{if(m==="pol")cd=JSON.parse(localStorage.getItem("crucidone2")||"{}")}catch(e){}
+  return relOf(list,m).filter(x=>{if(x.fecha>=today)return false;if(cd[x.fecha]!==undefined)return false;let o=null;try{o=JSON.parse(localStorage.getItem(keyOf(x,m).key)||"null")}catch(e){}return !(o&&o.endedAt);}).map(x=>x.fecha);}
+const fmtD=f=>new Date(f+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}).replace(".","");
 function dProg(e){if(!e)return{wait:0};if(e.wait)return{wait:e.wait};let o=null;try{o=JSON.parse(localStorage.getItem(e.key)||"null")}catch(x){}
   let cl=false;try{cl=e.modo==="pol"&&JSON.parse(localStorage.getItem("crucidone2")||"{}")[e.fecha]!==undefined}catch(x){}
   const sol=o&&o.solved?Object.keys(o.solved).length:0,fin=!!(o&&o.endedAt)||cl,gave=!!(o&&o.endedAt&&o.gaveUp)&&!cl,done=fin&&!gave;
@@ -594,12 +601,16 @@ function homeGo(m){const cur=DEP?"dep":"pol";hideHome();
     if(S.endedAt)showEnd();else if(!S.startedAt)$("mRules").classList.add("show");return;}
   try{gcEv("menu-cambia-modo","🔀 Cambia de juego desde el menú");localStorage.setItem("cruciModo",m);sessionStorage.setItem("cruciGo","1")}catch(e){}
   history.replaceState(null,"",location.pathname+location.search);location.reload();}
+function homeDay(m,f){try{gcEv("menu-dia-pendiente","📅 Juega un día pendiente desde el menú");sessionStorage.setItem("cruciGo","1");if(m!==(DEP?"dep":"pol"))localStorage.setItem("cruciModo",m)}catch(e){}
+  history.replaceState(null,"",location.pathname+location.search+"#dia-"+f);location.reload();}
 function homeRender(){const cur=DEP?"dep":"pol";let nick="";try{nick=localStorage.getItem("crucinick")||""}catch(e){}
   const dia=(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}));let first=false;try{first=!localStorage.getItem("crucihome1");localStorage.setItem("crucihome1","1")}catch(e){}
   const card=(m,nm,ico,col,H)=>{const p=dProg(DASH[m]),sk=LIST[m]?strkOf(LIST[m],m):0,risk=sk>0&&!p.wait&&!p.fin;
     const sub=p.wait?`El de hoy sale a las ${H}:00`:p.done?"¡Completado hoy! 🎉":p.gave?`Te rendiste · ${p.sol} de ${p.n} palabras`:p.started?`Te faltan ${p.n-p.sol} palabras`:"Un crucigrama nuevo te espera";
     const go=p.wait?"Ver el último":p.fin?"Ver resultado":p.started?"Continuar":"Jugar";
-    return `<button type="button" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-m="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}</span><span class="go">${go} ›</span></button>`;};
+    const ms=LIST[m]?missOf(LIST[m],m):null,mx=ms&&ms.slice(0,8);
+    const miss=ms===null?"":ms.length?`<div class="hmiss" style="--c:${col}"><span>Te faltan:</span>${mx.map(f=>`<button type="button" data-m="${m}" data-d="${f}">${fmtD(f)}</button>`).join("")}${ms.length>8?`<span>+${ms.length-8} más</span>`:""}</div>`:`<div class="hmiss ok">✅ Estás al día</div>`;
+    return `<div class="hcw"><button type="button" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-m="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}</span><span class="go">${go} ›</span></button>${miss}</div>`;};
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
@@ -619,7 +630,8 @@ function homeEnd(){try{const oth=DEP?"pol":"dep",p=dProg(DASH[oth]),b=$("endOthe
   if(!p||p.wait||p.fin){b.hidden=true;return;}b.hidden=false;
   $("eoT").textContent="Ahora, a por "+(oth==="dep"?"Deporte ⚽":"Política 🏛️");$("eoS").textContent=p.started?`Te faltan ${p.n-p.sol} palabras`:"Te falta el de hoy";}catch(e){}}
 {const h=document.createElement("div");h.id="home";document.body.appendChild(h);
-  h.addEventListener("click",ev=>{const c=ev.target.closest("[data-m]");if(c){homeGo(c.dataset.m);return;}
+  h.addEventListener("click",ev=>{const dd=ev.target.closest("[data-d]");if(dd){homeDay(dd.dataset.m,dd.dataset.d);return;}
+    const c=ev.target.closest("[data-m]");if(c){homeGo(c.dataset.m);return;}
     const a=ev.target.closest("[data-a]");if(!a)return;const id=a.dataset.a;if(id==="rules"){$("mRules").classList.add("show");return;}const el=$(id);if(el)el.click();});
   const br=document.querySelector(".brand");if(br){br.style.cursor="pointer";br.addEventListener("click",()=>showHome());}
   $("homeBtn").onclick=()=>showHome();$("endHome").onclick=()=>{$("mEnd").classList.remove("show");showHome();};
