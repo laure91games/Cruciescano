@@ -251,6 +251,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .rper{font:13px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
 </style>
 <style>.xclose{position:sticky;top:0;float:right;margin:-10px -8px 0 8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font:700 18px system-ui,sans-serif;z-index:3;display:flex;align-items:center;justify-content:center}
+.rbt{margin:0 0 8px}.rcols.v-pol,.rcols.v-dep{grid-template-columns:1fr}.rcols.v-pol #rcDep,.rcols.v-dep #rcPol{display:none}.rcols.v-pol .rcol li,.rcols.v-dep .rcol li{font-size:15px!important}.rcols.v-pol .rcol li .a,.rcols.v-dep .rcol li .a{flex:1}
 .rcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rcol{margin:0!important;padding:8px!important}.rcol h4{margin:0 0 6px;font:700 14px system-ui,sans-serif}.rcol li{gap:5px!important;padding:6px 2px!important;font-size:13px!important}.rcol li .n{width:20px!important}.rcol li .p,.rcol .rhead .p{width:24px!important;text-align:right}.rcol.dia .p{display:none}.rcol .rhead .n{width:20px}.rcol .rhead{gap:5px}
 .rankbox li.gap{justify-content:center;color:var(--muted);padding:2px;border:0}
 .ryou{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--word);font:600 15px system-ui,sans-serif;color:var(--ink)}
@@ -294,9 +295,10 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <select class="rsel" id="rSel" hidden aria-label="Elige crucigrama"></select>
   <p class="rper" id="rPer"></p>
   <p class="ryou" id="rYou" hidden></p>
-  <div class="rcols">
-   <div class="rankbox rcol"><h4>🏛️ Política</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v" id="rHv">Pts</span></div><ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
-   <div class="rankbox rcol"><h4>⚽ Deporte</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v">Pts</span></div><ol id="rListD"></ol><p id="rMeD" class="rankme"></p></div></div>
+  <div class="rtabs rbt" id="rBT"><button data-b="ambos" class="on">Ambos</button><button data-b="pol">🏛️ Política</button><button data-b="dep">⚽ Deporte</button></div>
+  <div class="rcols" id="rCols">
+   <div class="rankbox rcol" id="rcPol"><h4>🏛️ Política</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v" id="rHv">Pts</span></div><ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
+   <div class="rankbox rcol" id="rcDep"><h4>⚽ Deporte</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v">Pts</span></div><ol id="rListD"></ol><p id="rMeD" class="rankme"></p></div></div>
   <p class="ans" id="rNote" style="margin-top:10px"></p>
   <div class="btns"><button class="sec" id="closeRank">Cerrar</button></div>
 </div></div>
@@ -661,6 +663,7 @@ $("pfRank").onclick=()=>{$("mProf").classList.remove("show");showRank();};$("pfS
 function showRank(){rFillSel();["mEnd","mBoards","mRules","mStats"].forEach(m=>$(m).classList.remove("show"));$("mRank").classList.add("show");gcEv("abre-ranking","🏆 Abre el ranking");showRankPer(rPer);}
 $("rankBtn").onclick=showRank;$("closeRank").onclick=()=>$("mRank").classList.remove("show");
 [...$("rTabs").children].forEach(b=>b.onclick=()=>showRankPer(b.dataset.p));
+{let rb="ambos";try{rb=localStorage.getItem("crucirb")||"ambos"}catch(e){}const ap=v=>{[...$("rBT").children].forEach(x=>x.classList.toggle("on",x.dataset.b===v));$("rCols").className="rcols"+(v==="ambos"?"":" v-"+v);try{localStorage.setItem("crucirb",v)}catch(e){}};ap(rb);[...$("rBT").children].forEach(b=>b.onclick=()=>ap(b.dataset.b));}
 function showEnd(){rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
