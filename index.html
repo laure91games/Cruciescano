@@ -89,6 +89,10 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .hcp .bar{display:block;height:7px;border-radius:99px;background:#e6eaf2;overflow:hidden}.hcp .bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
 .hcp small{font-size:12px!important}.hcp small b{color:var(--c)}
 .hcs{margin:0;text-align:center;font-size:14px;color:var(--muted)}.hcs b{color:var(--c);font-size:18px}
+.hrk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hrk>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;line-height:1.25}
+.hrk small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.hrk b{display:block;font-size:16px;color:var(--ink)}.hrk em{display:block;font-style:normal;font-size:11px;color:var(--muted)}
 .hmiss{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 4px;font-size:13px;color:var(--muted)}
 .hmiss button{border:1.5px solid var(--c);color:var(--c);background:var(--paper);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .hmiss.ok{color:#1a7f4b;font-weight:600}
@@ -650,7 +654,7 @@ function homeCal(m){const nm=m==="pol"?"Política":"Deporte",ico=m==="pol"?"🏛
   $("home").innerHTML=`<div class="hm" style="--c:${col}"><div class="hct"><button type="button" class="hback" data-back="1">‹ Menú</button><h2>${ico} ${nm}</h2></div>${calBody(m)}</div>`;}
 function endCalRender(){try{const m=DEP?"dep":"pol",el=$("endCal");el.style.setProperty("--c",m==="pol"?"#d62839":"#1a7f4b");
   el.innerHTML=`<p class="ecal-t">🗓️ Elige otro crucigrama</p>`+calBody(m);}catch(e){}}
-function showHome(){homeView=null;try{sessionStorage.setItem("cruciHome","1")}catch(e){}if(location.hash||/[?&]modo=dep/.test(location.search))history.replaceState(null,"",location.pathname+location.search.replace(/([?&])modo=dep&?/,"$1").replace(/[?&]$/,""));try{if(S.startedAt&&!S.endedAt){pauseClock();save();}}catch(e){}
+function showHome(){homeView=null;setTimeout(()=>{try{hmRanks()}catch(e){}},0);try{sessionStorage.setItem("cruciHome","1")}catch(e){}if(location.hash||/[?&]modo=dep/.test(location.search))history.replaceState(null,"",location.pathname+location.search.replace(/([?&])modo=dep&?/,"$1").replace(/[?&]$/,""));try{if(S.startedAt&&!S.endedAt){pauseClock();save();}}catch(e){}
   homeRender();$("home").classList.add("show");$("home").scrollTop=0;try{gcEv("menu-inicio","🏠 Abre el menú de inicio")}catch(e){}}
 function hideHome(){try{sessionStorage.removeItem("cruciHome")}catch(e){}$("home").classList.remove("show");if(S.startedAt&&!S.endedAt&&!runFrom)runFrom=Date.now();}
 function homeGo(m){const cur=DEP?"dep":"pol";hideHome();
@@ -660,14 +664,31 @@ function homeGo(m){const cur=DEP?"dep":"pol";hideHome();
   history.replaceState(null,"",location.pathname+location.search);location.reload();}
 function homeDay(m,f){try{sessionStorage.removeItem("cruciHome");gcEv("menu-dia-pendiente","📅 Juega un día pendiente desde el menú");sessionStorage.setItem("cruciGo","1");if(m!==(DEP?"dep":"pol"))localStorage.setItem("cruciModo",m)}catch(e){}
   history.replaceState(null,"",location.pathname+location.search+"#dia-"+f);location.reload();}
+var HMR={};
+const hmMe=()=>{try{const x=JSON.parse(localStorage.getItem(SBS)||"null");return x&&x.uid}catch(e){return null}};
+function hmRkHtml(m){const r=HMR[m];if(!hmMe())return"";
+  const cel=(t,v)=>{let x="–",sub="";if(v&&v.pos){x=(["🥇","🥈","🥉"][v.pos-1]||"")+v.pos+".º";sub=`de ${v.tot}`;}else if(v&&v.tot){sub=`de ${v.tot}`;}
+    return `<div><small>${t}</small><b>${r?x:"…"}</b><em>${r?sub||"sin jugar":"&nbsp;"}</em></div>`;};
+  return cel("Hoy",r&&r.dia)+cel("Semana",r&&r.sem)+cel("Total",r&&r.tot);}
+async function hmRanks(){const uid=hmMe();if(!uid)return;
+  for(const m of ["pol","dep"]){try{const L=LIST[m];if(!L)continue;const rel=relOf(L,m);if(!rel.length)continue;
+    const ent=HMR[m];if(ent&&Date.now()-ent.t<60000){hmFill(m);continue;}
+    const from=rel[rel.length-1].fecha;let all=[],off=0;
+    while(true){const rows=await sbGet(`resultados?fecha=gte.${from}&tablero=eq.${m}&select=user_id,nota,segundos,fecha&order=fecha.asc,user_id.asc&limit=1000&offset=${off}`);all=all.concat(rows);if(rows.length<1000||off>=50000)break;off+=1000;}
+    const h=madridHoy(),dw=(new Date(h+"T12:00:00Z").getUTCDay()+6)%7,lun=isoAdd(h,-dw),dh=DASH[m]&&DASH[m].fecha;
+    const rank=rows=>{const mm={};rows.forEach(r=>{const x=mm[r.user_id]||(mm[r.user_id]={id:r.user_id,pts:0,n:0,seg:0});x.pts+=+r.nota||0;x.n++;x.seg+=+r.segundos||0;});
+      const Ls=Object.values(mm).sort((a,b)=>b.pts-a.pts||(b.pts/b.n)-(a.pts/a.n)||a.seg-b.seg);return{pos:Ls.findIndex(x=>x.id===uid)+1,tot:Ls.length};};
+    try{HMR[m]={t:Date.now(),dia:dh?rank(all.filter(r=>r.fecha===dh)):null,sem:rank(all.filter(r=>r.fecha>=lun&&r.fecha<=isoAdd(lun,6))),tot:rank(all)};}catch(e){}hmFill(m);}catch(e){}}}
+function hmFill(m){try{if(homeView)return;const el=document.querySelector('#home [data-rk="'+m+'"]');if(el)el.innerHTML=hmRkHtml(m);}catch(e){}}
 function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"pol";let nick="";try{nick=localStorage.getItem("crucinick")||""}catch(e){}
   const dia=(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}));let first=false;try{first=!localStorage.getItem("crucihome1");localStorage.setItem("crucihome1","1")}catch(e){}
+  const rk0=0;const rk=m=>`<div class="hrk" data-rk="${m}">${hmRkHtml(m)}</div>`;
   const card=(m,nm,ico,col,H)=>{const p=dProg(DASH[m]),sk=LIST[m]?strkOf(LIST[m],m):0,risk=sk>0&&!p.wait&&!p.fin;
     const sub=p.wait?`El de hoy sale a las ${H}:00`:p.done?"¡Completado hoy! 🎉":p.gave?`Te rendiste · ${p.sol} de ${p.n} palabras`:p.started?`Te faltan ${p.n-p.sol} palabras`:"Un crucigrama nuevo te espera";
     const go=(p.wait||p.fin)?"Elegir día":p.started?"Continuar":"Jugar",gm=(p.wait||p.fin)?"":` data-m="${m}"`;
     const ms=LIST[m]?missOf(LIST[m],m):null,mx=ms&&ms.slice(0,8),cp=LIST[m]?compOf(LIST[m],m):null;
     const miss=ms===null?"":ms.length?`<div class="hmiss" style="--c:${col}"><span>Te faltan:</span>${mx.map(f=>`<button type="button" data-m="${m}" data-d="${f}">${fmtD(f)}</button>`).join("")}${ms.length>8?`<span>+${ms.length-8} más</span>`:""}</div>`:`<div class="hmiss ok">✅ Estás al día</div>`;
-    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}${cp?`<span class="hcp"><span class="bar"><i style="width:${cp.pct}%"></i></span><small><b>${cp.pct}%</b> completados · ${cp.n} de ${cp.t}</small></span>`:""}</span><span class="go"${gm}>${go} ›</span></div>${miss}</div>`;};
+    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}${cp?`<span class="hcp"><span class="bar"><i style="width:${cp.pct}%"></i></span><small><b>${cp.pct}%</b> completados · ${cp.n} de ${cp.t}</small></span>`:""}</span><span class="go"${gm}>${go} ›</span></div>${rk(m)}</div>`;};
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
