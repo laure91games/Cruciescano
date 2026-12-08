@@ -250,7 +250,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .rper{font:13px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
 </style>
 <style>.xclose{position:sticky;top:0;float:right;margin:-10px -8px 0 8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font:700 18px system-ui,sans-serif;z-index:3;display:flex;align-items:center;justify-content:center}
-.rcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rcol{margin:0!important;padding:8px!important}.rcol h4{margin:0 0 6px;font:700 14px system-ui,sans-serif}.rcol li{gap:5px!important;padding:6px 2px!important;font-size:13px!important}.rcol li .n{width:20px!important}.rcol li .p{display:none}.rcol .rhead .n{width:20px}.rcol .rhead{gap:5px}
+.rcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rcol{margin:0!important;padding:8px!important}.rcol h4{margin:0 0 6px;font:700 14px system-ui,sans-serif}.rcol li{gap:5px!important;padding:6px 2px!important;font-size:13px!important}.rcol li .n{width:20px!important}.rcol li .p,.rcol .rhead .p{width:24px!important;text-align:right}.rcol.dia .p{display:none}.rcol .rhead .n{width:20px}.rcol .rhead{gap:5px}
 .rankbox li.gap{justify-content:center;color:var(--muted);padding:2px;border:0}
 .ryou{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--word);font:600 15px system-ui,sans-serif;color:var(--ink)}
 .rsel{width:100%;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}</style>
@@ -294,8 +294,8 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <p class="rper" id="rPer"></p>
   <p class="ryou" id="rYou" hidden></p>
   <div class="rcols">
-   <div class="rankbox rcol"><h4>🏛️ Política</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="v" id="rHv">Pts</span></div><ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
-   <div class="rankbox rcol"><h4>⚽ Deporte</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="v">Pts</span></div><ol id="rListD"></ol><p id="rMeD" class="rankme"></p></div></div>
+   <div class="rankbox rcol"><h4>🏛️ Política</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v" id="rHv">Pts</span></div><ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
+   <div class="rankbox rcol"><h4>⚽ Deporte</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v">Pts</span></div><ol id="rListD"></ol><p id="rMeD" class="rankme"></p></div></div>
   <p class="ans" id="rNote" style="margin-top:10px"></p>
   <div class="btns"><button class="sec" id="closeRank">Cerrar</button></div>
 </div></div>
@@ -602,13 +602,13 @@ async function rDatos(per,tab){const k=tab+per+(per==="dia"?rFecha:madridHoy());
   rCache[k]={t:Date.now(),d:all};return all;}
 async function showRankPer(per){rPer=per;[...$("rTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.p===per));
   const dia=per==="dia";$("rSel").hidden=!dia;$("rYou").hidden=true;
-  const g=rRango(per);$("rPer").textContent=g.txt;const key=per+(dia?rFecha:"");$("rHv").textContent=dia?"Nota":"Pts";
-  $("rNote").textContent=dia?"Ordenado por nota y, a igualdad, por tiempo.":"Suma de las notas de cada crucigrama del periodo (máx. 100 por día): cuantos más días juegues, más sumas. A igualdad de puntos, gana la mejor media.";
+  const g=rRango(per);$("rPer").textContent=g.txt;const key=per+(dia?rFecha:"");$("rHv").textContent=dia?"Nota":"Pts";$("rNote").dataset.x=1;
+  $("rNote").textContent=dia?"Ordenado por nota y, a igualdad, por tiempo.":"Part. = partidas jugadas. Pts = suma de las notas de cada crucigrama del periodo (máx. 100 por día): cuantos más días juegues, más sumas. A igualdad de puntos, gana la mejor media.";
   const vig=()=>rPer===per&&(!dia||per+rFecha===key);
   const you=[];
   await Promise.all([["pol","rList","rMe","Política"],["dep","rListD","rMeD","Deporte"]].map(([tab,olId,meId,nom])=>rCol(per,tab,olId,meId,nom,vig,you)));
   if(vig()){const t=you.filter(Boolean);if(t.length){$("rYou").textContent="📍 "+t.join(" · ");$("rYou").hidden=false;}}}
-async function rCol(per,tab,olId,meId,nom,vig,you){const dia=per==="dia",ol=$(olId),meEl=$(meId);ol.innerHTML="";meEl.textContent="Cargando…";
+async function rCol(per,tab,olId,meId,nom,vig,you){const dia=per==="dia",ol=$(olId),meEl=$(meId);ol.closest(".rcol").classList.toggle("dia",dia);ol.innerHTML="";meEl.textContent="Cargando…";
   let rows;try{rows=await rDatos(per,tab);}catch(e){if(vig())meEl.textContent="No se ha podido cargar.";return;}
   if(!vig())return;let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}const uid=me&&me.uid;
   const m={};rows.forEach(r=>{const x=m[r.user_id]||(m[r.user_id]={id:r.user_id,pts:0,n:0,seg:0});x.pts+=+r.nota||0;x.n++;x.seg+=+r.segundos||0;});
@@ -618,10 +618,10 @@ async function rCol(per,tab,olId,meId,nom,vig,you){const dia=per==="dia",ol=$(ol
   let names={};try{(await sbGet(`perfiles?select=id,apodo&id=in.(${ids.join(",")})`)).forEach(p=>names[p.id]=p.apodo);}catch(e){}
   const ver=await verSet(ids);if(!vig())return;
   const fila=(x,i)=>{const li=document.createElement("li");if(x.id===uid)li.className="me";
-    li.innerHTML='<span class="n"></span><span class="a"></span><span class="s"></span>';
+    li.innerHTML='<span class="n"></span><span class="a"></span><span class="p"></span><span class="s"></span>';
     li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
     nameEl(li.querySelector(".a"),x.id===uid?(names[x.id]||myNick()||"Tú"):(names[x.id]||anonN(x.id)),ver.has(x.id));
-    li.querySelector(".s").textContent=x.pts;return li;};
+    li.querySelector(".p").textContent=x.n;li.querySelector(".s").textContent=x.pts;return li;};
   top.forEach((x,i)=>ol.appendChild(fila(x,i)));
   if(pos>=20){const gp=document.createElement("li");gp.className="gap";gp.textContent="⋯";ol.appendChild(gp);ol.appendChild(fila(L[pos],pos));}
   const tot=`${L.length} ${L.length===1?"jugador":"jugadores"}`;
