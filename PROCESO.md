@@ -70,3 +70,28 @@ Tiene que decir `OK`. Después, commit y push a `main`.
 - `t` = `Deporte · D dic`; `nota` = `Deporte del <día> D de <mes> de <año>`.
 - Si se cambia un tablero que ya jugó alguien, guarda el antiguo en `alt` (los que ya jugaron lo conservan).
 - Comprobar siempre antes de subir: `python3 tools/validar_deporte.py` (debe decir `OK`).
+
+## 9. Calidad (obligatorio desde el 9 dic 2026, Política y Deporte)
+
+### Elegir las noticias
+- **Relevancia primero**: las que abren el día o más comentadas (decisiones del Gobierno, votaciones, sentencias, cifras económicas; en deporte, resultados y fichajes grandes). Fuera: sucesos menores, comunicados rutinarios, agendas y efemérides.
+- **Variedad**: como máximo 2 noticias del mismo tema, protagonista, partido o competición. Mezcla ámbitos (Gobierno, oposición, tribunales, autonomías, economía; en deporte, fútbol y otros deportes).
+- **La palabra es lo esencial de la noticia**: protagonista, lugar, cifra clave u organismo, no un detalle menor. La noticia tiene que entenderse sola.
+- **Lee la noticia completa antes de escribir las pistas.** No inventes datos. Si algo no está confirmado en el texto, cambia de noticia.
+
+### Escribir las pistas
+1. **Críptica**: corta (8 palabras como máximo), con un juego real: doble sentido, humor suave o un giro. No una definición disfrazada. Nunca a costa de una persona. No repitas la misma estructura ("Se despide de…") dos días seguidos. Sola no debe resolver la palabra.
+2. **Dato**: un hecho concreto y comprobable de la noticia de hoy (qué, quién, cuánto, dónde), en una frase. Sin vaguedades del tipo "protagonista de la actualidad". No repite lo que dice la críptica.
+3. **Definición**: clara y reconocible, con `___`, de modo que solo una respuesta posible encaje con esa longitud. Hasta 15 palabras.
+- **Progresión real**: cada pista acerca más que la anterior; la tercera siempre resuelve.
+- **Redacción**: español correcto, con tildes y puntuación, sin faltas ni mayúsculas gratuitas, tono neutro y ameno. No repitas palabras clave entre las tres pistas.
+- **Resumen (`res`)**: 15–25 palabras, qué ha pasado y por qué importa, sin copiar la pista de dato.
+- **Trivial (Deporte)**: cultura deportiva muy conocida y atemporal; pistas con doble sentido deportivo, no datos que cambien con el tiempo.
+
+### Antes de subir (lista final)
+1. ¿Cada noticia está en la portada o entre lo más destacado de EFE/DAZN de hoy?
+2. ¿Hay como máximo 2 del mismo tema?
+3. Leídas como jugador: ¿la 1.ª no resuelve y la 3.ª sí, para cada palabra?
+4. ¿Alguna pista suena a relleno o es ambigua? Reescríbela.
+5. Ortografía y tildes revisadas en pistas y resúmenes.
+6. Validador en `OK` (`validar.py` o `validar_deporte.py`).
