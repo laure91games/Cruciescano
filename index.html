@@ -295,7 +295,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <select class="rsel" id="rSel" hidden aria-label="Elige crucigrama"></select>
   <p class="rper" id="rPer"></p>
   <p class="ryou" id="rYou" hidden></p>
-  <div class="rtabs rbt" id="rBT"><button data-b="ambos" class="on">Ambos</button><button data-b="pol">🏛️ Política</button><button data-b="dep">⚽ Deporte</button></div>
+  <div class="rtabs rbt" id="rBT"><button data-b="pol" class="on">🏛️ Política</button><button data-b="dep">⚽ Deporte</button></div>
   <div class="rcols" id="rCols">
    <div class="rankbox rcol" id="rcPol"><h4>🏛️ Política</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v" id="rHv">Pts</span></div><ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
    <div class="rankbox rcol" id="rcDep"><h4>⚽ Deporte</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v">Pts</span></div><ol id="rListD"></ol><p id="rMeD" class="rankme"></p></div></div>
@@ -663,7 +663,7 @@ $("pfRank").onclick=()=>{$("mProf").classList.remove("show");showRank();};$("pfS
 function showRank(){rFillSel();["mEnd","mBoards","mRules","mStats"].forEach(m=>$(m).classList.remove("show"));$("mRank").classList.add("show");gcEv("abre-ranking","🏆 Abre el ranking");showRankPer(rPer);}
 $("rankBtn").onclick=showRank;$("closeRank").onclick=()=>$("mRank").classList.remove("show");
 [...$("rTabs").children].forEach(b=>b.onclick=()=>showRankPer(b.dataset.p));
-{let rb="ambos";try{rb=localStorage.getItem("crucirb")||"ambos"}catch(e){}const ap=v=>{[...$("rBT").children].forEach(x=>x.classList.toggle("on",x.dataset.b===v));$("rCols").className="rcols"+(v==="ambos"?"":" v-"+v);try{localStorage.setItem("crucirb",v)}catch(e){}};ap(rb);[...$("rBT").children].forEach(b=>b.onclick=()=>ap(b.dataset.b));}
+{let rb=DEP?"dep":"pol";const ap=v=>{[...$("rBT").children].forEach(x=>x.classList.toggle("on",x.dataset.b===v));$("rCols").className="rcols v-"+v;};ap(rb);[...$("rBT").children].forEach(b=>b.onclick=()=>ap(b.dataset.b));}
 function showEnd(){rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
