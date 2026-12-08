@@ -70,6 +70,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .clue .txt{font-size:19px}
 #pie{max-width:1180px!important}
 }
+.strk{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#fff1e0;color:#b45309;font-weight:700;white-space:nowrap}
 </style>
 <div class="wrap">
 <header>
@@ -404,7 +405,7 @@ W.forEach(w=>w.num=cells[K(w.r,w.c)].num);
 const order=[...W.keys()].sort((a,b)=>(W[a].d>W[b].d?1:W[a].d<W[b].d?-1:W[a].num-W[b].num));
 
 const $=id=>document.getElementById(id);
-$("num").textContent=B.label;$("src").textContent=(PZ.nota||"")+(INTRO?" · 👋 Empiezas con uno fácil; luego, el de hoy":"");if(INTRO)setTimeout(()=>{try{gcEv("intro-facil","👋 Nuevo: empieza con el fácil")}catch(e){}},1500);
+$("num").textContent=B.label;$("src").textContent=(PZ.nota||"")+(INTRO?" · 👋 Empiezas con uno fácil; luego, el de hoy":"");updStreak();if(INTRO)setTimeout(()=>{try{gcEv("intro-facil","👋 Nuevo: empieza con el fácil")}catch(e){}},1500);
 const grid=$("grid");
 const DESK=matchMedia("(min-width:1000px) and (hover:hover) and (pointer:fine)").matches;
 const cs=DESK?Math.max(34,Math.min(64,Math.floor((Math.min(innerWidth,1180)-430-90)/C),Math.floor((innerHeight-250)/R))):Math.max(28,Math.min(50,Math.floor((Math.min(innerWidth,520)-40)/C),Math.floor((innerHeight*0.4)/R)));
@@ -512,6 +513,9 @@ function streak(){let n=0,prev=null;
     if(!(o&&o.endedAt&&!o.gaveUp)){if(n===0&&!prev){prev=f;continue;}break;}
     n++;prev=f;}
   return n;}
+function updStreak(){try{const el=$("src");let sp=el.querySelector(".strk");const n=B.news?streak():0;
+  if(!n){if(sp)sp.remove();return;}if(!sp){sp=document.createElement("span");sp.className="strk";el.appendChild(sp);}
+  sp.textContent="🔥 Racha: "+n+(n===1?" día":" días");}catch(e){}}
 function loadB(b){try{return fixMiras(b.key,JSON.parse(localStorage.getItem(b.key)||"null"));}catch(e){return null;}}
 const n10=(b,o)=>ptsOf(o)/(b.pz.w.length*PTS[1])*100;
 function maxStreak(){let best=0,cur=0,prev=null;
@@ -692,7 +696,7 @@ function showRank(){rFillSel();["mEnd","mBoards","mRules","mStats"].forEach(m=>$
 $("rankBtn").onclick=showRank;$("closeRank").onclick=()=>$("mRank").classList.remove("show");
 [...$("rTabs").children].forEach(b=>b.onclick=()=>showRankPer(b.dataset.p));
 {let rb=DEP?"dep":"pol";const ap=v=>{[...$("rBT").children].forEach(x=>x.classList.toggle("on",x.dataset.b===v));$("rCols").className="rcols v-"+v;};ap(rb);[...$("rBT").children].forEach(b=>b.onclick=()=>ap(b.dataset.b));}
-function showEnd(){rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
+function showEnd(){updStreak();rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
   $("endPts").textContent=nota(pts)+" / 100";$("endEmo").textContent=emo;
