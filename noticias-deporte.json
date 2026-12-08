@@ -957,5 +957,142 @@
     "m": "EFE"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-08",
+  "t": "Deporte",
+  "nota": "Tablero de Crucisport: 5 titulares de EFE + 5 de trivial",
+  "w": [
+   {
+    "a": "CHOLO",
+    "r": 3,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Apodo del técnico del Atlético de Madrid.",
+     "Récords negativos de su equipo: seis goles recibidos al comienzo.",
+     "Diego Pablo Simeone, conocido como el ___."
+    ],
+    "res": "El Atlético con el Cholo bate récords tras recibir sus primeros seis goles.",
+    "m": "EFE"
+   },
+   {
+    "a": "MCENROE",
+    "r": 2,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Extenista estadounidense que pide estudiar lo que pasa en España.",
+     "Excampeón de Wimbledon y comentarista, habla de Alcaraz y Jódar.",
+     "John ___, el de las broncas en pista."
+    ],
+    "res": "McEnroe dice que en América tienen que estudiar lo que pasa en el tenis español.",
+    "m": "EFE"
+   },
+   {
+    "a": "PELE",
+    "r": 1,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Brasileño que ganó tres Mundiales.",
+     "Rey del fútbol, estrella del Santos.",
+     "Edson Arantes do Nascimento, conocido como ___."
+    ],
+    "res": "Pelé ganó los Mundiales de 1958, 1962 y 1970.",
+    "m": "Trivial"
+   },
+   {
+    "a": "BOLT",
+    "r": 7,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Velocista jamaicano, recordman de los 100 y 200 metros.",
+     "Ocho oros olímpicos en atletismo, célebre por su pose del rayo.",
+     "Usain ___, el hombre más rápido."
+    ],
+    "res": "Usain Bolt posee los récords mundiales de 100 y 200 m.",
+    "m": "Trivial"
+   },
+   {
+    "a": "SLALOM",
+    "r": 2,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Prueba de esquí o piragüismo que se supera esquivando puertas.",
+     "Descenso en zigzag entre banderas.",
+     "Esquí alpino: modalidad de giros cortos."
+    ],
+    "res": "El eslalon es una prueba de esquí de giros entre puertas.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ULTRAS",
+    "r": 5,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Se pelearon cerca del Sánchez-Pizjuán antes de un partido de LaLiga.",
+     "Aficionados radicales de Sevilla y Málaga protagonizaron la reyerta.",
+     "Hinchas violentos de un club."
+    ],
+    "res": "Ultras del Sevilla y del Málaga se pelearon en el entorno del Sánchez-Pizjuán.",
+    "m": "EFE"
+   },
+   {
+    "a": "GOLF",
+    "r": 0,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Deporte de 18 hoyos.",
+     "Se juega con palos y bola pequeña.",
+     "Se mide en golpes bajo el par."
+    ],
+    "res": "El golf se juega en 18 hoyos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "VINICIUS",
+    "r": 10,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Su encaje en el Real Madrid es el dilema de Mourinho.",
+     "Extremo brasileño madridista, con el 7.",
+     "___ Júnior, delantero del Real Madrid."
+    ],
+    "res": "Mourinho tiene el dilema de cómo encajar a Vinicius en el Real Madrid.",
+    "m": "EFE"
+   },
+   {
+    "a": "SINNER",
+    "r": 2,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Rival habitual de Alcaraz, citado por Etcheverry.",
+     "Tenista italiano número uno del mundo.",
+     "Jannik ___, el de San Cándido."
+    ],
+    "res": "Etcheverry cree que Alcaraz y Sinner seguirán siendo los mejores muchos años.",
+    "m": "EFE"
+   },
+   {
+    "a": "MARATON",
+    "r": 4,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Prueba atlética de 42,195 kilómetros.",
+     "Su nombre recuerda a una batalla y a un mensajero griego.",
+     "Carrera de fondo más larga de los Juegos."
+    ],
+    "res": "El maratón mide 42,195 km.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
