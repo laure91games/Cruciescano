@@ -137,6 +137,691 @@
   ]
  },
  {
+  "fecha": "2026-12-02",
+  "t": "Deporte · PRUEBA",
+  "nota": "Tablero de PRUEBA de Crucisport: 0 titulares de EFE + 10 de trivial",
+  "w": [
+   {
+    "a": "FLORETE",
+    "r": 8,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Arma ligera de esgrima.",
+     "Se toca solo con la punta, no con el filo.",
+     "Con la espada y el sable, uno de los tres tipos de arma."
+    ],
+    "res": "El florete es un arma de esgrima.",
+    "m": "Trivial"
+   },
+   {
+    "a": "MARADONA",
+    "r": 3,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Argentino que marcó con la \"Mano de Dios\" en 1986.",
+     "Capitán de la Argentina campeona del mundo en México 86.",
+     "Diego Armando ___, el \"Pelusa\"."
+    ],
+    "res": "Diego Maradona, campeón del mundo en 1986.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CAMPNOU",
+    "r": 6,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Estadio de Barcelona con capacidad para casi cien mil espectadores.",
+     "Casa del FC Barcelona antes de las obras del nuevo estadio.",
+     "___ del Barça (dos palabras en una)."
+    ],
+    "res": "El Camp Nou es el estadio del Barça.",
+    "m": "Trivial"
+   },
+   {
+    "a": "BERNABEU",
+    "r": 10,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Estadio madrileño que lleva el nombre de un presidente blanco.",
+     "Casa del Real Madrid, en el paseo de la Castellana.",
+     "Santiago ___, templo del madridismo."
+    ],
+    "res": "El Bernabéu es el estadio del Real Madrid.",
+    "m": "Trivial"
+   },
+   {
+    "a": "SLALOM",
+    "r": 3,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Prueba de esquí o piragüismo que se supera esquivando puertas.",
+     "Descenso en zigzag entre banderas.",
+     "Esquí alpino: modalidad de giros cortos."
+    ],
+    "res": "El eslalon es una prueba de esquí de giros entre puertas.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ARBITRO",
+    "r": 0,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Dirige el partido y saca tarjetas.",
+     "Su silbato marca faltas y penaltis.",
+     "Juez de un partido de fútbol."
+    ],
+    "res": "El árbitro dirige el partido.",
+    "m": "Trivial"
+   },
+   {
+    "a": "TRIPLE",
+    "r": 3,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Canasta de tres puntos en baloncesto.",
+     "Lanzamiento desde más allá del arco.",
+     "Salto de atletismo con tres fases, o tiro de tres puntos."
+    ],
+    "res": "El triple vale tres puntos en baloncesto.",
+    "m": "Trivial"
+   },
+   {
+    "a": "POLO",
+    "r": 0,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Deporte de equipo que se juega a caballo con mazo.",
+     "También se juega en el agua con pelota y porterías.",
+     "Water ___, deporte acuático."
+    ],
+    "res": "El polo se juega a caballo o en el agua.",
+    "m": "Trivial"
+   },
+   {
+    "a": "MESSI",
+    "r": 0,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Delantero argentino campeón del mundo en Catar 2022.",
+     "Ganó varios Balones de Oro vistiendo la camiseta del Barça.",
+     "Leo ___, la \"Pulga\"."
+    ],
+    "res": "Leo Messi ganó el Mundial de 2022 con Argentina.",
+    "m": "Trivial"
+   },
+   {
+    "a": "PELE",
+    "r": 0,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Brasileño que ganó tres Mundiales.",
+     "Rey del fútbol, estrella del Santos.",
+     "Edson Arantes do Nascimento, conocido como ___."
+    ],
+    "res": "Pelé ganó los Mundiales de 1958, 1962 y 1970.",
+    "m": "Trivial"
+   }
+  ]
+ },
+ {
+  "fecha": "2026-12-03",
+  "t": "Deporte · PRUEBA",
+  "nota": "Tablero de PRUEBA de Crucisport: 0 titulares de EFE + 10 de trivial",
+  "w": [
+   {
+    "a": "KARATE",
+    "r": 3,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Arte marcial japonesa con golpes de puño y pierna.",
+     "Debutó en el programa olímpico en Tokio.",
+     "Se practica con kimono y cinturón."
+    ],
+    "res": "El kárate es un arte marcial japonés.",
+    "m": "Trivial"
+   },
+   {
+    "a": "HOCKEY",
+    "r": 0,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Deporte de palo y bola o disco.",
+     "Se juega sobre hierba, hielo o patines.",
+     "Los Países Bajos y Argentina brillan en su modalidad sobre hierba."
+    ],
+    "res": "El hockey se juega con palo en hierba, hielo o patines.",
+    "m": "Trivial"
+   },
+   {
+    "a": "RUGBY",
+    "r": 5,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Deporte de balón ovalado.",
+     "Las melés y los ensayos son suyos.",
+     "El Torneo de las Seis Naciones se juega en él."
+    ],
+    "res": "El rugby se juega con balón ovalado.",
+    "m": "Trivial"
+   },
+   {
+    "a": "VELA",
+    "r": 0,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Deporte olímpico que se practica con barcos y viento.",
+     "Un monocasco con mástil la necesita.",
+     "Navegar aprovechando el viento."
+    ],
+    "res": "La vela es un deporte náutico.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ESGRIMA",
+    "r": 3,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Deporte de combate con florete, espada o sable.",
+     "Los contendientes visten mallas blancas y careta.",
+     "Arte del duelo con armas blancas deportivas."
+    ],
+    "res": "La esgrima se practica con florete, espada y sable.",
+    "m": "Trivial"
+   },
+   {
+    "a": "BOXEO",
+    "r": 0,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Deporte de combate sobre un ring con guantes.",
+     "Se disputa por asaltos.",
+     "Muhammad Ali lo practicó."
+    ],
+    "res": "El boxeo se disputa por asaltos en un ring.",
+    "m": "Trivial"
+   },
+   {
+    "a": "REMO",
+    "r": 1,
+    "c": 7,
+    "d": "A",
+    "p": [
+     "Deporte en el que se propulsa una embarcación con palas.",
+     "Se practica hacia atrás, sentado.",
+     "Disciplina de la Regata Oxford-Cambridge."
+    ],
+    "res": "El remo es un deporte de embarcaciones propulsadas con palas.",
+    "m": "Trivial"
+   },
+   {
+    "a": "JUDO",
+    "r": 1,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Arte marcial japonés cuyo nombre significa \"camino suave\".",
+     "Se combate sobre un tatami.",
+     "Deporte olímpico de proyecciones y llaves."
+    ],
+    "res": "El yudo es un deporte de combate japonés.",
+    "m": "Trivial"
+   },
+   {
+    "a": "SURF",
+    "r": 3,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Deporte de deslizarse sobre las olas con una tabla.",
+     "Se practica en Hawái, Biarritz o Mundaka.",
+     "Se espera la ola sobre la tabla."
+    ],
+    "res": "El surf se practica sobre olas con una tabla.",
+    "m": "Trivial"
+   },
+   {
+    "a": "TRIATLON",
+    "r": 9,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Deporte que une natación, ciclismo y carrera.",
+     "Prueba de tres disciplinas seguidas.",
+     "Su versión más dura es el Ironman."
+    ],
+    "res": "El triatlón une natación, ciclismo y carrera a pie.",
+    "m": "Trivial"
+   }
+  ]
+ },
+ {
+  "fecha": "2026-12-04",
+  "t": "Deporte · PRUEBA",
+  "nota": "Tablero de PRUEBA de Crucisport: 0 titulares de EFE + 10 de trivial",
+  "w": [
+   {
+    "a": "VUELTA",
+    "r": 5,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Grande ciclista española de finales de verano.",
+     "Su líder se viste de rojo.",
+     "Carrera por etapas que sale de distintas ciudades españolas."
+    ],
+    "res": "La Vuelta es la gran vuelta española.",
+    "m": "Trivial"
+   },
+   {
+    "a": "TOUR",
+    "r": 5,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Gran vuelta ciclista que se disputa en julio.",
+     "Su líder viste de amarillo.",
+     "Termina en los Campos Elíseos de París."
+    ],
+    "res": "El Tour de Francia es la gran vuelta de julio.",
+    "m": "Trivial"
+   },
+   {
+    "a": "LIGA",
+    "r": 2,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Competición de todos contra todos a doble vuelta.",
+     "Campeonato que se disputa de agosto a mayo.",
+     "Fútbol: el torneo de la regularidad."
+    ],
+    "res": "La liga es una competición regular de partidos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "BEISBOL",
+    "r": 4,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Deporte de bate y guante con cuatro bases.",
+     "Su gran liga es la MLB.",
+     "Se juega en un diamante."
+    ],
+    "res": "El béisbol se juega con bate, guante y cuatro bases.",
+    "m": "Trivial"
+   },
+   {
+    "a": "VOLEY",
+    "r": 5,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Deporte con red alta en el que no puede caer el balón.",
+     "Se juega con tres toques por equipo.",
+     "Su versión de playa es olímpica."
+    ],
+    "res": "El vóley se juega con red y tres toques por equipo.",
+    "m": "Trivial"
+   },
+   {
+    "a": "SQUASH",
+    "r": 7,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Deporte de raqueta contra una pared.",
+     "Se juega en una pista cerrada con pelota pequeña.",
+     "Parecido al frontón, con raqueta."
+    ],
+    "res": "El squash se juega con raqueta en pista cerrada.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CRICKET",
+    "r": 3,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Deporte de bate y bola muy popular en India y Reino Unido.",
+     "Un partido puede durar varios días.",
+     "Los wickets son sus porterías."
+    ],
+    "res": "El críquet es un deporte de bate y bola.",
+    "m": "Trivial"
+   },
+   {
+    "a": "BASKET",
+    "r": 0,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Deporte de equipo con aro a 3,05 metros.",
+     "Abreviatura inglesa del baloncesto.",
+     "Estados Unidos lo domina con la NBA."
+    ],
+    "res": "El basket es el baloncesto.",
+    "m": "Trivial"
+   },
+   {
+    "a": "TRIATLON",
+    "r": 3,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Deporte que une natación, ciclismo y carrera.",
+     "Prueba de tres disciplinas seguidas.",
+     "Su versión más dura es el Ironman."
+    ],
+    "res": "El triatlón une natación, ciclismo y carrera a pie.",
+    "m": "Trivial"
+   },
+   {
+    "a": "GIRO",
+    "r": 9,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Vuelta ciclista cuyo líder viste de rosa.",
+     "Se corre en mayo.",
+     "Gran vuelta italiana."
+    ],
+    "res": "El Giro es la vuelta ciclista a Italia.",
+    "m": "Trivial"
+   }
+  ]
+ },
+ {
+  "fecha": "2026-12-05",
+  "t": "Deporte · PRUEBA",
+  "nota": "Tablero de PRUEBA de Crucisport: 5 titulares de EFE + 5 de trivial",
+  "w": [
+   {
+    "a": "BETIS",
+    "r": 3,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Ganó en el último minuto en el Metropolitano.",
+     "Club sevillano de verde y blanco.",
+     "Real ___, el de Heliópolis."
+    ],
+    "res": "El Betis ganó in extremis al Atlético en el Metropolitano.",
+    "m": "EFE"
+   },
+   {
+    "a": "SAQUE",
+    "r": 3,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Golpe con el que se inicia un punto de tenis.",
+     "También se hace de banda o de esquina en fútbol.",
+     "Inicio del juego en voleibol."
+    ],
+    "res": "El saque inicia el juego.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ALONSO",
+    "r": 4,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Ocupa el ranking de F1 junto a Sainz en la actualidad de EFE.",
+     "Piloto asturiano bicampeón del mundo de F1.",
+     "Fernando ___, el veterano de Oviedo."
+    ],
+    "res": "EFE recoge el ranking de F1 de Alonso y Sainz.",
+    "m": "EFE"
+   },
+   {
+    "a": "PELE",
+    "r": 0,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Brasileño que ganó tres Mundiales.",
+     "Rey del fútbol, estrella del Santos.",
+     "Edson Arantes do Nascimento, conocido como ___."
+    ],
+    "res": "Pelé ganó los Mundiales de 1958, 1962 y 1970.",
+    "m": "Trivial"
+   },
+   {
+    "a": "HELGUERA",
+    "r": 6,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Habla de negocios en un titular de EFE.",
+     "Exdefensa del Real Madrid y de la selección.",
+     "Iván ___, excentral madridista."
+    ],
+    "res": "Iván Helguera habla de su faceta de empresario.",
+    "m": "EFE"
+   },
+   {
+    "a": "MOURINHO",
+    "r": 3,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Criticó el arbitraje tras el partido ante el Athletic.",
+     "Entrenador portugués del Real Madrid.",
+     "José ___, \"The Special One\"."
+    ],
+    "res": "Mourinho critica el arbitraje tras el partido contra el Athletic.",
+    "m": "EFE"
+   },
+   {
+    "a": "NADAL",
+    "r": 8,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Tenista manacorí con catorce Roland Garros.",
+     "Zurdo español, rey de la tierra batida.",
+     "Rafa ___, el de Manacor."
+    ],
+    "res": "Rafa Nadal ganó catorce veces Roland Garros.",
+    "m": "Trivial"
+   },
+   {
+    "a": "TENIS",
+    "r": 5,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Deporte de raqueta con sets y juegos.",
+     "Se juega en pista de tierra, hierba o dura.",
+     "Los cuatro Grand Slam son suyos."
+    ],
+    "res": "El tenis se juega con raqueta en sets.",
+    "m": "Trivial"
+   },
+   {
+    "a": "GOLF",
+    "r": 10,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Deporte de 18 hoyos.",
+     "Se juega con palos y bola pequeña.",
+     "Se mide en golpes bajo el par."
+    ],
+    "res": "El golf se juega en 18 hoyos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "HOEK",
+    "r": 3,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Nadador protagonista de un titular de EFE.",
+     "Deportista que compite en piscina.",
+     "Luca ___, nadador."
+    ],
+    "res": "EFE publica una información sobre el nadador Luca Hoek.",
+    "m": "EFE"
+   }
+  ]
+ },
+ {
+  "fecha": "2026-12-06",
+  "t": "Deporte · PRUEBA",
+  "nota": "Tablero de PRUEBA de Crucisport: 4 titulares de EFE + 6 de trivial",
+  "w": [
+   {
+    "a": "ATHLETIC",
+    "r": 6,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Empató con el Real Madrid en el partido más comentado del fin de semana.",
+     "Club bilbaíno de rojo y blanco.",
+     "___ Club, el de San Mamés."
+    ],
+    "res": "El Real Madrid empató con el Athletic.",
+    "m": "EFE"
+   },
+   {
+    "a": "JORDAN",
+    "r": 2,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Ganó seis anillos con los Chicago Bulls.",
+     "Leyenda del baloncesto con el número 23.",
+     "Michael ___, \"Air\"."
+    ],
+    "res": "Michael Jordan ganó seis títulos de la NBA con los Bulls.",
+    "m": "Trivial"
+   },
+   {
+    "a": "PENALTI",
+    "r": 2,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Se lanza desde once metros.",
+     "Castigo máximo por falta dentro del área.",
+     "Tanda que decide empates en las finales."
+    ],
+    "res": "El penalti se lanza desde once metros.",
+    "m": "Trivial"
+   },
+   {
+    "a": "GOL",
+    "r": 3,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Tanto en fútbol.",
+     "Hace estallar los estadios.",
+     "Lo celebran los delanteros."
+    ],
+    "res": "El gol es el tanto del fútbol.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ALCARAZ",
+    "r": 4,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Es elogiado por un rival: \"iba a ser un fuera de serie\".",
+     "Número uno español del tenis.",
+     "Carlos ___, murciano del tenis."
+    ],
+    "res": "Cerúndolo elogia a Alcaraz como un fuera de serie.",
+    "m": "EFE"
+   },
+   {
+    "a": "PORTERO",
+    "r": 2,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Único jugador que puede usar las manos en el área.",
+     "Guardián de la meta.",
+     "Su premio en el fútbol es el Yashin."
+    ],
+    "res": "El portero defiende la meta.",
+    "m": "Trivial"
+   },
+   {
+    "a": "DERBY",
+    "r": 0,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Partido entre vecinos o rivales locales.",
+     "Sevilla-Betis o Atlético-Madrid lo son.",
+     "Carrera de caballos clásica, también un duelo local."
+    ],
+    "res": "Un derbi es un duelo entre rivales de la misma ciudad.",
+    "m": "Trivial"
+   },
+   {
+    "a": "BARCA",
+    "r": 8,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Lidera la Liga en solitario tras la jornada.",
+     "Club azulgrana.",
+     "Abreviatura de Barcelona en fútbol."
+    ],
+    "res": "El Barça es líder en solitario tras el empate del Madrid.",
+    "m": "EFE"
+   },
+   {
+    "a": "OLIMPIA",
+    "r": 2,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Lugar griego donde nacieron los Juegos.",
+     "Allí se encendía la llama de los Juegos.",
+     "Cuna de los Juegos de la Antigüedad."
+    ],
+    "res": "Olimpia, en Grecia, fue la cuna de los Juegos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CERUNDOLO",
+    "r": 0,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Reconoció la superioridad de Alcaraz con una predicción de hace años.",
+     "Tenista argentino hermano de otro tenista.",
+     "Francisco o Juan Manuel, apellido de dos hermanos argentinos."
+    ],
+    "res": "Cerúndolo admite que predijo que Alcaraz sería un fuera de serie.",
+    "m": "EFE"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-07",
   "t": "Deporte · PRUEBA",
   "nota": "Tablero de PRUEBA de Crucisport con titulares de EFE del 7 dic",
