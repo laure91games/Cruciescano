@@ -13,9 +13,10 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:14px;
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600;cursor:pointer}
 th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{display:inline-block;height:10px;background:var(--accent);border-radius:3px;vertical-align:middle;margin-right:6px}
 .anon{color:var(--muted)}button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
-.err{color:var(--accent)}.row{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0}.row i{display:inline-block;width:46px;color:var(--muted);font-style:normal;text-align:right}.row .bar{margin:0}
+.tabs{display:flex;gap:8px;margin:0 0 10px}.tabs button{flex:1;background:var(--paper);color:inherit;border:2px solid var(--accent)}.tabs button.on{background:var(--accent);color:#fff}.err{color:var(--accent)}.row{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0}.row i{display:inline-block;width:46px;color:var(--muted);font-style:normal;text-align:right}.row .bar{margin:0}
 </style></head><body><main id="pm" hidden>
 <h1>Cruciesca<b>ñ</b>o · panel</h1>
+<div class="tabs" id="tabs"><button data-t="pol" class="on">🏛️ Política</button><button data-t="dep">⚽ Deporte</button></div>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <section><h2>Jugadores</h2><table id="tu"><thead><tr><th data-k="nombre">Jugador</th><th data-k="n">Completados</th><th data-k="media">Media</th><th data-k="mejor">Mejor</th><th data-k="racha">Racha</th><th data-k="ultimo">Último día</th><th data-k="seg">Tiempo medio</th><th data-k="pistas">Pistas</th><th data-k="hora">Hora habitual</th><th data-k="alta">Alta</th></tr></thead><tbody></tbody></table></section>
@@ -43,14 +44,14 @@ const avg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.le
 const hMad=iso=>+new Date(iso).toLocaleString("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",hour12:false})%24;
 const modeHour=rs=>{const c={};rs.forEach(r=>{if(r.creado){const h=hMad(r.creado);c[h]=(c[h]||0)+1;}});const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);return e.length?+e[0][0]:null;};
 const bars=(el,items,fmt)=>{el.innerHTML="";const mx=Math.max(1,...items.map(i=>i[1]));items.forEach(([l,v])=>{const d=document.createElement("div");d.className="row";d.innerHTML='<i></i><span class="bar"></span><span></span>';d.children[0].textContent=l;d.children[1].style.width=Math.max(2,220*v/mx)+"px";d.children[2].textContent=fmt?fmt(v):v;el.appendChild(d);});};
-let USERS=[],sortK="n",sortD=-1;
+let USERS=[],sortK="n",sortD=-1,TAB="pol";
 function drawUsers(){const tb=$("tu").querySelector("tbody");tb.innerHTML="";
   [...USERS].sort((a,b)=>{const x=a[sortK],y=b[sortK];return (x>y?1:x<y?-1:0)*sortD;}).forEach(u=>{const tr=document.createElement("tr");
     tr.innerHTML="<td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>";const c=tr.children;c[0].textContent=u.nombre;if(!u.apodo)c[0].className="anon";{const sm=document.createElement("small");sm.textContent=" · ID "+u.id.slice(0,8);sm.style.cssText="opacity:.6;font-size:.8em;white-space:nowrap";c[0].appendChild(sm);}
     c[1].textContent=u.n;c[2].textContent=u.media;c[3].textContent=u.mejor;c[4].textContent=u.racha>1?"🔥 "+u.racha:u.racha;c[5].textContent=fmtD(u.ultimo);c[6].textContent=fmtT(u.seg);c[7].textContent=u.pistas==null?"–":u.pistas.toFixed(1);c[8].textContent=u.hora==null?"–":u.hora+":00";c[9].textContent=u.alta?fmtD(u.alta):"–";tb.appendChild(tr);});}
 document.querySelectorAll("#tu th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD*=-1;else{sortK=k;sortD=k==="nombre"?1:-1;}drawUsers();});
 async function load(){$("upd").textContent="Cargando…";
-  try{const [res,per]=await Promise.all([get("resultados?select=user_id,fecha,nota,segundos,pistas,creado&fecha=gte.2026-01-01"),get("perfiles?select=id,apodo,creado")]);
+  try{const [res,per]=await Promise.all([get("resultados?select=user_id,fecha,nota,segundos,pistas,creado,tablero&fecha=gte.2026-01-01&tablero=eq."+TAB),get("perfiles?select=id,apodo,creado")]);
     const nick={},altas={};per.forEach(p=>{nick[p.id]=p.apodo;altas[p.id]=p.creado;});const by={},days={};
     res.splice(0,res.length,...res.filter(r=>r.fecha>="2026-01-01"));res.forEach(r=>{(by[r.user_id]=by[r.user_id]||[]).push(r);(days[r.fecha]=days[r.fecha]||[]).push(r);});
     let anonN=0;USERS=Object.entries(by).map(([id,rs])=>{const fs=rs.map(r=>r.fecha).sort();let best=1,cur=1;for(let i=1;i<fs.length;i++){cur=dayDiff(fs[i-1],fs[i])===1?cur+1:1;best=Math.max(best,cur);}
@@ -106,7 +107,7 @@ async function load(){$("upd").textContent="Cargando…";
       const ts=d.map(r=>r.segundos).filter(x=>x!=null);c[4].textContent=ts.length?fmtT(ts.reduce((a,b)=>a+b,0)/ts.length):"–";tb.appendChild(tr);});
     $("upd").textContent="Actualizado "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+" · datos desde que se activó el ranking";
   }catch(e){$("upd").innerHTML='<span class="err"></span>';$("upd").firstChild.textContent="No se pudo cargar: "+e.message;}}
-$("re").onclick=load;load();
+$("re").onclick=load;[...$("tabs").children].forEach(b=>b.onclick=()=>{TAB=b.dataset.t;[...$("tabs").children].forEach(x=>x.classList.toggle("on",x===b));document.documentElement.style.setProperty("--accent",TAB==="dep"?"#1a7f4b":"#d62839");load();});load();
 $("csv").onclick=()=>{const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';const rows=[["jugador","id","completados","media","mejor","racha","ultimo_dia","tiempo_medio_s","pistas_medias","hora","alta"]].concat(USERS.map(u=>[u.nombre,u.id,u.n,u.media,u.mejor,u.racha,u.ultimo,u.seg==null?"":Math.round(u.seg),u.pistas==null?"":u.pistas.toFixed(1),u.hora==null?"":u.hora,u.alta]));
   const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="cruciescano-jugadores.csv";a.click();};
 setInterval(load,60000);
