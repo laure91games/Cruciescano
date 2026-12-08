@@ -70,7 +70,20 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .clue .txt{font-size:19px}
 #pie{max-width:1180px!important}
 }
-.strk{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#fff1e0;color:#b45309;font-weight:700;white-space:nowrap}
+.modoSel{display:none!important}
+.dash{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:8px;margin-top:8px;text-align:left;max-width:560px}
+.dk{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:7px 9px;display:flex;align-items:center;gap:8px;font:inherit;color:var(--ink);min-width:0;text-align:left;box-sizing:border-box}
+button.dk{cursor:pointer}
+.dk.cur{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 20%,transparent)}
+.dk .rg{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#e6eaf2 0)}
+.dk .rg i{width:29px;height:29px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font:700 10px system-ui,sans-serif;font-style:normal;color:var(--ink)}
+.dk .tx{display:flex;flex-direction:column;min-width:0;line-height:1.2}.dk .tx b{font-size:13px}
+.dk .tx small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk.ok{background:linear-gradient(135deg,#fff8dc,#ffe9a8);border-color:#e0a800}.dk.ok .rg{background:#f5b301}.dk.ok .rg i{background:#fff8dc;color:#8a5d00;font-size:15px}.dk.ok small{color:#8a5d00}
+.dk.wait{opacity:.6}
+.dk.st{background:#fff4ea;border-color:#fdba74;justify-content:center}.dk.st .fl{font-size:25px;line-height:1}.dk.st .tx b{font-size:18px;color:#c2410c}
+.dk.st.risk .fl{animation:flm 1.1s ease-in-out infinite}@keyframes flm{50%{transform:scale(1.2) rotate(-7deg)}}
+.dk.st.zero{background:var(--paper);border-color:var(--line)}.dk.st.zero .fl{filter:grayscale(1);opacity:.55}.dk.st.zero .tx b{color:var(--muted)}
 </style>
 <div class="wrap">
 <header>
@@ -391,7 +404,7 @@ try{const s=localStorage.getItem(KEY); if(s) S=Object.assign(S,JSON.parse(s));}c
 fixMiras(KEY,S);
 if(S.startedAt&&S.acc===undefined)S.acc=S.endedAt?S.endedAt-S.startedAt:0;let runFrom=(S.startedAt&&!S.endedAt)?Date.now():null;
 function pauseClock(){if(runFrom){S.acc=(S.acc||0)+Date.now()-runFrom;runFrom=null;}}
-var cloudT=null;function save(){fixMiras(KEY,S);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(()=>{if(typeof cloudPush==="function")cloudPush([KEY]);},3000);}
+var cloudT=null;function save(){fixMiras(KEY,S);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}try{updDash()}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(()=>{if(typeof cloudPush==="function")cloudPush([KEY]);},3000);}
 
 // --- construir tablero
 const K=(r,c)=>r+","+c;
@@ -405,7 +418,7 @@ W.forEach(w=>w.num=cells[K(w.r,w.c)].num);
 const order=[...W.keys()].sort((a,b)=>(W[a].d>W[b].d?1:W[a].d<W[b].d?-1:W[a].num-W[b].num));
 
 const $=id=>document.getElementById(id);
-$("num").textContent=B.label;$("src").textContent=(PZ.nota||"")+(INTRO?" · 👋 Empiezas con uno fácil; luego, el de hoy":"");updStreak();if(INTRO)setTimeout(()=>{try{gcEv("intro-facil","👋 Nuevo: empieza con el fácil")}catch(e){}},1500);
+$("num").textContent=B.label;$("src").textContent=(PZ.nota||"")+(INTRO?" · 👋 Empiezas con uno fácil; luego, el de hoy":"");if(INTRO)setTimeout(()=>{try{gcEv("intro-facil","👋 Nuevo: empieza con el fácil")}catch(e){}},1500);
 const grid=$("grid");
 const DESK=matchMedia("(min-width:1000px) and (hover:hover) and (pointer:fine)").matches;
 const cs=DESK?Math.max(34,Math.min(64,Math.floor((Math.min(innerWidth,1180)-430-90)/C),Math.floor((innerHeight-250)/R))):Math.max(28,Math.min(50,Math.floor((Math.min(innerWidth,520)-40)/C),Math.floor((innerHeight*0.4)/R)));
@@ -516,9 +529,32 @@ function streak(){let n=0,prev=null;
     if(!okDia(o,f)){if(n===0&&!prev){prev=f;continue;}break;}
     n++;prev=f;}
   return n;}
-function updStreak(){try{const el=$("src");let sp=el.querySelector(".strk");const n=B.news?streak():0;
-  if(!n){if(sp)sp.remove();return;}if(!sp){sp=document.createElement("span");sp.className="strk";el.appendChild(sp);}
-  sp.textContent="🔥 Racha: "+n+(n===1?" día":" días");}catch(e){}}
+/* panel de progreso: racha + % de hoy en Política y Deporte */
+var DASH={};
+function dEntry(list,modo){const H=modo==="dep"?10:19,ar=new Date().getHours()>=H;
+  const x=list.filter(y=>y.fecha<today||(y.fecha===today&&ar)).sort((a,b)=>b.fecha.localeCompare(a.fecha))[0];
+  if(!x||x.fecha!==today)return{modo,wait:H};
+  let pz=x,v=x.v;const pre=modo==="dep"?"cruci-d-":"cruci-n-";
+  if(modo==="dep"&&x.alt){let o=null;try{o=JSON.parse(localStorage.getItem(pre+x.fecha)||"null")}catch(e){}
+    if(o&&(o.startedAt||Object.keys(o.letters||{}).length)){pz=x.alt;v=null;}else v="2";}
+  return{modo,fecha:x.fecha,n:pz.w.length,key:pre+x.fecha+(v?"-v"+v:"")};}
+function dProg(e){if(!e)return{wait:0};if(e.wait)return{wait:e.wait};let o=null;try{o=JSON.parse(localStorage.getItem(e.key)||"null")}catch(x){}
+  let cl=false;try{cl=e.modo==="pol"&&JSON.parse(localStorage.getItem("crucidone2")||"{}")[e.fecha]!==undefined}catch(x){}
+  const sol=o&&o.solved?Object.keys(o.solved).length:0,fin=!!(o&&o.endedAt)||cl;
+  return{n:e.n,sol:fin?e.n:sol,done:fin,started:!!(o&&(o.startedAt||sol))||cl,pct:fin?100:Math.round(sol/e.n*100)};}
+function updDash(){try{const el=$("src");let d=el.querySelector(".dash");
+  if(!d){d=document.createElement("div");d.className="dash";el.appendChild(d);
+    d.onclick=ev=>{const c=ev.target.closest("[data-m]");if(!c)return;const m=c.dataset.m;if(m===(DEP?"dep":"pol"))return;
+      try{gcEv("dash-cambia-modo","🔀 Cambia de juego desde el panel");localStorage.setItem("cruciModo",m)}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload();};}
+  const cur=DEP?"dep":"pol",sk=B.news?streak():0,mine=dProg(DASH[cur]);
+  const risk=sk>0&&!mine.wait&&!mine.done;
+  let h=`<div class="dk st${sk?"":" zero"}${risk?" risk":""}" title="Días seguidos completando el propio día"><span class="fl">🔥</span><span class="tx"><b>${sk}</b><small>${risk?"¡Sigue hoy!":sk?(sk===1?"día":"días"):"Empieza hoy"}</small></span></div>`;
+  [["pol","Política","#d62839"],["dep","Deporte","#1a7f4b"]].forEach(([m,nm,col])=>{const p=dProg(DASH[m]);
+    const small=p.wait?`⏳ ${p.wait}:00`:p.done?"¡Hecho!":p.started?`Faltan ${p.n-p.sol}`:"¡Empieza!";
+    h+=`<button type="button" class="dk pg${m===cur?" cur":""}${p.done?" ok":""}${p.wait?" wait":""}" data-m="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"–":(p.pct||0)+"%"}</i></span><span class="tx"><b>${nm}</b><small>${small}</small></span></button>`;});
+  d.innerHTML=h;}catch(e){}}
+DASH[DEP?"dep":"pol"]=dEntry(NEWS,DEP?"dep":"pol");updDash();
+fetch(DEP?"noticias.json":"noticias-deporte.json",{cache:"no-store"}).then(r=>r.json()).then(l=>{if(Array.isArray(l)){DASH[DEP?"pol":"dep"]=dEntry(l,DEP?"pol":"dep");updDash();}}).catch(()=>{});
 function loadB(b){try{return fixMiras(b.key,JSON.parse(localStorage.getItem(b.key)||"null"));}catch(e){return null;}}
 const n10=(b,o)=>ptsOf(o)/(b.pz.w.length*PTS[1])*100;
 function maxStreak(){let best=0,cur=0,prev=null;
@@ -699,7 +735,7 @@ function showRank(){rFillSel();["mEnd","mBoards","mRules","mStats"].forEach(m=>$
 $("rankBtn").onclick=showRank;$("closeRank").onclick=()=>$("mRank").classList.remove("show");
 [...$("rTabs").children].forEach(b=>b.onclick=()=>showRankPer(b.dataset.p));
 {let rb=DEP?"dep":"pol";const ap=v=>{[...$("rBT").children].forEach(x=>x.classList.toggle("on",x.dataset.b===v));$("rCols").className="rcols v-"+v;};ap(rb);[...$("rBT").children].forEach(b=>b.onclick=()=>ap(b.dataset.b));}
-function showEnd(){updStreak();rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
+function showEnd(){updDash();rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
   $("endPts").textContent=nota(pts)+" / 100";$("endEmo").textContent=emo;
