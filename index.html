@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="description" content="El crucigrama diario de la actualidad política española. Las pistas se aclaran con el tiempo… y valen menos. Nuevo cada día a las 19:00.">
+<meta name="description" content="Dos crucigramas diarios de actualidad: Política (19:00) y Deporte (10:00). Las pistas se aclaran con el tiempo… y valen menos.">
 <meta property="og:title" content="Cruciescaño · el crucigrama de la actualidad">
-<meta property="og:description" content="Nuevo cada día a las 19:00. ¿Cuánto sabes de lo que ha pasado hoy?">
+<meta property="og:description" content="Política a las 19:00 y Deporte a las 10:00. ¿Cuánto sabes de lo que ha pasado hoy?">
 <meta property="og:image" content="https://laure91games.github.io/Cruciescano/og.png">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
@@ -310,7 +310,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 </div></div>
 
 <footer id="pie" style="max-width:520px;margin:0 auto;padding:18px 14px 28px;font-size:13px;line-height:1.5;color:var(--muted);text-align:center">
-<p style="margin:0 0 8px"><b>Cruciescaño</b> es un crucigrama diario gratuito de actualidad política española. Cada día, un tablero nuevo con pistas basadas en noticias que se van aclarando con el tiempo. Puedes jugar sin registrarte y, si quieres, iniciar sesión con Google para guardar tu progreso y recuperarlo en otro dispositivo.</p>
+<p style="margin:0 0 8px"><b>Cruciescaño</b> es un crucigrama diario gratuito de actualidad española con dos tableros: Política (a las 19:00) y Deporte, o Crucisport (a las 10:00). Cada día, un tablero nuevo de cada uno, con pistas basadas en noticias y datos que se van aclarando con el tiempo. Puedes jugar sin registrarte y, si quieres, iniciar sesión con Google para guardar tu progreso y recuperarlo en otro dispositivo.</p>
 <p style="margin:0"><a href="privacidad.html" style="color:inherit">Política de privacidad</a> · <a href="condiciones.html" style="color:inherit">Condiciones del servicio</a></p>
 </footer>
 <script>
@@ -760,7 +760,7 @@ function setPrev(){const pb=pendingBoards(),bt=$("playPrev");if(!pb.length){bt.h
 $("boards").onclick=showBoards;
 {const mb=$("menuBtn"),mn=$("menu"),cl=()=>{mn.hidden=true;mb.setAttribute("aria-expanded","false");};
  mb.onclick=e=>{e.stopPropagation();mn.hidden=!mn.hidden;mb.setAttribute("aria-expanded",String(!mn.hidden));if(!mn.hidden)gcEv("abre-menu","☰ Abre el menú");};
- mn.addEventListener("click",cl,true);document.addEventListener("click",e=>{if(!mn.hidden&&!mn.contains(e.target)&&e.target!==mb)cl();});}if(!afterRelease)$("nextRel").textContent=" El de hoy sale a las 19:00.";$("otherBoard").onclick=()=>{gcEv("boton-jugar-otro-dia");showBoards();};
+ mn.addEventListener("click",cl,true);document.addEventListener("click",e=>{if(!mn.hidden&&!mn.contains(e.target)&&e.target!==mb)cl();});}if(!afterRelease)$("nextRel").textContent=" El de hoy sale a las "+RELEASE_H+":00.";$("otherBoard").onclick=()=>{gcEv("boton-jugar-otro-dia");showBoards();};
 $("closeBoards").onclick=()=>$("mBoards").classList.remove("show");
 $("closeEnd").onclick=()=>$("mEnd").classList.remove("show");
 $("shMore").onclick=async()=>{gcEv("compartir-mas");const txt=$("shareTxt").value;
@@ -866,7 +866,10 @@ if(DEVSP){try{
 if(DEP){try{
   const reHora=t=>t.replace(/19:00/g,"10:00").replace(/la actualidad política del día/g,"la actualidad deportiva del día").replace(/la actualidad política/g,"la actualidad deportiva");
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const nodos=[];while(w.nextNode())nodos.push(w.currentNode);
-  nodos.forEach(n=>{if(/19:00|actualidad política/.test(n.nodeValue))n.nodeValue=reHora(n.nodeValue);});
+  nodos.forEach(n=>{if(n.parentElement&&n.parentElement.closest("#mAv,#endAv,.modoSel"))return;if(/Política \(a las/.test(n.nodeValue))return;if(/19:00|actualidad política/.test(n.nodeValue))n.nodeValue=reHora(n.nodeValue);});
+  const rh=document.querySelector("#mRules h2");if(rh&&rh.childNodes.length>=3){rh.childNodes[0].textContent="Cruci";const ny2=rh.querySelector(".ny");if(ny2)ny2.textContent="sport";rh.childNodes[2].textContent="";}
+  nodos.forEach(n=>{const v=n.nodeValue;if(v==="Con la 2.ª pista (la noticia)")n.nodeValue="Con la 2.ª pista (la noticia o el dato)";else if(v==="De los crucigramas de actualidad.")n.nodeValue="De los crucigramas de deporte.";});
+  const sm=document.querySelector("#endAv small");if(sm)sm.textContent="Te llega un aviso a las 19:00 con el nuevo crucigrama de Política";
   document.documentElement.style.setProperty("--accent","#1a7f4b");
   const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content","#1a7f4b");
   const h1=document.querySelector("h1");if(h1&&h1.childNodes.length>=3){h1.childNodes[0].textContent="Cruci";const ny=h1.querySelector(".ny");if(ny)ny.textContent="sport";h1.childNodes[2].textContent="";}
