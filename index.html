@@ -52,6 +52,11 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .wearlbl{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
 </style>
 <style>
+.dkrank{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}.dkrank h3{margin:0 0 6px;font-size:15px}.dkline{margin:0 0 8px;font:600 13px system-ui,sans-serif;color:var(--muted)}
+.dkrank ol{margin:0;padding:0;list-style:none;font:15px system-ui,sans-serif}.dkrank li{display:flex;gap:10px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line)}.dkrank li:last-child{border:0}
+.dkrank li .n{width:28px;font-weight:700;color:var(--muted)}.dkrank li .a{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dkrank li .v{font-weight:700}.dkrank li .t{color:var(--muted);font-size:13px;width:44px;text-align:right}.dkrank li.me{background:var(--word);border-radius:6px}.dkrank li.gap{justify-content:center;color:var(--muted)}
+</style>
+<style>
 /* Versión de escritorio: crucigrama a la izquierda, pistas a la derecha, teclado físico */
 @media (min-width:1000px) and (hover:hover) and (pointer:fine){
 .wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 430px;column-gap:36px;align-content:start;padding-top:18px}
@@ -61,6 +66,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .wrap>.clue,.wrap>.hintrow,.wrap>.lists{grid-column:2}
 .wrap>.clue{grid-row:5;margin-top:6px}.wrap>.hintrow{grid-row:6}.wrap>.lists{grid-row:7;margin-top:10px;align-self:start}
 .wrap>.kb{display:none}
+.wrap>.dkrank{grid-column:1;grid-row:8;margin-top:6px}.wrap>.dkrank:not([hidden]){display:block}
 .clue .txt{font-size:19px}
 #pie{max-width:1180px!important}
 }
@@ -148,6 +154,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .foot button{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 10px;font:600 14px system-ui,-apple-system,sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(20,33,61,.08);transition:transform .1s,border-color .15s}.foot button:hover{border-color:var(--ink)}.foot button:active{transform:scale(.97)}.foot button .ic{font-size:17px;line-height:1}
 </style>
 <div class="lists"><div><h3>Horizontales</h3><ol id="la"></ol></div><div><h3>Verticales</h3><ol id="ld"></ol></div></div>
+<div class="dkrank" id="dkRank" hidden><h3 id="dkTitle">🏆 Ranking de este crucigrama</h3><p class="dkline" id="dkLine"></p><ol id="dkList"></ol></div>
 </div>
 
 <style>
@@ -606,7 +613,7 @@ async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me
     nameEl(li.querySelector(".a"),names[uid]||myNick()||"Tú",ver.has(uid));li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);}
   $("rankMe").textContent=pos<0?"Aún no estás en este ranking.":"";
   $("nickRow").hidden=!!(names[uid]||myNick());box.hidden=false;}
-async function rankFlow(){$("nickRow").hidden=!!myNick();try{if(finished())await sendResult();}catch(e){}try{await loadRank();}catch(e){$("rankMe").textContent="No se ha podido cargar el ranking.";}}
+async function rankFlow(){$("nickRow").hidden=!!myNick();try{if(finished())await sendResult();}catch(e){}try{await loadRank();}catch(e){$("rankMe").textContent="No se ha podido cargar el ranking.";}try{dkRank()}catch(e){}}
 $("nickSave").onclick=async()=>{const v=$("nickIn").value.trim().replace(/\s+/g," ").slice(0,20);if(v.length<2){$("nickIn").focus();return;}
   $("nickSave").disabled=true;try{const s=await sbPost("perfiles",{id:(await sbSess()).uid,apodo:v},true);try{localStorage.setItem("crucinick",v)}catch(e){}$("nickIn").blur();$("nickRow").hidden=true;gcEv("pone-apodo","✏️ Pone su apodo");try{await loadRank();}catch(e){}}catch(e){if(e.message==="dup"){$("nickIn").value="";$("nickIn").placeholder="Ese apodo ya existe, elige otro";}else $("nickSave").textContent="Reintentar";$("nickIn").focus();}$("nickSave").disabled=false;};
 // ranking por periodos
@@ -906,6 +913,23 @@ const X_USER="Cruciescano";
 (function(){if(!X_USER)return;const u="https://x.com/"+X_USER;$("xSeguirEnd").hidden=false;$("xSeguirEndA").href=u;
   $("xSeguirMenu").hidden=false;$("xSeguirMenu").href=u;$("xSeguirMenu").onclick=()=>{gcEv("x-seguir","𝕏 Seguir en X");};
   $("xSeguirEndA").onclick=()=>gcEv("x-seguir-fin","𝕏 Seguir en X (final)");})();
+
+/* ranking en vivo (solo escritorio): muestra el ranking del crucigrama que se está jugando */
+async function dkRank(){if(!DESK)return;const box=$("dkRank");if(!box)return;let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}
+  try{const rows=await sbGet(`resultados?fecha=eq.${B.pz.fecha}&tablero=eq.${DEP?"dep":"pol"}&select=user_id,nota,segundos&order=nota.desc,segundos.asc&limit=1000`);
+  $("dkTitle").textContent=(DEP?"⚽ Ranking · ":"🏛️ Ranking · ")+B.label;
+  const ol=$("dkList");ol.innerHTML="";box.hidden=false;
+  if(!rows.length){$("dkLine").textContent="Aún no hay resultados. ¡Sé el primero!";return;}
+  const uid=me&&me.uid,pos=rows.findIndex(r=>r.user_id===uid),top=rows.slice(0,10),ids=[...new Set(top.map(r=>r.user_id).concat(uid?[uid]:[]))];
+  let names={};try{(await sbGet(`perfiles?select=id,apodo&id=in.(${ids.join(",")})`)).forEach(x=>names[x.id]=x.apodo);}catch(e){}
+  const ver=await verSet(ids),avg=Math.round(rows.reduce((a,r)=>a+r.nota,0)/rows.length);
+  $("dkLine").textContent=`${rows.length} ${rows.length===1?"jugador":"jugadores"} · media ${avg}/100`+(pos>=0?` · tu puesto ${pos+1}`:"");
+  const add=(r,i)=>{const li=document.createElement("li");if(r.user_id===uid)li.className="me";li.innerHTML='<span class="n"></span><span class="a"></span><span class="v"></span><span class="t"></span>';
+    li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";nameEl(li.querySelector(".a"),(r.user_id===uid?(names[r.user_id]||myNick()||"Tú"):(names[r.user_id]||anonN(r.user_id))),ver.has(r.user_id));
+    li.querySelector(".v").textContent=r.nota;li.querySelector(".t").textContent=fmtT(r.segundos);ol.appendChild(li);};
+  top.forEach(add);if(pos>=10){const g=document.createElement("li");g.className="gap";g.textContent="⋯";ol.appendChild(g);add(rows[pos],pos);}
+  }catch(e){}}
+if(DESK){dkRank();setInterval(dkRank,60000);}
 }
 
 </script>
