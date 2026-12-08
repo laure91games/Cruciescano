@@ -36,6 +36,7 @@ gcHit(location.pathname.replace(/index\.html$/,""));
 </head>
 <body>
 
+
 <style>
 .wrap{max-width:520px;margin:0 auto;padding:12px 14px 8px;display:flex;flex-direction:column;min-height:100vh}
 header{display:flex;align-items:center;justify-content:flex-start;gap:10px}header .stats{margin-left:auto}.mwrap{position:relative}#menuBtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}.menu{position:absolute;right:0;top:52px;z-index:50;min-width:220px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(20,33,61,.18);padding:6px;display:flex;flex-direction:column}.menu[hidden]{display:none}.menu button{display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:10px;padding:12px;font:600 16px system-ui,-apple-system,sans-serif;color:var(--ink);text-align:left;cursor:pointer}.menu button:active,.menu button:hover{background:var(--word)}.menu .ic{font-size:22px}
@@ -49,6 +50,20 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .wear div i{position:absolute;inset:0;width:0;border-radius:4px}
 .src{font-size:13px;color:var(--muted);margin-top:2px}
 .wearlbl{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+</style>
+<style>
+/* Versión de escritorio: crucigrama a la izquierda, pistas a la derecha, teclado físico */
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){
+.wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 430px;column-gap:36px;align-content:start;padding-top:18px}
+.wrap>*{grid-column:1/-1}
+.wrap>header{grid-row:1}.wrap>.modoSel{grid-row:2}.wrap>.src{grid-row:3}.wrap>.wearlbl{grid-row:4}
+.wrap>.gridbox{grid-column:1;grid-row:5/span 3;margin:6px 0;align-self:start}
+.wrap>.clue,.wrap>.hintrow,.wrap>.lists{grid-column:2}
+.wrap>.clue{grid-row:5;margin-top:6px}.wrap>.hintrow{grid-row:6}.wrap>.lists{grid-row:7;margin-top:10px;align-self:start}
+.wrap>.kb{display:none}
+.clue .txt{font-size:19px}
+#pie{max-width:1180px!important}
+}
 </style>
 <div class="wrap">
 <header>
@@ -379,7 +394,8 @@ const order=[...W.keys()].sort((a,b)=>(W[a].d>W[b].d?1:W[a].d<W[b].d?-1:W[a].num
 const $=id=>document.getElementById(id);
 $("num").textContent=B.label;$("src").textContent=PZ.nota||"";
 const grid=$("grid");
-const cs=Math.max(28,Math.min(50,Math.floor((Math.min(innerWidth,520)-40)/C),Math.floor((innerHeight*0.4)/R)));
+const DESK=matchMedia("(min-width:1000px) and (hover:hover) and (pointer:fine)").matches;
+const cs=DESK?Math.max(34,Math.min(64,Math.floor((Math.min(innerWidth,1180)-430-90)/C),Math.floor((innerHeight-250)/R))):Math.max(28,Math.min(50,Math.floor((Math.min(innerWidth,520)-40)/C),Math.floor((innerHeight*0.4)/R)));
 grid.style.setProperty("--cs",cs+"px");
 grid.style.gridTemplateColumns=`repeat(${C},${cs}px)`;
 const el={};
