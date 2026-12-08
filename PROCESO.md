@@ -17,9 +17,10 @@ El juego solo muestra el tablero de hoy a partir de las **19:00 (hora de Madrid)
 
 ## 2. Palabras
 
+- **Política: 8 noticias + 2 de contexto.** Las de contexto son palabras atemporales de la vida política (Congreso, Senado, Constitución, institución, cargo…), con `"m":"Contexto"` y sin `u`. Máximo 2 por tablero (el validador lo comprueba).
 - **Exactamente 10 palabras** (cada una vale hasta 10 puntos, total 100), de 3 a 9 letras, en MAYÚSCULAS, solo A–Z y Ñ, sin tildes. Por ejemplo, "Torró" se escribe TORRO.
 - Prioriza apellidos de protagonistas, siglas o conceptos clave de la noticia.
-- **No repitas ninguna palabra que haya salido en los últimos 30 días.** Antes de elegirlas, lista las palabras de los tableros del último mes en `noticias.json`. Si el protagonista ya salió, usa otra palabra de la noticia (su cargo, el lugar, el organismo…). El validador lo comprueba.
+- **Ninguna palabra puede repetirse nunca** (ni en días distintos), igual que en Deporte. Antes de elegirlas, lista todas las palabras ya usadas en `noticias.json`. Si el protagonista ya salió, usa otra palabra de la noticia (su cargo, el lugar, el organismo…). El validador lo comprueba.
 
 ## 3. Pistas (`p`, siempre 3, de difícil a fácil)
 
@@ -64,7 +65,7 @@ Tiene que decir `OK`. Después, commit y push a `main`.
 
 ## 8. Crucisport (Deporte): reglas fijas
 
-- Cada tablero: 10 palabras = hasta 10 noticias (solo titular, sin `u`) + el resto trivial deportivo (`"m":"Trivial"`). Fuente principal de Deporte desde el 8 dic 2026: **DAZN España** (https://www.dazn.com/es-es/news, `"m":"DAZN"`); segunda opción EFE (Infobae «Temas del día de EFE», `"m":"EFE"`). Marca, AS, Eurosport y ESPN no se pueden leer desde aquí. Solo titulares de hoy (la página indica «hace X horas»). Si faltan noticias verificadas, se rellena con trivial.
+- Cada tablero: 10 palabras = **7 noticias** (solo titular, sin `u`) + **3 de trivia** deportiva (`"m":"Trivial"`; datos atemporales y muy conocidos). Si faltan noticias, más trivia; nunca menos de 3. Fuente principal de Deporte desde el 8 dic 2026: **DAZN España** (https://www.dazn.com/es-es/news, `"m":"DAZN"`); segunda opción EFE (Infobae «Temas del día de EFE», `"m":"EFE"`). Marca, AS, Eurosport y ESPN no se pueden leer desde aquí. Solo titulares de hoy (la página indica «hace X horas»). Si faltan noticias verificadas, se rellena con trivial.
 - **Ninguna palabra puede repetirse entre tableros de Deporte** (ni en días distintos). Antes de elegir palabras, mira las ya usadas en `noticias-deporte.json`.
 - `t` = `Deporte · D dic`; `nota` = `Deporte del <día> D de <mes> de <año>`.
 - Si se cambia un tablero que ya jugó alguien, guarda el antiguo en `alt` (los que ya jugaron lo conservan).

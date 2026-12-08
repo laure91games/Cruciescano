@@ -8,6 +8,7 @@ seen=collections.defaultdict(list)
 for b in d:
     f=b['fecha']
     if len(b['w'])!=10: err.append(f"{f}: {len(b['w'])} palabras (deben ser 10)")
+    if f>'2026-12-08' and sum(1 for w in b['w'] if w.get('m')=='Trivial')<3: err.append(f"{f}: debe llevar al menos 3 de trivial (7 noticias + 3 trivial)")
     g={}
     for w in b['w']:
         a=w['a'];seen[a].append(f)
