@@ -18,8 +18,8 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 @media(max-width:999px){main{display:flex;flex-direction:column}.top,#mas,.col{display:contents}main>section,#mas section{order:4}#sgr{order:1}#mas #sua{order:2}#sju{order:3}main>p:last-child{order:9}}
 @media(min-width:1000px){main{max-width:1800px;padding:22px 28px 50px}.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.k{padding:8px 12px}.k b{font-size:22px}.k span{font-size:12px}.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-bottom:14px;align-items:start}.top>section{margin:0}.gr{height:170px}#sju{max-height:330px;overflow-y:auto}#sju table{font-size:13px}#sju th,#sju td{padding:6px 5px}
 #mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.col{display:flex;flex-direction:column;gap:14px;min-width:0}.col>section{margin:0}#mas table{font-size:13px}#mas th,#mas td{padding:7px 4px}}
-</style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 8 dic 20:30 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+#ua th{position:sticky;top:0;background:var(--paper)}</style></head><body><main id="pm" hidden>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 8 dic 22:00 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="top">
@@ -27,7 +27,7 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 <section id="sju"><h2>Jugadores</h2><table id="tu"><thead><tr><th data-k="nombre">Jugador</th><th data-k="n">Completados</th><th data-k="media">Media</th><th data-k="mejor">Mejor</th><th data-k="racha">Racha</th><th data-k="ultimo">Último día</th><th data-k="seg">Tiempo medio</th><th data-k="pistas">Pistas</th><th data-k="hora">Hora habitual</th><th data-k="alta">Alta</th></tr></thead><tbody></tbody></table></section>
 </div>
 <div id="mas">
-<div class="col"><section id="sua"><h2>Última actividad</h2><table id="ua"><thead><tr><th>Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></section>
+<div class="col"><section id="sua"><h2>Última actividad</h2><p class="sub" style="margin:0 0 8px">Día: <input type="date" id="uad" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit"> <button id="uaa" style="padding:5px 10px;font-size:13px">Todos</button> <span id="uan"></span></p><div id="uaw" style="max-height:440px;overflow:auto"><table id="ua"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></div></section>
 <section><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
 <section><h2>Altas y retención por día</h2><table id="tr"><thead><tr><th>Día</th><th>Altas nuevas</th><th>Jugaron</th><th>Nuevos que jugaron</th><th>Volvieron (ya jugaban antes)</th></tr></thead><tbody></tbody></table></section>
 </div>
@@ -115,9 +115,9 @@ async function load(){$("upd").textContent="Cargando…";
     const pc={};res.forEach(r=>{if(r.pistas!=null){const k=Math.min(r.pistas,6);pc[k]=(pc[k]||0)+1;}});
     bars($("pp2"),[0,1,2,3,4,5,6].map(k=>[k===6?"6+":String(k),pc[k]||0]));
     // última actividad
-    const ua=$("ua").querySelector("tbody");ua.innerHTML="";
-    [...res].filter(r=>r.creado).sort((a,b)=>b.creado.localeCompare(a.creado)).slice(0,15).forEach(r=>{const row=document.createElement("tr");row.innerHTML="<td></td><td></td><td></td><td></td><td></td><td></td>";
-      const d=new Date(r.creado);[d.toLocaleString("es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),nick[r.user_id]||("Anónimo "+r.user_id.slice(0,8)),fmtD(r.fecha)+(r.tablero==="dep"?" ⚽":" 🏛️"),r.nota,fmtT(r.segundos),r.pistas==null?"–":r.pistas].forEach((v,i)=>row.children[i].textContent=v);ua.appendChild(row);});
+    const ua=$("ua").querySelector("tbody");ua.innerHTML="";let UAN=0;
+    [...res].filter(r=>r.creado).sort((a,b)=>b.creado.localeCompare(a.creado)).filter(r=>!UAD||dKey(r.creado)===UAD).forEach(r=>{UAN++;const row=document.createElement("tr");row.innerHTML="<td></td><td></td><td></td><td></td><td></td><td></td>";
+      const d=new Date(r.creado);[d.toLocaleString("es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),nick[r.user_id]||("Anónimo "+r.user_id.slice(0,8)),fmtD(r.fecha)+(r.tablero==="dep"?" ⚽":" 🏛️"),r.nota,fmtT(r.segundos),r.pistas==null?"–":r.pistas].forEach((v,i)=>row.children[i].textContent=v);ua.appendChild(row);});$("uan").textContent=UAN+" resultados";
     drawUsers();
     const tb=$("td").querySelector("tbody");tb.innerHTML="";const mx=Math.max(1,...Object.values(days).map(d=>d.length));
     Object.keys(days).sort().reverse().forEach(kf=>{const d=days[kf],f=kf.split("|")[0],tb_=kf.split("|")[1],tr=document.createElement("tr");tr.innerHTML="<td></td><td></td><td></td><td></td><td></td>";const c=tr.children;
@@ -126,6 +126,7 @@ async function load(){$("upd").textContent="Cargando…";
       const ts=d.map(r=>r.segundos).filter(x=>x!=null);c[4].textContent=ts.length?fmtT(ts.reduce((a,b)=>a+b,0)/ts.length):"–";tb.appendChild(tr);});
     $("upd").textContent="Actualizado "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+" · datos desde que se activó el ranking";
   }catch(e){$("upd").innerHTML='<span class="err"></span>';$("upd").firstChild.textContent="No se pudo cargar: "+e.message;}}
+var UAD="";$("uad").onchange=()=>{UAD=$("uad").value;load();};$("uaa").onclick=()=>{UAD="";$("uad").value="";load();};
 $("re").onclick=load;load();
 $("csv").onclick=()=>{const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';const rows=[["jugador","id","completados","media","mejor","racha","ultimo_dia","tiempo_medio_s","pistas_medias","hora","alta"]].concat(USERS.map(u=>[u.nombre,u.id,u.n,u.media,u.mejor,u.racha,u.ultimo,u.seg==null?"":Math.round(u.seg),u.pistas==null?"":u.pistas.toFixed(1),u.hora==null?"":u.hora,u.alta]));
   const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="cruciescano-jugadores.csv";a.click();};
