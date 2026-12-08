@@ -262,7 +262,6 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div id="svBox" style="display:none;margin-top:8px"><textarea id="svTxt" rows="3" style="display:block;height:80px;width:100%;box-sizing:border-box;font:12px monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)" placeholder="Pega aquí tu código"></textarea>
   <div class="btns"><button id="svApply">Cargar</button></div></div>
   <p class="ans" id="svMsg" style="margin:6px 0 0;min-height:1em"></p>
-  <div class="btns"><button class="sec" id="resetStats" style="color:var(--accent)">Borrar estadísticas</button></div>
 </div></div>
 
 <style>
@@ -539,9 +538,6 @@ $("svApply").onclick=()=>{try{const c=$("svTxt").value.trim();if(!c.startsWith("
   const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(7)))));let n=0;
   for(const k in o){if(k.startsWith("cruci-")&&typeof o[k]==="string"){localStorage.setItem(k,o[k]);n++}}
   svMsg("Partida cargada ("+n+" datos). Recargando…");setTimeout(()=>location.reload(),900)}catch(e){svMsg("Ese código no es válido.")}};
-let resetArmed=false;
-$("resetStats").onclick=()=>{if(!resetArmed){resetArmed=true;$("resetStats").textContent="¿Seguro? Pulsa otra vez";setTimeout(()=>{resetArmed=false;$("resetStats").textContent="Borrar estadísticas"},4000);return}
-  myKeys().forEach(k=>localStorage.removeItem(k));location.reload()};
 $("statsBtn").onclick=showStats;$("statsEnd").onclick=()=>{gcEv("boton-dias-anteriores");showStats();};$("closeStats").onclick=()=>$("mStats").classList.remove("show");
 function drawStory(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht=1920;cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
   const g=x.createLinearGradient(0,0,Wd,Ht);g.addColorStop(0,DEP?"#1a7f4b":"#d62839");g.addColorStop(1,"#14213d");x.fillStyle=g;x.fillRect(0,0,Wd,Ht);
