@@ -601,7 +601,7 @@ const myNick=()=>{try{return localStorage.getItem("crucinick")||""}catch(e){retu
 const fmtT=x=>x==null?"":Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
 async function sendResult(){const f=B.pz.fecha;if(S.sentRes)return;
   const pistas=Object.values(S.help||{}).reduce((a,b)=>a+(+b||0),0);
-  await sbPost("resultados",{fecha:f,tablero:DEP?"dep":"pol",nota:+nota(score()),segundos:elapsed(),pistas:Math.min(50,pistas)});S.sentRes=1;save();gcEv("ranking-enviado","🏆 Guarda su nota en el ranking");}
+  await sbPost("resultados",{fecha:f,tablero:DEP?"dep":"pol",nota:+nota(score()),segundos:(elapsed()>1800?null:elapsed()),pistas:Math.min(50,pistas)});S.sentRes=1;save();gcEv("ranking-enviado","🏆 Guarda su nota en el ranking");}
 async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}
   const rows=await sbGet(`resultados?fecha=eq.${f}&tablero=eq.${DEP?"dep":"pol"}&select=user_id,nota,segundos&order=nota.desc,segundos.asc&limit=1000`);
   if(!rows.length){$("rankMe").textContent="Aún no hay resultados. ¡Sé el primero!";return;}const uid=me&&me.uid;const pos=rows.findIndex(r=>r.user_id===uid);

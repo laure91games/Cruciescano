@@ -19,7 +19,7 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 @media(min-width:1000px){main{max-width:1800px;padding:22px 28px 50px}.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.k{padding:8px 12px}.k b{font-size:22px}.k span{font-size:12px}.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-bottom:14px;align-items:start}.top>section{margin:0}.gr{height:170px}#sju{max-height:330px;overflow-y:auto}#sju table{font-size:13px}#sju th,#sju td{padding:6px 5px}
 #mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.col{display:flex;flex-direction:column;gap:14px;min-width:0}.col>section{margin:0}#mas table{font-size:13px}#mas th,#mas td{padding:7px 4px}}
 </style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 8 dic 20:15 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 8 dic 20:30 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="top">
@@ -65,7 +65,7 @@ document.querySelectorAll("#tu th").forEach(th=>th.onclick=()=>{const k=th.datas
 async function load(){$("upd").textContent="Cargando…";
   try{const [res,per]=await Promise.all([get("resultados?select=user_id,fecha,nota,segundos,pistas,creado,tablero&fecha=gte.2026-01-01"),get("perfiles?select=id,apodo,creado")]);
     const nick={},altas={};per.forEach(p=>{nick[p.id]=p.apodo;altas[p.id]=p.creado;});const by={},days={};
-    res.splice(0,res.length,...res.filter(r=>r.fecha>="2026-01-01"));res.forEach(r=>{(by[r.user_id]=by[r.user_id]||[]).push(r);(days[r.fecha+"|"+(r.tablero||"pol")]=days[r.fecha+"|"+(r.tablero||"pol")]||[]).push(r);});
+    res.forEach(r=>{if(r.segundos>1800)r.segundos=null;});res.splice(0,res.length,...res.filter(r=>r.fecha>="2026-01-01"));res.forEach(r=>{(by[r.user_id]=by[r.user_id]||[]).push(r);(days[r.fecha+"|"+(r.tablero||"pol")]=days[r.fecha+"|"+(r.tablero||"pol")]||[]).push(r);});
     let anonN=0;USERS=Object.entries(by).map(([id,rs])=>{const fs=[...new Set(rs.map(r=>r.fecha))].sort();let best=1,cur=1;for(let i=1;i<fs.length;i++){cur=dayDiff(fs[i-1],fs[i])===1?cur+1:1;best=Math.max(best,cur);}
       const ap=nick[id];return {id,apodo:ap,nombre:ap||("Anónimo "+id.slice(0,8)),n:rs.length,media:Math.round(rs.reduce((a,r)=>a+r.nota,0)/rs.length),mejor:Math.max(...rs.map(r=>r.nota)),racha:best,ultimo:fs[fs.length-1],seg:avg(rs.map(r=>r.segundos)),pistas:avg(rs.map(r=>r.pistas)),hora:modeHour(rs),alta:(altas[id]||"").slice(0,10)};});
     const today=new Date().toISOString().slice(0,10),week=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
