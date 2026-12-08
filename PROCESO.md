@@ -7,9 +7,9 @@ El juego solo muestra el tablero de hoy a partir de las **19:00 (hora de Madrid)
 ## 1. Noticias
 
 - Usa **solo noticias del mismo día**, de política y actualidad española.
-- Medios permitidos, y ningún otro: **ABC, El Mundo, El País y EFE**. Para buscarlos, pon el nombre del medio en la búsqueda.
+- Medio permitido, y ningún otro: **EFE** (desde el 8 dic 2026, tanto en Política como en Deporte; antes también ABC, El Mundo y El País). Para buscarlo, pon "EFE" en la búsqueda.
 - Escoge las 10 noticias (o protagonistas) más relevantes y variadas: Gobierno, oposición, autonomías, tribunales, Congreso…
-- Cada palabra lleva un enlace a **la noticia completa** (`u`) y el medio (`m`), escrito exactamente "ABC", "El Mundo", "El País" o "EFE".
+- Cada palabra lleva un enlace a **la noticia completa** (`u`) y el medio (`m`), escrito exactamente "EFE".
   - **Nunca** se enlaza la página resumen «Temas del día de EFE» (ni «Hoy será noticia», agendas o resúmenes parecidos). Sirven para descubrir los temas, pero luego hay que buscar el artículo de cada noticia, por ejemplo buscando su titular.
   - Las noticias completas de EFE pueden estar en efe.com o reproducidas en infobae.com/espana/agencias/… Comprueba que el texto es de EFE (lleva «(EFE)» al principio o la firma de EFE); Infobae también publica teletipos de Europa Press, y esos no valen.
   - Si no encuentras la noticia completa de una palabra, cambia de noticia.
