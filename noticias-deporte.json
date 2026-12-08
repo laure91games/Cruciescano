@@ -964,47 +964,21 @@
   "nota": "Deporte del domingo 6 de diciembre de 2026",
   "w": [
    {
-    "a": "MEDALLA",
-    "r": 7,
-    "c": 4,
+    "a": "OLIMPIA",
+    "r": 8,
+    "c": 0,
     "d": "A",
     "p": [
-     "Premio de metal que se cuelga al cuello del podio.",
-     "Puede ser de oro, plata o bronce.",
-     "Se entrega en los Juegos Olímpicos."
+     "Lugar griego donde nacieron los Juegos.",
+     "Allí se encendía la llama de los Juegos.",
+     "Cuna de los Juegos de la Antigüedad."
     ],
-    "res": "Las medallas premian a los tres primeros.",
+    "res": "Olimpia, en Grecia, fue la cuna de los Juegos.",
     "m": "Trivial"
    },
    {
-    "a": "CERUNDOLO",
-    "r": 0,
-    "c": 8,
-    "d": "D",
-    "p": [
-     "Reconoció la superioridad de Alcaraz con una predicción de hace años.",
-     "Tenista argentino hermano de otro tenista.",
-     "Francisco o Juan Manuel, apellido de dos hermanos argentinos."
-    ],
-    "res": "Cerúndolo admite que predijo que Alcaraz sería un fuera de serie.",
-    "m": "EFE"
-   },
-   {
-    "a": "BARCA",
-    "r": 2,
-    "c": 6,
-    "d": "A",
-    "p": [
-     "Lidera la Liga en solitario tras la jornada.",
-     "Club azulgrana.",
-     "Abreviatura de Barcelona en fútbol."
-    ],
-    "res": "El Barça es líder en solitario tras el empate del Madrid.",
-    "m": "EFE"
-   },
-   {
     "a": "ATHLETIC",
-    "r": 3,
+    "r": 2,
     "c": 5,
     "d": "D",
     "p": [
@@ -1018,8 +992,8 @@
    {
     "a": "PENALTI",
     "r": 4,
-    "c": 0,
-    "d": "A",
+    "c": 1,
+    "d": "D",
     "p": [
      "Se lanza desde once metros.",
      "Castigo máximo por falta dentro del área.",
@@ -1029,35 +1003,48 @@
     "m": "Trivial"
    },
    {
-    "a": "ALCARAZ",
-    "r": 2,
-    "c": 10,
-    "d": "D",
-    "p": [
-     "Es elogiado por un rival: \"iba a ser un fuera de serie\".",
-     "Número uno español del tenis.",
-     "Carlos ___, murciano del tenis."
-    ],
-    "res": "Cerúndolo elogia a Alcaraz como un fuera de serie.",
-    "m": "EFE"
-   },
-   {
-    "a": "OLIMPIA",
-    "r": 9,
-    "c": 0,
+    "a": "TROFEO",
+    "r": 3,
+    "c": 5,
     "d": "A",
     "p": [
-     "Lugar griego donde nacieron los Juegos.",
-     "Allí se encendía la llama de los Juegos.",
-     "Cuna de los Juegos de la Antigüedad."
+     "Copa que recibe el campeón de una competición.",
+     "Premio en forma de copa que se levanta tras ganar una final.",
+     "Se alza al cielo tras la final."
     ],
-    "res": "Olimpia, en Grecia, fue la cuna de los Juegos.",
+    "res": "El trofeo premia al campeón.",
     "m": "Trivial"
    },
    {
-    "a": "DERBY",
-    "r": 3,
+    "a": "JORDAN",
+    "r": 2,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Ganó seis anillos con los Chicago Bulls.",
+     "Leyenda del baloncesto con el número 23.",
+     "Michael ___, \"Air\"."
+    ],
+    "res": "Michael Jordan ganó seis títulos de la NBA con los Bulls.",
+    "m": "Trivial"
+   },
+   {
+    "a": "BARCA",
+    "r": 2,
     "c": 1,
+    "d": "A",
+    "p": [
+     "Lidera la Liga en solitario tras la jornada.",
+     "Club azulgrana.",
+     "Abreviatura de Barcelona en fútbol."
+    ],
+    "res": "El Barça es líder en solitario tras el empate del Madrid.",
+    "m": "EFE"
+   },
+   {
+    "a": "DERBY",
+    "r": 0,
+    "c": 3,
     "d": "D",
     "p": [
      "Partido entre vecinos o rivales locales.",
@@ -1068,29 +1055,42 @@
     "m": "Trivial"
    },
    {
-    "a": "GOL",
-    "r": 8,
-    "c": 0,
+    "a": "CERUNDOLO",
+    "r": 2,
+    "c": 9,
     "d": "D",
+    "p": [
+     "Reconoció la superioridad de Alcaraz con una predicción de hace años.",
+     "Tenista argentino hermano de otro tenista.",
+     "Francisco o Juan Manuel, apellido de dos hermanos argentinos."
+    ],
+    "res": "Cerúndolo admite que predijo que Alcaraz sería un fuera de serie.",
+    "m": "EFE"
+   },
+   {
+    "a": "MEDALLA",
+    "r": 0,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Premio de metal que se cuelga al cuello del podio.",
+     "Puede ser de oro, plata o bronce.",
+     "Se entrega en los Juegos Olímpicos."
+    ],
+    "res": "Las medallas premian a los tres primeros.",
+    "m": "Trivial"
+   },
+   {
+    "a": "GOL",
+    "r": 9,
+    "c": 7,
+    "d": "A",
     "p": [
      "Tanto en fútbol.",
      "Hace estallar los estadios.",
      "Lo celebran los delanteros."
     ],
     "res": "El gol es el tanto del fútbol.",
-    "m": "Trivial"
-   },
-   {
-    "a": "JORDAN",
-    "r": 0,
-    "c": 3,
-    "d": "D",
-    "p": [
-     "Ganó seis anillos con los Chicago Bulls.",
-     "Leyenda del baloncesto con el número 23.",
-     "Michael ___, \"Air\"."
-    ],
-    "res": "Michael Jordan ganó seis títulos de la NBA con los Bulls.",
     "m": "Trivial"
    }
   ],

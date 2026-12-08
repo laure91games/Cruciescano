@@ -61,3 +61,11 @@ python3 tools/validar.py
 ```
 
 Tiene que decir `OK`. Después, commit y push a `main`.
+
+## 8. Crucisport (Deporte): reglas fijas
+
+- Cada tablero: 10 palabras = hasta 5 noticias de EFE (solo titular, `"m":"EFE"`, sin `u`) + el resto trivial deportivo (`"m":"Trivial"`). Si no hay 5 noticias verificadas, se rellena con trivial.
+- **Ninguna palabra puede repetirse entre tableros de Deporte** (ni en días distintos). Antes de elegir palabras, mira las ya usadas en `noticias-deporte.json`.
+- `t` = `Deporte · D dic`; `nota` = `Deporte del <día> D de <mes> de <año>`.
+- Si se cambia un tablero que ya jugó alguien, guarda el antiguo en `alt` (los que ya jugaron lo conservan).
+- Comprobar siempre antes de subir: `python3 tools/validar_deporte.py` (debe decir `OK`).

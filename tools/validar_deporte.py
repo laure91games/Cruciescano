@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Valida noticias-deporte.json. Regla fija: NINGUNA palabra se repite entre tableros de Crucisport.
+Uso: python3 tools/validar_deporte.py   (sale con código 1 si hay errores)"""
+import json,sys,unicodedata,collections
+def norm(s): return ''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c)!='Mn')
+d=json.load(open('noticias-deporte.json'));err=[]
+seen=collections.defaultdict(list)
+for b in d:
+    f=b['fecha']
+    if len(b['w'])!=10: err.append(f"{f}: {len(b['w'])} palabras (deben ser 10)")
+    g={}
+    for w in b['w']:
+        a=w['a'];seen[a].append(f)
+        if not (3<=len(a)<=9 and a.isalpha() and a==a.upper()): err.append(f"{f}: palabra no válida {a}")
+        if norm(a) in norm(' '.join(w['p'])): err.append(f"{f}: {a} aparece en sus pistas")
+        if len(w['p'])!=3: err.append(f"{f}: {a} no tiene 3 pistas")
+        if w.get('m') not in ('EFE','Trivial'): err.append(f"{f}: {a} sin m EFE/Trivial")
+        if 'u' in w: err.append(f"{f}: {a} lleva enlace (Deporte va solo con titular)")
+        for i,ch in enumerate(a):
+            r=w['r']+(i if w['d']=='D' else 0);c=w['c']+(i if w['d']=='A' else 0)
+            if r>10 or c>10 or g.setdefault((r,c),ch)!=ch: err.append(f"{f}: {a} choca o se sale de la cuadrícula")
+for a,v in seen.items():
+    if len(v)>1: err.append(f"REPETIDA {a}: {', '.join(v)}")
+print("\n".join(err) if err else "OK: sin palabras repetidas ni errores");sys.exit(1 if err else 0)
