@@ -1179,5 +1179,150 @@
     "u": "https://www.infobae.com/espana/agencias/2026/12/07/madres-contra-la-droga-el-arresto-de-minanco-demuestra-que-los-narcos-siguen-en-galicia/"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-08",
+  "t": "Actualidad · 8 dic",
+  "nota": "Noticias del martes 8 de diciembre de 2026",
+  "w": [
+   {
+    "a": "ARMAS",
+    "r": 0,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Las hay blancas, de fuego y hasta de mujer.",
+     "La Guardia Civil intervino en Huelva 18 de guerra, junto a 118 granadas.",
+     "Fusiles y pistolas son ___."
+    ],
+    "res": "La Guardia Civil interviene en la provincia de Huelva 18 armas de guerra, nueve cortas y 118 granadas, y detiene a un hombre.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/08/intervenidas-en-huelva-18-armas-de-guerra-y-118-granadas-para-cometer-vuelcos/"
+   },
+   {
+    "a": "RECURSO",
+    "r": 0,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Lo presenta quien no se conforma con el resultado.",
+     "Si la Junta Electoral Central desestima el de Melilla, PP y Vox irán de forma coordinada a la Justicia.",
+     "Escrito para impugnar una decisión: un ___."
+    ],
+    "res": "Vox afirma que irá con el PP de forma coordinada a la Justicia si la Junta Electoral Central desestima su recurso sobre Melilla.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/08/pp-y-vox-iran-de-forma-coordinada-a-la-justicia-si-la-jec-no-anula-resultados-en-melilla/"
+   },
+   {
+    "a": "CAMBADOS",
+    "r": 6,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Villa del albariño que hoy sirve algo más que vino: autos judiciales.",
+     "En su juzgado pasaron hoy a disposición judicial Sito Miñanco y otros detenidos.",
+     "___, municipio de Pontevedra en la ría de Arousa."
+    ],
+    "res": "Sito Miñanco y otros doce detenidos en una operación contra el narcotráfico pasan a disposición judicial en Cambados, en Pontevedra.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/08/sito-minanco-declara-hoy-junto-a-otros-12-detenidos-en-el-juzgado-de-cambados-pontevedra/"
+   },
+   {
+    "a": "SORDO",
+    "r": 6,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Dicen que no hay peor que el que no quiere oír.",
+     "El líder de CCOO duda de que un gobierno con Vox lleve al BOE lo que dijo en campaña.",
+     "Unai ___, secretario general de Comisiones Obreras."
+    ],
+    "res": "Unai Sordo, líder de CCOO, duda de que un gobierno con Vox lleve al BOE propuestas que el partido planteó en campaña.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/08/sordo-duda-de-que-un-gobierno-con-vox-lleve-al-boe-las-marcianadas-que-dijo-en-campana/"
+   },
+   {
+    "a": "ESCAÑO",
+    "r": 3,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Asiento que se gana sin comprar entrada.",
+     "Cada diputado y cada senador ocupa uno en su Cámara.",
+     "Puesto de un parlamentario: el ___."
+    ],
+    "res": "El escaño es el asiento y, por extensión, el puesto que ocupa cada parlamentario elegido en el Congreso o en el Senado.",
+    "m": "Contexto"
+   },
+   {
+    "a": "COIXET",
+    "r": 8,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Cineasta catalana de la vida secreta de las palabras.",
+     "En una entrevista dice que hay inquietud en el cine por lo que viene, pero que habrá que esperar.",
+     "Isabel ___, directora de 'Mi vida sin mí'."
+    ],
+    "res": "La cineasta Isabel Coixet señala que hay inquietud en el cine ante la probable entrada de Vox en el Gobierno y que habrá que esperar.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/08/isabel-coixet-hay-inquietud-en-el-cine-por-lo-que-viene-pero-hay-que-esperar-a-ver/"
+   },
+   {
+    "a": "ESCOLAR",
+    "r": 4,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Con este apellido, su consejo va siempre a clase.",
+     "El Consejo del Estado que lleva este adjetivo pide un pacto educativo con al menos un 5 % de inversión.",
+     "Relativo a la escuela: calendario ___."
+    ],
+    "res": "El Consejo Escolar del Estado pide un pacto educativo con al menos un 5 % de inversión en educación en 2027.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/08/el-consejo-escolar-del-estado-pide-un-pacto-educativo-con-al-menos-un-5-de-inversion/"
+   },
+   {
+    "a": "INE",
+    "r": 8,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Tres letras que cuentan hasta los recién llegados.",
+     "Según sus datos, en 2025 hubo 311 nacimientos de madres de 50 años o más.",
+     "Siglas del organismo oficial de estadística de España."
+    ],
+    "res": "Los datos del INE muestran 311 nacimientos de madres de 50 años o más en 2025, la cifra más alta desde 1975.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/08/la-maternidad-a-los-50-anos-alcanzo-en-2025-su-maximo-en-cinco-decadas-con-311-nacimientos/"
+   },
+   {
+    "a": "HUELGA",
+    "r": 1,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Parar para que a uno le hagan caso.",
+     "La de los vigilantes de los controles de El Prat tuvo hoy una ligera afectación.",
+     "Cese colectivo del trabajo como protesta: una ___."
+    ],
+    "res": "El tercer día de huelga de los vigilantes de los filtros de El Prat provoca colas algo mayores de lo habitual en la T1.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/08/ligera-afectacion-del-paro-de-los-vigilantes-de-los-filtros-en-el-aeropuerto-de-barcelona/"
+   },
+   {
+    "a": "DECRETO",
+    "r": 10,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Cuando es ley, el Gobierno se adelanta a las Cortes.",
+     "El Gobierno lo aprueba en Consejo de Ministros; con rango de ley, el Congreso debe validarlo.",
+     "Real ___, norma que dicta el Ejecutivo."
+    ],
+    "res": "El decreto es una norma del Gobierno; cuando es decreto-ley, de urgente necesidad, el Congreso debe convalidarlo o derogarlo en 30 días.",
+    "m": "Contexto"
+   }
+  ]
  }
 ]
