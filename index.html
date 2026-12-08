@@ -513,8 +513,8 @@ $("resetStats").onclick=()=>{if(!resetArmed){resetArmed=true;$("resetStats").tex
   myKeys().forEach(k=>localStorage.removeItem(k));location.reload()};
 $("statsBtn").onclick=showStats;$("statsEnd").onclick=()=>{gcEv("boton-dias-anteriores");showStats();};$("closeStats").onclick=()=>$("mStats").classList.remove("show");
 function drawStory(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht=1920;cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
-  const g=x.createLinearGradient(0,0,Wd,Ht);g.addColorStop(0,"#d62839");g.addColorStop(1,"#14213d");x.fillStyle=g;x.fillRect(0,0,Wd,Ht);
-  x.fillStyle="#fff";x.textAlign="center";x.font="bold 64px Georgia,serif";x.fillText("¿Cuánto sabes de",Wd/2,180);x.fillText("la actualidad?",Wd/2,260);
+  const g=x.createLinearGradient(0,0,Wd,Ht);g.addColorStop(0,DEP?"#1a7f4b":"#d62839");g.addColorStop(1,"#14213d");x.fillStyle=g;x.fillRect(0,0,Wd,Ht);
+  x.fillStyle="#fff";x.textAlign="center";x.font="bold 64px Georgia,serif";x.fillText("¿Cuánto sabes de",Wd/2,180);x.fillText(DEP?"deporte?":"la actualidad?",Wd/2,260);
   x.save();const sc=.86,cw=1080*sc,chh=1350*sc,cx=(Wd-cw)/2,cy=340,r=40;
   x.beginPath();x.moveTo(cx+r,cy);x.arcTo(cx+cw,cy,cx+cw,cy+chh,r);x.arcTo(cx+cw,cy+chh,cx,cy+chh,r);x.arcTo(cx,cy+chh,cx,cy,r);x.arcTo(cx,cy,cx+cw,cy,r);x.closePath();
   x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=40;x.fillStyle="#f3f5f9";x.fill();x.shadowColor="transparent";x.clip();
@@ -523,7 +523,7 @@ function drawStory(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,H
   return cv;}
 function drawCard(pts,t,rk,ctx){const Wd=1080,Ht=1350;let cv=null,x=ctx;if(!x){cv=document.createElement("canvas");cv.width=Wd;cv.height=Ht;x=cv.getContext("2d");}
   x.fillStyle="#f3f5f9";x.fillRect(0,0,Wd,Ht);
-  x.fillStyle="#14213d";x.textAlign="center";x.font="bold 96px Georgia,serif";x.fillText("Cruciescaño",Wd/2,150);
+  x.fillStyle="#14213d";x.textAlign="center";x.font="bold 96px Georgia,serif";x.fillText(DEP?"Crucisport":"Cruciescaño",Wd/2,150);
   x.fillStyle="#5c6b84";x.font="40px Georgia,serif";x.fillText(B.label,Wd/2,215);
   const lc=["#8391ab","#2f8f5b","#c9a227","#e07b2a","#7b61c9","#8391ab"];
   const gw=820,gh=600,cs2=Math.min(Math.floor(gw/C),Math.floor(gh/R)),ox=(Wd-cs2*C)/2,oy=280+(gh-cs2*R)/2;
@@ -533,7 +533,7 @@ function drawCard(pts,t,rk,ctx){const Wd=1080,Ht=1350;let cv=null,x=ctx;if(!x){c
   x.fillStyle="#14213d";x.font="bold 150px ui-sans-serif,system-ui,sans-serif";x.fillText(nota(pts),Wd/2,1080);
   x.fillStyle="#5c6b84";x.font="44px ui-sans-serif,system-ui,sans-serif";
   x.fillText("sobre 100  ·  "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0")+(rk>1?"  ·  racha "+rk:""),Wd/2,1150);
-  x.fillStyle="#d62839";x.font="bold 40px Georgia,serif";x.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,"")||"El crucigrama que se aclara",Wd/2,1270);
+  x.fillStyle=DEP?"#1a7f4b":"#d62839";x.font="bold 40px Georgia,serif";x.fillText(SITE.replace(/^https?:\/\//,"").replace(/\/$/,"")||"El crucigrama que se aclara",Wd/2,1270);
   return cv?cv.toDataURL("image/png"):null;}
 function drawSolution(){const pad=30,top=20;const Wd=1080,cs2=Math.floor((Wd-2*pad)/C),Ht=top+cs2*R+pad+70;
   const cv=document.createElement("canvas");cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
@@ -671,12 +671,12 @@ function showEnd(){rankFlow();const pts=score(),t=elapsed();const rk=B.news?stre
   $("endTime").textContent="Tiempo: "+Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
   $("endAns").textContent=S.gaveUp?"Soluciones: "+order.map(i=>W[i].num+(W[i].d==="A"?"H ":"V ")+W[i].a).join(" · "):"";
   const tt=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
-  const nn=+nota(pts),frase=nn>=90?"¡Me sé toda la actualidad! 🏆":nn>=70?"Bastante al día 😎":nn>=40?"Me he defendido 😅":"Hoy la actualidad me ha pillado 🙈";
+  const nn=+nota(pts),frase=DEP?(nn>=90?"¡Me sé todo el deporte! 🏆":nn>=70?"Bastante al día 😎":nn>=40?"Me he defendido 😅":"Hoy el deporte me ha pillado 🙈"):(nn>=90?"¡Me sé toda la actualidad! 🏆":nn>=70?"Bastante al día 😎":nn>=40?"Me he defendido 😅":"Hoy la actualidad me ha pillado 🙈");const NOM=DEP?"Crucisport":"Cruciescaño";
   const lnk=SITE?"\n"+SITE:"";
-  const hk=nn>=90?["🏆 ¿Alguien de tu grupo te gana?","Pásalo y que lo intenten. Spoiler: lo van a tener difícil."]:nn>=70?[`😎 ${nn} puntos. ¿Quién da más?`,"Reta a tu familia o a tu grupo: a ver quién está más al día."]:nn>=40?[`🤔 ¿Sacarán más de ${nn}?`,"Mándaselo a quien siempre habla de política en las comidas."]:["🙈 Hoy estaba difícil…","Comprueba si a tus amigos les va mejor. Sin spoilers."];
+  const hk=nn>=90?["🏆 ¿Alguien de tu grupo te gana?","Pásalo y que lo intenten. Spoiler: lo van a tener difícil."]:nn>=70?[`😎 ${nn} puntos. ¿Quién da más?`,"Reta a tu familia o a tu grupo: a ver quién está más al día."]:nn>=40?[`🤔 ¿Sacarán más de ${nn}?`,DEP?"Mándaselo a quien siempre habla de fútbol en las comidas.":"Mándaselo a quien siempre habla de política en las comidas."]:["🙈 Hoy estaba difícil…","Comprueba si a tus amigos les va mejor. Sin spoilers."];
   $("hookT").textContent=hk[0];$("hookS").textContent=hk[1];
-  $("shareTxt").value=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}${rk>1?" · 🔥 "+rk+" días":""}\n${emo}\n\n¿Cuánto sabes de lo que ha pasado hoy? 👇${lnk}`;
-  const st=$("shareTxt").value.replace(lnk,"")+"\n¿Me superas?"+lnk, xt=`🧩 Cruciescaño · ${B.label.replace("Actualidad · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}\n${emo}\n¿Me superas? #Cruciescaño`;
+  $("shareTxt").value=`🧩 ${NOM} · ${B.label.replace("Actualidad · ","").replace("Deporte · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}${rk>1?" · 🔥 "+rk+" días":""}\n${emo}\n\n${DEP?"¿Cuánto sabes de deporte? 👇":"¿Cuánto sabes de lo que ha pasado hoy? 👇"}${lnk}`;
+  const st=$("shareTxt").value.replace(lnk,"")+"\n¿Me superas?"+lnk, xt=`🧩 ${NOM} · ${B.label.replace("Actualidad · ","").replace("Deporte · ","")}\n${frase}\n⭐ ${nn}/100 · ⏱ ${tt}\n${emo}\n¿Me superas? #${NOM}`;
   try{const fk="cruci-fin-"+KEY;if(!localStorage.getItem(fk)){localStorage.setItem(fk,"1");setTimeout(()=>{const n=+nota(pts),lo=Math.min(90,Math.floor(n/10)*10);gcEv("completado");gcEv("nota "+String(lo).padStart(2,"0")+"-"+(lo+(lo==90?10:9)),"⭐ Nota "+lo+"–"+(lo+(lo==90?10:9)))},1500)}}catch(e){}
   $("shWa").onclick=()=>gcEv("compartir-whatsapp");
   let igFile=null,igBlob=null;const igUrl=SITE||location.href.split("#")[0];
