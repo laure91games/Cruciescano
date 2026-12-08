@@ -642,10 +642,10 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
   const dia=(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}));let first=false;try{first=!localStorage.getItem("crucihome1");localStorage.setItem("crucihome1","1")}catch(e){}
   const card=(m,nm,ico,col,H)=>{const p=dProg(DASH[m]),sk=LIST[m]?strkOf(LIST[m],m):0,risk=sk>0&&!p.wait&&!p.fin;
     const sub=p.wait?`El de hoy sale a las ${H}:00`:p.done?"¡Completado hoy! 🎉":p.gave?`Te rendiste · ${p.sol} de ${p.n} palabras`:p.started?`Te faltan ${p.n-p.sol} palabras`:"Un crucigrama nuevo te espera";
-    const go=p.wait?"Ver el último":p.fin?"Ver resultado":p.started?"Continuar":"Jugar";
+    const go=(p.wait||p.fin)?"Elegir día":p.started?"Continuar":"Jugar",gm=(p.wait||p.fin)?"":` data-m="${m}"`;
     const ms=LIST[m]?missOf(LIST[m],m):null,mx=ms&&ms.slice(0,8);
     const miss=ms===null?"":ms.length?`<div class="hmiss" style="--c:${col}"><span>Te faltan:</span>${mx.map(f=>`<button type="button" data-m="${m}" data-d="${f}">${fmtD(f)}</button>`).join("")}${ms.length>8?`<span>+${ms.length-8} más</span>`:""}</div>`:`<div class="hmiss ok">✅ Estás al día</div>`;
-    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}</span><span class="go" data-m="${m}">${go} ›</span></div>${miss}</div>`;};
+    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}</span><span class="go"${gm}>${go} ›</span></div>${miss}</div>`;};
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
