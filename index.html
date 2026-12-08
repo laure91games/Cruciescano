@@ -567,17 +567,17 @@ function strkOf(list,modo){let n=0,prev=null;
   return n;}
 function dProg(e){if(!e)return{wait:0};if(e.wait)return{wait:e.wait};let o=null;try{o=JSON.parse(localStorage.getItem(e.key)||"null")}catch(x){}
   let cl=false;try{cl=e.modo==="pol"&&JSON.parse(localStorage.getItem("crucidone2")||"{}")[e.fecha]!==undefined}catch(x){}
-  const sol=o&&o.solved?Object.keys(o.solved).length:0,fin=!!(o&&o.endedAt)||cl;
-  return{n:e.n,sol:fin?e.n:sol,done:fin,started:!!(o&&(o.startedAt||sol))||cl,pct:fin?100:Math.round(sol/e.n*100)};}
+  const sol=o&&o.solved?Object.keys(o.solved).length:0,fin=!!(o&&o.endedAt)||cl,gave=!!(o&&o.endedAt&&o.gaveUp)&&!cl,done=fin&&!gave;
+  return{n:e.n,sol:done?e.n:sol,done,gave,fin,started:!!(o&&(o.startedAt||sol))||cl,pct:done?100:Math.round(sol/e.n*100)};}
 function updDash(){try{const el=$("src");let d=el.querySelector(".dash");
   if(!d){d=document.createElement("div");d.className="dash";el.appendChild(d);
     d.onclick=ev=>{const c=ev.target.closest("[data-m]");if(!c)return;const m=c.dataset.m;if(m===(DEP?"dep":"pol"))return;
       try{gcEv("dash-cambia-modo","🔀 Cambia de juego desde el panel");localStorage.setItem("cruciModo",m)}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload();};}
   const cur=DEP?"dep":"pol",sk=B.news?streak():0,mine=dProg(DASH[cur]);
-  const risk=sk>0&&!mine.wait&&!mine.done;
+  const risk=sk>0&&!mine.wait&&!mine.fin;
   let h=`<div class="dk st${sk?"":" zero"}${risk?" risk":""}" title="Días seguidos completando el propio día"><span class="fl">🔥</span><span class="tx"><b>${sk}</b><small>${risk?"¡Sigue hoy!":sk?(sk===1?"día":"días"):"Empieza hoy"}</small></span></div>`;
   [["pol","Política","#d62839"],["dep","Deporte","#1a7f4b"]].forEach(([m,nm,col])=>{const p=dProg(DASH[m]);
-    const small=p.wait?`⏳ ${p.wait}:00`:p.done?"¡Hecho!":p.started?`Faltan ${p.n-p.sol}`:"¡Empieza!";
+    const small=p.wait?`⏳ ${p.wait}:00`:p.done?"¡Hecho!":p.gave?"Rendido":p.started?`Faltan ${p.n-p.sol}`:"¡Empieza!";
     h+=`<button type="button" class="dk pg${m===cur?" cur":""}${p.done?" ok":""}${p.wait?" wait":""}" data-m="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"–":(p.pct||0)+"%"}</i></span><span class="tx"><b>${nm}</b><small>${small}</small></span></button>`;});
   d.innerHTML=h;}catch(e){}}
 DASH[DEP?"dep":"pol"]=dEntry(NEWS,DEP?"dep":"pol");updDash();
@@ -596,9 +596,9 @@ function homeGo(m){const cur=DEP?"dep":"pol";hideHome();
   history.replaceState(null,"",location.pathname+location.search);location.reload();}
 function homeRender(){const cur=DEP?"dep":"pol";let nick="";try{nick=localStorage.getItem("crucinick")||""}catch(e){}
   const dia=(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}));let first=false;try{first=!localStorage.getItem("crucihome1");localStorage.setItem("crucihome1","1")}catch(e){}
-  const card=(m,nm,ico,col,H)=>{const p=dProg(DASH[m]),sk=LIST[m]?strkOf(LIST[m],m):0,risk=sk>0&&!p.wait&&!p.done;
-    const sub=p.wait?`El de hoy sale a las ${H}:00`:p.done?"¡Completado hoy! 🎉":p.started?`Te faltan ${p.n-p.sol} palabras`:"Un crucigrama nuevo te espera";
-    const go=p.wait?"Ver el último":p.done?"Ver resultado":p.started?"Continuar":"Jugar";
+  const card=(m,nm,ico,col,H)=>{const p=dProg(DASH[m]),sk=LIST[m]?strkOf(LIST[m],m):0,risk=sk>0&&!p.wait&&!p.fin;
+    const sub=p.wait?`El de hoy sale a las ${H}:00`:p.done?"¡Completado hoy! 🎉":p.gave?`Te rendiste · ${p.sol} de ${p.n} palabras`:p.started?`Te faltan ${p.n-p.sol} palabras`:"Un crucigrama nuevo te espera";
+    const go=p.wait?"Ver el último":p.fin?"Ver resultado":p.started?"Continuar":"Jugar";
     return `<button type="button" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-m="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${ico} ${nm}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}</span><span class="go">${go} ›</span></button>`;};
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
@@ -607,7 +607,7 @@ function homeRender(){const cur=DEP?"dep":"pol";let nick="";try{nick=localStorag
   <button type="button" class="hmr" data-a="rules">📖 Cómo se juega</button></div>`;}
 function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
   try{const cur=DEP?"dep":"pol",oth=DEP?"pol":"dep";let go=null;try{go=sessionStorage.getItem("cruciGo");sessionStorage.removeItem("cruciGo")}catch(e){}
-    const pend=m=>{const p=dProg(DASH[m]);return !p.wait&&!p.done;};
+    const pend=m=>{const p=dProg(DASH[m]);return !p.wait&&!p.fin;};
     const nuevo=!Object.keys(localStorage).some(k=>/^cruci-[nd]-\d{4}/.test(k))&&!localStorage.getItem("crucihome1");
     if(go||/[?&]modo=dep/.test(location.search)||location.hash)direct=true;
     else if(nuevo)direct=true;
@@ -616,7 +616,7 @@ function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
   }catch(e){direct=true}
   document.documentElement.classList.remove("hm0");if(!direct){["mEnd","mRules"].forEach(i=>$(i).classList.remove("show"));showHome();}}
 function homeEnd(){try{const oth=DEP?"pol":"dep",p=dProg(DASH[oth]),b=$("endOther");
-  if(!p||p.wait||p.done){b.hidden=true;return;}b.hidden=false;
+  if(!p||p.wait||p.fin){b.hidden=true;return;}b.hidden=false;
   $("eoT").textContent="Ahora, a por "+(oth==="dep"?"Deporte ⚽":"Política 🏛️");$("eoS").textContent=p.started?`Te faltan ${p.n-p.sol} palabras`:"Te falta el de hoy";}catch(e){}}
 {const h=document.createElement("div");h.id="home";document.body.appendChild(h);
   h.addEventListener("click",ev=>{const c=ev.target.closest("[data-m]");if(c){homeGo(c.dataset.m);return;}
