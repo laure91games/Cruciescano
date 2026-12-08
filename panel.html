@@ -15,8 +15,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;t
 th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{display:inline-block;height:10px;background:var(--accent);border-radius:3px;vertical-align:middle;margin-right:6px}
 .anon{color:var(--muted)}button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
 .tabs{display:flex;gap:8px;margin:0 0 10px}.tabs button{flex:1;background:var(--paper);color:inherit;border:2px solid var(--accent)}.tabs button.on{background:var(--accent);color:#fff}.lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}.gr{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:18px;overflow-x:auto}.gc{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.gc .st{width:100%;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}.gc .st i{display:block;width:100%}.gc b{font:700 12px system-ui;margin-bottom:3px}.gc small{font:11px system-ui;color:var(--muted);margin-top:4px;white-space:nowrap}.err{color:var(--accent)}.row{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0}.row i{display:inline-block;width:46px;color:var(--muted);font-style:normal;text-align:right}.row .bar{margin:0}
+@media(min-width:1000px){main{max-width:1500px;padding:22px 28px 50px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}
+main>*{grid-column:1/-1}main>section{margin-bottom:18px}main>section:nth-of-type(n+4){grid-column:auto}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.k b{font-size:30px}.gr{height:240px}
+table{font-size:15px}}
 </style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 8 dic 17:55 · si ves un número anterior, recarga la página</p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 8 dic 18:10 · si ves un número anterior, recarga la página</p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <section><h2>Crucigramas resueltos por día</h2><p class="sub" style="margin:0 0 8px"><span class="lg" style="background:#d62839"></span> Política &nbsp; <span class="lg" style="background:#1a7f4b"></span> Deporte · día en que se resolvieron (hora de Madrid)</p><div id="gr"></div></section>
