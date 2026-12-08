@@ -109,6 +109,12 @@ button.cd{cursor:pointer}
 .cleg{margin:4px 0 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
 .cleg .lg{display:inline-block;min-width:20px;padding:0 5px;border-radius:6px;font-weight:700;border:1.5px solid var(--c);color:var(--c)}
 .cleg .lg.done{background:#ffe29a;border-color:#e0a800;color:#8a5d00}.cleg .lg.gave{background:#e9ecf2;border-color:#c5ccd9;color:#5c6b84}.cleg .lg.mid{background:color-mix(in srgb,var(--c) 14%,white)}
+.ecal{margin:6px 0 4px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.ecal-t{margin:0;font-weight:700;font-size:15px;color:var(--ink)}
+.ecal .cd b{font-size:14px}
+.hc.ok,.dk.ok{color:#3d2b00}.hc.ok .tx small,.dk.ok .tx small{color:#7a5200}.hc.ok .hcp small{color:#7a5200}
+.dk.st .tx small{color:#9a4a12}.dk.st.zero .tx small{color:var(--muted)}
+.hmw{background:color-mix(in srgb,#2c5fb8 16%,var(--paper))}
 .hmb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
 .hmb button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-size:22px;color:var(--ink);cursor:pointer}.hmb span{font-size:12px;font-weight:600}
 .hmr{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}
@@ -267,9 +273,9 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div class="social"><a id="shWa" class="wa" target="_blank" rel="noopener"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z"/><path fill="#1fa855" d="M8.600 7.500c-.4 0-.8.200-1 .6-.3.700-.5 1.500 0 2.600 1 2.300 3 4.200 5.200 5 1.100.4 1.900.2 2.400-.3.3-.3.5-.7.4-1.100l-.1-.3-1.900-.9c-.3-.1-.6 0-.8.2l-.5.6c-.9-.4-2-1.400-2.500-2.400l.5-.5c.2-.2.3-.5.2-.8l-.9-1.900z"/></svg>WhatsApp</a><button id="shIg" class="ig"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.500" cy="6.500" r="1.100" fill="#fff" stroke="none"/></svg>Instagram</button><a id="shX" class="xx" target="_blank" rel="noopener"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M17.500 3h3l-6.600 7.500L21.500 21h-6l-4.700-6.200L5.300 21h-3l7.100-8.100L2 3h6.100l4.200 5.600L17.500 3zm-1 16.200h1.700L7.100 4.700H5.300l11.200 14.500z"/></svg>X / Twitter</a><a id="shFb" class="fb" target="_blank" rel="noopener"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M14 8.500V7c0-.7.2-1 1.100-1H17V3h-2.600C11.600 3 10.500 4.700 10.500 6.800V8.500H8v3h2.500V21H14v-9.500h2.400l.4-3H14z"/></svg>Facebook</a><button id="shMore" class="more">Más…</button></div><p class="igmsg" id="igMsg"></p>
   <div class="nextbox"><p class="nb-t">¿Te has quedado con ganas? 👇</p>
   <button class="nb" id="endHome"><span class="ic">🏠</span><span><b>Volver al menú</b><small>Tu racha y tu progreso de hoy</small></span><span class="ar">›</span></button>
-  <button class="nb nbmain" id="endOther" hidden><span class="ic">🔀</span><span><b id="eoT"></b><small id="eoS"></small></span><span class="ar">›</span></button>
-  <button class="nb nbmain" id="playPrev"><span class="ic">▶️</span><span><b id="ppT">Jugar el día anterior</b><small id="ppS"></small></span><span class="ar">›</span></button>
-  <button class="nb" id="otherBoard"><span class="ic">🗓️</span><span><b>Ver todos los días</b><small>Elige el crucigrama que quieras</small></span><span class="ar">›</span></button>
+  <div id="endCal" class="ecal"></div>
+  <button class="nb nbmain" id="playPrev" hidden style="display:none"><span class="ic">▶️</span><span><b id="ppT">Jugar el día anterior</b><small id="ppS"></small></span><span class="ar">›</span></button>
+  <button class="nb" id="otherBoard" hidden style="display:none"><span class="ic">🗓️</span><span><b>Ver todos los días</b><small>Elige el crucigrama que quieras</small></span><span class="ar">›</span></button>
   <button class="nb" id="statsEnd"><span class="ic">📊</span><span><b>Tus días anteriores</b><small>Notas, racha (solo si juegas el propio día) y partidas guardadas</small></span><span class="ar">›</span></button>
   <button class="nb" id="endAv" hidden><span class="ic">🔔</span><span><b>Avísame del próximo</b><small>Te llega un aviso a las 19:00 con el nuevo crucigrama</small></span><span class="ar">›</span></button>
   <p class="nb-f">🕖 Mañana a las 19:00, nuevo crucigrama.</p>
@@ -618,7 +624,7 @@ fetch(DEP?"noticias.json":"noticias-deporte.json",{cache:"no-store"}).then(r=>r.
 setTimeout(()=>homeDecide(),2500);
 /* ---- menú de entrada ---- */
 let homeDone=false;var homeView=null,calYM=null;
-function homeCal(m){const nm=m==="pol"?"Política":"Deporte",ico=m==="pol"?"🏛️":"⚽",col=m==="pol"?"#d62839":"#1a7f4b",list=LIST[m]||[],cpC=LIST[m]?compOf(LIST[m],m):null;
+function calBody(m){const list=LIST[m]||[],cpC=LIST[m]?compOf(LIST[m],m):null;
   const rel=relOf(list,m),by={};rel.forEach(x=>by[x.fecha]=x);
   let cd={};try{if(m==="pol")cd=JSON.parse(localStorage.getItem("crucidone2")||"{}")}catch(e){}
   const meses=[...new Set(rel.map(x=>x.fecha.slice(0,7)).concat(today.slice(0,7)))].sort();
@@ -632,11 +638,14 @@ function homeCal(m){const nm=m==="pol"?"Política":"Deporte",ico=m==="pol"?"🏛
     const n=k.pz.w.length,sol=o&&o.solved?Object.keys(o.solved).length:0,fin=!!(o&&o.endedAt)||cd[f]!==undefined,gave=!!(o&&o.endedAt&&o.gaveUp)&&cd[f]===undefined;
     let cl="pend",tx="·";if(fin&&!gave){cl="done";tx="✓";}else if(gave){cl="gave";tx=Math.round(sol/n*100)+"%";}else if(o&&(o.startedAt||sol)){cl="mid";tx=Math.round(sol/n*100)+"%";}
     cells+=`<button type="button" class="cd ${cl}${hoy}" data-m="${m}" data-d="${f}"><b>${d}</b><small>${tx}</small></button>`;}
-  $("home").innerHTML=`<div class="hm" style="--c:${col}"><div class="hct"><button type="button" class="hback" data-back="1">‹ Menú</button><h2>${ico} ${nm}</h2></div>
-  ${cpC?`<p class="hcs"><b>${cpC.pct}%</b> completados · ${cpC.n} de ${cpC.t} crucigramas</p>`:""}
+  return `${cpC?`<p class="hcs"><b>${cpC.pct}%</b> completados · ${cpC.n} de ${cpC.t} crucigramas</p>`:""}
   <div class="cnav"><button type="button" data-nav="-1" ${ix<=0?"disabled":""}>‹</button><b>${tit}</b><button type="button" data-nav="1" ${ix>=meses.length-1?"disabled":""}>›</button></div>
   <div class="cg">${["L","M","X","J","V","S","D"].map(t=>`<i>${t}</i>`).join("")}${cells}</div>
-  <p class="cleg"><span class="lg done">✓</span> completado · <span class="lg gave">%</span> rendido · <span class="lg mid">%</span> a medias · <span class="lg pend">·</span> pendiente</p></div>`;}
+  <p class="cleg"><span class="lg done">✓</span> completado · <span class="lg gave">%</span> rendido · <span class="lg mid">%</span> a medias · <span class="lg pend">·</span> pendiente</p>`;}
+function homeCal(m){const nm=m==="pol"?"Política":"Deporte",ico=m==="pol"?"🏛️":"⚽",col=m==="pol"?"#d62839":"#1a7f4b";
+  $("home").innerHTML=`<div class="hm" style="--c:${col}"><div class="hct"><button type="button" class="hback" data-back="1">‹ Menú</button><h2>${ico} ${nm}</h2></div>${calBody(m)}</div>`;}
+function endCalRender(){try{const m=DEP?"dep":"pol",el=$("endCal");el.style.setProperty("--c",m==="pol"?"#d62839":"#1a7f4b");
+  el.innerHTML=`<p class="ecal-t">🗓️ Elige otro crucigrama</p>`+calBody(m);}catch(e){}}
 function showHome(){homeView=null;try{if(S.startedAt&&!S.endedAt){pauseClock();save();}}catch(e){}
   homeRender();$("home").classList.add("show");$("home").scrollTop=0;try{gcEv("menu-inicio","🏠 Abre el menú de inicio")}catch(e){}}
 function hideHome(){$("home").classList.remove("show");if(S.startedAt&&!S.endedAt&&!runFrom)runFrom=Date.now();}
@@ -670,9 +679,6 @@ function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
     else direct=pend(cur)&&!pend(oth);
   }catch(e){direct=true}
   document.documentElement.classList.remove("hm0");if(!direct){["mEnd","mRules"].forEach(i=>$(i).classList.remove("show"));showHome();}}
-function homeEnd(){try{const oth=DEP?"pol":"dep",p=dProg(DASH[oth]),b=$("endOther");
-  if(!p||p.wait||p.fin){b.hidden=true;return;}b.hidden=false;
-  $("eoT").textContent="Ahora, a por "+(oth==="dep"?"Deporte ⚽":"Política 🏛️");$("eoS").textContent=p.started?`Te faltan ${p.n-p.sol} palabras`:"Te falta el de hoy";}catch(e){}}
 {const h=document.createElement("div");h.id="home";document.body.appendChild(h);
   h.addEventListener("click",ev=>{const dd=ev.target.closest("[data-d]");if(dd){homeDay(dd.dataset.m,dd.dataset.d);return;}
     if(ev.target.closest("[data-back]")){homeView=null;homeRender();$("home").scrollTop=0;return;}
@@ -683,7 +689,8 @@ function homeEnd(){try{const oth=DEP?"pol":"dep",p=dProg(DASH[oth]),b=$("endOthe
   h.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[data-cal]")){ev.preventDefault();ev.target.click();}});
   const br=document.querySelector(".brand");if(br){br.style.cursor="pointer";br.addEventListener("click",()=>showHome());}
   $("homeBtn").onclick=()=>showHome();$("endHome").onclick=()=>{$("mEnd").classList.remove("show");showHome();};
-  $("endOther").onclick=()=>{$("mEnd").classList.remove("show");homeGo(DEP?"pol":"dep");};}
+  $("endCal").addEventListener("click",ev=>{const dd=ev.target.closest("[data-d]");if(dd){homeDay(dd.dataset.m,dd.dataset.d);return;}
+    const nv=ev.target.closest("[data-nav]");if(nv){const [yy,mm]=calYM.split("-").map(Number),t=new Date(yy,mm-1+Number(nv.dataset.nav),1);calYM=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");endCalRender();}});}
 function loadB(b){try{return fixMiras(b.key,JSON.parse(localStorage.getItem(b.key)||"null"));}catch(e){return null;}}
 const n10=(b,o)=>ptsOf(o)/(b.pz.w.length*PTS[1])*100;
 function maxStreak(){let best=0,cur=0,prev=null;
@@ -864,7 +871,7 @@ function showRank(){rFillSel();["mEnd","mBoards","mRules","mStats"].forEach(m=>$
 $("rankBtn").onclick=showRank;$("closeRank").onclick=()=>$("mRank").classList.remove("show");
 [...$("rTabs").children].forEach(b=>b.onclick=()=>showRankPer(b.dataset.p));
 {let rb=DEP?"dep":"pol";const ap=v=>{[...$("rBT").children].forEach(x=>x.classList.toggle("on",x.dataset.b===v));$("rCols").className="rcols v-"+v;};ap(rb);[...$("rBT").children].forEach(b=>b.onclick=()=>ap(b.dataset.b));}
-function showEnd(){updDash();homeEnd();if($("home")&&$("home").classList.contains("show"))return;rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
+function showEnd(){updDash();calYM=null;endCalRender();if($("home")&&$("home").classList.contains("show"))return;rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
   $("endPts").textContent=nota(pts)+" / 100";$("endEmo").textContent=emo;
@@ -953,7 +960,7 @@ function showBoards(){const bl=$("blist");bl.innerHTML="";
     bl.appendChild(a);});
   $("mEnd").classList.remove("show");$("mRules").classList.remove("show");$("mBoards").classList.add("show");}
 function pendingBoards(){return BOARDS.map((b,i)=>({b,i})).filter(({b,i})=>{if(i===IDX)return false;try{const o=JSON.parse(localStorage.getItem(b.key)||"null");return !(o&&o.endedAt)&&cloudDone()[b.pz.fecha]===undefined;}catch(e){return true;}});}
-function setPrev(){const pb=pendingBoards(),bt=$("playPrev");if(!pb.length){bt.hidden=true;return;}bt.hidden=false;const x=pb[0];
+function setPrev(){return;const pb=pendingBoards(),bt=$("playPrev");if(!pb.length){bt.hidden=true;return;}bt.hidden=false;const x=pb[0];
   $("ppT").textContent="Jugar: "+x.b.label.replace("Actualidad · ","");$("ppS").textContent=pb.length===1?"Te queda 1 crucigrama por jugar":"Te quedan "+pb.length+" crucigramas por jugar";
   bt.onclick=()=>{gcEv("boton-jugar-anterior");location.hash=x.b.id;location.reload();};}
 $("boards").onclick=showBoards;
