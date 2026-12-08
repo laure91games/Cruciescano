@@ -208,11 +208,11 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .blist a.here{border-color:var(--accent)}
 .blist a small{color:var(--muted);font:13px ui-sans-serif,system-ui,sans-serif}
 </style>
-<div class="modal" id="mBoards"><div class="card">
+<div class="modal" id="mBoards"><div class="card"><button class="xclose" id="closeBoards" aria-label="Cerrar">✕</button>
   <h2>Tableros</h2>
   <p class="ans">Cada día a las 19:00, un crucigrama nuevo con la actualidad política del día. Los anteriores se pueden jugar cuando quieras.<span id="nextRel"></span></p>
   <div class="blist" id="blist"></div>
-  <div class="btns"><button class="sec" id="closeBoards">Cerrar</button></div>
+  
 </div></div>
 
 <style>
@@ -226,7 +226,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .dist .bar{height:20px;border-radius:4px;color:#fff;font:bold 12px ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;justify-content:flex-end;padding:0 6px;min-width:22px}
 .card h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:14px 0 8px}
 </style>
-<div class="modal" id="mStats"><div class="card">
+<div class="modal" id="mStats"><div class="card"><button class="xclose" id="closeStats" aria-label="Cerrar">✕</button>
   <h2>Estadísticas</h2>
   <p class="ans">De los crucigramas de actualidad.</p>
   <div class="sgrid" id="sgrid"></div>
@@ -240,7 +240,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div id="svBox" style="display:none;margin-top:8px"><textarea id="svTxt" rows="3" style="display:block;height:80px;width:100%;box-sizing:border-box;font:12px monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)" placeholder="Pega aquí tu código"></textarea>
   <div class="btns"><button id="svApply">Cargar</button></div></div>
   <p class="ans" id="svMsg" style="margin:6px 0 0;min-height:1em"></p>
-  <div class="btns"><button class="sec" id="resetStats" style="color:var(--accent)">Borrar estadísticas</button><button class="sec" id="closeStats">Cerrar</button></div>
+  <div class="btns"><button class="sec" id="resetStats" style="color:var(--accent)">Borrar estadísticas</button></div>
 </div></div>
 
 <style>
@@ -289,7 +289,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
    <ol><li>En Safari, pulsa el botón <b>Compartir</b> <span aria-hidden="true">⬆️</span> (abajo, o arriba a la derecha).</li><li>Elige <b>«Añadir a pantalla de inicio»</b> y pulsa <b>Añadir</b>.</li><li>Abre el Cruciescaño desde el icono nuevo y vuelve aquí: <b>☰ → 🔔 Avisos</b>.</li></ol>
    <small>Apple solo permite avisos de webs añadidas a la pantalla de inicio (iOS 16.4 o posterior).</small></div>
 </div></div>
-<div class="modal" id="mRank"><div class="card">
+<div class="modal" id="mRank"><div class="card"><button class="xclose" id="closeRank" aria-label="Cerrar">✕</button>
   <h2>🏆 Ranking</h2>
   <div class="rtabs" id="rTabs"><button data-p="dia">Puzle</button><button data-p="semana" class="on">Semana</button><button data-p="mes">Mes</button><button data-p="total">Total</button></div>
   <select class="rsel" id="rSel" hidden aria-label="Elige crucigrama"></select>
@@ -300,7 +300,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
    <div class="rankbox rcol" id="rcPol"><h4>🏛️ Política</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v" id="rHv">Pts</span></div><ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
    <div class="rankbox rcol" id="rcDep"><h4>⚽ Deporte</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v">Pts</span></div><ol id="rListD"></ol><p id="rMeD" class="rankme"></p></div></div>
   <p class="ans" id="rNote" style="margin-top:10px"></p>
-  <div class="btns"><button class="sec" id="closeRank">Cerrar</button></div>
+  
 </div></div>
 
 <div class="modal" id="mGive"><div class="card">
