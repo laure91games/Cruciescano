@@ -92,6 +92,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .wm{display:inline-flex;align-items:center;gap:7px}.wm .logo{width:38px;height:21px;flex:none}
 .wt{font:700 18px Georgia,serif;color:var(--ink);white-space:nowrap}.wt .r{color:#d62839}.wt .g{color:#1a7f4b}
 .hct h2 .wt{font-size:24px}.hct h2 .wm .logo{width:52px;height:29px}
+.rgw{display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}.rgw>small{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted)}.hc.ok .rgw>small{color:#7a5200}
 .hrk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .hrk>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;line-height:1.25}
 .hrk small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
@@ -693,7 +694,7 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
     const go=(p.wait||p.fin)?"Elegir día":p.started?"Continuar":"Jugar",gm=(p.wait||p.fin)?"":` data-m="${m}"`;
     const ms=LIST[m]?missOf(LIST[m],m):null,mx=ms&&ms.slice(0,8),cp=LIST[m]?compOf(LIST[m],m):null;
     const miss=ms===null?"":ms.length?`<div class="hmiss" style="--c:${col}"><span>Te faltan:</span>${mx.map(f=>`<button type="button" data-m="${m}" data-d="${f}">${fmtD(f)}</button>`).join("")}${ms.length>8?`<span>+${ms.length-8} más</span>`:""}</div>`:`<div class="hmiss ok">✅ Estás al día</div>`;
-    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><span class="tx"><b>${wmark(m)}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}${cp?`<span class="hcp"><span class="bar"><i style="width:${cp.pct}%"></i></span><small><b>${cp.pct}%</b> completados · ${cp.n} de ${cp.t}</small></span>`:""}</span><span class="go"${gm}>${go} ›</span></div>${rk(m)}</div>`;};
+    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><span class="rgw"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><small>HOY</small></span><span class="tx"><b>${wmark(m)}</b><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}${cp?`<span class="hcp"><span class="bar"><i style="width:${cp.pct}%"></i></span><small><b>${cp.pct}%</b> completados · ${cp.n} de ${cp.t}</small></span>`:""}</span><span class="go"${gm}>${go} ›</span></div>${rk(m)}</div>`;};
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
