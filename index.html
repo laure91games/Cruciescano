@@ -115,8 +115,11 @@ button.cd{cursor:pointer}
 .hc.ok,.dk.ok{color:#3d2b00}.hc.ok .tx small,.dk.ok .tx small{color:#7a5200}.hc.ok .hcp small{color:#7a5200}
 .dk.st .tx small{color:#9a4a12}.dk.st.zero .tx small{color:var(--muted)}
 .hmw{background:color-mix(in srgb,#2c5fb8 16%,var(--paper))}
+#menu{display:none!important}
+#statsEnd,#endAv,.nextbox .nb-f{display:none!important}
 .hmb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
 .hmb button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-size:22px;color:var(--ink);cursor:pointer}.hmb span{font-size:12px;font-weight:600}
+.hmf{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}.hmf a{text-decoration:none}
 .hmr{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}
 .modoSel{display:none!important}
 .dash{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:8px;margin-top:8px;text-align:left;max-width:560px}
@@ -667,8 +670,8 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
-  <div class="hmb"><button type="button" data-a="rankBtn">🏆<span>Ranking</span></button><button type="button" data-a="statsBtn">📊<span>Estadísticas</span></button><button type="button" data-a="profBtn">👤<span>Mi perfil</span></button><button type="button" data-a="boards">🗓️<span>Otros días</span></button></div>
-  <button type="button" class="hmr" data-a="rules">📖 Cómo se juega</button></div>`;}
+  <div class="hmb"><button type="button" data-a="rankBtn">🏆<span>Ranking</span></button><button type="button" data-a="statsBtn">📊<span>Estadísticas</span></button><button type="button" data-a="profBtn">👤<span>Mi perfil</span></button><button type="button" data-a="avBtnM">🔔<span>Avisos</span></button></div>
+  <div class="hmf"><button type="button" class="hmr" data-a="rules">📖 Cómo se juega</button><a class="hmr" href="https://x.com/Cruciescano" target="_blank" rel="noopener">𝕏 Síguenos</a></div></div>`;}
 function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
   try{const cur=DEP?"dep":"pol",oth=DEP?"pol":"dep";let go=null;try{go=sessionStorage.getItem("cruciGo");sessionStorage.removeItem("cruciGo")}catch(e){}
     const pend=m=>{const p=dProg(DASH[m]);return !p.wait&&!p.fin;};
@@ -965,7 +968,7 @@ function setPrev(){return;const pb=pendingBoards(),bt=$("playPrev");if(!pb.lengt
   bt.onclick=()=>{gcEv("boton-jugar-anterior");location.hash=x.b.id;location.reload();};}
 $("boards").onclick=showBoards;
 {const mb=$("menuBtn"),mn=$("menu"),cl=()=>{mn.hidden=true;mb.setAttribute("aria-expanded","false");};
- mb.onclick=e=>{e.stopPropagation();mn.hidden=!mn.hidden;mb.setAttribute("aria-expanded",String(!mn.hidden));if(!mn.hidden)gcEv("abre-menu","☰ Abre el menú");};
+ mb.setAttribute("aria-label","Menú principal");mb.onclick=e=>{e.stopPropagation();showHome();};
  mn.addEventListener("click",cl,true);document.addEventListener("click",e=>{if(!mn.hidden&&!mn.contains(e.target)&&e.target!==mb)cl();});}if(!afterRelease)$("nextRel").textContent=" El de hoy sale a las "+RELEASE_H+":00.";$("otherBoard").onclick=()=>{gcEv("boton-jugar-otro-dia");showBoards();};
 $("closeBoards").onclick=()=>$("mBoards").classList.remove("show");
 $("closeEnd").onclick=()=>$("mEnd").classList.remove("show");
