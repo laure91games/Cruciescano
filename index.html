@@ -652,7 +652,7 @@ async function showProf(){["mEnd","mBoards","mRules","mStats","mRank"].forEach(m
   const per=[["semana","Semana"],["mes","Mes"],["total","Total"]];$("pfPos").innerHTML=per.map(([k,l])=>`<div id="pfp-${k}"><b>…</b><span>${l}</span><small></small></div>`).join("");
   let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}let uid=me&&me.uid;
   if(!uid){try{uid=(await sbSess()).uid}catch(e){}}
-  for(const [k] of per){const c=$("pfp-"+k);try{const L=rOrden(await rDatos(k)),i=L.findIndex(x=>x.id===uid);
+  for(const [k] of per){const c=$("pfp-"+k);try{const L=rOrden(await rDatos(k,DEP?"dep":"pol")),i=L.findIndex(x=>x.id===uid);
       c.querySelector("b").textContent=i>=0?(i+1)+".º":"–";c.querySelector("small").textContent=i>=0?`de ${L.length} · ${L[i].pts} pts`:(L.length?`${L.length} jugando`:"sin datos");}
     catch(e){c.querySelector("b").textContent="–";c.querySelector("small").textContent="sin conexión";}}}
 $("pfSave").onclick=async()=>{const v=$("pfIn").value.trim().replace(/\s+/g," ").slice(0,20);if(v.length<2){$("pfMsg").textContent="El apodo necesita al menos 2 letras.";$("pfIn").focus();return;}
