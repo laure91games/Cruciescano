@@ -250,6 +250,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .rper{font:13px system-ui,sans-serif;color:var(--muted);margin:0 0 8px}
 </style>
 <style>.xclose{position:sticky;top:0;float:right;margin:-10px -8px 0 8px;width:40px;height:40px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font:700 18px system-ui,sans-serif;z-index:3;display:flex;align-items:center;justify-content:center}
+.rcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rcol{margin:0!important;padding:8px!important}.rcol h4{margin:0 0 6px;font:700 14px system-ui,sans-serif}.rcol li{gap:5px!important;padding:6px 2px!important;font-size:13px!important}.rcol li .n{width:20px!important}.rcol li .p{display:none}.rcol .rhead .n{width:20px}.rcol .rhead{gap:5px}
 .rankbox li.gap{justify-content:center;color:var(--muted);padding:2px;border:0}
 .ryou{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--word);font:600 15px system-ui,sans-serif;color:var(--ink)}
 .rsel{width:100%;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}</style>
@@ -292,8 +293,9 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <select class="rsel" id="rSel" hidden aria-label="Elige crucigrama"></select>
   <p class="rper" id="rPer"></p>
   <p class="ryou" id="rYou" hidden></p>
-  <div class="rankbox" style="margin:0"><div class="rhead"><span class="n" style="width:26px">#</span><span class="a">Jugador</span><span class="p" id="rHp">Días</span><span class="v" id="rHv">Puntos</span></div>
-   <ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
+  <div class="rcols">
+   <div class="rankbox rcol"><h4>🏛️ Política</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="v" id="rHv">Pts</span></div><ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
+   <div class="rankbox rcol"><h4>⚽ Deporte</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="v">Pts</span></div><ol id="rListD"></ol><p id="rMeD" class="rankme"></p></div></div>
   <p class="ans" id="rNote" style="margin-top:10px"></p>
   <div class="btns"><button class="sec" id="closeRank">Cerrar</button></div>
 </div></div>
@@ -562,11 +564,11 @@ const nameEl=(el,txt,v)=>{el.textContent=txt;if(v)el.insertAdjacentHTML("beforee
 const anonN=id=>"Jugador "+(parseInt(String(id).replace(/-/g,"").slice(0,5),16)%900+100);
 const myNick=()=>{try{return localStorage.getItem("crucinick")||""}catch(e){return""}};
 const fmtT=x=>x==null?"":Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
-async function sendResult(){const f=B.pz.fecha;if(S.sentRes||DEP)return;
+async function sendResult(){const f=B.pz.fecha;if(S.sentRes)return;
   const pistas=Object.values(S.help||{}).reduce((a,b)=>a+(+b||0),0);
-  await sbPost("resultados",{fecha:f,nota:+nota(score()),segundos:elapsed(),pistas:Math.min(50,pistas)});S.sentRes=1;save();gcEv("ranking-enviado","🏆 Guarda su nota en el ranking");}
-async function loadRank(){if(DEP){$("rankMe").textContent="El ranking de Deporte llegará pronto.";return;}const f=B.pz.fecha,box=$("rankBox");let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}
-  const rows=await sbGet(`resultados?fecha=eq.${f}&select=user_id,nota,segundos&order=nota.desc,segundos.asc&limit=1000`);
+  await sbPost("resultados",{fecha:f,tablero:DEP?"dep":"pol",nota:+nota(score()),segundos:elapsed(),pistas:Math.min(50,pistas)});S.sentRes=1;save();gcEv("ranking-enviado","🏆 Guarda su nota en el ranking");}
+async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}
+  const rows=await sbGet(`resultados?fecha=eq.${f}&tablero=eq.${DEP?"dep":"pol"}&select=user_id,nota,segundos&order=nota.desc,segundos.asc&limit=1000`);
   if(!rows.length){$("rankMe").textContent="Aún no hay resultados. ¡Sé el primero!";return;}const uid=me&&me.uid;const pos=rows.findIndex(r=>r.user_id===uid);
   const top=rows.slice(0,10);const ids=[...new Set(top.map(r=>r.user_id).concat(uid?[uid]:[]))];
   let names={};try{(await sbGet(`perfiles?select=id,apodo&id=in.(${ids.join(",")})`)).forEach(p=>names[p.id]=p.apodo);}catch(e){}
@@ -595,32 +597,36 @@ function rRango(per){let h=madridHoy();
   if(per==="semana"){const dw=(new Date(h+"T12:00:00Z").getUTCDay()+6)%7,f=isoAdd(h,-dw);return {from:f,to:isoAdd(f,6),txt:"Semana del "+fCorta(f)+" al "+fCorta(isoAdd(f,6))};}
   if(per==="mes"){const f=h.slice(0,8)+"01";return {from:f,to:h.slice(0,8)+"31",txt:MESES[+h.slice(5,7)-1].replace(/^./,c=>c.toUpperCase())+" de "+h.slice(0,4)};}
   const pf=BOARDS.reduce((m,b)=>b.pz&&b.pz.fecha<m?b.pz.fecha:m,"9999");return {from:pf<"9999"?pf:"2026-01-01",to:"2999-12-31",txt:"Desde el primer crucigrama"};}
-async function rDatos(per){const k=per+(per==="dia"?rFecha:madridHoy());if(rCache[k]&&Date.now()-rCache[k].t<60000)return rCache[k].d;const g=rRango(per);let all=[],off=0;
-  while(true){const rows=await sbGet(`resultados?fecha=gte.${g.from}&fecha=lte.${g.to}&select=user_id,nota,segundos&order=fecha.asc,user_id.asc&limit=1000&offset=${off}`);all=all.concat(rows);if(rows.length<1000||off>=50000)break;off+=1000;}
+async function rDatos(per,tab){const k=tab+per+(per==="dia"?rFecha:madridHoy());if(rCache[k]&&Date.now()-rCache[k].t<60000)return rCache[k].d;const g=rRango(per);let all=[],off=0;
+  while(true){const rows=await sbGet(`resultados?fecha=gte.${g.from}&fecha=lte.${g.to}&tablero=eq.${tab}&select=user_id,nota,segundos&order=fecha.asc,user_id.asc&limit=1000&offset=${off}`);all=all.concat(rows);if(rows.length<1000||off>=50000)break;off+=1000;}
   rCache[k]={t:Date.now(),d:all};return all;}
 async function showRankPer(per){rPer=per;[...$("rTabs").children].forEach(b=>b.classList.toggle("on",b.dataset.p===per));
   const dia=per==="dia";$("rSel").hidden=!dia;$("rYou").hidden=true;
-  const g=rRango(per),ol=$("rList");$("rPer").textContent=g.txt;ol.innerHTML="";$("rMe").textContent="Cargando ranking…";const key=per+(dia?rFecha:"");$("rHp").textContent=dia?"Tiempo":"Días";$("rHv").textContent=dia?"Nota":"Puntos";
+  const g=rRango(per);$("rPer").textContent=g.txt;const key=per+(dia?rFecha:"");$("rHv").textContent=dia?"Nota":"Pts";
   $("rNote").textContent=dia?"Ordenado por nota y, a igualdad, por tiempo.":"Suma de las notas de cada crucigrama del periodo (máx. 100 por día): cuantos más días juegues, más sumas. A igualdad de puntos, gana la mejor media.";
   const vig=()=>rPer===per&&(!dia||per+rFecha===key);
-  let rows;try{rows=await rDatos(per);}catch(e){if(vig())$("rMe").textContent="No se ha podido cargar el ranking. Inténtalo de nuevo más tarde.";return;}
+  const you=[];
+  await Promise.all([["pol","rList","rMe","Política"],["dep","rListD","rMeD","Deporte"]].map(([tab,olId,meId,nom])=>rCol(per,tab,olId,meId,nom,vig,you)));
+  if(vig()){const t=you.filter(Boolean);if(t.length){$("rYou").textContent="📍 "+t.join(" · ");$("rYou").hidden=false;}}}
+async function rCol(per,tab,olId,meId,nom,vig,you){const dia=per==="dia",ol=$(olId),meEl=$(meId);ol.innerHTML="";meEl.textContent="Cargando…";
+  let rows;try{rows=await rDatos(per,tab);}catch(e){if(vig())meEl.textContent="No se ha podido cargar.";return;}
   if(!vig())return;let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}const uid=me&&me.uid;
   const m={};rows.forEach(r=>{const x=m[r.user_id]||(m[r.user_id]={id:r.user_id,pts:0,n:0,seg:0});x.pts+=+r.nota||0;x.n++;x.seg+=+r.segundos||0;});
   const L=Object.values(m).sort((a,b)=>b.pts-a.pts||(b.pts/b.n)-(a.pts/a.n)||a.seg-b.seg);
-  if(!L.length){$("rMe").textContent="Aún no hay resultados en este periodo. ¡Sé el primero!";return;}
+  if(!L.length){meEl.textContent="Aún sin resultados. ¡Sé el primero!";return;}
   const pos=L.findIndex(x=>x.id===uid),top=L.slice(0,20),ids=[...new Set(top.map(x=>x.id).concat(uid?[uid]:[]))];
   let names={};try{(await sbGet(`perfiles?select=id,apodo&id=in.(${ids.join(",")})`)).forEach(p=>names[p.id]=p.apodo);}catch(e){}
   const ver=await verSet(ids);if(!vig())return;
   const fila=(x,i)=>{const li=document.createElement("li");if(x.id===uid)li.className="me";
-    li.innerHTML='<span class="n"></span><span class="a"></span><span class="p"></span><span class="s"></span>';
+    li.innerHTML='<span class="n"></span><span class="a"></span><span class="s"></span>';
     li.querySelector(".n").textContent=["🥇","🥈","🥉"][i]||(i+1)+".";
     nameEl(li.querySelector(".a"),x.id===uid?(names[x.id]||myNick()||"Tú"):(names[x.id]||anonN(x.id)),ver.has(x.id));
-    li.querySelector(".p").textContent=dia?fmtT(x.seg):x.n;li.querySelector(".s").textContent=x.pts;return li;};
+    li.querySelector(".s").textContent=x.pts;return li;};
   top.forEach((x,i)=>ol.appendChild(fila(x,i)));
   if(pos>=20){const gp=document.createElement("li");gp.className="gap";gp.textContent="⋯";ol.appendChild(gp);ol.appendChild(fila(L[pos],pos));}
   const tot=`${L.length} ${L.length===1?"jugador":"jugadores"}`;
-  if(pos>=0){$("rYou").textContent=`📍 Vas ${pos+1}.º de ${tot} · ${L[pos].pts} ${dia?"puntos":"puntos en "+L[pos].n+(L[pos].n===1?" día":" días")}`;$("rYou").hidden=false;}
-  $("rMe").textContent=pos>=0?"":`${tot}. Aún no estás: ${dia?"termina este crucigrama":"termina un crucigrama de este periodo"} para aparecer.`;}
+  you.push(pos>=0?`${nom} ${pos+1}.º de ${L.length}`:null);
+  meEl.textContent=pos>=0?tot:`${tot}. Aún no estás.`;}
 function rFillSel(){const sl=$("rSel");if(sl.options.length)return;BOARDS.forEach(b=>{if(!b.pz)return;const o=document.createElement("option");o.value=b.pz.fecha;o.textContent=(b.pz.nota||b.label).replace(/^Noticias del /,"");sl.appendChild(o);});
   if(!rFecha)rFecha=(B&&B.pz&&B.pz.fecha)||(BOARDS[0]&&BOARDS[0].pz.fecha);sl.value=rFecha;sl.onchange=()=>{rFecha=sl.value;showRankPer("dia");};}
 // perfil
