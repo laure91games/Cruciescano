@@ -1,7 +1,7 @@
 {
   "name": "Cruciescaño",
   "short_name": "Cruciescaño",
-  "description": "El crucigrama diario de la actualidad. Nuevo cada día a las 19:00.",
+  "description": "Dos crucigramas diarios de actualidad: Política a las 19:00 y Deporte a las 10:00.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
