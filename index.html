@@ -213,7 +213,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div class="nextbox"><p class="nb-t">¿Te has quedado con ganas? 👇</p>
   <button class="nb nbmain" id="playPrev"><span class="ic">▶️</span><span><b id="ppT">Jugar el día anterior</b><small id="ppS"></small></span><span class="ar">›</span></button>
   <button class="nb" id="otherBoard"><span class="ic">🗓️</span><span><b>Ver todos los días</b><small>Elige el crucigrama que quieras</small></span><span class="ar">›</span></button>
-  <button class="nb" id="statsEnd"><span class="ic">📊</span><span><b>Tus días anteriores</b><small>Notas, racha y partidas guardadas</small></span><span class="ar">›</span></button>
+  <button class="nb" id="statsEnd"><span class="ic">📊</span><span><b>Tus días anteriores</b><small>Notas, racha (solo si juegas el propio día) y partidas guardadas</small></span><span class="ar">›</span></button>
   <button class="nb" id="endAv" hidden><span class="ic">🔔</span><span><b>Avísame del próximo</b><small>Te llega un aviso a las 19:00 con el nuevo crucigrama</small></span><span class="ar">›</span></button>
   <p class="nb-f">🕖 Mañana a las 19:00, nuevo crucigrama.</p>
   <p class="nb-f" id="xSeguirEnd" hidden style="margin-top:6px"><a id="xSeguirEndA" target="_blank" rel="noopener" style="font-weight:700;color:inherit">𝕏 Síguenos para no perdértelo</a></p></div>
@@ -506,11 +506,14 @@ function tick(){const t=elapsed(),lv=level();
   $("wearNext").textContent=finished()?"":(S.startedAt?`${Object.keys(S.solved).length} de ${W.length} palabras`:"");
 }
 
+/* racha estricta: cuenta solo si se completó el propio día (hasta las 4:00 del siguiente) */
+function okDia(o,f){if(!(o&&o.endedAt&&!o.gaveUp))return false;if(o.cloudNota!==undefined)return true;
+  const d=new Date(o.endedAt-4*36e5),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())===f;}
 function streak(){let n=0,prev=null;
   for(const b of BOARDS.filter(x=>x.news)){const f=b.pz.fecha;
     if(prev){const d=(new Date(prev)-new Date(f))/864e5;if(d!==1)break;}
     let o=null;try{o=JSON.parse(localStorage.getItem(b.key)||"null");}catch(e){}
-    if(!(o&&o.endedAt&&!o.gaveUp)){if(n===0&&!prev){prev=f;continue;}break;}
+    if(!okDia(o,f)){if(n===0&&!prev){prev=f;continue;}break;}
     n++;prev=f;}
   return n;}
 function updStreak(){try{const el=$("src");let sp=el.querySelector(".strk");const n=B.news?streak():0;
@@ -519,7 +522,7 @@ function updStreak(){try{const el=$("src");let sp=el.querySelector(".strk");cons
 function loadB(b){try{return fixMiras(b.key,JSON.parse(localStorage.getItem(b.key)||"null"));}catch(e){return null;}}
 const n10=(b,o)=>ptsOf(o)/(b.pz.w.length*PTS[1])*100;
 function maxStreak(){let best=0,cur=0,prev=null;
-  BOARDS.filter(x=>x.news).slice().reverse().forEach(b=>{const o=loadB(b),ok=o&&o.endedAt&&!o.gaveUp;
+  BOARDS.filter(x=>x.news).slice().reverse().forEach(b=>{const o=loadB(b),ok=okDia(o,b.pz.fecha);
     const gap=prev&&(new Date(b.pz.fecha)-new Date(prev))/864e5!==1;
     cur=ok?(gap?1:cur+1):0;best=Math.max(best,cur);prev=b.pz.fecha;});return best;}
 function showStats(){const nb=BOARDS.filter(x=>x.news);const done=nb.map(b=>[b,loadB(b)]).filter(([b,o])=>o&&o.endedAt);
