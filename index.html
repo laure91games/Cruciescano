@@ -763,10 +763,12 @@ $("giveNo").onclick=()=>$("mGive").classList.remove("show");
 $("giveYes").onclick=()=>{$("mGive").classList.remove("show");S.gaveUp=true;
   for(const k in cells)if(!S.letters[k]||S.letters[k]!==cells[k].ch){S.letters[k]=cells[k].ch;}
   finish();};
-const cloudDone=()=>{if(DEP)return{};try{return JSON.parse(localStorage.getItem("crucidone")||"{}")}catch(e){return{}}};
+const cloudDone=()=>{if(DEP)return{};try{return JSON.parse(localStorage.getItem("crucidone2")||"{}")}catch(e){return{}}};
 async function syncCloud(){try{const me=JSON.parse(localStorage.getItem(SBS)||"null");if(!me||!me.uid)return;
-  const rows=await sbGet(`resultados?user_id=eq.${me.uid}&select=fecha,nota`);const m={};rows.forEach(r=>m[r.fecha]=r.nota);localStorage.setItem("crucidone",JSON.stringify(m));}catch(e){}}
-syncCloud().then(yaHecho,yaHecho);
+  const rows=await sbGet(`resultados?user_id=eq.${me.uid}&tablero=eq.pol&select=fecha,nota`);const m={};rows.forEach(r=>m[r.fecha]=r.nota);localStorage.setItem("crucidone2",JSON.stringify(m));localStorage.removeItem("crucidone");return true;}catch(e){return false;}}
+/* corrige estados marcados como "completado en otro navegador" por error (un resultado de Deporte contaba como de Política) */
+function fixFalsos(ok){if(!ok||DEP)return;let rec=false;const cd=cloudDone();BOARDS.forEach(b=>{if(!b.pz||!b.key)return;try{const o=JSON.parse(localStorage.getItem(b.key)||"null");if(o&&o.cloudNota!==undefined&&cd[b.pz.fecha]===undefined){localStorage.removeItem(b.key);localStorage.removeItem("cruci-fin-"+b.key);if(b===B)rec=true;}}catch(e){}});if(rec)location.reload();}
+syncCloud().then(ok=>{fixFalsos(ok);yaHecho();},yaHecho);
 function showBoards(){const bl=$("blist");bl.innerHTML="";
   BOARDS.forEach((b,i)=>{let st="sin jugar";try{const o=JSON.parse(localStorage.getItem(b.key)||"null");
       if(o&&o.endedAt)st=nota(ptsOf(o),b.pz.w.length)+" / 100"+(o.gaveUp?" · rendido":"");else if(o&&o.startedAt)st="a medias";}catch(e){}
