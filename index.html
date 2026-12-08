@@ -375,6 +375,11 @@ news.forEach(x=>{let pz=x,v=x.v;
     if(o&&(o.startedAt||Object.keys(o.letters||{}).length)){pz=x.alt;v=null;}else v="2";}
   BOARDS.push({id:"dia-"+x.fecha,label:x.t,pz:pz,key:(DEP?"cruci-d-":"cruci-n-")+x.fecha+(v?"-v"+v:""),news:true});});
 let IDX=BOARDS.findIndex(b=>b.id===location.hash.slice(1)); if(IDX<0)IDX=0;
+/* jugadores nuevos: empiezan con el crucigrama más fácil (el de mejor nota media de todos) y luego el de hoy */
+let INTRO=false;
+try{const EASY="2026-12-03",ei=BOARDS.findIndex(b=>b.pz&&b.pz.fecha===EASY);
+  const sinPartidas=!Object.keys(localStorage).some(k=>/^cruci-[nd]-\d{4}-\d{2}-\d{2}/.test(k));
+  if(!location.hash&&sinPartidas&&ei>0){IDX=ei;INTRO=true;}}catch(e){}
 const B=BOARDS[IDX], PZ=B.pz, W=PZ.w, KEY=B.key;
 addEventListener("hashchange",()=>location.reload());
 
@@ -399,7 +404,7 @@ W.forEach(w=>w.num=cells[K(w.r,w.c)].num);
 const order=[...W.keys()].sort((a,b)=>(W[a].d>W[b].d?1:W[a].d<W[b].d?-1:W[a].num-W[b].num));
 
 const $=id=>document.getElementById(id);
-$("num").textContent=B.label;$("src").textContent=PZ.nota||"";
+$("num").textContent=B.label;$("src").textContent=(PZ.nota||"")+(INTRO?" · 👋 Empiezas con uno fácil; luego, el de hoy":"");if(INTRO)setTimeout(()=>{try{gcEv("intro-facil","👋 Nuevo: empieza con el fácil")}catch(e){}},1500);
 const grid=$("grid");
 const DESK=matchMedia("(min-width:1000px) and (hover:hover) and (pointer:fine)").matches;
 const cs=DESK?Math.max(34,Math.min(64,Math.floor((Math.min(innerWidth,1180)-430-90)/C),Math.floor((innerHeight-250)/R))):Math.max(28,Math.min(50,Math.floor((Math.min(innerWidth,520)-40)/C),Math.floor((innerHeight*0.4)/R)));
