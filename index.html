@@ -650,15 +650,15 @@ function homeCal(m){const nm=m==="pol"?"Política":"Deporte",ico=m==="pol"?"🏛
   $("home").innerHTML=`<div class="hm" style="--c:${col}"><div class="hct"><button type="button" class="hback" data-back="1">‹ Menú</button><h2>${ico} ${nm}</h2></div>${calBody(m)}</div>`;}
 function endCalRender(){try{const m=DEP?"dep":"pol",el=$("endCal");el.style.setProperty("--c",m==="pol"?"#d62839":"#1a7f4b");
   el.innerHTML=`<p class="ecal-t">🗓️ Elige otro crucigrama</p>`+calBody(m);}catch(e){}}
-function showHome(){homeView=null;try{if(S.startedAt&&!S.endedAt){pauseClock();save();}}catch(e){}
+function showHome(){homeView=null;try{sessionStorage.setItem("cruciHome","1")}catch(e){}if(location.hash||/[?&]modo=dep/.test(location.search))history.replaceState(null,"",location.pathname+location.search.replace(/([?&])modo=dep&?/,"$1").replace(/[?&]$/,""));try{if(S.startedAt&&!S.endedAt){pauseClock();save();}}catch(e){}
   homeRender();$("home").classList.add("show");$("home").scrollTop=0;try{gcEv("menu-inicio","🏠 Abre el menú de inicio")}catch(e){}}
-function hideHome(){$("home").classList.remove("show");if(S.startedAt&&!S.endedAt&&!runFrom)runFrom=Date.now();}
+function hideHome(){try{sessionStorage.removeItem("cruciHome")}catch(e){}$("home").classList.remove("show");if(S.startedAt&&!S.endedAt&&!runFrom)runFrom=Date.now();}
 function homeGo(m){const cur=DEP?"dep":"pol";hideHome();
   if(m===cur){if(IDX!==0&&!INTRO){try{sessionStorage.setItem("cruciGo","1")}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload();return;}
     if(S.endedAt)showEnd();else if(!S.startedAt)$("mRules").classList.add("show");return;}
   try{gcEv("menu-cambia-modo","🔀 Cambia de juego desde el menú");localStorage.setItem("cruciModo",m);sessionStorage.setItem("cruciGo","1")}catch(e){}
   history.replaceState(null,"",location.pathname+location.search);location.reload();}
-function homeDay(m,f){try{gcEv("menu-dia-pendiente","📅 Juega un día pendiente desde el menú");sessionStorage.setItem("cruciGo","1");if(m!==(DEP?"dep":"pol"))localStorage.setItem("cruciModo",m)}catch(e){}
+function homeDay(m,f){try{sessionStorage.removeItem("cruciHome");gcEv("menu-dia-pendiente","📅 Juega un día pendiente desde el menú");sessionStorage.setItem("cruciGo","1");if(m!==(DEP?"dep":"pol"))localStorage.setItem("cruciModo",m)}catch(e){}
   history.replaceState(null,"",location.pathname+location.search+"#dia-"+f);location.reload();}
 function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"pol";let nick="";try{nick=localStorage.getItem("crucinick")||""}catch(e){}
   const dia=(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}));let first=false;try{first=!localStorage.getItem("crucihome1");localStorage.setItem("crucihome1","1")}catch(e){}
@@ -677,7 +677,10 @@ function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
   try{const cur=DEP?"dep":"pol",oth=DEP?"pol":"dep";let go=null;try{go=sessionStorage.getItem("cruciGo");sessionStorage.removeItem("cruciGo")}catch(e){}
     const pend=m=>{const p=dProg(DASH[m]);return !p.wait&&!p.fin;};
     const nuevo=!Object.keys(localStorage).some(k=>/^cruci-[nd]-\d{4}/.test(k))&&!localStorage.getItem("crucihome1");
-    if(go||/[?&]modo=dep/.test(location.search)||location.hash)direct=true;
+    let wasHome=null;try{wasHome=sessionStorage.getItem("cruciHome")}catch(e){}
+    if(go)direct=true;
+    else if(wasHome==="1")direct=false;
+    else if(/[?&]modo=dep/.test(location.search)||location.hash)direct=true;
     else if(nuevo)direct=true;
     else if(S.startedAt&&!S.endedAt)direct=true;
     else direct=pend(cur)&&!pend(oth);
