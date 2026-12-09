@@ -447,6 +447,9 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 <p style="margin:0"><a href="privacidad.html" style="color:inherit">Política de privacidad</a> · <a href="condiciones.html" style="color:inherit">Condiciones del servicio</a></p>
 </footer>
 <script>
+/* origen: se fija en la primera visita y viaja con el alta del perfil */
+(function(){try{if(localStorage.getItem("crucior"))return;let o;if(localStorage.getItem("crucinick")){o="previo";}else{const q=new URLSearchParams(location.search);o=q.get("o")||q.get("utm_source");if(!o){try{o=new URL(document.referrer).hostname.replace(/^www\./,"");}catch(e){}if(o&&o===location.hostname)o="";}o=(o||"directo").toLowerCase().replace(/[^a-z0-9._-]/g,"").slice(0,40)||"directo";}localStorage.setItem("crucior",o);}catch(e){}})();
+function cOrig(){try{const o=localStorage.getItem("crucior");return o&&o!=="previo"?{origen:o}:{};}catch(e){return{};}}
 let hArm=0,hTm=0;
 const LEVEL_AT=[0,60,120,180], PTS=[0,10,6,3,1,0], EMO=["⬛","🟩","🟨","🟧","🟪","⬜"];
 
@@ -958,7 +961,7 @@ async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me
   $("nickRow").hidden=!!(names[uid]||myNick());box.hidden=false;}
 async function rankFlow(){$("nickRow").hidden=!!myNick();try{if(finished())await sendResult();}catch(e){}try{lgCheck(true)}catch(e){}try{await loadRank();}catch(e){$("rankMe").textContent="No se ha podido cargar el ranking.";}try{dkRank()}catch(e){}}
 $("nickSave").onclick=async()=>{const v=$("nickIn").value.trim().replace(/\s+/g," ").slice(0,20);if(v.length<2){$("nickIn").focus();return;}
-  $("nickSave").disabled=true;try{const s=await sbPost("perfiles",{id:(await sbSess()).uid,apodo:v},true);try{localStorage.setItem("crucinick",v)}catch(e){}$("nickIn").blur();$("nickRow").hidden=true;gcEv("pone-apodo","✏️ Pone su apodo");try{await loadRank();}catch(e){}}catch(e){if(e.message==="dup"){$("nickIn").value="";$("nickIn").placeholder="Ese apodo ya existe, elige otro";}else $("nickSave").textContent="Reintentar";$("nickIn").focus();}$("nickSave").disabled=false;};
+  $("nickSave").disabled=true;try{const s=await sbPost("perfiles",{id:(await sbSess()).uid,apodo:v,...cOrig()},true);try{localStorage.setItem("crucinick",v)}catch(e){}$("nickIn").blur();$("nickRow").hidden=true;gcEv("pone-apodo","✏️ Pone su apodo");try{await loadRank();}catch(e){}}catch(e){if(e.message==="dup"){$("nickIn").value="";$("nickIn").placeholder="Ese apodo ya existe, elige otro";}else $("nickSave").textContent="Reintentar";$("nickIn").focus();}$("nickSave").disabled=false;};
 // ranking por periodos
 const madridHoy=()=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
 const isoAdd=(f,n)=>{const d=new Date(f+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
@@ -1095,7 +1098,7 @@ function rNickInit(){const on=!myNick();$("rNick").hidden=!on;$("rNickIn").place
 $("rNickDice").onclick=()=>{$("rNickIn").value=randNick();};$("rNickIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("start").click();});
 $("start").onclick=async()=>{if(!$("rNick").hidden&&!myNick()){const er=$("rNickErr"),v=$("rNickIn").value.trim().replace(/\s+/g," ").slice(0,20);er.hidden=true;
     if(v.length<2){er.textContent="Escribe un apodo (mínimo 2 letras) para empezar.";er.hidden=false;$("rNickIn").focus();return;}
-    $("start").disabled=true;let dup=false;try{const s=await sbSess();await sbPost("perfiles",{id:s.uid,apodo:v},true);}catch(e){dup=/dup/.test(String(e&&e.message||e));}
+    $("start").disabled=true;let dup=false;try{const s=await sbSess();await sbPost("perfiles",{id:s.uid,apodo:v,...cOrig()},true);}catch(e){dup=/dup/.test(String(e&&e.message||e));}
     $("start").disabled=false;
     if(dup){er.textContent="Ese apodo ya existe, elige otro.";er.hidden=false;$("rNickIn").focus();return;}
     try{localStorage.setItem("crucinick",v)}catch(e){}gcEv("apodo-inicio","✏️ Elige apodo al empezar");}

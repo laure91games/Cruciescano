@@ -35,7 +35,7 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 <div class="col"><section><h2>¿Cuándo juegan?</h2><div id="hh"></div><p class="sub" style="margin:10px 0 4px">Por día de la semana</p><div id="dw"></div></section>
 <section><h2>Distribución de notas</h2><div id="ds"></div></section>
 <section><h2>Jugar días atrasados</h2><p id="atr" class="sub"></p></section>
-<section id="sur"><h2>Últimos registrados</h2><p class="sub" style="margin:0 0 8px">Todos, hayan jugado o no · <span id="urn"></span></p><div style="max-height:360px;overflow:auto"><table id="ur"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Alta</th><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Completados</th></tr></thead><tbody></tbody></table></div></section>
+<section id="sur"><h2>Últimos registrados</h2><p class="sub" style="margin:0 0 8px">Todos, hayan jugado o no · <span id="urn"></span></p><div style="max-height:360px;overflow:auto"><table id="ur"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Alta</th><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Completados</th><th style="position:sticky;top:0;background:var(--paper)">Origen</th></tr></thead><tbody></tbody></table></div></section>
 <section id="sat"><h2>Dónde se quedan los que no han completado</h2><p class="sub" style="margin:0 0 8px"><span id="atn"></span></p><div style="max-height:420px;overflow:auto"><table id="at"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Crucigrama</th><th style="position:sticky;top:0;background:var(--paper)">Progreso</th></tr></thead><tbody></tbody></table></div></section>
 <section><h2>Registrados que no han completado ninguno</h2><p id="sinj" class="sub"></p></section>
 <section><h2>Actividad por día</h2><p class="sub" style="margin:0 0 6px">Jugadores únicos que completaron cada día (hora de Madrid)</p><div id="ev"></div></section>
@@ -69,7 +69,7 @@ function rachaAct(rs){const md=iso=>new Date(iso).toLocaleDateString("sv-SE",{ti
   const set=new Set(rs.filter(r=>r.creado&&md(r.creado)===r.fecha).map(r=>r.fecha)),hoy=md(new Date().toISOString());
   let d=set.has(hoy)?hoy:add(hoy,-1),n=0;while(set.has(d)){n++;d=add(d,-1);}return n;}
 async function load(){$("upd").textContent="Cargando…";
-  try{const [res,per]=await Promise.all([get("resultados?select=user_id,fecha,nota,segundos,pistas,creado,tablero&fecha=gte.2026-01-01"),get("perfiles?select=id,apodo,creado")]);
+  try{const [res,per]=await Promise.all([get("resultados?select=user_id,fecha,nota,segundos,pistas,creado,tablero&fecha=gte.2026-01-01"),get("perfiles?select=id,apodo,creado,origen")]);
     const nick={},altas={};per.forEach(p=>{nick[p.id]=p.apodo;altas[p.id]=p.creado;});const by={},days={};
     res.forEach(r=>{if(r.segundos>1800)r.segundos=null;});res.splice(0,res.length,...res.filter(r=>r.fecha>="2026-01-01"));res.forEach(r=>{(by[r.user_id]=by[r.user_id]||[]).push(r);(days[r.fecha+"|"+(r.tablero||"pol")]=days[r.fecha+"|"+(r.tablero||"pol")]||[]).push(r);});
     let anonN=0;USERS=Object.entries(by).map(([id,rs])=>{const fs=[...new Set(rs.map(r=>r.fecha))].sort();let best=1,cur=1;for(let i=1;i<fs.length;i++){cur=dayDiff(fs[i-1],fs[i])===1?cur+1:1;best=Math.max(best,cur);}
@@ -105,7 +105,7 @@ async function load(){$("upd").textContent="Cargando…";
     $("atr").textContent=res.length?atras+" de "+res.length+" crucigramas ("+Math.round(100*atras/res.length)+"%) se completaron otro día distinto al de su fecha.":"Sin datos.";
     {const nm=x=>String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
      const ult=per.slice().sort((x,y)=>String(y.creado).localeCompare(String(x.creado)));$("urn").textContent=per.length+" registrados";
-     $("ur").querySelector("tbody").innerHTML=ult.map(u=>{const n=(by[u.id]||[]).length;return `<tr><td>${u.creado?new Date(u.creado).toLocaleString("es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"–"}</td><td>${nm(u.apodo||"Sin apodo")}</td><td>${n?n:'<span style="color:#d62839">Sin jugar</span>'}</td></tr>`;}).join("");}
+     $("ur").querySelector("tbody").innerHTML=ult.map(u=>{const n=(by[u.id]||[]).length;return `<tr><td>${u.creado?new Date(u.creado).toLocaleString("es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"–"}</td><td>${nm(u.apodo||"Sin apodo")}</td><td>${n?n:'<span style="color:#d62839">Sin jugar</span>'}</td><td>${esc(u.origen||"?")}</td></tr>`;}).join("");}
     const sinj=per.filter(p=>!by[p.id]);$("sinj").textContent=sinj.length+" de "+per.length+" registrados ("+(per.length?Math.round(100*sinj.length/per.length):0)+"%) no han completado ningún crucigrama.";
 
     // evolución diaria
