@@ -39,9 +39,9 @@ tbody tr:nth-child(even) td{background:rgba(120,140,180,.07)}tbody tr:hover td{b
 section{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
 }
-.nv{display:flex;gap:3px;align-items:flex-end;height:190px;padding-top:6px}.nc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.nb{display:flex;align-items:flex-end;gap:2px;height:150px;width:100%;justify-content:center}.nb i{display:block;width:30%;max-width:14px;min-height:2px;border-radius:3px 3px 0 0;position:relative}.nb i::before{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 9px system-ui;font-style:normal;color:var(--muted)}.nb .a{background:#3b82f6}.nb .j{background:#16a34a}.nb .n{background:#f59e0b}.nc small{margin-top:4px;font-size:9px;color:var(--muted);white-space:nowrap}
+.nv{display:flex;gap:3px;align-items:flex-end;height:190px;padding-top:6px}.nc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.nb{display:flex;align-items:flex-end;gap:2px;height:150px;width:100%;justify-content:center}.nb i{display:block;width:60%;max-width:26px;min-height:2px;border-radius:3px 3px 0 0;position:relative}.nb i::before{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:700 9px system-ui;font-style:normal;color:var(--muted)}.nb .a{background:#3b82f6}.nb .j{background:#16a34a}.nb .n{background:#f59e0b}.nc small{margin-top:4px;font-size:9px;color:var(--muted);white-space:nowrap}
 #ua th{position:sticky;top:0;background:var(--paper)}</style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 14:00 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 14:10 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="top">
@@ -59,7 +59,7 @@ h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-
 </div>
 <div class="col">
 <section id="std"><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
-<section id="sev"><h2>Usuarios nuevos y que jugaron por día</h2><p class="sub" style="margin:0 0 6px"><span class="lg" style="background:#3b82f6"></span> Altas nuevas &nbsp; <span class="lg" style="background:#16a34a"></span> Jugaron (únicos) &nbsp; <span class="lg" style="background:#f59e0b"></span> Nuevos que jugaron · últimos 12 días (hora de Madrid)</p><div id="ev"></div></section>
+<section id="sev"><h2>Nuevos que jugaron por día</h2><p class="sub" style="margin:0 0 6px">Usuarios registrados ese día que completaron algún crucigrama · últimos 14 días (hora de Madrid)</p><div id="ev"></div></section>
 <section id="str"><h2>Altas y retención por día</h2><table id="tr"><thead><tr><th>Día</th><th>Altas nuevas</th><th>Jugaron</th><th>Nuevos que jugaron</th><th title="Ya jugaban antes">Volvieron</th></tr></thead><tbody></tbody></table></section>
 </div>
 </div>
@@ -127,10 +127,10 @@ async function load(){$("upd").textContent="Cargando…";
     const sinj=per.filter(p=>!by[p.id]);$("sinj").textContent=sinj.length+" de "+per.length+" registrados ("+(per.length?Math.round(100*sinj.length/per.length):0)+"%) no han completado ningún crucigrama.";
 
     // evolución diaria
-    {const hoy=dKey(new Date().toISOString()),ds=[];for(let i=11;i>=0;i--){const d=new Date(hoy+"T12:00:00Z");d.setUTCDate(d.getUTCDate()-i);ds.push(d.toISOString().slice(0,10));}
+    {const hoy=dKey(new Date().toISOString()),ds=[];for(let i=13;i>=0;i--){const d=new Date(hoy+"T12:00:00Z");d.setUTCDate(d.getUTCDate()-i);ds.push(d.toISOString().slice(0,10));}
       const ser=ds.map(k=>{const set=actD[k]||new Set();let nu=0;set.forEach(u=>{if(primer[u]===k)nu++;});return [k,altaD[k]||0,set.size,nu];});
-      const mx=Math.max(1,...ser.map(x=>Math.max(x[1],x[2]))),el=$("ev");el.className="nv";el.innerHTML="";
-      ser.forEach(([k,a,j,n])=>{const c=document.createElement("div");c.className="nc";c.innerHTML='<div class="nb"><i class="a"></i><i class="j"></i><i class="n"></i></div><small></small>';const bs=c.querySelectorAll("i");[a,j,n].forEach((v,i)=>{bs[i].style.height=Math.round(100*v/mx)+"%";bs[i].dataset.v=v;});c.querySelector("small").textContent=fmtD(k);el.appendChild(c);});}
+      const mx=Math.max(1,...ser.map(x=>x[3])),el=$("ev");el.className="nv";el.innerHTML="";
+      ser.forEach(([k,a,j,n],ix)=>{const c=document.createElement("div");c.className="nc";c.innerHTML='<div class="nb"><i class="n"></i></div><small></small>';const bs=c.querySelectorAll("i");[n].forEach((v,i)=>{bs[i].style.height=Math.round(100*v/mx)+"%";bs[i].dataset.v=v;});c.querySelector("small").textContent=(ix===0||k.endsWith("-01"))?fmtD(k):String(+k.slice(8));el.appendChild(c);});}
     // embudo
     const reg=per.length,j1=USERS.length,j2=USERS.filter(u=>u.n>=2).length,j3=USERS.filter(u=>u.n>=3).length,j5=USERS.filter(u=>u.n>=5).length;
     bars($("fn"),[["Registrados",reg],["1+ día",j1],["2+ días",j2],["3+ días",j3],["5+ días",j5]],v=>v+" ("+(reg?Math.round(100*v/reg):0)+"%)");
