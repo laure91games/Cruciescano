@@ -57,34 +57,25 @@ h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-
 .grp{display:flex;flex-direction:column;gap:12px}.grp>section{margin:0;min-width:0}
 @media(min-width:1000px){.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.grp>section{max-height:470px;overflow-y:auto}.grp>#sua,.grp>#sju,.grp>#svcre,.grp>#svco{grid-column:span 2}.grp>#svfn,.grp>#sev{max-height:none}.grp>#sju{max-height:520px;overflow:auto}}
 </style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 18:20 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 18:45 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
-<h3 class="gt">🔴 Ahora</h3>
-<div class="grp">
+<div class="grp" id="board">
 <section id="sua"><h2>Última actividad</h2><p class="sub" style="margin:0 0 8px">Día: <input type="date" id="uad" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit"> <button id="uaa" style="padding:5px 10px;font-size:13px">Todos</button> <span id="uan"></span></p><div id="uaw" style="max-height:440px;overflow:auto"><table id="ua"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></div></section>
 <section id="sev"><h2>Jugadores por día</h2><p class="sub" style="margin:0 0 6px"><span class="lg" style="background:#f59e0b"></span> Nuevos que jugaron &nbsp; <span class="lg" style="background:#16a34a"></span> Jugadores únicos · últimos 14 días (hora de Madrid)</p><div id="ev"></div></section>
-</div>
-<h3 class="gt">👥 Jugadores</h3>
-<div class="grp">
+
 <section id="sju"><h2>Jugadores</h2><table id="tu"><thead><tr><th data-k="nombre">Jugador</th><th data-k="n">Completados</th><th data-k="media">Media</th><th data-k="mejor">Mejor</th><th data-k="racha" title="Días seguidos jugando el propio día (hasta hoy)">Racha actual</th><th data-k="ultimo">Último día</th><th data-k="seg">Tiempo medio</th><th data-k="pistas">Pistas</th><th data-k="hora">Hora habitual</th><th data-k="alta">Alta</th><th>Actividad</th></tr></thead><tbody></tbody></table></section>
 <section id="sur"><h2>Últimos registrados</h2><p class="sub" style="margin:0 0 8px">Todos, hayan jugado o no · <span id="urn"></span></p><div style="max-height:360px;overflow:auto"><table id="ur"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Alta</th><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Completados</th><th style="position:sticky;top:0;background:var(--paper)">Origen</th></tr></thead><tbody></tbody></table></div></section>
-</div>
-<h3 class="gt">📈 Crecimiento y retención</h3>
-<div class="grp">
+
 <section id="svcre"><h2>Crecimiento</h2><p class="sub" style="margin:0 0 6px">Registrados acumulados y jugadores activos · últimos 30 días</p><div id="vcre"></div></section>
 <section id="svfn"><h2>Embudo de jugadores</h2><p class="sub" style="margin:0 0 8px">Cuántos llegan a cada etapa y cuántos se pierden entre una y otra</p><div id="vfn"></div></section>
 <section id="svco"><h2>Retención por cohortes</h2><p class="sub" style="margin:0 0 8px">De los que se registran cada día, qué % juega ese día y los siguientes</p><div id="vco"></div></section>
 <section id="str"><h2>Altas y retención por día</h2><table id="tr"><thead><tr><th>Día</th><th>Altas nuevas</th><th>Jugaron</th><th>Nuevos que jugaron</th><th title="Ya jugaban antes">Volvieron</th></tr></thead><tbody></tbody></table></section>
-</div>
-<h3 class="gt">🧩 Contenido</h3>
-<div class="grp">
+
 <section id="sgr"><h2>Crucigramas resueltos por día</h2><p class="sub" style="margin:0 0 8px"><span class="lg" style="background:#d62839"></span> Política &nbsp; <span class="lg" style="background:#1a7f4b"></span> Deporte · día en que se resolvieron (hora de Madrid)</p><div id="gr"></div></section>
 <section id="std"><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
 <section id="svpd"><h2>Política contra Deporte</h2><p class="sub" style="margin:0 0 8px">Quién juega a cada uno y a los dos</p><div id="vpd1"></div><div id="vpd2" style="margin-top:12px"></div></section>
-</div>
-<h3 class="gt">💬 Soporte</h3>
-<div class="grp">
+
 <section id="sfb"><h2>💬 Errores y feedback <span id="fbn" style="font:700 13px system-ui;color:#d62839"></span></h2><p class="sub" style="margin:0 0 8px"><label><input type="checkbox" id="fbtodos"> Ver también los leídos</label></p><div id="fbl" style="max-height:420px;overflow:auto"></div></section>
 <section id="sat"><h2>Dónde se quedan los que no han completado</h2><p class="sub" style="margin:0 0 8px"><span id="atn"></span></p><div style="max-height:420px;overflow:auto"><table id="at"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Crucigrama</th><th style="position:sticky;top:0;background:var(--paper)">Progreso</th></tr></thead><tbody></tbody></table></div></section>
 <section id="ssj"><h2>Registrados que no han completado ninguno</h2><p id="sinj" class="sub"></p></section>
@@ -280,60 +271,64 @@ setInterval(load,60000);
  g.querySelector("form").onsubmit=async e=>{e.preventDefault();const h=await sha(document.getElementById("pp").value);if(h===H){sessionStorage.setItem("pnl",H);sessionStorage.setItem("pnlp",document.getElementById("pp").value);abrir();}else document.getElementById("pe").textContent="Contraseña incorrecta";};
 })();
 </script><style>
-body.dnd{user-select:none;-webkit-user-select:none;cursor:grabbing}.grp>section>h2{cursor:grab;touch-action:none}.dh{cursor:grab;touch-action:none;user-select:none;color:var(--muted);font-size:18px;line-height:1;padding:2px 4px;border-radius:6px;flex:none}.dh:active{cursor:grabbing}
+.sl{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:8px;width:28px;height:26px;font:700 15px/1 system-ui;cursor:pointer;padding:0}
 .mn{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:8px;width:28px;height:26px;font:700 16px/1 system-ui;cursor:pointer;padding:0}
-.rz{display:block;position:sticky;bottom:-8px;margin:2px -6px -8px auto;width:20px;height:20px;cursor:nwse-resize;touch-action:none;opacity:.55;background:linear-gradient(135deg,transparent 52%,var(--muted) 52%,var(--muted) 58%,transparent 58%,transparent 72%,var(--muted) 72%,var(--muted) 78%,transparent 78%)}
-.rz:hover{opacity:1}
-.grp>section.min{height:auto!important;max-height:none!important;overflow:hidden}.grp>section.min>*:not(h2){display:none!important}.grp>section.min h2{border-bottom:0;margin-bottom:0;padding-bottom:0}
-.grp>section.dragging{opacity:.55;outline:2px dashed var(--muted)}
+.dh{color:var(--muted);font-size:18px;line-height:1;flex:none;user-select:none}
+#board>section>h2{cursor:grab;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.rz{display:block;position:sticky;bottom:-8px;margin:2px -6px -8px auto;width:20px;height:20px;cursor:nwse-resize;touch-action:none;opacity:.55;background:linear-gradient(135deg,transparent 52%,var(--muted) 52%,var(--muted) 58%,transparent 58%,transparent 72%,var(--muted) 72%,var(--muted) 78%,transparent 78%)}.rz:hover{opacity:1}
+#board>section.min{height:auto!important;max-height:none!important;overflow:hidden}#board>section.min>*:not(h2){display:none!important}#board>section.min h2{border-bottom:0;margin-bottom:0;padding-bottom:0}
+#board>section.sel{outline:3px solid #2c5fb8;outline-offset:-1px}#board>section.sel .sl{background:#2c5fb8;color:#fff;border-color:#2c5fb8}
+.sortable-ghost{opacity:.35}.sortable-fallback{opacity:.9;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:99}
+#lyBar{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,#2c5fb8 14%,var(--paper));border:1px solid #2c5fb8;font-size:13px}#lyBar button{font:600 13px system-ui;padding:6px 10px;border-radius:8px;border:1px solid #2c5fb8;background:var(--paper);color:var(--ink);cursor:pointer}
 #lyR{font-size:12px;color:var(--muted)}
 </style>
-<script>
+<script type="module">
+import Sortable from "./sortable.complete.esm.js";
 (function(){
-const K="pnlLay1";let L={};try{L=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
-L.o=L.o||[];L.m=L.m||{};L.h=L.h||{};L.s=L.s||{};
+const K="pnlLay2";let L={};try{L=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}
+L.o=Array.isArray(L.o)?L.o:[];L.m=L.m||{};L.h=L.h||{};L.s=L.s||{};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
-const grps=()=>[...document.querySelectorAll(".grp")];
-const secs=()=>[...document.querySelectorAll(".grp>section")];
-const isGrid=g=>getComputedStyle(g).display==="grid";
-function saveOrder(){L.o=grps().map(g=>[...g.children].filter(x=>x.tagName==="SECTION").map(x=>x.id));save();}
-// restaurar orden
-(function(){const G=grps();if(!Array.isArray(L.o)||L.o.length!==G.length)return;const listed=new Set();
-  L.o.forEach(a=>(a||[]).forEach(id=>listed.add(id)));
-  const rest=G.map(g=>[...g.children].filter(x=>x.tagName==="SECTION"&&!listed.has(x.id)));
-  L.o.forEach((ids,gi)=>(ids||[]).forEach(id=>{const e=document.getElementById(id);if(e&&e.parentNode&&e.parentNode.classList.contains("grp"))G[gi].appendChild(e);}));
-  rest.forEach((a,gi)=>a.forEach(e=>G[gi].appendChild(e)));})();
-function aplica(sec){const id=sec.id;
-  if(L.m[id])sec.classList.add("min");
-  if(L.h[id]){sec.style.height=L.h[id]+"px";sec.style.maxHeight="none";}
-  if(L.s[id])sec.style.gridColumn="span "+L.s[id];}
+const B=document.getElementById("board");if(!B)return;
+const secs=()=>[...B.children].filter(x=>x.tagName==="SECTION");
+const isGrid=()=>getComputedStyle(B).display==="grid";
+// restaurar orden (los no guardados van al final)
+const byId={};secs().forEach(x=>byId[x.id]=x);
+L.o.forEach(id=>{if(byId[id])B.appendChild(byId[id]);});
+secs().filter(x=>!L.o.includes(x.id)&&L.o.length).forEach(x=>B.appendChild(x));
+const sel=()=>[...B.querySelectorAll(":scope>section.sel")];
+const bar=document.createElement("div");bar.id="lyBar";
+bar.innerHTML='<b id="lyN"></b><button type="button" id="lyMin">Minimizar</button><button type="button" id="lyExp">Expandir</button><button type="button" id="lyNo">Quitar selección</button>';
+B.before(bar);
+function barra(){const n=sel().length;bar.style.display=n?"flex":"none";document.getElementById("lyN").textContent=n+(n===1?" seleccionado":" seleccionados")+" · arrastra uno y se mueven juntos";}
+function setMin(sec,m){sec.classList.toggle("min",m);const b=sec.querySelector(".mn");if(b)b.textContent=m?"+":"–";if(m)L.m[sec.id]=1;else delete L.m[sec.id];}
+function pintaSel(){secs().forEach(x=>{const b=x.querySelector(".sl");if(b)b.textContent=x.classList.contains("sel")?"☑":"☐";});barra();}
+function toggleSel(sec){if(sec.classList.contains("sel"))Sortable.utils.deselect(sec);else Sortable.utils.select(sec);pintaSel();}
 secs().forEach(sec=>{const h2=sec.querySelector("h2");if(!h2||!sec.id)return;
-  const dh=document.createElement("span");dh.className="dh";dh.title="Arrastra para mover";dh.textContent="⠿";h2.insertBefore(dh,h2.firstChild);
-  const mn=document.createElement("button");mn.type="button";mn.className="mn";mn.title="Minimizar / expandir";mn.textContent=L.m[sec.id]?"+":"–";h2.appendChild(mn);
+  const dh=document.createElement("span");dh.className="dh";dh.textContent="⠿";h2.insertBefore(dh,h2.firstChild);
+  const sl=document.createElement("button");sl.type="button";sl.className="sl";sl.title="Seleccionar (para mover varios a la vez)";sl.textContent="☐";h2.insertBefore(sl,dh.nextSibling);
+  const mn=document.createElement("button");mn.type="button";mn.className="mn";mn.title="Minimizar / expandir";h2.appendChild(mn);
   const rz=document.createElement("span");rz.className="rz";rz.title="Arrastra para cambiar el tamaño (doble clic: restablecer)";sec.appendChild(rz);
-  aplica(sec);
-  mn.onclick=()=>{const m=sec.classList.toggle("min");mn.textContent=m?"+":"–";if(m)L.m[sec.id]=1;else delete L.m[sec.id];save();};
-  h2.ondblclick=e=>{if(e.target===h2||e.target.tagName==="SPAN")mn.onclick();};
-  // mover
-  h2.addEventListener("pointerdown",e=>{if(e.button>0||e.target.closest("button,a,input,label,select"))return;e.preventDefault();dh.setPointerCapture(e.pointerId);sec.classList.add("dragging");document.body.classList.add("dnd");
-    const mv=ev=>{const y=ev.clientY,x=ev.clientX;if(y<70)scrollBy(0,-18);else if(y>innerHeight-70)scrollBy(0,18);
-      const el=document.elementFromPoint(x,y);const t=el&&el.closest&&el.closest(".grp>section");
-      if(t&&t!==sec){const r=t.getBoundingClientRect(),g=isGrid(t.parentNode);
-        const antes=g&&Math.abs((r.top+r.height/2)-y)<r.height/2&&(r.width<t.parentNode.getBoundingClientRect().width*.9)?x<r.left+r.width/2:y<r.top+r.height/2;
-        t.parentNode.insertBefore(sec,antes?t:t.nextSibling);}
-      else if(el&&el.classList&&el.classList.contains("grp")&&!el.querySelector("section"))el.appendChild(sec);};
-    const up=()=>{sec.classList.remove("dragging");document.body.classList.remove("dnd");dh.removeEventListener("pointermove",mv);dh.removeEventListener("pointerup",up);dh.removeEventListener("pointercancel",up);saveOrder();};
-    dh.addEventListener("pointermove",mv);dh.addEventListener("pointerup",up);dh.addEventListener("pointercancel",up);});
-  // redimensionar
+  setMin(sec,!!L.m[sec.id]);
+  if(L.h[sec.id]){sec.style.height=L.h[sec.id]+"px";sec.style.maxHeight="none";}
+  if(L.s[sec.id])sec.style.gridColumn="span "+L.s[sec.id];
+  sl.onclick=ev=>{ev.stopPropagation();toggleSel(sec);};
+  mn.onclick=ev=>{ev.stopPropagation();setMin(sec,!sec.classList.contains("min"));save();};
   rz.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();rz.setPointerCapture(e.pointerId);
-    const g=sec.parentNode,grid=isGrid(g),gr=g.getBoundingClientRect(),gap=14,colW=(gr.width-2*gap)/3,sx=e.clientX,sy=e.clientY,sh=sec.offsetHeight,sw=sec.offsetWidth;
+    const grid=isGrid(),gr=B.getBoundingClientRect(),gap=14,colW=(gr.width-2*gap)/3,sx=e.clientX,sy=e.clientY,sh=sec.offsetHeight,sw=sec.offsetWidth;
     const mv=ev=>{const h=Math.max(70,Math.round(sh+ev.clientY-sy));sec.style.height=h+"px";sec.style.maxHeight="none";L.h[sec.id]=h;
       if(grid){const sp=Math.max(1,Math.min(3,Math.round((sw+ev.clientX-sx+gap)/(colW+gap))));sec.style.gridColumn="span "+sp;L.s[sec.id]=sp;}};
     const up=()=>{rz.removeEventListener("pointermove",mv);rz.removeEventListener("pointerup",up);rz.removeEventListener("pointercancel",up);save();};
     rz.addEventListener("pointermove",mv);rz.addEventListener("pointerup",up);rz.addEventListener("pointercancel",up);});
   rz.ondblclick=()=>{sec.style.height="";sec.style.maxHeight="";sec.style.gridColumn="";delete L.h[sec.id];delete L.s[sec.id];save();};
 });
-const u=document.getElementById("upd");if(u){const p=document.createElement("p");p.className="sub";p.style.margin="0 0 8px";p.innerHTML='Arrastra ⠿ para mover, – para minimizar, la esquina para el tamaño · <a href="#" id="lyR">Restablecer disposición</a>';u.after(p);
+new Sortable(B,{draggable:"section",handle:"h2",filter:".mn,.sl,a,input,label,select,button",preventOnFilter:false,animation:150,
+  forceFallback:true,fallbackOnBody:true,fallbackTolerance:4,delay:120,delayOnTouchOnly:true,touchStartThreshold:5,
+  multiDrag:true,multiDragKey:"F24",selectedClass:"sel",ghostClass:"sortable-ghost",
+    onEnd:()=>{L.o=secs().map(x=>x.id);save();pintaSel();}});
+document.getElementById("lyMin").onclick=()=>{sel().forEach(x=>setMin(x,true));save();};
+document.getElementById("lyExp").onclick=()=>{sel().forEach(x=>setMin(x,false));save();};
+document.getElementById("lyNo").onclick=()=>{sel().forEach(x=>Sortable.utils.deselect(x));pintaSel();};
+const u=document.getElementById("upd");if(u){const p=document.createElement("p");p.className="sub";p.style.margin="0 0 8px";p.innerHTML='Arrastra la cabecera de cada cuadro para moverlo · ☐ para elegir varios · – para minimizar · la esquina cambia el tamaño · <a href="#" id="lyR">Restablecer disposición</a>';u.after(p);
   document.getElementById("lyR").onclick=ev=>{ev.preventDefault();try{localStorage.removeItem(K)}catch(e){}location.reload();};}
 })();
 </script>
