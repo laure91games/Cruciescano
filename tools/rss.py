@@ -12,7 +12,7 @@ FEEDS = [  # (tema, medio, [urls candidatas])
  ("deporte","El País",[EP+"section/deportes/portada"]),
  ("deporte","ABC",["https://www.abc.es/rss/2.0/deportes/"]),
  ("deporte","El Mundo",["https://e00-elmundo.uecdn.es/elmundo/rss/deportes.xml","https://e00-elmundo.uecdn.es/elmundo/rss/futbol.xml"]),
- ("deporte","Marca",["https://e00-marca.uecdn.es/rss/portada.xml","https://www.marca.com/rss/portada.xml"]),
+ ("deporte","Marca",["https://www.marca.com/rss/portada.xml","https://www.marca.com/rss/futbol.xml"]),
  ("deporte","As",["https://as.com/rss/tags/ultimas_noticias.xml","https://feeds.as.com/mrss-s/pages/as/site/as.com/portada","https://as.com/rss/actualidad/portada.xml","https://as.com/rss/futbol/portada.xml"]),
 ]
 def get(u):
