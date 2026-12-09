@@ -129,11 +129,12 @@ button.cd{cursor:pointer}
 .ecal .cd b{font-size:14px}
 
 .dk.st .tx small{color:#9a4a12}.dk.st.zero .tx small{color:var(--muted)}
+.hmacc{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid #e0a35a;background:color-mix(in srgb,#f0a030 16%,var(--paper));cursor:pointer;text-align:left}.hmacc[hidden]{display:none}.hmacc.ok{border-color:color-mix(in srgb,#1d9bf0 45%,var(--line));background:color-mix(in srgb,#1d9bf0 9%,var(--paper))}.hmacc .ai{font-size:22px}.hmacc .at{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.hmacc .at b{font-size:14px}.hmacc .at small{font-size:12.5px;color:var(--muted);line-height:1.3}.hmacc .at u{font-size:13px;font-weight:700;color:#2c5fb8}.hmacc .ar{font-size:22px;color:var(--muted)}
 .hmw{background:color-mix(in srgb,#2c5fb8 16%,var(--paper))}
 #menu{display:none!important}
 .src .dash{display:none!important}
 #statsEnd,#endAv,.nextbox .nb-f{display:none!important}
-.hmb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.hmb{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}
 .hmb button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-size:22px;color:var(--ink);cursor:pointer}.hmb span{font-size:12px;font-weight:600}
 .hmf{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}.hmi{font-size:22px;line-height:1;vertical-align:-3px}.hmf .hmr{display:inline-flex;align-items:center;gap:5px;position:relative}#fbBtnM,#fbTabs button{position:relative}.hmf a{text-decoration:none}
 .hmr{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}
@@ -816,6 +817,12 @@ async function lgShow(sec,m){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"�
     $("lgBody").innerHTML=h;lgPut(S.k,[...new Set([...(lgLoad(S.k)||[]),...mine])]);lgBadges();}catch(e){$("lgSum").textContent="No se han podido cargar. Inténtalo de nuevo.";}}
 $("lgBody").onclick=e=>{const t=e.target.closest(".lgc");if(!t)return;$("lgDet").textContent=t.dataset.det||"";const nw=t.querySelector(".lgd");if(nw)nw.remove();t.classList.remove("nw");};
 $("closeLg").onclick=()=>$("mLg").classList.remove("show");
+let hmG=null;
+function hmAccPinta(){const e=$("hmAcc");if(!e)return;if(!hmG||!hmG.on){e.hidden=true;return;}e.hidden=false;e.classList.toggle("ok",!!hmG.lig);
+  e.innerHTML=hmG.lig?`<span class="ai">✅</span><span class="at"><b>Sesión iniciada con Google</b><small>${(hmG.email||"").replace(/[<>&]/g,"")} · tus datos están a salvo</small></span><span class="ar">›</span>`
+   :`<span class="ai">⚠️</span><span class="at"><b>Sin cuenta de Google</b><small>Si cambias de móvil o borras los datos del navegador, podrías perder tu progreso y tu ranking.</small><u>Vincular con Google</u></span><span class="ar">›</span>`;}
+async function hmAccLoad(){try{const on=await gHabilitado();let u=null;try{const s=JSON.parse(localStorage.getItem(SBS)||"null");if(s&&s.access_token){const r=await fetch(SB+"/auth/v1/user",{headers:sbH((await sbSess()).access_token)});if(r.ok)u=await r.json();}}catch(e){}
+  hmG={t:Date.now(),on,lig:!!(u&&(u.identities||[]).some(i=>i.provider==="google")),email:u&&u.email};}catch(e){}hmAccPinta();}
 function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"pol";let nick="";try{nick=localStorage.getItem("crucinick")||""}catch(e){}
   const dia=(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}));let first=false;try{first=!localStorage.getItem("crucihome1");localStorage.setItem("crucihome1","1")}catch(e){}
   const rk0=0;const rk=m=>`<div class="hrk" data-rk="${m}">${hmRkHtml(m)}</div>`;
@@ -826,11 +833,12 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
     const miss=ms===null?"":ms.length?`<div class="hmiss" style="--c:${col}"><span>Te faltan:</span>${mx.map(f=>`<button type="button" data-m="${m}" data-d="${f}">${fmtD(f)}</button>`).join("")}${ms.length>8?`<span>+${ms.length-8} más</span>`:""}</div>`:`<div class="hmiss ok">✅ Estás al día</div>`;
     return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><div class="hch">${wmark(m)}<span class="go"${gm}>${go} ›</span></div><div class="hcb"><span class="rgw"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><small>HOY</small></span><span class="tx"><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}${cp?`<span class="hcp"><span class="bar"><i style="width:${cp.pct}%"></i></span><small><b>${cp.pct}%</b> completados · ${cp.n} de ${cp.t}</small></span>`:""}</span></div></div>${rk(m)}${LG_ON?lgRow(m):""}</div>`;};
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
+  <div id="hmAcc" class="hmacc" role="button" tabindex="0" data-a="profBtn" hidden></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Cruciescaño</b> (Política) a las 19:00 y <b>Crucisport</b> (Deporte) a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
   
-  <div class="hmb"><button type="button" data-a="statsBtn">📊<span>Estadísticas</span></button><button type="button" data-a="profBtn">👤<span>Mi perfil</span></button><button type="button" data-a="avBtnM">🔔<span>Avisos</span></button></div>
-  <div class="hmf"><button type="button" class="hmr" data-a="rules"><span class="hmi">📖</span> Cómo se juega</button><button type="button" class="hmr" data-a="fbBtnM"><span class="hmi">💬</span> Feedback <b class="lgn" data-fbdot hidden></b></button><a class="hmr" href="https://x.com/Cruciescano" target="_blank" rel="noopener"><span class="hmi">𝕏</span> Síguenos</a></div></div>`;}
+  <div class="hmb"><button type="button" data-a="statsBtn">📊<span>Estadísticas</span></button><button type="button" data-a="avBtnM">🔔<span>Avisos</span></button></div>
+  <div class="hmf"><button type="button" class="hmr" data-a="rules"><span class="hmi">📖</span> Cómo se juega</button><button type="button" class="hmr" data-a="fbBtnM"><span class="hmi">💬</span> Feedback <b class="lgn" data-fbdot hidden></b></button><a class="hmr" href="https://x.com/Cruciescano" target="_blank" rel="noopener"><span class="hmi">𝕏</span> Síguenos</a></div></div>`;hmAccPinta();if(!hmG||Date.now()-hmG.t>60000)hmAccLoad();}
 function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
   try{const cur=DEP?"dep":"pol",oth=DEP?"pol":"dep";let go=null;try{go=sessionStorage.getItem("cruciGo");sessionStorage.removeItem("cruciGo")}catch(e){}
     const pend=m=>{const p=dProg(DASH[m]);return !p.wait&&!p.fin;};
