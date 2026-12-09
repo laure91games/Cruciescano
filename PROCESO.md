@@ -7,9 +7,9 @@ El juego solo muestra el tablero de hoy a partir de las **19:00 (hora de Madrid)
 ## 1. Noticias
 
 - Usa **solo noticias del mismo día**, de política y actualidad española.
-- Medio permitido, y ningún otro: **EFE** (desde el 8 dic 2026, tanto en Política como en Deporte; antes también ABC, El Mundo y El País). Para buscarlo, pon "EFE" en la búsqueda.
+- Medios permitidos (desde el 9 dic 2026): **El País, ABC, El Mundo y EFE**. Fuente principal: `titulares.json` (ver §10), que se actualiza solo con los RSS de esos medios y trae titular y enlace de cada noticia. EFE queda de respaldo (páginas de Infobae, ver abajo).
 - Escoge las 10 noticias (o protagonistas) más relevantes y variadas: Gobierno, oposición, autonomías, tribunales, Congreso…
-- Cada palabra lleva un enlace a **la noticia completa** (`u`) y el medio (`m`), escrito exactamente "EFE".
+- Cada palabra lleva un enlace a **la noticia completa** (`u`) y el medio (`m`): "El País", "ABC", "El Mundo" o "EFE". Con `titulares.json` el enlace `u` es el del propio titular. Mezcla medios (máx. 3 del mismo) para mantener la neutralidad.
   - **Nunca** se enlaza la página resumen «Temas del día de EFE» (ni «Hoy será noticia», agendas o resúmenes parecidos). Sirven para descubrir los temas, pero luego hay que buscar el artículo de cada noticia, por ejemplo buscando su titular.
   - **Fuente para descubrir temas (desde el 9 dic 2026):** la página diaria de agencias de Infobae (material de EFE, titulares por epígrafe): `https://www.infobae.com/espana/agencias/AAAA/MM/DD/<díasemana>-<D>-de-<mes>-de-AAAA/`, con el día anterior en la ruta. Tampoco se enlaza: solo sirve para elegir temas.
   - Las noticias completas de EFE pueden estar en efe.com o reproducidas en infobae.com/espana/agencias/… Comprueba que el texto es de EFE (lleva «(EFE)» al principio o la firma de EFE); Infobae también publica teletipos de Europa Press, y esos no valen.
@@ -66,7 +66,7 @@ Tiene que decir `OK`. Después, commit y push a `main`.
 
 ## 8. Crucisport (Deporte): reglas fijas
 
-- Cada tablero: 10 palabras = **7 noticias** (solo titular, sin `u`) + **3 de trivia** deportiva (`"m":"Trivial"`; datos atemporales y muy conocidos). Si faltan noticias, más trivia; nunca menos de 3. Fuentes de Deporte, por orden: 1) **página diaria de agencias de Infobae** (material de EFE, sección de deportes, `"m":"EFE"`; patrón `https://www.infobae.com/espana/agencias/AAAA/MM/DD/<díasemana>-<D>-de-<mes>-de-AAAA/`, con el día anterior en la ruta; leer la de hoy y la de ayer); 2) **DAZN España** (https://www.dazn.com/es-es/news, `"m":"DAZN"`); 3) Infobae «Temas del día de EFE» (`"m":"EFE"`); 4) búsquedas web de titulares de ayer. Marca, AS, Eurosport y ESPN no se pueden leer desde aquí. El tablero sale a las 10:00 y trata de las noticias del día anterior (y de las primeras horas de hoy): son válidas, aunque la página sea una copia guardada. Si faltan noticias en DAZN y EFE, se buscan titulares de ayer con la búsqueda web antes de rellenar con trivial; la trivia es el último recurso.
+- Cada tablero: 10 palabras = **7 noticias** (solo titular, sin `u`) + **3 de trivia** deportiva (`"m":"Trivial"`; datos atemporales y muy conocidos). Si faltan noticias, más trivia; nunca menos de 3. Fuentes de Deporte, por orden: 1) **página diaria de agencias de Infobae** (material de EFE, sección de deportes, `"m":"EFE"`; patrón `https://www.infobae.com/espana/agencias/AAAA/MM/DD/<díasemana>-<D>-de-<mes>-de-AAAA/`, con el día anterior en la ruta; leer la de hoy y la de ayer); 2) **DAZN España** (https://www.dazn.com/es-es/news, `"m":"DAZN"`); 3) Infobae «Temas del día de EFE» (`"m":"EFE"`); 4) búsquedas web de titulares de ayer. (Desde el 9 dic 2026 la fuente 0 es `titulares.json`, ver §10: prensa con enlace.) Marca, AS, Eurosport y ESPN no se pueden leer desde aquí. El tablero sale a las 10:00 y trata de las noticias del día anterior (y de las primeras horas de hoy): son válidas, aunque la página sea una copia guardada. Si faltan noticias en DAZN y EFE, se buscan titulares de ayer con la búsqueda web antes de rellenar con trivial; la trivia es el último recurso.
 - **Ninguna palabra puede repetirse entre tableros de Deporte** (ni en días distintos). Antes de elegir palabras, mira las ya usadas en `noticias-deporte.json`.
 - `t` = `Deporte · D dic`; `nota` = `Deporte del <día> D de <mes> de <año>`.
 - Si se cambia un tablero que ya jugó alguien, guarda el antiguo en `alt` (los que ya jugaron lo conservan).
@@ -96,3 +96,10 @@ Tiene que decir `OK`. Después, commit y push a `main`.
 4. ¿Alguna pista suena a relleno o es ambigua? Reescríbela.
 5. Ortografía y tildes revisadas en pistas y resúmenes.
 6. Validador en `OK` (`validar.py` o `validar_deporte.py`).
+
+## 10. Titulares de prensa por RSS (`titulares.json`)
+
+- Los RSS de El País, ABC, El Mundo, Marca y As no se pueden leer desde la sesión de Claude, pero sí desde GitHub Actions. El flujo `.github/workflows/rss.yml` (07:05 y 15:05 UTC cada día, y a mano con "Run workflow") ejecuta `tools/rss.py` y guarda en `titulares.json` solo titular, enlace, fecha y medio (campos `t`, `u`, `f`, `medio`, `tema`). `estado` dice qué feeds han funcionado.
+- Para leerlo: `git pull` y abrir `titulares.json` (o `https://raw.githubusercontent.com/laure91games/Cruciescano/main/titulares.json`). Filtra por `tema` ("politica" o "deporte") y por fecha `f` (RFC 822): Política, las de hoy; Deporte, las de ayer y las primeras horas de hoy.
+- Política: `"m"` = "El País", "ABC", "El Mundo" o "EFE" y `"u"` = el enlace del titular. Deporte: `"m"` = "Marca", "As", "El País", "ABC", "El Mundo", "EFE" o "DAZN"; los de prensa llevan `"u"`; EFE y DAZN, solo titular; la trivia, sin enlace.
+- Solo se usa el titular (y lo que dice) para escribir pistas; nunca se copia el texto de la noticia. Si el archivo es antiguo o falta un medio, se usan las fuentes de respaldo (Infobae/EFE, DAZN).

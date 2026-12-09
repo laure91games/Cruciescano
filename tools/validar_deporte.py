@@ -15,8 +15,10 @@ for b in d:
         if not (3<=len(a)<=9 and a.isalpha() and a==a.upper()): err.append(f"{f}: palabra no válida {a}")
         if norm(a) in norm(' '.join(w['p'])): err.append(f"{f}: {a} aparece en sus pistas")
         if len(w['p'])!=3: err.append(f"{f}: {a} no tiene 3 pistas")
-        if w.get('m') not in ('EFE','DAZN','Trivial'): err.append(f"{f}: {a} sin m EFE/DAZN/Trivial")
-        if 'u' in w: err.append(f"{f}: {a} lleva enlace (Deporte va solo con titular)")
+        PRENSA=('Marca','As','ABC','El Mundo','El País')
+        if w.get('m') not in ('EFE','DAZN','Trivial')+PRENSA: err.append(f"{f}: {a} sin m válido (EFE/DAZN/Marca/As/ABC/El Mundo/El País/Trivial)")
+        if w.get('m') in PRENSA and not str(w.get('u','')).startswith('http'): err.append(f"{f}: {a} ({w.get('m')}) necesita enlace u a la noticia")
+        if w.get('m') in ('EFE','DAZN','Trivial') and 'u' in w: err.append(f"{f}: {a} ({w.get('m')}) no lleva enlace")
         for i,ch in enumerate(a):
             r=w['r']+(i if w['d']=='D' else 0);c=w['c']+(i if w['d']=='A' else 0)
             if r>10 or c>10 or g.setdefault((r,c),ch)!=ch: err.append(f"{f}: {a} choca o se sale de la cuadrícula")
