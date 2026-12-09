@@ -714,7 +714,7 @@ function wmark(m){const lg=m==="pol"?LOGO_POL:LOGO_DEP;
 const hmMe=()=>{try{const x=JSON.parse(localStorage.getItem(SBS)||"null");return x&&x.uid}catch(e){return null}};
 function hmRkHtml(m){const r=HMR[m];if(!hmMe())return"";
   const cel=(t,v)=>{let x="–",sub="";if(v&&v.pos){x=(["🥇","🥈","🥉"][v.pos-1]||"")+v.pos+".º";sub=`de ${v.tot}`;}else if(v&&v.tot){sub=`de ${v.tot}`;}
-    return `<div><small>${t}</small><b>${r?x:"…"}</b><em>${r?sub||"sin jugar":"&nbsp;"}</em></div>`;};
+    return `<div data-rp="${t==="Hoy"?"dia":t.toLowerCase()}" role="button" tabindex="0" style="cursor:pointer"><small>${t}</small><b>${r?x:"…"}</b><em>${r?sub||"sin jugar":"&nbsp;"}</em></div>`;};
   return cel("Hoy",r&&r.dia)+cel("Semana",r&&r.sem)+cel("Mes",r&&r.mes)+cel("Total",r&&r.tot);}
 async function hmRanks(){const uid=hmMe();if(!uid)return;
   for(const m of ["pol","dep"]){try{const L=LIST[m];if(!L)continue;const rel=relOf(L,m);if(!rel.length)continue;
@@ -850,6 +850,7 @@ function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
     const nv=ev.target.closest("[data-nav]");if(nv){const [yy,mm]=calYM.split("-").map(Number),t=new Date(yy,mm-1+Number(nv.dataset.nav),1);calYM=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");homeRender();return;}
     const c=ev.target.closest("[data-m]");if(c){homeGo(c.dataset.m);return;}
     const cv=ev.target.closest("[data-cal]");if(cv){homeView=cv.dataset.cal;calYM=null;try{gcEv("menu-calendario","🗓️ Abre el calendario de un juego")}catch(e){}homeRender();$("home").scrollTop=0;return;}
+    const rp=ev.target.closest("[data-rp]");if(rp){rPer=rp.dataset.rp;if(rPer==="dia")rFecha=madridHoy();try{showRank()}catch(e){}return;}
     const a=ev.target.closest("[data-a]");if(!a)return;const id=a.dataset.a;if(id.indexOf("lgs-")===0){const q=id.split("-");lgShow(q[1],q[2]);return;}if(id==="rules"){$("mRules").classList.add("show");return;}const el=$(id);if(el)el.click();});
   h.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[data-cal]")){ev.preventDefault();ev.target.click();}});
   const br=document.querySelector(".brand");if(br){br.style.cursor="pointer";br.addEventListener("click",()=>showHome());}
