@@ -490,7 +490,7 @@ news.forEach(x=>{let pz=x,v=x.v;
 let IDX=BOARDS.findIndex(b=>b.id===location.hash.slice(1)); if(IDX<0)IDX=0;
 /* jugadores nuevos: empiezan con el crucigrama más fácil (el de mejor nota media de todos) y luego el de hoy */
 let INTRO=false;
-try{const EASY=DEP?"2026-12-03":"2026-12-04",ei=BOARDS.findIndex(b=>b.pz&&b.pz.fecha===EASY);
+try{const EASY=DEP?"2026-12-03":"2026-12-08",ei=BOARDS.findIndex(b=>b.pz&&b.pz.fecha===EASY);
   const sinPartidas=!Object.keys(localStorage).some(k=>/^cruci-[nd]-\d{4}-\d{2}-\d{2}/.test(k));
   if(!location.hash&&sinPartidas&&ei>0){IDX=ei;INTRO=true;}}catch(e){}
 const B=BOARDS[IDX], PZ=B.pz, W=PZ.w, KEY=B.key;
