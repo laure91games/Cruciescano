@@ -724,11 +724,8 @@ function lgDefs(m){const T=LG_G[m].t;return [
  {id:m+"p5",g:"Habilidad",i:"👑",n:"Impecable",d:"Consigue 5 notas de 100",p:s=>[s.p100,5]},
  {id:m+"p20",g:"Habilidad",i:"🏛️",n:"Leyenda",d:"Consigue 20 notas de 100",p:s=>[s.p100,20]},
  {id:m+"sp",g:"Habilidad",i:"🧠",n:"Sin ayuda",d:"Nota de 90 o más sin pedir ninguna pista",p:s=>[s.sp,1]},
- {id:m+"pp",g:"Habilidad",i:"🔍",n:"Pocas pistas",d:"Completa 5 crucigramas sin pedir ninguna pista",p:s=>[s.pp,5]},
- {id:m+"ray",g:"Habilidad",i:"⚡",n:"Relámpago",d:"Nota de 90 o más en menos de "+lgTm(T[0]),p:s=>[s.ray,1]},
- {id:m+"rayo",g:"Habilidad",i:"🚀",n:"Rayo",d:"Completa en menos de "+lgTm(T[1]),p:s=>[s.rayo,1]},
- {id:m+"crc",g:"Habilidad",i:"⏱️",n:"Velocidad de crucero",d:"5 crucigramas con nota de 90 o más en menos de "+lgTm(T[2])+" cada uno",p:s=>[s.crc,5]},
- {id:m+"up",g:"Habilidad",i:"📈",n:"Siempre arriba",d:"5 notas de 90 o más seguidas",p:s=>[s.up,5]}];}
+ {id:m+"sp5",g:"Habilidad",i:"🧩",n:"Autosuficiente",d:"5 crucigramas con nota de 90 o más sin pistas",p:s=>[s.sp,5]},
+ {id:m+"sp20",g:"Habilidad",i:"🔮",n:"Cabeza propia",d:"20 crucigramas con nota de 90 o más sin pistas",p:s=>[s.sp,20]}];}
 function lgMd(iso){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso))}catch(e){return String(iso).slice(0,10)}}
 function lgRank(rows,uid){const mm={};rows.forEach(r=>{const x=mm[r.user_id]||(mm[r.user_id]={id:r.user_id,p:0,n:0,s:0});x.p+=+r.nota||0;x.n++;x.s+=+r.segundos||0;});
   const L=Object.values(mm).map(x=>({id:x.id,p:x.p,a:x.p/x.n,s:x.s}));const me=L.find(x=>x.id===uid);if(!me)return 0;
