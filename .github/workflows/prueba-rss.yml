@@ -1,0 +1,22 @@
+name: Prueba RSS
+on: workflow_dispatch
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Leer feeds
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
+          while read -r n u; do
+            echo "=== $n  $u"
+            code=$(curl -sL -A "$UA" -m 25 -o /tmp/f.xml -w "%{http_code}" "$u")
+            echo "HTTP $code, $(wc -c </tmp/f.xml) bytes"
+            grep -o '<title>[^<]*</title>\|<title><!\[CDATA\[[^]]*\]\]></title>' /tmp/f.xml | head -6 | sed 's/<[^>]*>//g;s/<!\[CDATA\[//;s/\]\]>//'
+          done <<'L'
+          ELPAIS https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada
+          ELPAIS2 https://elpais.com/rss/elpais/portada.xml
+          ELMUNDO https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml
+          ABC https://www.abc.es/rss/2.0/portada/
+          AS https://as.com/rss/tags/ultimas_noticias.xml
+          MARCA https://e00-marca.uecdn.es/rss/portada.xml
+          L
