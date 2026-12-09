@@ -842,7 +842,6 @@ function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
     if(go)direct=true;
     else if(wasHome==="1")direct=false;
     else if(/[?&]modo=dep/.test(location.search)||location.hash)direct=true;
-    else if(nuevo)direct=true;
     else if(S.startedAt&&!S.endedAt)direct=true;
     else direct=pend(cur)&&!pend(oth);
   }catch(e){direct=true}
