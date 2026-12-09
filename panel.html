@@ -31,8 +31,16 @@ tbody tr:nth-child(even) td{background:rgba(120,140,180,.07)}tbody tr:hover td{b
 .pl.g{background:#dcfce7;color:#166534}.pl.a{background:#fef3c7;color:#92400e}.pl.r{background:#fee2e2;color:#991b1b}.pl.o{background:var(--word);color:var(--ink);font-weight:600}
 @media(prefers-color-scheme:dark){.pl.g{background:#14532d;color:#bbf7d0}.pl.a{background:#78350f;color:#fde68a}.pl.r{background:#7f1d1d;color:#fecaca}}
 #sju thead th,#ur thead th,#at thead th{position:sticky;top:0;background:var(--paper);z-index:1}
+
+@media(min-width:1000px){
+.top{align-items:stretch}.top>section{height:400px;overflow-y:auto}.gr{height:240px}#sju{max-height:none}
+#mas{align-items:stretch}.col>section{flex:0 1 auto;max-height:470px;overflow-y:auto}
+.kpis{grid-template-columns:repeat(6,1fr)}
+section{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+}
 #ua th{position:sticky;top:0;background:var(--paper)}</style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 13:10 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 13:25 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="top">
@@ -42,7 +50,6 @@ tbody tr:nth-child(even) td{background:rgba(120,140,180,.07)}tbody tr:hover td{b
 <div id="mas">
 <div class="col"><section id="sfb"><h2>💬 Errores y feedback <span id="fbn" style="font:700 13px system-ui;color:#d62839"></span></h2><p class="sub" style="margin:0 0 8px"><label><input type="checkbox" id="fbtodos"> Ver también los leídos</label></p><div id="fbl" style="max-height:420px;overflow:auto"></div></section>
 <section id="sua"><h2>Última actividad</h2><p class="sub" style="margin:0 0 8px">Día: <input type="date" id="uad" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit"> <button id="uaa" style="padding:5px 10px;font-size:13px">Todos</button> <span id="uan"></span></p><div id="uaw" style="max-height:440px;overflow:auto"><table id="ua"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></div></section>
-<section id="std"><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
 </div>
 <div class="col">
 <section id="sur"><h2>Últimos registrados</h2><p class="sub" style="margin:0 0 8px">Todos, hayan jugado o no · <span id="urn"></span></p><div style="max-height:360px;overflow:auto"><table id="ur"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Alta</th><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Completados</th><th style="position:sticky;top:0;background:var(--paper)">Origen</th></tr></thead><tbody></tbody></table></div></section>
@@ -50,8 +57,9 @@ tbody tr:nth-child(even) td{background:rgba(120,140,180,.07)}tbody tr:hover td{b
 <section id="ssj"><h2>Registrados que no han completado ninguno</h2><p id="sinj" class="sub"></p></section>
 </div>
 <div class="col">
+<section id="std"><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
 <section id="sev"><h2>Actividad por día</h2><p class="sub" style="margin:0 0 6px">Jugadores únicos que completaron cada día (hora de Madrid)</p><div id="ev"></div></section>
-<section id="str"><h2>Altas y retención por día</h2><table id="tr"><thead><tr><th>Día</th><th>Altas nuevas</th><th>Jugaron</th><th>Nuevos que jugaron</th><th>Volvieron (ya jugaban antes)</th></tr></thead><tbody></tbody></table></section>
+<section id="str"><h2>Altas y retención por día</h2><table id="tr"><thead><tr><th>Día</th><th>Altas nuevas</th><th>Jugaron</th><th>Nuevos que jugaron</th><th title="Ya jugaban antes">Volvieron</th></tr></thead><tbody></tbody></table></section>
 </div>
 </div>
 <p><button id="re">Actualizar</button> <button id="csv">Descargar CSV de jugadores</button></p>
