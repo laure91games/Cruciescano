@@ -818,7 +818,7 @@ async function lgShow(sec,m){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"�
 $("lgBody").onclick=e=>{const t=e.target.closest(".lgc");if(!t)return;$("lgDet").textContent=t.dataset.det||"";const nw=t.querySelector(".lgd");if(nw)nw.remove();t.classList.remove("nw");};
 $("closeLg").onclick=()=>$("mLg").classList.remove("show");
 let hmG=null;
-function hmAccPinta(){const e=$("hmAcc");if(!e)return;if(!hmG||!hmG.on){e.hidden=true;return;}e.hidden=false;e.classList.toggle("ok",!!hmG.lig);
+function hmAccPinta(){const e=$("hmAcc");if(!e)return;const tk=$("hmTick");if(tk)tk.innerHTML=hmG&&hmG.lig?TICK:"";if(!hmG||!hmG.on||hmG.lig){e.hidden=true;return;}e.hidden=false;e.classList.remove("ok");
   e.innerHTML=hmG.lig?`<span class="ai">✅</span><span class="at"><b>Sesión iniciada con Google</b><small>${(hmG.email||"").replace(/[<>&]/g,"")} · tus datos están a salvo</small></span><span class="ar">›</span>`
    :`<span class="ai">⚠️</span><span class="at"><b>Sin cuenta de Google</b><small>Si cambias de móvil o borras los datos del navegador, podrías perder tu progreso y tu ranking.</small><u>Vincular con Google</u></span><span class="ar">›</span>`;}
 async function hmAccLoad(){try{const on=await gHabilitado();let u=null;try{const s=JSON.parse(localStorage.getItem(SBS)||"null");if(s&&s.access_token){const r=await fetch(SB+"/auth/v1/user",{headers:sbH((await sbSess()).access_token)});if(r.ok)u=await r.json();}}catch(e){}
@@ -832,7 +832,7 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
     const ms=LIST[m]?missOf(LIST[m],m):null,mx=ms&&ms.slice(0,8),cp=LIST[m]?compOf(LIST[m],m):null;
     const miss=ms===null?"":ms.length?`<div class="hmiss" style="--c:${col}"><span>Te faltan:</span>${mx.map(f=>`<button type="button" data-m="${m}" data-d="${f}">${fmtD(f)}</button>`).join("")}${ms.length>8?`<span>+${ms.length-8} más</span>`:""}</div>`:`<div class="hmiss ok">✅ Estás al día</div>`;
     return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><div class="hch">${wmark(m)}<span class="go"${gm}>${go} ›</span></div><div class="hcb"><span class="rgw"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><small>HOY</small></span><span class="tx"><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}${cp?`<span class="hcp"><span class="bar"><i style="width:${cp.pct}%"></i></span><small><b>${cp.pct}%</b> completados · ${cp.n} de ${cp.t}</small></span>`:""}</span></div></div>${rk(m)}${LG_ON?lgRow(m):""}</div>`;};
-  $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
+  $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,""):"Hola"}<span id="hmTick"></span> 👋</h2></div>
   <div id="hmAcc" class="hmacc" role="button" tabindex="0" data-a="profBtn" hidden></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Cruciescaño</b> (Política) a las 19:00 y <b>Crucisport</b> (Deporte) a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
