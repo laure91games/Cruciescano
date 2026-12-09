@@ -726,10 +726,14 @@ function lgDefs(m){return [
  {id:m+"p5",g:"Habilidad",i:"👑",n:"Impecable",d:"Consigue 5 notas de 100",p:s=>[s.p100,5]},
  {id:m+"p20",g:"Habilidad",i:"🏛️",n:"Leyenda",d:"Consigue 20 notas de 100",p:s=>[s.p100,20]},
  {id:m+"p50",g:"Habilidad",i:"💎",n:"Insuperable",d:"Consigue 50 notas de 100",p:s=>[s.p100,50]},
- {id:m+"sp",g:"Habilidad",i:"🧠",n:"Sin ayuda",d:"Nota de 90 o más sin pedir ninguna pista",p:s=>[s.sp,1]},
+ {id:m+"sp1",g:"Habilidad",i:"🧠",n:"Sin ayuda",d:"Nota de 90 o más sin pedir ninguna pista",p:s=>[s.sp,1]},
  {id:m+"sp5",g:"Habilidad",i:"🧩",n:"Autosuficiente",d:"5 crucigramas con nota de 90 o más sin pistas",p:s=>[s.sp,5]},
  {id:m+"sp20",g:"Habilidad",i:"🔮",n:"Cabeza propia",d:"20 crucigramas con nota de 90 o más sin pistas",p:s=>[s.sp,20]},
- {id:m+"sp50",g:"Habilidad",i:"🪄",n:"Mente maestra",d:"50 crucigramas con nota de 90 o más sin pistas",p:s=>[s.sp,50]}];}
+ {id:m+"sp50",g:"Habilidad",i:"🪄",n:"Mente maestra",d:"50 crucigramas con nota de 90 o más sin pistas",p:s=>[s.sp,50]},
+ {id:m+"pu1",g:"Constancia",i:"⏰",n:"Puntual",d:"Completa un crucigrama el mismo día que sale",p:s=>[s.pu,1]},
+ {id:m+"pu5",g:"Constancia",i:"✅",n:"Cumplidor",d:"5 crucigramas completados el mismo día que salen",p:s=>[s.pu,5]},
+ {id:m+"pu20",g:"Constancia",i:"⌚",n:"De reloj",d:"20 crucigramas completados el mismo día que salen",p:s=>[s.pu,20]},
+ {id:m+"pu50",g:"Constancia",i:"🕰️",n:"Cita diaria",d:"50 crucigramas completados el mismo día que salen",p:s=>[s.pu,50]}];}
 function lgMd(iso){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso))}catch(e){return String(iso).slice(0,10)}}
 function lgRank(rows,uid){const mm={};rows.forEach(r=>{const x=mm[r.user_id]||(mm[r.user_id]={id:r.user_id,p:0,n:0,s:0});x.p+=+r.nota||0;x.n++;x.s+=+r.segundos||0;});
   const L=Object.values(mm).map(x=>({id:x.id,p:x.p,a:x.p/x.n,s:x.s}));const me=L.find(x=>x.id===uid);if(!me)return 0;
@@ -738,10 +742,10 @@ async function lgCalc(force){const uid=hmMe();if(!uid)return null;if(!force&&LGC
   let all=[],off=0;while(true){const rows=await sbGet(`resultados?select=user_id,fecha,tablero,nota,segundos,pistas,creado&order=fecha.asc,user_id.asc,tablero.asc&limit=1000&offset=${off}`);all=all.concat(rows);if(rows.length<1000||off>=50000)break;off+=1000;}
   const hoy=madridHoy(),st={},got=[],ins=[],pre=[],preL=[],insL={};
   ["pol","dep"].forEach(m=>{const T=LG_G[m].t,rows=all.filter(r=>r.tablero===m),mine=rows.filter(r=>r.user_id===uid).sort((a,b)=>a.fecha.localeCompare(b.fecha));
-    const s={n:mine.length,rk:0,p100:0,sp:0,pp:0,ray:0,rayo:0,crc:0,up:0},same=new Set();let cur=0;
+    const s={n:mine.length,rk:0,p100:0,sp:0,pp:0,ray:0,rayo:0,crc:0,up:0,pu:0},same=new Set();let cur=0;
     mine.forEach(r=>{const n=+r.nota;if(r.creado&&lgMd(r.creado)===r.fecha)same.add(r.fecha);if(n>=100)s.p100++;if(r.pistas===0){s.pp++;if(n>=90)s.sp++;}
       if(r.segundos!=null){if(r.segundos<T[0]&&n>=90)s.ray=1;if(r.segundos<T[1])s.rayo=1;if(r.segundos<T[2]&&n>=90)s.crc++;}cur=n>=90?cur+1:0;s.up=Math.max(s.up,cur);});
-    let c=0,prev=null;[...same].sort().forEach(f=>{c=prev&&isoAdd(prev,1)===f?c+1:1;prev=f;s.rk=Math.max(s.rk,c);});st[m]=s;
+    s.pu=same.size;let c=0,prev=null;[...same].sort().forEach(f=>{c=prev&&isoAdd(prev,1)===f?c+1:1;prev=f;s.rk=Math.max(s.rk,c);});st[m]=s;
     lgDefs(m).forEach(d=>{const v=d.p(s);if(v[0]>=v[1])got.push(d.id);});
     // insignias
     const L=(typeof LIST!=="undefined"&&LIST&&LIST[m])||[],rel=new Set(relOf(L,m).map(x=>x.fecha)),dn=new Set(mine.map(r=>r.fecha)),meses=[],anios=[];
@@ -778,9 +782,9 @@ async function lgShow(sec,m){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"�
     const S=LG_SEC[sec],mine=S.f(c).filter(i=>i.indexOf(m)===0),ids=new Set(mine),seen=new Set(lgLoad(S.k)||[]);let h="";
     const tile=(id,ic,nm,ok,det,pc)=>{const nw=ids.has(id)&&!seen.has(id);return `<div class="lgc ${ok?"ok":"no"}${nw?" nw":""}" data-det="${esc(det)}">${nw?'<u class="lgd"></u>':""}<i>${ic}</i><b>${esc(nm)}</b>${ok||pc==null?"":`<span class="lgp"><u style="width:${pc}%"></u></span>`}</div>`;};
     $("lgDet").textContent=sec==="p"?"Toca una para ver el detalle.":"";$("lgDet").hidden=sec!=="p";
-    if(sec==="l"){const D=lgDefs(m),SR=[["c","Crucigramas completados","Total de crucigramas que has completado","Constancia"],["r","Racha","Días seguidos jugando el propio día","Constancia"],["p","Notas de 100","Crucigramas completados con un 100","Habilidad"],["sp","Sin pistas","Crucigramas con nota de 90 o más sin pedir ninguna pista","Habilidad"]];let lastG="";
+    if(sec==="l"){const D=lgDefs(m),SR=[["c","Crucigramas completados","Total de crucigramas que has completado","Constancia"],["r","Racha","Días seguidos jugando el propio día","Constancia"],["p","Notas de 100","Crucigramas completados con un 100","Habilidad"],["sp","Sin pistas","Crucigramas con nota de 90 o más sin pedir ninguna pista","Habilidad"],["pu","Puntual","Crucigramas completados el mismo día que salen","Constancia"]];let lastG="";
       SR.forEach(([k,t,dsc,g])=>{
-        h+=`<div class="lgsr"><b>${t}</b><small>${dsc}</small></div><div class="lgg c4">`+D.filter(d=>d.id.indexOf(m+k)===0&&!(k==="p"&&d.id.indexOf(m+"p")!==0)).filter(d=>k!=="s"||true).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1])),nw=ok&&!seen.has(d.id),lb=k==="r"?v[1]+" días":"×"+v[1];
+        h+=`<div class="lgsr"><b>${t}</b><small>${dsc}</small></div><div class="lgg c4">`+D.filter(d=>new RegExp("^"+m+k+"\\d+$").test(d.id)).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1])),nw=ok&&!seen.has(d.id),lb=k==="r"?v[1]+" días":"×"+v[1];
           return `<div class="lgc lgd3 ${ok?"ok":"no"}${nw?" nw":""}" data-det="">${nw?'<u class="lgd"></u>':""}<i>${d.i}</i><b>${esc(d.n)}</b><small class="lgq" style="font-weight:700;color:var(--ink)">${lb}</small>${ok?"":`<span class="lgp"><u style="width:${pc}%"></u></span><small class="lgq">${Math.min(v[0],v[1])} / ${v[1]}</small>`}</div>`;}).join("")+`</div>`;});
       $("lgSum").textContent=mine.length+" de "+D.length+" desbloqueados";}
     else if(sec==="i"){const I=c.insL[m];h+=`<div class="lgh">Insignias de oro por mes</div>`;
