@@ -133,7 +133,7 @@ button.cd{cursor:pointer}
 #menu{display:none!important}
 .src .dash{display:none!important}
 #statsEnd,#endAv,.nextbox .nb-f{display:none!important}
-.hmb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.hmb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .hmb button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-size:22px;color:var(--ink);cursor:pointer}.hmb span{font-size:12px;font-weight:600}
 .hmf{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}.hmi{font-size:22px;line-height:1;vertical-align:-3px}.hmf .hmr{display:inline-flex;align-items:center;gap:5px;position:relative}#fbBtnM,#fbTabs button{position:relative}.hmf a{text-decoration:none}
 .hmr{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px;cursor:pointer;text-decoration:underline}
@@ -714,7 +714,7 @@ function wmark(m){const lg=m==="pol"?LOGO_POL:LOGO_DEP;
 const hmMe=()=>{try{const x=JSON.parse(localStorage.getItem(SBS)||"null");return x&&x.uid}catch(e){return null}};
 function hmRkHtml(m){const r=HMR[m];if(!hmMe())return"";
   const cel=(t,v)=>{let x="–",sub="";if(v&&v.pos){x=(["🥇","🥈","🥉"][v.pos-1]||"")+v.pos+".º";sub=`de ${v.tot}`;}else if(v&&v.tot){sub=`de ${v.tot}`;}
-    return `<div data-rp="${t==="Hoy"?"dia":t.toLowerCase()}" role="button" tabindex="0" style="cursor:pointer"><small>${t}</small><b>${r?x:"…"}</b><em>${r?sub||"sin jugar":"&nbsp;"}</em></div>`;};
+    return `<div data-rp="${t==="Hoy"?"dia":t.toLowerCase()}" data-rb="${m}" role="button" tabindex="0" style="cursor:pointer"><small>${t}</small><b>${r?x:"…"}</b><em>${r?sub||"sin jugar":"&nbsp;"}</em></div>`;};
   return cel("Hoy",r&&r.dia)+cel("Semana",r&&r.sem)+cel("Mes",r&&r.mes)+cel("Total",r&&r.tot);}
 async function hmRanks(){const uid=hmMe();if(!uid)return;
   for(const m of ["pol","dep"]){try{const L=LIST[m];if(!L)continue;const rel=relOf(L,m);if(!rel.length)continue;
@@ -829,7 +829,7 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Cruciescaño</b> (Política) a las 19:00 y <b>Crucisport</b> (Deporte) a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
   
-  <div class="hmb"><button type="button" data-a="rankBtn">🏆<span>Ranking</span></button><button type="button" data-a="statsBtn">📊<span>Estadísticas</span></button><button type="button" data-a="profBtn">👤<span>Mi perfil</span></button><button type="button" data-a="avBtnM">🔔<span>Avisos</span></button></div>
+  <div class="hmb"><button type="button" data-a="statsBtn">📊<span>Estadísticas</span></button><button type="button" data-a="profBtn">👤<span>Mi perfil</span></button><button type="button" data-a="avBtnM">🔔<span>Avisos</span></button></div>
   <div class="hmf"><button type="button" class="hmr" data-a="rules"><span class="hmi">📖</span> Cómo se juega</button><button type="button" class="hmr" data-a="fbBtnM"><span class="hmi">💬</span> Feedback <b class="lgn" data-fbdot hidden></b></button><a class="hmr" href="https://x.com/Cruciescano" target="_blank" rel="noopener"><span class="hmi">𝕏</span> Síguenos</a></div></div>`;}
 function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
   try{const cur=DEP?"dep":"pol",oth=DEP?"pol":"dep";let go=null;try{go=sessionStorage.getItem("cruciGo");sessionStorage.removeItem("cruciGo")}catch(e){}
@@ -850,7 +850,7 @@ function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
     const nv=ev.target.closest("[data-nav]");if(nv){const [yy,mm]=calYM.split("-").map(Number),t=new Date(yy,mm-1+Number(nv.dataset.nav),1);calYM=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");homeRender();return;}
     const c=ev.target.closest("[data-m]");if(c){homeGo(c.dataset.m);return;}
     const cv=ev.target.closest("[data-cal]");if(cv){homeView=cv.dataset.cal;calYM=null;try{gcEv("menu-calendario","🗓️ Abre el calendario de un juego")}catch(e){}homeRender();$("home").scrollTop=0;return;}
-    const rp=ev.target.closest("[data-rp]");if(rp){rPer=rp.dataset.rp;if(rPer==="dia")rFecha=madridHoy();try{showRank()}catch(e){}return;}
+    const rp=ev.target.closest("[data-rp]");if(rp){rPer=rp.dataset.rp;if(rPer==="dia")rFecha=madridHoy();try{if(rp.dataset.rb&&window.rSetV)rSetV(rp.dataset.rb);showRank()}catch(e){}return;}
     const a=ev.target.closest("[data-a]");if(!a)return;const id=a.dataset.a;if(id.indexOf("lgs-")===0){const q=id.split("-");lgShow(q[1],q[2]);return;}if(id==="rules"){$("mRules").classList.add("show");return;}const el=$(id);if(el)el.click();});
   h.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[data-cal]")){ev.preventDefault();ev.target.click();}});
   const br=document.querySelector(".brand");if(br){br.style.cursor="pointer";br.addEventListener("click",()=>showHome());}
@@ -1065,7 +1065,7 @@ $("pfRank").onclick=()=>{$("mProf").classList.remove("show");showRank();};$("pfS
 function showRank(){rFillSel();["mEnd","mBoards","mRules","mStats"].forEach(m=>$(m).classList.remove("show"));$("mRank").classList.add("show");gcEv("abre-ranking","🏆 Abre el ranking");showRankPer(rPer);}
 $("rankBtn").onclick=showRank;$("closeRank").onclick=()=>$("mRank").classList.remove("show");
 [...$("rTabs").children].forEach(b=>b.onclick=()=>showRankPer(b.dataset.p));
-{let rb=DEP?"dep":"pol";const ap=v=>{[...$("rBT").children].forEach(x=>x.classList.toggle("on",x.dataset.b===v));$("rCols").className="rcols v-"+v;};ap(rb);[...$("rBT").children].forEach(b=>b.onclick=()=>ap(b.dataset.b));}
+{let rb=DEP?"dep":"pol";const ap=v=>{[...$("rBT").children].forEach(x=>x.classList.toggle("on",x.dataset.b===v));$("rCols").className="rcols v-"+v;};window.rSetV=ap;ap(rb);[...$("rBT").children].forEach(b=>b.onclick=()=>ap(b.dataset.b));}
 function showEnd(){updDash();calYM=null;endCalRender();if($("home")&&$("home").classList.contains("show"))return;rankFlow();const pts=score(),t=elapsed();const rk=B.news?streak():0;
   const emo=order.map(i=>EMO[S.solved[i]!==undefined?S.solved[i]:0]).join("");
   $("endTitle").textContent=S.gaveUp?"Te has rendido":"¡Crucigrama completo!";
