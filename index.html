@@ -1105,8 +1105,8 @@ function showEnd(){updDash();calYM=null;endCalRender();if($("home")&&$("home").c
   try{$("card").src=drawCard(pts,t,rk);}catch(e){}try{$("solImg").src=drawSolution();}catch(e){}try{setPrev();}catch(e){}
   const en=$("endNews");en.innerHTML="";if(W.some(w=>w.res)){const h=document.createElement("h3");h.textContent="Palabra a palabra";en.appendChild(h);
     order.forEach(i=>{const w=W[i];const r=document.createElement("div");r.className="pw";const b=document.createElement("b");b.textContent=w.a;r.appendChild(b);const lv=S.solved[i];const pp=document.createElement("span");pp.className="pp";
-      pp.textContent=lv!==undefined?"+"+PTS[lv]:"0";pp.style.background=["#8391ab","#2f8f5b","#c9a227","#e07b2a","#7b61c9","#8391ab"][lv||0];r.insertBefore(pp,b);
-      const pl=document.createElement("span");pl.className="pl";pl.textContent=["sin resolver","a la primera","con la 2.ª pista","con la definición","con la primera letra","desvelada"][lv||0];r.appendChild(pl);
+      const nf=(S.fails&&S.fails[i])||0;pp.textContent=lv!==undefined?"+"+wp(S,i):"0";pp.style.background=["#8391ab","#2f8f5b","#c9a227","#e07b2a","#7b61c9","#8391ab"][lv||0];r.insertBefore(pp,b);
+      const pl=document.createElement("span");pl.className="pl";pl.textContent=["sin resolver","a la primera","con la 2.ª pista","con la definición","con la primera letra","desvelada"][lv||0]+(nf?" · "+nf+(nf>1?" fallos":" fallo")+" (−"+(2*nf)+")":"");r.appendChild(pl);
       const t=document.createElement("p");t.textContent=w.res||"";r.appendChild(t);if(w.u)r.appendChild(newsLink(w));en.appendChild(r);});}
   $("endTime").textContent+=rk>1?" · 🔥 racha de "+rk+" días":"";
   $("mEnd").classList.add("show");}
