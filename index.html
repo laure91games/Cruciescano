@@ -374,8 +374,12 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .lgh2{font:700 17px Georgia,serif;color:var(--c);margin:18px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--c)}.lgb{position:relative}.lgb.nw{box-shadow:0 0 0 2px var(--accent)}.lgt{position:absolute;top:-8px;right:6px;background:var(--accent);color:#fff;font:700 10px system-ui;padding:2px 6px;border-radius:8px;font-style:normal}
 .hm{padding:8px 14px 10px;gap:7px}.hmt h2{font-size:22px;margin:0}.hmt small{font-size:12px}.hc{padding:9px 12px;gap:6px}.hc .rg{width:48px;height:48px}.hc .rg i{font-size:13px}.hcb{gap:10px}.hch .wm,.hch svg.logo{max-height:34px}
 .hrk>div{padding:3px 4px}.hrk b{font-size:15px}.hcw{gap:5px}.hlr{margin:4px 0 8px}.hmb button{padding:7px 4px;font-size:18px;gap:2px}.hmb{margin-top:0}.hmf{gap:14px;font-size:13px}
+#mLg .card{padding:14px 14px 12px}#mLg h2{margin:0 0 4px;font-size:20px}#mLg .lgs{margin:0 0 6px;font-size:13px}.lgdet{min-height:2.6em;margin:0 0 4px;padding:6px 8px;border-radius:10px;background:var(--word);font:600 12.5px/1.3 system-ui;color:var(--ink)}
+.lgh{margin:8px 0 5px}.lgg.c4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lgc{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;min-height:62px;justify-content:center}
+.lgc i{font-style:normal;font-size:22px;line-height:1}.lgc b{font:700 10px/1.15 system-ui;text-align:center;color:var(--ink)}.lgc.no{opacity:.55}.lgc.no i{filter:grayscale(1)}.lgc.ok{border-color:#c9a227;background:color-mix(in srgb,#c9a227 14%,var(--paper))}.lgc.nw{box-shadow:0 0 0 2px var(--accent)}
+.lgc .lgp{width:80%;height:4px;margin:2px 0 0}.lgd{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
 </style>
-<div class="modal" id="mLg"><div class="card"><button class="xclose" id="closeLg" aria-label="Cerrar">✕</button><h2 id="lgTit">🏅 Logros</h2><p class="lgs" id="lgSum"></p><div id="lgBody"></div></div></div>
+<div class="modal" id="mLg"><div class="card"><button class="xclose" id="closeLg" aria-label="Cerrar">✕</button><h2 id="lgTit">🏅 Logros</h2><p class="lgs" id="lgSum"></p><p class="lgdet" id="lgDet"></p><div id="lgBody"></div></div></div>
 
 <div class="modal" id="mProf"><div class="card"><button class="xclose" id="closeProf" aria-label="Cerrar">✕</button>
   <h2>Mi perfil</h2>
@@ -764,22 +768,26 @@ async function lgCheck(announce){if(!LG_ON)return;try{const c=await lgCalc(!!ann
       setTimeout(()=>flashMsg("🏅 "+(dd?"Logro desbloqueado: ":"Nuevo: ")+t),k*2500+800);});}
     if(!old||cur.length!==old.length)lgPut("crucilga",cur);lgBadges();}catch(e){}}
 function lgFill(){lgBadges();}
-async function lgShow(sec,m){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"🏆 Premios"};$("lgTit").innerHTML=T[sec]+' <small style="font:700 15px Georgia,serif;color:'+LG_G[m].c+'">· '+LG_G[m].n+'</small>';$("mLg").classList.add("show");$("lgBody").innerHTML="";$("lgSum").textContent="Cargando…";
+async function lgShow(sec,m){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"🏆 Premios"};$("lgTit").innerHTML=T[sec]+' <small style="font:700 15px Georgia,serif;color:'+LG_G[m].c+'">· '+LG_G[m].n+'</small>';$("mLg").classList.add("show");$("lgBody").innerHTML="";$("lgSum").textContent="Cargando…";$("lgDet").textContent="";
+  const esc=x=>String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
   try{const c=await lgCalc(true);if(!c){$("lgSum").textContent="Juega un crucigrama para empezar.";return;}
-    const S=LG_SEC[sec],mine=S.f(c).filter(i=>i.indexOf(m)===0),ids=new Set(mine),seen=new Set(lgLoad(S.k)||[]),nw=id=>ids.has(id)&&!seen.has(id)?" nw":"",tag=id=>nw(id)?'<em class="lgt">¡Nuevo!</em>':"";let h="";
-    if(sec==="l"){const D=lgDefs(m);["Constancia","Habilidad"].forEach(gr=>{h+=`<div class="lgh">${gr}</div><div class="lgg">`+D.filter(d=>d.g===gr).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1]));
-        return `<div class="lgb ${ok?"ok":"no"}${nw(d.id)}">${tag(d.id)}<i>${d.i}</i><b>${d.n}</b><small>${d.d}</small>${ok||v[1]<=1?"":`<div class="lgp"><u style="width:${pc}%"></u></div><small>${Math.min(v[0],v[1])} / ${v[1]}</small>`}</div>`;}).join("")+`</div>`;});
+    const S=LG_SEC[sec],mine=S.f(c).filter(i=>i.indexOf(m)===0),ids=new Set(mine),seen=new Set(lgLoad(S.k)||[]);let h="";
+    const tile=(id,ic,nm,ok,det,pc)=>{const nw=ids.has(id)&&!seen.has(id);return `<div class="lgc ${ok?"ok":"no"}${nw?" nw":""}" data-det="${esc(det)}">${nw?'<u class="lgd"></u>':""}<i>${ic}</i><b>${esc(nm)}</b>${ok||pc==null?"":`<span class="lgp"><u style="width:${pc}%"></u></span>`}</div>`;};
+    $("lgDet").textContent="Toca una para ver cómo se consigue.";
+    if(sec==="l"){const D=lgDefs(m);["Constancia","Habilidad"].forEach(gr=>{h+=`<div class="lgh">${gr}</div><div class="lgg c4">`+D.filter(d=>d.g===gr).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1]));
+        return tile(d.id,d.i,d.n,ok,d.n+": "+d.d+(ok||v[1]<=1?"":" ("+Math.min(v[0],v[1])+" de "+v[1]+")"),v[1]<=1?null:pc);}).join("")+`</div>`;});
       $("lgSum").textContent=mine.length+" de "+D.length+" desbloqueados";}
     else if(sec==="i"){const I=c.insL[m];h+=`<div class="lgh">Insignias de oro por mes</div>`;
       if(!I.meses.length)h+=`<p class="lgs">Aún no hay meses disponibles.</p>`;
-      h+=`<div class="lgg">`+I.meses.map(x=>{const id=m+"m"+x.k,ok=x.gold,nm=new Date(x.k+"-15T12:00:00Z").toLocaleDateString("es-ES",{month:"long",year:"numeric"});
-        return `<div class="lgb ${ok?"ok":"no"}${nw(id)}">${tag(id)}<i>🎖️</i><b>${nm}</b><small>${ok?"Mes completo":"Completa todos los días del mes"}</small>${ok?"":`<div class="lgp"><u style="width:${Math.round(100*x.done/x.tot)}%"></u></div><small>${x.done} / ${x.tot}</small>`}</div>`;}).join("")+`</div>`;
-      I.anios.forEach(a=>{const id=m+"y"+a.y;h+=`<div class="lgg" style="margin-top:8px"><div class="lgb ${a.gold?"ok":"no"}${nw(id)}" style="grid-column:1/-1">${tag(id)}<i>🏆</i><b>Año ${a.y}</b><small>Consigue las 12 insignias de oro del año</small>${a.gold?"":`<div class="lgp"><u style="width:${Math.round(100*a.g/12)}%"></u></div><small>${a.g} / 12</small>`}</div></div>`;});
+      h+=`<div class="lgg c4">`+I.meses.map(x=>{const id=m+"m"+x.k,ok=x.gold,d=new Date(x.k+"-15T12:00:00Z"),nm=d.toLocaleDateString("es-ES",{month:"short"}).replace(".","")+" "+String(x.k).slice(2,4),full=d.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+        return tile(id,"🎖️",nm,ok,full+": "+(ok?"mes completo":"completa todos los días del mes ("+x.done+" de "+x.tot+")"),Math.round(100*x.done/x.tot));}).join("")+`</div>`;
+      h+=`<div class="lgh">Año</div><div class="lgg c4">`+I.anios.map(a=>tile(m+"y"+a.y,"🏆",String(a.y),a.gold,"Año "+a.y+": consigue las 12 insignias de oro del año ("+a.g+" de 12)",Math.round(100*a.g/12))).join("")+`</div>`;
       $("lgSum").textContent=mine.length+" insignias de oro";}
     else{const L=c.preL.filter(x=>x.m===m).sort((a,b)=>b.k.localeCompare(a.k));
-      h+=L.length?`<div class="lgg">`+L.map(x=>`<div class="lgb ok${nw(x.id)}">${tag(x.id)}<i>${["","🥇","🥈","🥉"][x.pos]}</i><b>${x.g}</b><small>${x.t}</small></div>`).join("")+`</div>`:`<p class="lgs">Todavía no has conseguido premios.</p>`;
-      h+=`<p class="lgs" style="margin-top:12px">Premios al podio (oro, plata y bronce) del ranking de cada semana, mes y año, cuando el periodo se cierra. El primero es el de la semana del 7 al 13 de diciembre.</p>`;$("lgSum").textContent=L.length+" premios";}
+      h+=L.length?`<div class="lgg c4">`+L.map(x=>tile(x.id,["","🥇","🥈","🥉"][x.pos],x.g,true,x.g+" · "+x.t+": "+["","oro","plata","bronce"][x.pos],null)).join("")+`</div>`:`<p class="lgs">Todavía no has conseguido premios.</p>`;
+      h+=`<p class="lgs" style="margin-top:10px;font-weight:500">Podio (oro, plata, bronce) del ranking de cada semana, mes y año al cerrarse el periodo. El primero: la semana del 7 al 13 de diciembre.</p>`;$("lgSum").textContent=L.length+" premios";}
     $("lgBody").innerHTML=h;lgPut(S.k,[...new Set([...(lgLoad(S.k)||[]),...mine])]);lgBadges();}catch(e){$("lgSum").textContent="No se han podido cargar. Inténtalo de nuevo.";}}
+$("lgBody").onclick=e=>{const t=e.target.closest(".lgc");if(!t)return;$("lgDet").textContent=t.dataset.det||"";const nw=t.querySelector(".lgd");if(nw)nw.remove();t.classList.remove("nw");};
 $("closeLg").onclick=()=>$("mLg").classList.remove("show");
 function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"pol";let nick="";try{nick=localStorage.getItem("crucinick")||""}catch(e){}
   const dia=(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}));let first=false;try{first=!localStorage.getItem("crucihome1");localStorage.setItem("crucihome1","1")}catch(e){}
