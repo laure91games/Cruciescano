@@ -1,5 +1,142 @@
 [
  {
+  "fecha": "2026-11-30",
+  "t": "Deporte · 30 nov",
+  "nota": "Deporte del lunes 30 de noviembre de 2026",
+  "w": [
+   {
+    "a": "ALAVES",
+    "r": 0,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Vitoria lo vio visitar el Bernabéu en la jornada del 28-N.",
+     "Equipo vasco de camiseta azul y blanca que juega en Mendizorroza.",
+     "El Deportivo ___, rival madridista del 28 de noviembre."
+    ],
+    "res": "El Real Madrid recibió al Alavés en el Bernabéu el 28 de noviembre, en una jornada de Liga con mucha atención mediática en España.",
+    "m": "EFE"
+   },
+   {
+    "a": "LUSAIL",
+    "r": 0,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Allí la F1 corrió bajo focos, en el desierto.",
+     "Circuito catarí donde se disputó el Gran Premio de Catar.",
+     "Gran Premio de Catar en el circuito de ___."
+    ],
+    "res": "El Gran Premio de Catar de Fórmula 1 se disputó en el circuito de Lusail, bajo focos, con Mercedes haciendo doblete en el podio.",
+    "m": "EFE"
+   },
+   {
+    "a": "BOLONIA",
+    "r": 2,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Italia y España se jugaron allí la Copa más antigua.",
+     "Ciudad italiana sede de la final de la Copa Davis.",
+     "Final de Copa Davis en ___, Italia."
+    ],
+    "res": "La final de la Copa Davis se disputó en Bolonia y terminó con victoria de Italia sobre España por dos eliminatorias a una.",
+    "m": "EFE"
+   },
+   {
+    "a": "MUSETTI",
+    "r": 2,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Sus individuales y el dobles decidieron la final italiana.",
+     "Tenista italiano de revés a una mano, protagonista en la Davis.",
+     "Lorenzo ___, tenista de Carrara."
+    ],
+    "res": "Lorenzo Musetti fue una pieza clave de Italia en la final de la Copa Davis, con sus partidos de individual y el dobles decisivo.",
+    "m": "EFE"
+   },
+   {
+    "a": "ANTONELLI",
+    "r": 2,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Italiano que corre más que sus años.",
+     "Joven piloto de Mercedes que ganó en Catar.",
+     "Kimi ___, el joven talento de Mercedes."
+    ],
+    "res": "Kimi Antonelli ganó el Gran Premio de Catar y Mercedes logró el uno-dos junto a Russell, con Verstappen como subcampeón.",
+    "m": "EFE"
+   },
+   {
+    "a": "CICLISTA",
+    "r": 4,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Pedalea, escala puertos y suda la camiseta.",
+     "Deportista que compite en el Tour de Francia.",
+     "Corredor de bicicleta: el ___ de ruta."
+    ],
+    "res": "El ciclista es el deportista que compite sobre una bicicleta, ya sea en ruta, en pista o en montaña, como en el Tour de Francia.",
+    "m": "Trivial"
+   },
+   {
+    "a": "RIAZOR",
+    "r": 5,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Estadio gallego a orillas del mar, junto a la playa.",
+     "Campo del Deportivo de La Coruña.",
+     "Estadio del Dépor en La Coruña: ___."
+    ],
+    "res": "Riazor es el estadio del Deportivo de La Coruña, situado junto a la playa y uno de los campos más reconocibles de Galicia.",
+    "m": "Trivial"
+   },
+   {
+    "a": "NATACION",
+    "r": 6,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Crol, espalda, braza y mariposa son sus estilos.",
+     "Deporte olímpico que se practica en piscina.",
+     "Deporte acuático: los cuatro estilos de la ___."
+    ],
+    "res": "La natación es un deporte olímpico que se practica en piscina o aguas abiertas, con cuatro estilos: crol, espalda, braza y mariposa.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ESTADIO",
+    "r": 8,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Recinto con gradas donde juega el equipo local.",
+     "Lugar de partidos con césped y miles de aficionados.",
+     "Santiago Bernabéu es un famoso ___ de fútbol."
+    ],
+    "res": "Un estadio es el recinto con gradas donde se celebran partidos y competiciones, como el Santiago Bernabéu o el Camp Nou.",
+    "m": "Trivial"
+   },
+   {
+    "a": "COPA",
+    "r": 1,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Trofeo en forma de vaso que levanta el campeón.",
+     "Se levanta en la final tras ganar el torneo.",
+     "Trofeo de campeón: el de la Davis o el del Mundo de fútbol."
+    ],
+    "res": "La copa es el trofeo clásico que recibe el campeón de un torneo, como la Copa del Rey de fútbol o la Copa Davis de tenis.",
+    "m": "Trivial"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-01",
   "t": "Deporte · 1 dic",
   "nota": "Deporte del martes 1 de diciembre de 2026",
