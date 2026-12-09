@@ -57,7 +57,7 @@ h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-
 .grp{display:flex;flex-direction:column;gap:12px}.grp>section{margin:0;min-width:0}
 @media(min-width:1000px){.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.grp>section{max-height:470px;overflow-y:auto}.grp>#sua,.grp>#sju,.grp>#svcre,.grp>#svco{grid-column:span 2}.grp>#svfn,.grp>#sev{max-height:none}.grp>#sju{max-height:520px;overflow:auto}}
 </style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 18:08 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 18:15 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="grp" id="board">
@@ -278,6 +278,7 @@ setInterval(load,60000);
 .rz{display:block;position:sticky;bottom:-8px;margin:2px -6px -8px auto;width:20px;height:20px;cursor:nwse-resize;touch-action:none;opacity:.55;background:linear-gradient(135deg,transparent 52%,var(--muted) 52%,var(--muted) 58%,transparent 58%,transparent 72%,var(--muted) 72%,var(--muted) 78%,transparent 78%)}.rz:hover{opacity:1}
 #board>section.min{height:auto!important;max-height:none!important;overflow:hidden}#board>section.min>*:not(h2){display:none!important}#board>section.min h2{border-bottom:0;margin-bottom:0;padding-bottom:0}
 #board>section.sel{outline:3px solid #2c5fb8;outline-offset:-1px}#board>section.sel .sl{background:#2c5fb8;color:#fff;border-color:#2c5fb8}
+#board>section [style*="max-height"]{max-height:none!important}.zc{min-width:0}
 .sortable-ghost{opacity:.35}.sortable-fallback{opacity:.9;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:99}
 #lyBar{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,#2c5fb8 14%,var(--paper));border:1px solid #2c5fb8;font-size:13px}#lyBar button{font:600 13px system-ui;padding:6px 10px;border-radius:8px;border:1px solid #2c5fb8;background:var(--paper);color:var(--ink);cursor:pointer}
 #lyR{font-size:12px;color:var(--muted)}
@@ -290,6 +291,8 @@ L.o=Array.isArray(L.o)?L.o:[];L.m=L.m||{};L.h=L.h||{};L.s=L.s||{};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
 const B=document.getElementById("board");if(!B)return;
 const secs=()=>[...B.children].filter(x=>x.tagName==="SECTION");
+const DSP={};const D2=new Set(["sua","sju","svcre","svco"]);
+function zoomSec(sec){const zc=sec.querySelector(":scope>.zc");if(!zc)return;const d=D2.has(sec.id)?2:1,sp=L.s[sec.id]||d;zc.style.zoom=isGrid()?Math.sqrt(sp/d).toFixed(3):1;}
 const isGrid=()=>getComputedStyle(B).display==="grid";
 // restaurar orden (los no guardados van al final)
 const byId={};secs().forEach(x=>byId[x.id]=x);
@@ -308,23 +311,26 @@ secs().forEach(sec=>{const h2=sec.querySelector("h2");if(!h2||!sec.id)return;
   const sl=document.createElement("button");sl.type="button";sl.className="sl";sl.title="Seleccionar (para mover varios a la vez)";sl.textContent="☐";h2.insertBefore(sl,dh.nextSibling);
   const mn=document.createElement("button");mn.type="button";mn.className="mn";mn.title="Minimizar / expandir";h2.appendChild(mn);
   const rz=document.createElement("span");rz.className="rz";rz.title="Arrastra para cambiar el tamaño (doble clic: restablecer)";sec.appendChild(rz);
+  const zc=document.createElement("div");zc.className="zc";[...sec.childNodes].forEach(n=>{if(n!==h2&&n!==rz)zc.appendChild(n);});h2.after(zc);
   setMin(sec,!!L.m[sec.id]);
   if(L.h[sec.id]){sec.style.height=L.h[sec.id]+"px";sec.style.maxHeight="none";}
   if(L.s[sec.id])sec.style.gridColumn="span "+L.s[sec.id];
+  zoomSec(sec);
   sl.onclick=ev=>{ev.stopPropagation();toggleSel(sec);};
   mn.onclick=ev=>{ev.stopPropagation();setMin(sec,!sec.classList.contains("min"));save();};
   rz.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();rz.setPointerCapture(e.pointerId);
     const grid=isGrid(),gr=B.getBoundingClientRect(),gap=14,colW=(gr.width-2*gap)/3,sx=e.clientX,sy=e.clientY,sh=sec.offsetHeight,sw=sec.offsetWidth;
     const mv=ev=>{const h=Math.max(70,Math.round(sh+ev.clientY-sy));sec.style.height=h+"px";sec.style.maxHeight="none";L.h[sec.id]=h;
-      if(grid){const sp=Math.max(1,Math.min(3,Math.round((sw+ev.clientX-sx+gap)/(colW+gap))));sec.style.gridColumn="span "+sp;L.s[sec.id]=sp;}};
+      if(grid){const sp=Math.max(1,Math.min(3,Math.round((sw+ev.clientX-sx+gap)/(colW+gap))));sec.style.gridColumn="span "+sp;L.s[sec.id]=sp;zoomSec(sec);}};
     const up=()=>{rz.removeEventListener("pointermove",mv);rz.removeEventListener("pointerup",up);rz.removeEventListener("pointercancel",up);save();};
     rz.addEventListener("pointermove",mv);rz.addEventListener("pointerup",up);rz.addEventListener("pointercancel",up);});
-  rz.ondblclick=()=>{sec.style.height="";sec.style.maxHeight="";sec.style.gridColumn="";delete L.h[sec.id];delete L.s[sec.id];save();};
+  rz.ondblclick=()=>{sec.style.height="";sec.style.maxHeight="";sec.style.gridColumn="";delete L.h[sec.id];delete L.s[sec.id];zoomSec(sec);save();};
 });
 new Sortable(B,{draggable:"section",handle:"h2",filter:".mn,.sl,a,input,label,select,button",preventOnFilter:false,animation:150,
   forceFallback:true,fallbackOnBody:true,fallbackTolerance:4,delay:120,delayOnTouchOnly:true,touchStartThreshold:5,
   multiDrag:true,multiDragKey:"F24",selectedClass:"sel",ghostClass:"sortable-ghost",
     onEnd:()=>{L.o=secs().map(x=>x.id);save();pintaSel();}});
+addEventListener("resize",()=>secs().forEach(zoomSec));
 document.getElementById("lyMin").onclick=()=>{sel().forEach(x=>setMin(x,true));save();};
 document.getElementById("lyExp").onclick=()=>{sel().forEach(x=>setMin(x,false));save();};
 document.getElementById("lyNo").onclick=()=>{sel().forEach(x=>Sortable.utils.deselect(x));pintaSel();};
