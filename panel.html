@@ -15,7 +15,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;t
 th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{display:inline-block;height:10px;background:var(--accent);border-radius:3px;vertical-align:middle;margin-right:6px}
 .anon{color:var(--muted)}button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
 .tabs{display:flex;gap:8px;margin:0 0 10px}.tabs button{flex:1;background:var(--paper);color:inherit;border:2px solid var(--accent)}.tabs button.on{background:var(--accent);color:#fff}.lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}.gr{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:18px;overflow-x:auto}.gc{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.gc .st{width:100%;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}.gc .st i{display:block;width:100%}.gc b{font:700 12px system-ui;margin-bottom:3px}.gc small{font:11px system-ui;color:var(--muted);margin-top:4px;white-space:nowrap}.err{color:var(--accent)}.row{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0}.row i{display:inline-block;width:46px;color:var(--muted);font-style:normal;text-align:right}.row .bar{margin:0}
-@media(max-width:999px){main{display:flex;flex-direction:column}.top,#mas,.col,#viz{display:contents}main>section,#mas section{order:20}#mas #sfb{order:1}#sgr{order:2}#sju{order:3}#viz section{order:4}#sua{order:0}#mas #sur{order:13}#mas #sat{order:14}#mas #ssj{order:15}#mas #std{order:16}#mas #sev{order:17}#mas #str{order:18}main>p:last-child{order:9}}
+@media(max-width:999px){main{display:flex;flex-direction:column}}
 @media(min-width:1000px){main{max-width:1800px;padding:22px 28px 50px}.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.k{padding:8px 12px}.k b{font-size:22px}.k span{font-size:12px}.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-bottom:14px;align-items:start}.top>section{margin:0}.gr{height:170px}#sju{max-height:330px;overflow-y:auto}#sju table{font-size:13px}#sju th,#sju td{padding:6px 5px}
 #mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.col{display:flex;flex-direction:column;gap:14px;min-width:0}.col>section{margin:0}#mas table{font-size:13px}#mas th,#mas td{padding:7px 4px}}
 
@@ -52,34 +52,42 @@ h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-
 .wr{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px}.wr .wn{flex:0 0 84px;font-weight:700;overflow:hidden;text-overflow:ellipsis}.wr .wb{flex:1;height:14px;background:rgba(120,140,180,.15);border-radius:7px;overflow:hidden}.wr .wb i{display:block;height:100%;border-radius:7px}.wr .wv{flex:0 0 62px;text-align:right;color:var(--muted);font-size:12px}
 .act{display:flex;align-items:center;gap:6px;justify-content:flex-end}.act .dots{display:flex;gap:2px}.act .dots i{width:6px;height:12px;border-radius:2px;background:rgba(120,140,180,.25)}.act .dots i.on{background:#16a34a}
 @media(min-width:1000px){#viz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px;align-items:start}#viz section{margin:0}#svcre,#svco{grid-column:span 2}}
-#ua th{position:sticky;top:0;background:var(--paper)}</style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 14:20 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+#ua th{position:sticky;top:0;background:var(--paper)}
+.gt{margin:22px 0 10px;font-size:15px;letter-spacing:.02em;color:var(--ink);padding-bottom:6px;border-bottom:2px solid var(--line)}
+.grp{display:flex;flex-direction:column;gap:12px}.grp>section{margin:0;min-width:0}
+@media(min-width:1000px){.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.grp>section{max-height:470px;overflow-y:auto}.grp>#sua,.grp>#sju,.grp>#svcre,.grp>#svco{grid-column:span 2}.grp>#svfn,.grp>#sev{max-height:none}.grp>#sju{max-height:520px;overflow:auto}}
+</style></head><body><main id="pm" hidden>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 14:35 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
+<h3 class="gt">🔴 Ahora</h3>
+<div class="grp">
 <section id="sua"><h2>Última actividad</h2><p class="sub" style="margin:0 0 8px">Día: <input type="date" id="uad" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit"> <button id="uaa" style="padding:5px 10px;font-size:13px">Todos</button> <span id="uan"></span></p><div id="uaw" style="max-height:440px;overflow:auto"><table id="ua"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></div></section>
-<div class="top">
-<section id="sgr"><h2>Crucigramas resueltos por día</h2><p class="sub" style="margin:0 0 8px"><span class="lg" style="background:#d62839"></span> Política &nbsp; <span class="lg" style="background:#1a7f4b"></span> Deporte · día en que se resolvieron (hora de Madrid)</p><div id="gr"></div></section>
-<section id="sju"><h2>Jugadores</h2><table id="tu"><thead><tr><th data-k="nombre">Jugador</th><th data-k="n">Completados</th><th data-k="media">Media</th><th data-k="mejor">Mejor</th><th data-k="racha" title="Días seguidos jugando el propio día (hasta hoy)">Racha actual</th><th data-k="ultimo">Último día</th><th data-k="seg">Tiempo medio</th><th data-k="pistas">Pistas</th><th data-k="hora">Hora habitual</th><th data-k="alta">Alta</th><th>Actividad</th></tr></thead><tbody></tbody></table></section>
+<section id="sev"><h2>Jugadores por día</h2><p class="sub" style="margin:0 0 6px"><span class="lg" style="background:#f59e0b"></span> Nuevos que jugaron &nbsp; <span class="lg" style="background:#16a34a"></span> Jugadores únicos · últimos 14 días (hora de Madrid)</p><div id="ev"></div></section>
 </div>
-<div id="viz">
+<h3 class="gt">👥 Jugadores</h3>
+<div class="grp">
+<section id="sju"><h2>Jugadores</h2><table id="tu"><thead><tr><th data-k="nombre">Jugador</th><th data-k="n">Completados</th><th data-k="media">Media</th><th data-k="mejor">Mejor</th><th data-k="racha" title="Días seguidos jugando el propio día (hasta hoy)">Racha actual</th><th data-k="ultimo">Último día</th><th data-k="seg">Tiempo medio</th><th data-k="pistas">Pistas</th><th data-k="hora">Hora habitual</th><th data-k="alta">Alta</th><th>Actividad</th></tr></thead><tbody></tbody></table></section>
+<section id="sur"><h2>Últimos registrados</h2><p class="sub" style="margin:0 0 8px">Todos, hayan jugado o no · <span id="urn"></span></p><div style="max-height:360px;overflow:auto"><table id="ur"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Alta</th><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Completados</th><th style="position:sticky;top:0;background:var(--paper)">Origen</th></tr></thead><tbody></tbody></table></div></section>
+</div>
+<h3 class="gt">📈 Crecimiento y retención</h3>
+<div class="grp">
 <section id="svcre"><h2>Crecimiento</h2><p class="sub" style="margin:0 0 6px">Registrados acumulados y jugadores activos · últimos 30 días</p><div id="vcre"></div></section>
 <section id="svfn"><h2>Embudo de jugadores</h2><p class="sub" style="margin:0 0 8px">Cuántos llegan a cada etapa y cuántos se pierden entre una y otra</p><div id="vfn"></div></section>
 <section id="svco"><h2>Retención por cohortes</h2><p class="sub" style="margin:0 0 8px">De los que se registran cada día, qué % juega ese día y los siguientes</p><div id="vco"></div></section>
-<section id="svpd"><h2>Política contra Deporte</h2><p class="sub" style="margin:0 0 8px">Quién juega a cada uno y a los dos</p><div id="vpd1"></div><div id="vpd2" style="margin-top:12px"></div></section>
-</div>
-<div id="mas">
-<div class="col"><section id="sfb"><h2>💬 Errores y feedback <span id="fbn" style="font:700 13px system-ui;color:#d62839"></span></h2><p class="sub" style="margin:0 0 8px"><label><input type="checkbox" id="fbtodos"> Ver también los leídos</label></p><div id="fbl" style="max-height:420px;overflow:auto"></div></section>
-</div>
-<div class="col">
-<section id="sur"><h2>Últimos registrados</h2><p class="sub" style="margin:0 0 8px">Todos, hayan jugado o no · <span id="urn"></span></p><div style="max-height:360px;overflow:auto"><table id="ur"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Alta</th><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Completados</th><th style="position:sticky;top:0;background:var(--paper)">Origen</th></tr></thead><tbody></tbody></table></div></section>
-<section id="sat"><h2>Dónde se quedan los que no han completado</h2><p class="sub" style="margin:0 0 8px"><span id="atn"></span></p><div style="max-height:420px;overflow:auto"><table id="at"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Crucigrama</th><th style="position:sticky;top:0;background:var(--paper)">Progreso</th></tr></thead><tbody></tbody></table></div></section>
-<section id="ssj"><h2>Registrados que no han completado ninguno</h2><p id="sinj" class="sub"></p></section>
-</div>
-<div class="col">
-<section id="std"><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
-<section id="sev"><h2>Jugadores por día</h2><p class="sub" style="margin:0 0 6px"><span class="lg" style="background:#f59e0b"></span> Nuevos que jugaron &nbsp; <span class="lg" style="background:#16a34a"></span> Jugadores únicos · últimos 14 días (hora de Madrid)</p><div id="ev"></div></section>
 <section id="str"><h2>Altas y retención por día</h2><table id="tr"><thead><tr><th>Día</th><th>Altas nuevas</th><th>Jugaron</th><th>Nuevos que jugaron</th><th title="Ya jugaban antes">Volvieron</th></tr></thead><tbody></tbody></table></section>
 </div>
+<h3 class="gt">🧩 Contenido</h3>
+<div class="grp">
+<section id="sgr"><h2>Crucigramas resueltos por día</h2><p class="sub" style="margin:0 0 8px"><span class="lg" style="background:#d62839"></span> Política &nbsp; <span class="lg" style="background:#1a7f4b"></span> Deporte · día en que se resolvieron (hora de Madrid)</p><div id="gr"></div></section>
+<section id="std"><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
+<section id="svpd"><h2>Política contra Deporte</h2><p class="sub" style="margin:0 0 8px">Quién juega a cada uno y a los dos</p><div id="vpd1"></div><div id="vpd2" style="margin-top:12px"></div></section>
+</div>
+<h3 class="gt">💬 Soporte</h3>
+<div class="grp">
+<section id="sfb"><h2>💬 Errores y feedback <span id="fbn" style="font:700 13px system-ui;color:#d62839"></span></h2><p class="sub" style="margin:0 0 8px"><label><input type="checkbox" id="fbtodos"> Ver también los leídos</label></p><div id="fbl" style="max-height:420px;overflow:auto"></div></section>
+<section id="sat"><h2>Dónde se quedan los que no han completado</h2><p class="sub" style="margin:0 0 8px"><span id="atn"></span></p><div style="max-height:420px;overflow:auto"><table id="at"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Crucigrama</th><th style="position:sticky;top:0;background:var(--paper)">Progreso</th></tr></thead><tbody></tbody></table></div></section>
+<section id="ssj"><h2>Registrados que no han completado ninguno</h2><p id="sinj" class="sub"></p></section>
 </div>
 <p><button id="re">Actualizar</button> <button id="csv">Descargar CSV de jugadores</button></p>
 </main>
