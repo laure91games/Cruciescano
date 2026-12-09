@@ -689,12 +689,12 @@ function calBody(m){const list=LIST[m]||[],cpC=LIST[m]?compOf(LIST[m],m):null;
     if(!x){cells+=f===today?`<span class="cd wait${hoy}"><b>${d}</b><small>⏳</small></span>`:`<span class="cd none"><b>${d}</b></span>`;continue;}
     const k=keyOf(x,m);let o=null;try{o=JSON.parse(localStorage.getItem(k.key)||"null")}catch(e){}
     const n=k.pz.w.length,sol=o&&o.solved?Object.keys(o.solved).length:0,fin=!!(o&&o.endedAt)||cd[f]!==undefined,gave=!!(o&&o.endedAt&&o.gaveUp)&&cd[f]===undefined;
-    let cl="pend",tx="·";if(fin&&!gave){cl="done";tx="✓";}else if(gave){cl="gave";tx=Math.round(sol/n*100)+"%";}else if(o&&(o.startedAt||sol)){cl="mid";tx=Math.round(sol/n*100)+"%";}
+    let cl="pend",tx="·";if(fin&&!gave){cl="done";tx="✓";if(o&&o.endedAt){const nt=o.cloudNota!=null?+o.cloudNota:+nota(ptsOf(o),n);if(!isNaN(nt))tx=String(nt);}}else if(gave){cl="gave";tx=Math.round(sol/n*100)+"%";}else if(o&&(o.startedAt||sol)){cl="mid";tx=Math.round(sol/n*100)+"%";}
     cells+=`<button type="button" class="cd ${cl}${hoy}" data-m="${m}" data-d="${f}"><b>${d}</b><small>${tx}</small></button>`;}
   return `${cpC?`<p class="hcs"><b>${cpC.pct}%</b> completados · ${cpC.n} de ${cpC.t} crucigramas</p>`:""}
   <div class="cnav"><button type="button" data-nav="-1" ${ix<=0?"disabled":""}>‹</button><b>${tit}</b><button type="button" data-nav="1" ${ix>=meses.length-1?"disabled":""}>›</button></div>
   <div class="cg">${["L","M","X","J","V","S","D"].map(t=>`<i>${t}</i>`).join("")}${cells}</div>
-  <p class="cleg"><span class="lg done">✓</span> completado · <span class="lg gave">%</span> rendido · <span class="lg mid">%</span> a medias · <span class="lg pend">·</span> pendiente</p>`;}
+  <p class="cleg"><span class="lg done">87</span> completado (tu nota) · <span class="lg gave">%</span> rendido · <span class="lg mid">%</span> a medias · <span class="lg pend">·</span> pendiente</p>`;}
 function homeCal(m){const nm=m==="pol"?"Política":"Deporte",ico=m==="pol"?"🏛️":"⚽",col=m==="pol"?"#d62839":"#1a7f4b";
   $("home").innerHTML=`<div class="hm" style="--c:${col}"><div class="hct"><button type="button" class="hback" data-back="1">‹ Menú</button><h2>${wmark(m)}</h2></div>${calBody(m)}</div>`;}
 function endCalRender(){try{const m=DEP?"dep":"pol",el=$("endCal");el.style.setProperty("--c",m==="pol"?"#d62839":"#1a7f4b");
