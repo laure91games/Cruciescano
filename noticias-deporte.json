@@ -1649,62 +1649,23 @@
   "nota": "Deporte del miércoles 9 de diciembre de 2026",
   "w": [
    {
-    "a": "BANQUILLO",
-    "r": 8,
-    "c": 0,
+    "a": "YAMAL",
+    "r": 6,
+    "c": 6,
     "d": "A",
     "p": [
-     "Hay quien pasa allí media vida sin jugar.",
-     "Asiento alargado junto al césped que ocupan el entrenador y los suplentes.",
-     "Los reservas esperan en el ___ su oportunidad."
+     "Joven que ya juega como los mayores.",
+     "Rodri habla de su papel de «padre» con este joven extremo azulgrana.",
+     "Lamine ___, estrella del Barça y de la selección española."
     ],
-    "res": "El banquillo es el lugar junto al campo donde se sientan técnicos y jugadores de reserva, listos para entrar cuando se les llame.",
-    "m": "Trivial"
-   },
-   {
-    "a": "LIBERO",
-    "r": 3,
-    "c": 8,
-    "d": "D",
-    "p": [
-     "Libre en el nombre, limitado en la pista.",
-     "Su camiseta es de otro color y no puede rematar ni sacar.",
-     "Especialista defensivo del voleibol: el ___."
-    ],
-    "res": "El líbero es un jugador de voleibol que viste distinto, solo actúa en la zona de atrás y tiene prohibido rematar o sacar.",
-    "m": "Trivial"
-   },
-   {
-    "a": "CORNER",
-    "r": 5,
-    "c": 2,
-    "d": "D",
-    "p": [
-     "Tiro que nace donde se juntan dos rayas.",
-     "Se saca desde un vértice del campo cuando la pelota sale por la línea de fondo tras tocarla un defensa.",
-     "Saque de esquina, en inglés: ___."
-    ],
-    "res": "El córner se concede al equipo atacante cuando el rival manda la pelota fuera por su propia línea de fondo.",
-    "m": "Trivial"
-   },
-   {
-    "a": "SPRINT",
-    "r": 4,
-    "c": 5,
-    "d": "A",
-    "p": [
-     "Carrera corta con el depósito vacío al final.",
-     "Aceleración final de una etapa ciclista para ganar en la meta.",
-     "Arrancada a toda velocidad; en inglés, carrera corta y rápida: ___."
-    ],
-    "res": "El sprint es el último esfuerzo a máxima velocidad, decisivo para ganar etapas ciclistas, carreras de atletismo y llegadas ajustadas.",
-    "m": "Trivial"
+    "res": "Rodri, su compañero en la selección, habla de su papel casi paternal con Lamine Yamal, el joven extremo convertido en estrella mundial.",
+    "m": "DAZN"
    },
    {
     "a": "DORSAL",
-    "r": 6,
-    "c": 1,
-    "d": "A",
+    "r": 1,
+    "c": 10,
+    "d": "D",
     "p": [
      "Cada atleta lo lleva a cuestas, sin ser carga.",
      "Cifra de identificación que se prende al pecho de un corredor en una carrera.",
@@ -1716,7 +1677,7 @@
    {
     "a": "CANASTA",
     "r": 0,
-    "c": 5,
+    "c": 7,
     "d": "D",
     "p": [
      "Una cesta, pero sin pan ni mimbre.",
@@ -1727,56 +1688,95 @@
     "m": "Trivial"
    },
    {
-    "a": "BALON",
-    "r": 1,
+    "a": "HADJAR",
+    "r": 3,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Pone el crono a cero para los demás.",
+     "Logró el mejor tiempo en los test de Abu Dabi, donde Mari Boya debutó.",
+     "Isack ___, joven piloto francés de la parrilla."
+    ],
+    "res": "Isack Hadjar marcó el mejor tiempo en los test de Abu Dabi, donde Mari Boya debutó y Ferrari acusó problemas.",
+    "m": "DAZN"
+   },
+   {
+    "a": "BANQUILLO",
+    "r": 2,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Hay quien pasa allí media vida sin jugar.",
+     "Asiento alargado junto al césped que ocupan el entrenador y los suplentes.",
+     "Los reservas esperan en el ___ su oportunidad."
+    ],
+    "res": "El banquillo es el lugar junto al campo donde se sientan técnicos y jugadores de reserva, listos para entrar cuando se les llame.",
+    "m": "Trivial"
+   },
+   {
+    "a": "NORRIS",
+    "r": 7,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Comparte apellido con un duro de las películas.",
+     "Red Bull defiende la sanción impuesta a este piloto de McLaren.",
+     "Lando ___, piloto británico de Fórmula 1."
+    ],
+    "res": "Red Bull sale en defensa de la sanción impuesta a Lando Norris, un asunto que sigue generando debate en la Fórmula 1.",
+    "m": "DAZN"
+   },
+   {
+    "a": "PURDY",
+    "r": 5,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Pasa más que un revisor de billetes.",
+     "Premiado en la semana 14 de la NFL, se distancia de Burrow.",
+     "Brock ___, quarterback de la NFL."
+    ],
+    "res": "Brock Purdy se distancia de Burrow en los premios de la semana 14 de la NFL, destacando entre los mariscales de campo.",
+    "m": "DAZN"
+   },
+   {
+    "a": "BASKONIA",
+    "r": 2,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Región antigua con aro y balón.",
+     "Venció 86-77 al Obradoiro en su último partido de liga.",
+     "Equipo de baloncesto de Vitoria: el ___."
+    ],
+    "res": "El Baskonia superó al Obradoiro por 86-77 en la liga, una victoria que suma puntos para el equipo vitoriano.",
+    "m": "DAZN"
+   },
+   {
+    "a": "FLICK",
+    "r": 0,
     "c": 4,
     "d": "A",
     "p": [
-     "Siempre lo golpean y nunca denuncia.",
-     "Esfera inflada de cuero o sintético; el reglamentario pesa entre 410 y 450 gramos.",
-     "Pelota grande de fútbol o de voleibol: el ___."
+     "Un chasquido inglés con acento alemán.",
+     "Respondió públicamente a las quejas de Mourinho.",
+     "Hansi ___, el entrenador alemán."
     ],
-    "res": "El balón es la pelota grande de deportes como el fútbol o el baloncesto, hinchada de aire y construida con cuero o material sintético.",
-    "m": "Trivial"
+    "res": "El técnico alemán Hansi Flick contestó a las quejas de José Mourinho, en un cruce de declaraciones entre dos entrenadores de renombre.",
+    "m": "DAZN"
    },
    {
-    "a": "ESTADIO",
-    "r": 2,
-    "c": 10,
-    "d": "D",
-    "p": [
-     "Casa grande donde miles gritan a la vez.",
-     "Los hay de fútbol, de atletismo y olímpicos; el Bernabéu es uno.",
-     "Recinto deportivo con gradas para el público: el ___."
-    ],
-    "res": "Un estadio es el gran recinto con gradas donde el público presencia partidos y competiciones de fútbol, atletismo y otros deportes.",
-    "m": "Trivial"
-   },
-   {
-    "a": "RAQUETA",
+    "a": "JOSHUA",
     "r": 10,
-    "c": 2,
+    "c": 3,
     "d": "A",
     "p": [
-     "Tiene cuerdas, pero no se toca de oído.",
-     "Alcaraz la agarra con fuerza en cada punto.",
-     "Utensilio de tenis, pádel o bádminton para golpear la pelota: la ___."
+     "Nombre bíblico con derecha de campeón.",
+     "Llamó la atención en su primer careo con Fury.",
+     "Anthony ___, boxeador británico de peso pesado."
     ],
-    "res": "La raqueta es el instrumento con mango y cuerdas tensadas que usan los tenistas y otros jugadores para golpear la pelota.",
-    "m": "Trivial"
-   },
-   {
-    "a": "FALTA",
-    "r": 3,
-    "c": 1,
-    "d": "A",
-    "p": [
-     "Se pita cuando alguien se pasa de la raya.",
-     "El árbitro la señala con el silbato y puede acabar en tiro libre o penalti.",
-     "Infracción en el juego; en tenis, error al sacar: doble ___."
-    ],
-    "res": "La falta es una infracción del reglamento que el árbitro sanciona; en tenis, además, es el saque fallido, y dos seguidas pierden el punto.",
-    "m": "Trivial"
+    "res": "Anthony Joshua llamó la atención en el primer cara a cara con Tyson Fury, antes de su combate.",
+    "m": "DAZN"
    }
   ]
  }
