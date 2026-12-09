@@ -1022,7 +1022,7 @@ async function rCol(per,tab,olId,meId,nom,vig,you){const dia=per==="dia",ol=$(ol
 const R_DS=["dom","lun","mar","mié","jue","vie","sáb"],R_MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],R_MF=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];let rMes="";
 function rFechas(){const o={};BOARDS.forEach(b=>{if(b.pz)o[b.pz.fecha]=1;});return o;}
 function rFillSel(){const sl=$("rSel");if(sl.dataset.ok)return;sl.dataset.ok="1";
-  if(!rFecha)rFecha=(B&&B.pz&&B.pz.fecha)||(BOARDS[0]&&BOARDS[0].pz.fecha);rMes=(rFecha||"").slice(0,7);
+  if(!rFecha){const F=rFechas(),h=madridHoy();rFecha=F[h]?h:((B&&B.pz&&B.pz.fecha)||(BOARDS[0]&&BOARDS[0].pz.fecha));}rMes=(rFecha||"").slice(0,7);
   sl.innerHTML='<button type="button" class="rdb" aria-haspopup="true"><span></span><i>▾</i></button><div class="rcal" hidden></div>';
   sl.querySelector(".rdb").onclick=()=>{const c=sl.querySelector(".rcal");c.hidden=!c.hidden;if(!c.hidden){rMes=rFecha.slice(0,7);rCalPinta();}};
   rMarca();}
