@@ -776,15 +776,16 @@ async function lgShow(sec,m){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"�
   try{const c=await lgCalc(true);if(!c){$("lgSum").textContent="Juega un crucigrama para empezar.";return;}
     const S=LG_SEC[sec],mine=S.f(c).filter(i=>i.indexOf(m)===0),ids=new Set(mine),seen=new Set(lgLoad(S.k)||[]);let h="";
     const tile=(id,ic,nm,ok,det,pc)=>{const nw=ids.has(id)&&!seen.has(id);return `<div class="lgc ${ok?"ok":"no"}${nw?" nw":""}" data-det="${esc(det)}">${nw?'<u class="lgd"></u>':""}<i>${ic}</i><b>${esc(nm)}</b>${ok||pc==null?"":`<span class="lgp"><u style="width:${pc}%"></u></span>`}</div>`;};
-    $("lgDet").textContent=sec==="l"?"":"Toca una para ver cómo se consigue.";$("lgDet").hidden=sec==="l";
+    $("lgDet").textContent=sec==="p"?"Toca una para ver el detalle.":"";$("lgDet").hidden=sec!=="p";
     if(sec==="l"){const D=lgDefs(m);["Constancia","Habilidad"].forEach(gr=>{h+=`<div class="lgh">${gr}</div><div class="lgg c4 c3">`+D.filter(d=>d.g===gr).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1]));
         const nw=ids.has(d.id)&&!seen.has(d.id);return `<div class="lgc lgd3 ${ok?"ok":"no"}${nw?" nw":""}" data-det="">${nw?'<u class="lgd"></u>':""}<i>${d.i}</i><b>${esc(d.n)}</b><small>${esc(d.d)}</small>${ok||v[1]<=1?"":`<span class="lgp"><u style="width:${pc}%"></u></span><small class="lgq">${Math.min(v[0],v[1])} / ${v[1]}</small>`}</div>`;}).join("")+`</div>`;});
       $("lgSum").textContent=mine.length+" de "+D.length+" desbloqueados";}
     else if(sec==="i"){const I=c.insL[m];h+=`<div class="lgh">Insignias de oro por mes</div>`;
+      const it=(id,ic,nm,ok,txt,x,t)=>{const nw=ids.has(id)&&!seen.has(id);return `<div class="lgc lgd3 ${ok?"ok":"no"}${nw?" nw":""}" data-det="">${nw?'<u class="lgd"></u>':""}<i>${ic}</i><b>${esc(nm)}</b><small>${esc(txt)}</small>${ok?"":`<span class="lgp"><u style="width:${Math.round(100*x/t)}%"></u></span>`}<small class="lgq">${ok?"✓ Conseguida":x+" / "+t}</small></div>`;};
       if(!I.meses.length)h+=`<p class="lgs">Aún no hay meses disponibles.</p>`;
-      h+=`<div class="lgg c4">`+I.meses.map(x=>{const id=m+"m"+x.k,ok=x.gold,d=new Date(x.k+"-15T12:00:00Z"),nm=d.toLocaleDateString("es-ES",{month:"short"}).replace(".","")+" "+String(x.k).slice(2,4),full=d.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
-        return tile(id,"🎖️",nm,ok,full+": "+(ok?"mes completo":"completa todos los días del mes ("+x.done+" de "+x.tot+")"),Math.round(100*x.done/x.tot));}).join("")+`</div>`;
-      h+=`<div class="lgh">Año</div><div class="lgg c4">`+I.anios.map(a=>tile(m+"y"+a.y,"🏆",String(a.y),a.gold,"Año "+a.y+": consigue las 12 insignias de oro del año ("+a.g+" de 12)",Math.round(100*a.g/12))).join("")+`</div>`;
+      h+=`<div class="lgg c4">`+I.meses.map(x=>{const id=m+"m"+x.k,d=new Date(x.k+"-15T12:00:00Z"),nm=d.toLocaleDateString("es-ES",{month:"short"}).replace(".","")+" "+String(x.k).slice(2,4);
+        return it(id,"🎖️",nm,x.gold,"Todos los días",x.done,x.tot);}).join("")+`</div>`;
+      h+=`<div class="lgh">Año</div><div class="lgg c4">`+I.anios.map(a=>it(m+"y"+a.y,"🏆",String(a.y),a.gold,"12 de oro",a.g,12)).join("")+`</div>`;
       $("lgSum").textContent=mine.length+" insignias de oro";}
     else{const L=c.preL.filter(x=>x.m===m).sort((a,b)=>b.k.localeCompare(a.k));
       h+=L.length?`<div class="lgg c4">`+L.map(x=>tile(x.id,["","🥇","🥈","🥉"][x.pos],x.g,true,x.g+" · "+x.t+": "+["","oro","plata","bronce"][x.pos],null)).join("")+`</div>`:`<p class="lgs">Todavía no has conseguido premios.</p>`;
