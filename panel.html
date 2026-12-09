@@ -27,7 +27,8 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 <section id="sju"><h2>Jugadores</h2><table id="tu"><thead><tr><th data-k="nombre">Jugador</th><th data-k="n">Completados</th><th data-k="media">Media</th><th data-k="mejor">Mejor</th><th data-k="racha">Racha</th><th data-k="ultimo">Último día</th><th data-k="seg">Tiempo medio</th><th data-k="pistas">Pistas</th><th data-k="hora">Hora habitual</th><th data-k="alta">Alta</th></tr></thead><tbody></tbody></table></section>
 </div>
 <div id="mas">
-<div class="col"><section id="sua"><h2>Última actividad</h2><p class="sub" style="margin:0 0 8px">Día: <input type="date" id="uad" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit"> <button id="uaa" style="padding:5px 10px;font-size:13px">Todos</button> <span id="uan"></span></p><div id="uaw" style="max-height:440px;overflow:auto"><table id="ua"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></div></section>
+<div class="col"><section id="sfb"><h2>💬 Problemas e ideas <span id="fbn" style="font:700 13px system-ui;color:#d62839"></span></h2><p class="sub" style="margin:0 0 8px"><label><input type="checkbox" id="fbtodos"> Ver también los leídos</label></p><div id="fbl" style="max-height:420px;overflow:auto"></div></section>
+<section id="sua"><h2>Última actividad</h2><p class="sub" style="margin:0 0 8px">Día: <input type="date" id="uad" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit"> <button id="uaa" style="padding:5px 10px;font-size:13px">Todos</button> <span id="uan"></span></p><div id="uaw" style="max-height:440px;overflow:auto"><table id="ua"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></div></section>
 <section><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
 <section><h2>Altas y retención por día</h2><table id="tr"><thead><tr><th>Día</th><th>Altas nuevas</th><th>Jugaron</th><th>Nuevos que jugaron</th><th>Volvieron (ya jugaban antes)</th></tr></thead><tbody></tbody></table></section>
 </div>
@@ -127,7 +128,15 @@ async function load(){$("upd").textContent="Cargando…";
     $("upd").textContent="Actualizado "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+" · datos desde que se activó el ranking";
   }catch(e){$("upd").innerHTML='<span class="err"></span>';$("upd").firstChild.textContent="No se pudo cargar: "+e.message;}}
 var UAD="";$("uad").onchange=()=>{UAD=$("uad").value;load();};$("uaa").onclick=()=>{UAD="";$("uad").value="";load();};
-$("re").onclick=load;load();
+async function fbRpc(fn,body){const r=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(Object.assign({p_clave:sessionStorage.getItem("pnlp")||""},body||{}))});if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json();}
+const esc=x=>String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+async function loadFb(){try{const all=await fbRpc("feedback_leer"),nuevos=all.filter(x=>!x.leido).length,ver=$("fbtodos").checked?all:all.filter(x=>!x.leido);
+  $("fbn").textContent=nuevos?nuevos+" sin leer":"";
+  $("fbl").innerHTML=ver.length?ver.map(x=>`<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;${x.leido?"opacity:.55":"background:var(--word)"}"><div style="font:700 13px system-ui">${x.tipo==="problema"?"🐞 Problema":x.tipo==="sugerencia"?"💡 Idea":"✉️"} · ${esc(x.apodo||"Sin apodo")} · <span style="font-weight:500;color:var(--muted)">${new Date(x.creado).toLocaleString("es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</span></div><div style="margin:6px 0;white-space:pre-wrap;word-break:break-word">${esc(x.texto)}</div><div style="font:500 11px system-ui;color:var(--muted);word-break:break-word">${esc(x.contexto||"")}</div><button data-id="${x.id}" data-l="${x.leido?0:1}" style="margin-top:6px;padding:4px 10px;font-size:13px">${x.leido?"Marcar como no leído":"✓ Marcar como leído"}</button></div>`).join(""):'<p class="sub">No hay mensajes sin leer.</p>';
+ }catch(e){$("fbl").innerHTML='<p class="sub">No se han podido cargar ('+esc(e.message)+'). Cierra sesión del panel y vuelve a entrar.</p>';}}
+$("fbl").onclick=async e=>{const b=e.target.closest("button[data-id]");if(!b)return;b.disabled=true;try{await fbRpc("feedback_marcar",{p_id:+b.dataset.id,p_leido:b.dataset.l==="1"});}catch(x){}loadFb();};
+$("fbtodos").onchange=loadFb;
+$("re").onclick=()=>{load();loadFb();};load();loadFb();
 $("csv").onclick=()=>{const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';const rows=[["jugador","id","completados","media","mejor","racha","ultimo_dia","tiempo_medio_s","pistas_medias","hora","alta"]].concat(USERS.map(u=>[u.nombre,u.id,u.n,u.media,u.mejor,u.racha,u.ultimo,u.seg==null?"":Math.round(u.seg),u.pistas==null?"":u.pistas.toFixed(1),u.hora==null?"":u.hora,u.alta]));
   const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="cruciescano-jugadores.csv";a.click();};
 setInterval(load,60000);
@@ -135,10 +144,10 @@ setInterval(load,60000);
 (function(){const H="703a45507e3e883a865bcb260c0cb4c1cc109036c33c6b67cbaf5b2d53f87e88";
  const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
  const abrir=()=>{const q=document.getElementById("pg");if(q)q.remove();document.getElementById("pm").hidden=false;iniciar();};
- if(sessionStorage.getItem("pnl")===H){abrir();return;}
+ if(sessionStorage.getItem("pnl")===H&&sessionStorage.getItem("pnlp")){abrir();return;}
  const g=document.createElement("div");g.id="pg";g.style.cssText="position:fixed;inset:0;background:#14213d;display:flex;align-items:center;justify-content:center;padding:20px;z-index:99";
  g.innerHTML='<form style="background:#fff;border-radius:16px;padding:22px;width:100%;max-width:320px;font:600 15px system-ui"><div style="font-size:18px;margin-bottom:12px">🔒 Panel Cruciescaño</div><input id="pp" type="password" placeholder="Contraseña" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #bbb;border-radius:10px;font-size:16px"><button style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#d62839;color:#fff;font-weight:700;font-size:16px">Entrar</button><div id="pe" style="color:#d62839;margin-top:8px;font-size:13px"></div></form>';
  document.body.appendChild(g);
- g.querySelector("form").onsubmit=async e=>{e.preventDefault();const h=await sha(document.getElementById("pp").value);if(h===H){sessionStorage.setItem("pnl",H);abrir();}else document.getElementById("pe").textContent="Contraseña incorrecta";};
+ g.querySelector("form").onsubmit=async e=>{e.preventDefault();const h=await sha(document.getElementById("pp").value);if(h===H){sessionStorage.setItem("pnl",H);sessionStorage.setItem("pnlp",document.getElementById("pp").value);abrir();}else document.getElementById("pe").textContent="Contraseña incorrecta";};
 })();
 </script></body></html>
