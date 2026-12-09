@@ -280,6 +280,14 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <div id="rNick" class="nickrow" hidden><p>✏️ <b>Elige tu apodo para empezar</b> <small>(sale en el ranking; puedes cambiarlo)</small>:</p><div><input id="rNickIn" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="rNickDice" type="button" aria-label="Otro apodo">🎲</button></div><div id="rGoogle" hidden style="display:none;margin-top:12px;text-align:center"><div style="font:600 13px system-ui;color:var(--muted);margin-bottom:6px">¿Ya jugaste antes?</div><div class="btns"><button id="rGoogleBtn" class="gg" type="button"></button></div><p id="rGMsg" class="pfmsg"></p></div><p id="rNickErr" hidden style="color:#d62839;font:700 14px system-ui;margin:6px 0 0"></p></div>
   <div class="btns"><button id="start">Empezar</button></div>
 </div></div>
+<div class="modal" id="mWelcome"><div class="card" style="text-align:center">
+  <h2>👋 Bienvenido a Cruciesca<span class="ny">ñ</span>o</h2>
+  <p class="ans">Un crucigrama nuevo cada día con las noticias de hoy.</p>
+  <div id="wNick" class="nickrow" style="text-align:left"><p>✏️ <b>Elige tu usuario</b> <small>(sale en el ranking; puedes cambiarlo)</small>:</p><div><input id="wNickIn" type="text" maxlength="20" autocomplete="nickname" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Tu apodo (obligatorio)"><button id="wNickDice" type="button" aria-label="Otro apodo">🎲</button></div><p id="wNickErr" hidden style="color:#d62839;font:700 14px system-ui;margin:6px 0 0"></p></div>
+  <p style="margin:6px 0 8px"><b>¿Con cuál quieres empezar?</b></p>
+  <div class="btns" style="gap:10px"><button id="wPol" type="button">🏛️ Política</button><button id="wDep" type="button" style="background:#1a7f4b;border-color:#1a7f4b">⚽ Deporte</button></div>
+  <div id="wGoogle" hidden style="display:none;margin-top:14px;text-align:center"><div style="font:600 13px system-ui;color:var(--muted);margin-bottom:6px">¿Ya jugaste antes?</div><div class="btns"><button id="wGoogleBtn" class="gg" type="button"></button></div><p id="wGMsg" class="pfmsg"></p></div>
+</div></div>
 
 <div class="modal" id="mEnd"><div class="card"><button class="xclose" id="closeEnd" aria-label="Cerrar">✕</button>
   <h2 id="endTitle">¡Hecho!</h2>
@@ -845,7 +853,8 @@ function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
     else if(S.startedAt&&!S.endedAt)direct=true;
     else direct=pend(cur)&&!pend(oth);
   }catch(e){direct=true}
-  document.documentElement.classList.remove("hm0");if(!direct){["mEnd","mRules"].forEach(i=>$(i).classList.remove("show"));showHome();}}
+  document.documentElement.classList.remove("hm0");let wel=false;try{wel=!location.hash&&!myNick()&&!Object.keys(localStorage).some(k=>/^cruci-[nd]-\d{4}/.test(k))}catch(e){}
+  if(wel){["mEnd","mRules"].forEach(i=>$(i).classList.remove("show"));showHome();wShow();}else if(!direct){["mEnd","mRules"].forEach(i=>$(i).classList.remove("show"));showHome();}}
 {const h=document.createElement("div");h.id="home";document.body.appendChild(h);
   h.addEventListener("click",ev=>{const dd=ev.target.closest("[data-d]");if(dd){homeDay(dd.dataset.m,dd.dataset.d);return;}
     if(ev.target.closest("[data-back]")){homeView=null;homeRender();$("home").scrollTop=0;return;}
@@ -1132,6 +1141,15 @@ $("start").onclick=async()=>{if(!$("rNick").hidden&&!myNick()){const er=$("rNick
     if(dup){er.textContent="Ese apodo ya existe, elige otro.";er.hidden=false;$("rNickIn").focus();return;}if(off){er.textContent="Ese apodo no está permitido, elige otro.";er.hidden=false;$("rNickIn").focus();return;}
     try{localStorage.setItem("crucinick",v)}catch(e){}gcEv("apodo-inicio","✏️ Elige apodo al empezar");}
   if(!S.startedAt){S.startedAt=Date.now();S.acc=0;runFrom=Date.now();save();gcEv("empieza");if(IDX!==0)gcEv("dia-anterior");}$("mRules").classList.remove("show");lastClue="";render();tick();};
+$("wNickDice").onclick=()=>{$("wNickIn").value=randNick();};$("wNickIn").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur();});
+async function wNick(){if(myNick())return true;const er=$("wNickErr"),v=$("wNickIn").value.trim().replace(/\s+/g," ").slice(0,20);er.hidden=true;
+  if(v.length<2){er.textContent="Escribe un apodo (mínimo 2 letras) para empezar.";er.hidden=false;$("wNickIn").focus();return false;}
+  let dup=false,off=false;try{const s=await sbSess();await sbPost("perfiles",{id:s.uid,apodo:v,...cOrig()},true);}catch(e){dup=/dup/.test(String(e&&e.message||e));off=/ofensivo/.test(String(e&&e.message||e));}
+  if(dup){er.textContent="Ese apodo ya existe, elige otro.";er.hidden=false;$("wNickIn").focus();return false;}if(off){er.textContent="Ese apodo no está permitido, elige otro.";er.hidden=false;$("wNickIn").focus();return false;}
+  try{localStorage.setItem("crucinick",v)}catch(e){}gcEv("apodo-inicio","✏️ Elige apodo al empezar");return true;}
+async function wGo(m){const a=$("wPol"),b=$("wDep");a.disabled=b.disabled=true;const ok=await wNick();a.disabled=b.disabled=false;if(!ok)return;$("mWelcome").classList.remove("show");rNickInit();homeGo(m);}
+$("wPol").onclick=()=>wGo("pol");$("wDep").onclick=()=>wGo("dep");
+function wShow(){$("mWelcome").classList.add("show");gHabilitado().then(on=>{const b=$("gB2")&&$("gB2").querySelector("button");if(on&&b){$("wGoogleBtn").innerHTML=b.innerHTML;$("wGoogleBtn").onclick=()=>gEntrar("wGMsg");$("wGoogle").hidden=false;$("wGoogle").style.display="block";}});}
 $("rules").onclick=()=>$("mRules").classList.add("show");
 
 $("giveNo").onclick=()=>$("mGive").classList.remove("show");
