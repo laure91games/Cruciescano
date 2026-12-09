@@ -359,7 +359,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .rcols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rcol{margin:0!important;padding:8px!important}.rcol h4{margin:0 0 6px;font:700 14px system-ui,sans-serif}.rcol li{gap:5px!important;padding:6px 2px!important;font-size:13px!important}.rcol li .n{width:20px!important}.rcol li .p,.rcol .rhead .p{width:24px!important;text-align:right}.rcol.dia .p{display:none}.rcol .rhead .n{width:20px}.rcol .rhead{gap:5px}
 .rankbox li.gap{justify-content:center;color:var(--muted);padding:2px;border:0}
 .ryou{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--word);font:600 15px system-ui,sans-serif;color:var(--ink)}
-.rchips{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;padding:2px 0 6px;scrollbar-width:none}.rchips::-webkit-scrollbar{display:none}.rchips[hidden]{display:none}.rchips button{flex:0 0 auto;min-width:54px;padding:7px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 15px/1.1 system-ui,sans-serif;text-align:center}.rchips button small{display:block;margin-top:2px;font:600 11px system-ui,sans-serif;text-transform:uppercase;opacity:.7}.rchips button.on{background:var(--accent);border-color:var(--accent);color:#fff}.rsel{width:100%;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}</style>
+.rchips{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;padding:2px 0 6px;scrollbar-width:none}.rchips::-webkit-scrollbar{display:none}.rchips[hidden]{display:none}.rdb{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 16px system-ui,sans-serif;text-align:left}.rdb i{font-style:normal;opacity:.6}.rcal{margin:6px 0 8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rch{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.rch b{font:700 15px system-ui,sans-serif}.rch button{width:36px;height:32px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:18px}.rch button:disabled{opacity:.3}.rcg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.rcg em{font:600 11px system-ui,sans-serif;font-style:normal;opacity:.6}.rcg button,.rcg .off{height:34px;line-height:34px;border-radius:8px;font:600 14px system-ui,sans-serif;padding:0}.rcg button{border:1px solid var(--line);background:var(--bg);color:var(--ink)}.rcg button.on{background:var(--accent);border-color:var(--accent);color:#fff}.rcg .off{opacity:.3}.rchips button{flex:0 0 auto;min-width:54px;padding:7px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 15px/1.1 system-ui,sans-serif;text-align:center}.rchips button small{display:block;margin-top:2px;font:600 11px system-ui,sans-serif;text-transform:uppercase;opacity:.7}.rchips button.on{background:var(--accent);border-color:var(--accent);color:#fff}.rsel{width:100%;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}</style>
 <style>
 .pfh{display:flex;align-items:center;gap:12px;margin:0 0 12px}.pfav{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font:700 24px system-ui,sans-serif;flex:none}
 .pfav{position:relative;overflow:hidden}.pfav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pfver{display:inline-flex;align-items:center;margin-top:4px;font:600 12px system-ui,sans-serif;color:#1d9bf0}.pfver .tick{margin:0 5px 0 0}.gcard{background:var(--word);border-radius:12px;padding:2px 14px 12px;margin:12px 0}.gcard h3{margin-top:12px}
@@ -425,7 +425,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 <div class="modal" id="mRank"><div class="card"><button class="xclose" id="closeRank" aria-label="Cerrar">✕</button>
   <h2>🏆 Ranking</h2>
   <div class="rtabs" id="rTabs"><button data-p="dia">Puzle</button><button data-p="semana" class="on">Semana</button><button data-p="mes">Mes</button><button data-p="total">Total</button></div>
-  <div class="rchips" id="rSel" hidden role="tablist" aria-label="Elige día"></div>
+  <div id="rSel" hidden></div>
   <p class="rper" id="rPer"></p>
   <p class="ryou" id="rYou" hidden></p>
   <div class="rtabs rbt" id="rBT"><button data-b="pol" class="on">🏛️ Cruciescaño</button><button data-b="dep">⚽ Crucisport</button></div>
@@ -1003,11 +1003,21 @@ async function rCol(per,tab,olId,meId,nom,vig,you){const dia=per==="dia",ol=$(ol
   const tot=`${L.length} ${L.length===1?"jugador":"jugadores"}`;
   you.push(pos>=0?`${nom} ${pos+1}.º de ${L.length}`:null);
   meEl.textContent=pos>=0?tot:`${tot}. Aún no estás.`;}
-function rFillSel(){const sl=$("rSel");if(sl.children.length)return;const DS=["dom","lun","mar","mié","jue","vie","sáb"],MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],vistos={};
-  BOARDS.forEach(b=>{if(!b.pz||vistos[b.pz.fecha])return;vistos[b.pz.fecha]=1;const f=b.pz.fecha,d=new Date(f+"T12:00:00Z"),o=document.createElement("button");o.type="button";o.dataset.f=f;o.innerHTML=d.getUTCDate()+"<small></small>";o.querySelector("small").textContent=DS[d.getUTCDay()]+" · "+MS[d.getUTCMonth()];sl.appendChild(o);});
-  if(!rFecha)rFecha=(B&&B.pz&&B.pz.fecha)||(BOARDS[0]&&BOARDS[0].pz.fecha);
-  sl.onclick=e=>{const b=e.target.closest("button[data-f]");if(!b)return;rFecha=b.dataset.f;rMarca();showRankPer("dia");};}
-function rMarca(){const sl=$("rSel");[...sl.children].forEach(b=>{const on=b.dataset.f===rFecha;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);if(on)try{b.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}});}
+const R_DS=["dom","lun","mar","mié","jue","vie","sáb"],R_MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],R_MF=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];let rMes="";
+function rFechas(){const o={};BOARDS.forEach(b=>{if(b.pz)o[b.pz.fecha]=1;});return o;}
+function rFillSel(){const sl=$("rSel");if(sl.dataset.ok)return;sl.dataset.ok="1";
+  if(!rFecha)rFecha=(B&&B.pz&&B.pz.fecha)||(BOARDS[0]&&BOARDS[0].pz.fecha);rMes=(rFecha||"").slice(0,7);
+  sl.innerHTML='<button type="button" class="rdb" aria-haspopup="true"><span></span><i>▾</i></button><div class="rcal" hidden></div>';
+  sl.querySelector(".rdb").onclick=()=>{const c=sl.querySelector(".rcal");c.hidden=!c.hidden;if(!c.hidden){rMes=rFecha.slice(0,7);rCalPinta();}};
+  rMarca();}
+function rMarca(){const sl=$("rSel");if(!sl.dataset.ok||!rFecha)return;const d=new Date(rFecha+"T12:00:00Z");sl.querySelector(".rdb span").textContent="📅 "+R_DS[d.getUTCDay()].replace(/^./,c=>c.toUpperCase())+" "+d.getUTCDate()+" "+R_MS[d.getUTCMonth()]+" "+d.getUTCFullYear();}
+function rCalPinta(){const sl=$("rSel"),c=sl.querySelector(".rcal"),F=rFechas(),ks=Object.keys(F).sort(),mn=ks[0].slice(0,7),mx=ks[ks.length-1].slice(0,7),[y,m]=rMes.split("-").map(Number),n=new Date(Date.UTC(y,m,0)).getUTCDate(),lead=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7;
+  let h='<div class="rch"><button type="button" data-n="-1"'+(rMes<=mn?" disabled":"")+'>‹</button><b>'+R_MF[m-1].replace(/^./,c=>c.toUpperCase())+" "+y+'</b><button type="button" data-n="1"'+(rMes>=mx?" disabled":"")+'>›</button></div><div class="rcg">'+["L","M","X","J","V","S","D"].map(x=>"<em>"+x+"</em>").join("");
+  for(let i=0;i<lead;i++)h+="<span></span>";
+  for(let d=1;d<=n;d++){const f=rMes+"-"+String(d).padStart(2,"0");h+=F[f]?'<button type="button" data-f="'+f+'" class="'+(f===rFecha?"on":"")+'">'+d+"</button>":'<span class="off">'+d+"</span>";}
+  c.innerHTML=h+"</div>";
+  c.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.n){const [yy,mm]=rMes.split("-").map(Number),dt=new Date(Date.UTC(yy,mm-1+ +b.dataset.n,1));rMes=dt.getUTCFullYear()+"-"+String(dt.getUTCMonth()+1).padStart(2,"0");rCalPinta();return;}
+    if(b.dataset.f){rFecha=b.dataset.f;c.hidden=true;rMarca();showRankPer("dia");}};}
 // perfil
 function rOrden(rows){const m={};rows.forEach(r=>{const x=m[r.user_id]||(m[r.user_id]={id:r.user_id,pts:0,n:0,seg:0});x.pts+=+r.nota||0;x.n++;x.seg+=+r.segundos||0;});
   return Object.values(m).sort((a,b)=>b.pts-a.pts||(b.pts/b.n)-(a.pts/a.n)||a.seg-b.seg);}
