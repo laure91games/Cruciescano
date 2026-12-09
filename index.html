@@ -712,20 +712,23 @@ function hmFill(m){try{if(homeView)return;const el=document.querySelector('#home
 var LGC=null,LGT=0,LG_ON=false;try{if(/[?&]logros=1/.test(location.search))localStorage.setItem("lgprev","1");LG_ON=localStorage.getItem("lgprev")==="1";}catch(e){}
 var LG_G={pol:{n:"Cruciescaño",c:"#d62839",t:[180,90,300]},dep:{n:"Crucisport",c:"#1a7f4b",t:[90,60,150]}},LG_W1="2026-12-07";
 var lgTm=s=>s>=120?Math.round(s/60)+" minutos":s+" segundos";
-function lgDefs(m){const T=LG_G[m].t;return [
+function lgDefs(m){return [
  {id:m+"c1",g:"Constancia",i:"🌱",n:"Primer paso",d:"Completa tu primer crucigrama",p:s=>[s.n,1]},
  {id:m+"c5",g:"Constancia",i:"✏️",n:"Aficionado",d:"Completa 5 crucigramas",p:s=>[s.n,5]},
- {id:m+"c15",g:"Constancia",i:"📚",n:"Cruciverbista",d:"Completa 15 crucigramas",p:s=>[s.n,15]},
- {id:m+"c30",g:"Constancia",i:"🎓",n:"Maestro del día a día",d:"Completa 30 crucigramas",p:s=>[s.n,30]},
+ {id:m+"c20",g:"Constancia",i:"📚",n:"Cruciverbista",d:"Completa 20 crucigramas",p:s=>[s.n,20]},
+ {id:m+"c50",g:"Constancia",i:"🎓",n:"Maestro del día a día",d:"Completa 50 crucigramas",p:s=>[s.n,50]},
  {id:m+"r3",g:"Constancia",i:"🔥",n:"En racha",d:"3 días seguidos jugando el propio día",p:s=>[s.rk,3]},
  {id:m+"r7",g:"Constancia",i:"🌋",n:"Semana perfecta",d:"7 días seguidos jugando el propio día",p:s=>[s.rk,7]},
  {id:m+"r30",g:"Constancia",i:"☄️",n:"Imparable",d:"30 días seguidos jugando el propio día",p:s=>[s.rk,30]},
+ {id:m+"r50",g:"Constancia",i:"🌟",n:"Inagotable",d:"50 días seguidos jugando el propio día",p:s=>[s.rk,50]},
  {id:m+"p100",g:"Habilidad",i:"💯",n:"Nota perfecta",d:"Consigue un 100",p:s=>[s.p100,1]},
  {id:m+"p5",g:"Habilidad",i:"👑",n:"Impecable",d:"Consigue 5 notas de 100",p:s=>[s.p100,5]},
  {id:m+"p20",g:"Habilidad",i:"🏛️",n:"Leyenda",d:"Consigue 20 notas de 100",p:s=>[s.p100,20]},
+ {id:m+"p50",g:"Habilidad",i:"💎",n:"Insuperable",d:"Consigue 50 notas de 100",p:s=>[s.p100,50]},
  {id:m+"sp",g:"Habilidad",i:"🧠",n:"Sin ayuda",d:"Nota de 90 o más sin pedir ninguna pista",p:s=>[s.sp,1]},
  {id:m+"sp5",g:"Habilidad",i:"🧩",n:"Autosuficiente",d:"5 crucigramas con nota de 90 o más sin pistas",p:s=>[s.sp,5]},
- {id:m+"sp20",g:"Habilidad",i:"🔮",n:"Cabeza propia",d:"20 crucigramas con nota de 90 o más sin pistas",p:s=>[s.sp,20]}];}
+ {id:m+"sp20",g:"Habilidad",i:"🔮",n:"Cabeza propia",d:"20 crucigramas con nota de 90 o más sin pistas",p:s=>[s.sp,20]},
+ {id:m+"sp50",g:"Habilidad",i:"🪄",n:"Mente maestra",d:"50 crucigramas con nota de 90 o más sin pistas",p:s=>[s.sp,50]}];}
 function lgMd(iso){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso))}catch(e){return String(iso).slice(0,10)}}
 function lgRank(rows,uid){const mm={};rows.forEach(r=>{const x=mm[r.user_id]||(mm[r.user_id]={id:r.user_id,p:0,n:0,s:0});x.p+=+r.nota||0;x.n++;x.s+=+r.segundos||0;});
   const L=Object.values(mm).map(x=>({id:x.id,p:x.p,a:x.p/x.n,s:x.s}));const me=L.find(x=>x.id===uid);if(!me)return 0;
@@ -774,7 +777,7 @@ async function lgShow(sec,m){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"�
     const S=LG_SEC[sec],mine=S.f(c).filter(i=>i.indexOf(m)===0),ids=new Set(mine),seen=new Set(lgLoad(S.k)||[]);let h="";
     const tile=(id,ic,nm,ok,det,pc)=>{const nw=ids.has(id)&&!seen.has(id);return `<div class="lgc ${ok?"ok":"no"}${nw?" nw":""}" data-det="${esc(det)}">${nw?'<u class="lgd"></u>':""}<i>${ic}</i><b>${esc(nm)}</b>${ok||pc==null?"":`<span class="lgp"><u style="width:${pc}%"></u></span>`}</div>`;};
     $("lgDet").textContent=sec==="p"?"Toca una para ver el detalle.":"";$("lgDet").hidden=sec!=="p";
-    if(sec==="l"){const D=lgDefs(m);["Constancia","Habilidad"].forEach(gr=>{h+=`<div class="lgh">${gr}</div><div class="lgg c4 c3">`+D.filter(d=>d.g===gr).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1]));
+    if(sec==="l"){const D=lgDefs(m);["Constancia","Habilidad"].forEach(gr=>{h+=`<div class="lgh">${gr}</div><div class="lgg c4">`+D.filter(d=>d.g===gr).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1]));
         const nw=ids.has(d.id)&&!seen.has(d.id);return `<div class="lgc lgd3 ${ok?"ok":"no"}${nw?" nw":""}" data-det="">${nw?'<u class="lgd"></u>':""}<i>${d.i}</i><b>${esc(d.n)}</b><small>${esc(d.d)}</small>${ok||v[1]<=1?"":`<span class="lgp"><u style="width:${pc}%"></u></span><small class="lgq">${Math.min(v[0],v[1])} / ${v[1]}</small>`}</div>`;}).join("")+`</div>`;});
       $("lgSum").textContent=mine.length+" de "+D.length+" desbloqueados";}
     else if(sec==="i"){const I=c.insL[m];h+=`<div class="lgh">Insignias de oro por mes</div>`;
