@@ -747,7 +747,9 @@ async function lgCalc(force){const uid=hmMe();if(!uid)return null;if(!force&&LGC
     ms.forEach(k=>{const y=+k.slice(0,4),mo=+k.slice(5,7),ld=new Date(Date.UTC(y,mo,0)).getUTCDate();if(!rel.has(k+"-01"))return;let tot=ld,done=0,all_=true;
       for(let d=1;d<=ld;d++){const f=k+"-"+String(d).padStart(2,"0");if(dn.has(f))done++;if(!rel.has(f)||!dn.has(f))all_=false;}
       meses.push({k,tot,done,gold:all_});if(all_)ins.push(m+"m"+k);});
-    ys.forEach(y=>{let g=0;for(let mo=1;mo<=12;mo++)if(meses.some(x=>x.k===y+"-"+String(mo).padStart(2,"0")&&x.gold))g++;anios.push({y,g,gold:g===12});if(g===12)ins.push(m+"y"+y);});
+    for(let mo=1;mo<=12;mo++){const k="2027-"+String(mo).padStart(2,"0");if(!meses.some(x=>x.k===k))meses.push({k,tot:new Date(Date.UTC(2027,mo,0)).getUTCDate(),done:0,gold:false});}
+    meses.sort((a,b)=>a.k.localeCompare(b.k));
+    ["2027"].forEach(y=>{let g=0;for(let mo=1;mo<=12;mo++)if(meses.some(x=>x.k===y+"-"+String(mo).padStart(2,"0")&&x.gold))g++;anios.push({y,g,gold:g===12});if(g===12)ins.push(m+"y"+y);});
     insL[m]={meses,anios};
     // premios
     const medal=pos=>pos>=1&&pos<=3?pos:0;
