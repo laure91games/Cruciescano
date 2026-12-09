@@ -1642,5 +1642,142 @@
     }
    ]
   }
+ },
+ {
+  "fecha": "2026-12-09",
+  "t": "Deporte · 9 dic",
+  "nota": "Deporte del miércoles 9 de diciembre de 2026",
+  "w": [
+   {
+    "a": "BANQUILLO",
+    "r": 8,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Hay quien pasa allí media vida sin jugar.",
+     "Asiento alargado junto al césped que ocupan el entrenador y los suplentes.",
+     "Los reservas esperan en el ___ su oportunidad."
+    ],
+    "res": "El banquillo es el lugar junto al campo donde se sientan técnicos y jugadores de reserva, listos para entrar cuando se les llame.",
+    "m": "Trivial"
+   },
+   {
+    "a": "LIBERO",
+    "r": 3,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Libre en el nombre, limitado en la pista.",
+     "Su camiseta es de otro color y no puede rematar ni sacar.",
+     "Especialista defensivo del voleibol: el ___."
+    ],
+    "res": "El líbero es un jugador de voleibol que viste distinto, solo actúa en la zona de atrás y tiene prohibido rematar o sacar.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CORNER",
+    "r": 5,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Tiro que nace donde se juntan dos rayas.",
+     "Se saca desde un vértice del campo cuando la pelota sale por la línea de fondo tras tocarla un defensa.",
+     "Saque de esquina, en inglés: ___."
+    ],
+    "res": "El córner se concede al equipo atacante cuando el rival manda la pelota fuera por su propia línea de fondo.",
+    "m": "Trivial"
+   },
+   {
+    "a": "SPRINT",
+    "r": 4,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Carrera corta con el depósito vacío al final.",
+     "Aceleración final de una etapa ciclista para ganar en la meta.",
+     "Arrancada a toda velocidad; en inglés, carrera corta y rápida: ___."
+    ],
+    "res": "El sprint es el último esfuerzo a máxima velocidad, decisivo para ganar etapas ciclistas, carreras de atletismo y llegadas ajustadas.",
+    "m": "Trivial"
+   },
+   {
+    "a": "DORSAL",
+    "r": 6,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Cada atleta lo lleva a cuestas, sin ser carga.",
+     "Cifra de identificación que se prende al pecho de un corredor en una carrera.",
+     "Número de la camiseta o del pecho de un deportista: el ___."
+    ],
+    "res": "El dorsal identifica a cada deportista con un número en la camiseta o el pecho, y permite reconocerlo en carreras y partidos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CANASTA",
+    "r": 0,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Una cesta, pero sin pan ni mimbre.",
+     "El aro está a 3,05 metros del suelo y lleva una red.",
+     "Tanto del baloncesto que vale uno, dos o tres puntos: la ___."
+    ],
+    "res": "La canasta es el aro con red del baloncesto y también el tanto logrado al meter el balón, de uno a tres puntos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "BALON",
+    "r": 1,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Siempre lo golpean y nunca denuncia.",
+     "Esfera inflada de cuero o sintético; el reglamentario pesa entre 410 y 450 gramos.",
+     "Pelota grande de fútbol o de voleibol: el ___."
+    ],
+    "res": "El balón es la pelota grande de deportes como el fútbol o el baloncesto, hinchada de aire y construida con cuero o material sintético.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ESTADIO",
+    "r": 2,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Casa grande donde miles gritan a la vez.",
+     "Los hay de fútbol, de atletismo y olímpicos; el Bernabéu es uno.",
+     "Recinto deportivo con gradas para el público: el ___."
+    ],
+    "res": "Un estadio es el gran recinto con gradas donde el público presencia partidos y competiciones de fútbol, atletismo y otros deportes.",
+    "m": "Trivial"
+   },
+   {
+    "a": "RAQUETA",
+    "r": 10,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Tiene cuerdas, pero no se toca de oído.",
+     "Alcaraz la agarra con fuerza en cada punto.",
+     "Utensilio de tenis, pádel o bádminton para golpear la pelota: la ___."
+    ],
+    "res": "La raqueta es el instrumento con mango y cuerdas tensadas que usan los tenistas y otros jugadores para golpear la pelota.",
+    "m": "Trivial"
+   },
+   {
+    "a": "FALTA",
+    "r": 3,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Se pita cuando alguien se pasa de la raya.",
+     "El árbitro la señala con el silbato y puede acabar en tiro libre o penalti.",
+     "Infracción en el juego; en tenis, error al sacar: doble ___."
+    ],
+    "res": "La falta es una infracción del reglamento que el árbitro sanciona; en tenis, además, es el saque fallido, y dos seguidas pierden el punto.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
