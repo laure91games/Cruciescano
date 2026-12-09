@@ -378,6 +378,7 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .lgh{margin:8px 0 5px}.lgg.c4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lgc{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;min-height:62px;justify-content:center}
 .lgc i{font-style:normal;font-size:22px;line-height:1}.lgc b{font:700 10px/1.15 system-ui;text-align:center;color:var(--ink)}.lgc.no{opacity:.55}.lgc.no i{filter:grayscale(1)}.lgc.ok{border-color:#c9a227;background:color-mix(in srgb,#c9a227 14%,var(--paper))}.lgc.nw{box-shadow:0 0 0 2px var(--accent)}
 .lgc .lgp{width:80%;height:4px;margin:2px 0 0}.lgd{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.lgg.c3{grid-template-columns:repeat(3,1fr)}.lgd3{min-height:0;padding:6px 4px 6px;justify-content:flex-start;cursor:default}.lgd3 i{font-size:20px}.lgd3 b{font-size:11px}.lgd3 small{display:block;font-size:9.5px;line-height:1.2;color:var(--muted);text-align:center}.lgd3 .lgq{font-size:9px;margin-top:1px}
 </style>
 <div class="modal" id="mLg"><div class="card"><button class="xclose" id="closeLg" aria-label="Cerrar">✕</button><h2 id="lgTit">🏅 Logros</h2><p class="lgs" id="lgSum"></p><p class="lgdet" id="lgDet"></p><div id="lgBody"></div></div></div>
 
@@ -775,9 +776,9 @@ async function lgShow(sec,m){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"�
   try{const c=await lgCalc(true);if(!c){$("lgSum").textContent="Juega un crucigrama para empezar.";return;}
     const S=LG_SEC[sec],mine=S.f(c).filter(i=>i.indexOf(m)===0),ids=new Set(mine),seen=new Set(lgLoad(S.k)||[]);let h="";
     const tile=(id,ic,nm,ok,det,pc)=>{const nw=ids.has(id)&&!seen.has(id);return `<div class="lgc ${ok?"ok":"no"}${nw?" nw":""}" data-det="${esc(det)}">${nw?'<u class="lgd"></u>':""}<i>${ic}</i><b>${esc(nm)}</b>${ok||pc==null?"":`<span class="lgp"><u style="width:${pc}%"></u></span>`}</div>`;};
-    $("lgDet").textContent="Toca una para ver cómo se consigue.";
-    if(sec==="l"){const D=lgDefs(m);["Constancia","Habilidad"].forEach(gr=>{h+=`<div class="lgh">${gr}</div><div class="lgg c4">`+D.filter(d=>d.g===gr).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1]));
-        return tile(d.id,d.i,d.n,ok,d.n+": "+d.d+(ok||v[1]<=1?"":" ("+Math.min(v[0],v[1])+" de "+v[1]+")"),v[1]<=1?null:pc);}).join("")+`</div>`;});
+    $("lgDet").textContent=sec==="l"?"":"Toca una para ver cómo se consigue.";$("lgDet").hidden=sec==="l";
+    if(sec==="l"){const D=lgDefs(m);["Constancia","Habilidad"].forEach(gr=>{h+=`<div class="lgh">${gr}</div><div class="lgg c4 c3">`+D.filter(d=>d.g===gr).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1]));
+        const nw=ids.has(d.id)&&!seen.has(d.id);return `<div class="lgc lgd3 ${ok?"ok":"no"}${nw?" nw":""}" data-det="">${nw?'<u class="lgd"></u>':""}<i>${d.i}</i><b>${esc(d.n)}</b><small>${esc(d.d)}</small>${ok||v[1]<=1?"":`<span class="lgp"><u style="width:${pc}%"></u></span><small class="lgq">${Math.min(v[0],v[1])} / ${v[1]}</small>`}</div>`;}).join("")+`</div>`;});
       $("lgSum").textContent=mine.length+" de "+D.length+" desbloqueados";}
     else if(sec==="i"){const I=c.insL[m];h+=`<div class="lgh">Insignias de oro por mes</div>`;
       if(!I.meses.length)h+=`<p class="lgs">Aún no hay meses disponibles.</p>`;
