@@ -30,6 +30,7 @@ def parse(b):
             g = it.findtext("guid") or ""
             li = g.strip() if g.startswith("http") else ""
         fe = (it.findtext("pubDate") or "").strip()
+        if re.search(r"/tiramillas/|/opinion/|/blogs?/|/branded|/patrocinad", li): continue
         if ti and li: out.append({"t": re.sub(r"\s+", " ", ti), "u": li, "f": fe})
     return out
 res, estado = [], []
