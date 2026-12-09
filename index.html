@@ -699,7 +699,7 @@ async function hmRanks(){const uid=hmMe();if(!uid)return;
     try{HMR[m]={t:Date.now(),dia:dh?rank(all.filter(r=>r.fecha===dh)):null,sem:rank(all.filter(r=>r.fecha>=lun&&r.fecha<=isoAdd(lun,6))),tot:rank(all)};}catch(e){}hmFill(m);}catch(e){}}}
 function hmFill(m){try{if(homeView)return;const el=document.querySelector('#home [data-rk="'+m+'"]');if(el)el.innerHTML=hmRkHtml(m);}catch(e){}}
 
-var LGC=null,LGT=0;
+var LGC=null,LGT=0,LG_ON=false;
 var LG_DEF=[
  {id:"c1",g:"Constancia",i:"🌱",n:"Primer paso",d:"Completa tu primer crucigrama",p:s=>[s.n,1]},
  {id:"c5",g:"Constancia",i:"✏️",n:"Aficionado",d:"Completa 5 crucigramas",p:s=>[s.n,5]},
@@ -739,7 +739,7 @@ async function lgCalc(force){const uid=hmMe();if(!uid)return null;if(!force&&LGC
   LGC={u:uid,st,got};LGT=Date.now();return LGC;}
 function lgStore(uid){try{const x=JSON.parse(localStorage.getItem("crucilogros")||"null");return x&&x.u===uid?x.ids:null}catch(e){return null}}
 function lgSave(uid,ids){try{localStorage.setItem("crucilogros",JSON.stringify({u:uid,ids}))}catch(e){}}
-async function lgCheck(announce){try{const c=await lgCalc(!!announce);if(!c)return;const old=lgStore(c.u);const all=[...new Set([...(old||[]),...c.got])];
+async function lgCheck(announce){if(!LG_ON)return;try{const c=await lgCalc(!!announce);if(!c)return;const old=lgStore(c.u);const all=[...new Set([...(old||[]),...c.got])];
     if(old&&announce){const nw=c.got.filter(i=>!old.includes(i));nw.forEach((id,k)=>{const d=LG_DEF.find(x=>x.id===id);if(d)setTimeout(()=>flashMsg("🏅 Logro desbloqueado: "+d.i+" "+d.n),k*2500+800);});}
     if(!old||all.length!==old.length)lgSave(c.u,all);lgFill();}catch(e){}}
 function lgFill(){try{const uid=hmMe(),ids=uid&&lgStore(uid);const el=document.querySelector("#home [data-lgc]");if(el&&ids)el.textContent=ids.length+" de "+LG_DEF.length;}catch(e){}}
@@ -762,7 +762,7 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
-  <button type="button" class="hlg" data-a="lgBtn"><span>🏅 Logros</span><small data-lgc>Ver insignias ›</small></button>
+  ${LG_ON?`<button type="button" class="hlg" data-a="lgBtn"><span>🏅 Logros</span><small data-lgc>Ver insignias ›</small></button>`:""}
   <div class="hmb"><button type="button" data-a="rankBtn">🏆<span>Ranking</span></button><button type="button" data-a="statsBtn">📊<span>Estadísticas</span></button><button type="button" data-a="profBtn">👤<span>Mi perfil</span></button><button type="button" data-a="avBtnM">🔔<span>Avisos</span></button></div>
   <div class="hmf"><button type="button" class="hmr" data-a="rules">📖 Cómo se juega</button><a class="hmr" href="https://x.com/Cruciescano" target="_blank" rel="noopener">𝕏 Síguenos</a></div></div>`;}
 function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
