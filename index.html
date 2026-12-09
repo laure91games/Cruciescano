@@ -709,6 +709,8 @@ var LG_DEF=[
  {id:"r7",g:"Constancia",i:"🌋",n:"Semana perfecta",d:"7 días seguidos jugando el propio día",p:s=>[s.rk,7]},
  {id:"r30",g:"Constancia",i:"☄️",n:"Imparable",d:"30 días seguidos jugando el propio día",p:s=>[s.rk,30]},
  {id:"amb",g:"Constancia",i:"🎯",n:"Doble ración",d:"Completa Cruciescaño y Crucisport el mismo día",p:s=>[s.amb,1]},
+ {id:"mes",g:"Constancia",i:"📅",n:"Mes perfecto",d:"Completa todos los crucigramas de un mes natural en un mismo juego",p:s=>[s.mes,1]},
+ {id:"anio",g:"Constancia",i:"🗓️",n:"Año perfecto",d:"Completa todos los crucigramas de un año natural en un mismo juego",p:s=>[s.anio,1]},
  {id:"p100",g:"Habilidad",i:"💯",n:"Nota perfecta",d:"Consigue un 100",p:s=>[s.p100,1]},
  {id:"p5",g:"Habilidad",i:"👑",n:"Impecable",d:"Consigue 5 notas de 100",p:s=>[s.p100,5]},
  {id:"sp",g:"Habilidad",i:"🧠",n:"Sin ayuda",d:"Nota de 90 o más sin pedir ninguna pista",p:s=>[s.sp,1]},
@@ -720,7 +722,7 @@ var LG_DEF=[
 async function lgCalc(force){const uid=hmMe();if(!uid)return null;if(!force&&LGC&&LGC.u===uid&&Date.now()-LGT<60000)return LGC;
   let all=[],off=0;while(true){const rows=await sbGet(`resultados?select=user_id,fecha,tablero,nota,segundos,pistas,creado&order=fecha.asc,user_id.asc,tablero.asc&limit=1000&offset=${off}`);all=all.concat(rows);if(rows.length<1000||off>=50000)break;off+=1000;}
   const md=iso=>{try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso))}catch(e){return String(iso).slice(0,10)}};
-  const mine=all.filter(r=>r.user_id===uid),st={n:mine.length,rk:0,amb:0,p100:0,sp:0,ray:0,lid:0,pod:0};
+  const mine=all.filter(r=>r.user_id===uid),st={n:mine.length,mes:0,anio:0,rk:0,amb:0,p100:0,sp:0,ray:0,lid:0,pod:0};
   const same={pol:new Set(),dep:new Set()};mine.forEach(r=>{if(r.creado&&md(r.creado)===r.fecha)(same[r.tablero]||same.pol).add(r.fecha);
     if(+r.nota>=100)st.p100++;if(r.pistas===0&&+r.nota>=90)st.sp++;if(r.segundos!=null&&r.segundos<120&&+r.nota>=90)st.ray=1;});
   ["pol","dep"].forEach(m=>{const fs=[...same[m]].sort();let c=0,prev=null;fs.forEach(f=>{c=prev&&isoAdd(prev,1)===f?c+1:1;prev=f;st.rk=Math.max(st.rk,c);});});
@@ -728,6 +730,11 @@ async function lgCalc(force){const uid=hmMe();if(!uid)return null;if(!force&&LGC
   const g={};all.forEach(r=>{(g[r.fecha+"|"+r.tablero]=g[r.fecha+"|"+r.tablero]||[]).push(r);});
   Object.values(g).forEach(L=>{L.sort((a,b)=>b.nota-a.nota||(a.segundos==null)-(b.segundos==null)||a.segundos-b.segundos);const i=L.findIndex(r=>r.user_id===uid);if(i<0)return;
     if(i===0&&L.length>=3)st.lid++;if(i<3&&L.length>=4)st.pod++;});
+  ["pol","dep"].forEach(m=>{try{const L=(typeof LIST!=="undefined"&&LIST&&LIST[m])||null;if(!L)return;const rel=new Set(relOf(L,m).map(x=>x.fecha)),dn=new Set(mine.filter(r=>r.tablero===m).map(r=>r.fecha));
+    const full=(a,b)=>{for(let f=a;f<=b;f=isoAdd(f,1)){if(!rel.has(f)||!dn.has(f))return false;}return true;};
+    const ms=new Set([...rel].map(f=>f.slice(0,7))),ys=new Set([...rel].map(f=>f.slice(0,4)));
+    ms.forEach(k=>{const y=+k.slice(0,4),mo=+k.slice(5,7),ld=new Date(Date.UTC(y,mo,0)).getUTCDate();if(full(k+"-01",k+"-"+String(ld).padStart(2,"0")))st.mes=1;});
+    ys.forEach(y=>{if(full(y+"-01-01",y+"-12-31"))st.anio=1;});}catch(e){}});
   const got=LG_DEF.filter(d=>{const v=d.p(st);return v[0]>=v[1];}).map(d=>d.id);
   LGC={u:uid,st,got};LGT=Date.now();return LGC;}
 function lgStore(uid){try{const x=JSON.parse(localStorage.getItem("crucilogros")||"null");return x&&x.u===uid?x.ids:null}catch(e){return null}}
