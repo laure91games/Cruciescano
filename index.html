@@ -590,7 +590,7 @@ function flashMsg(m){let t=document.getElementById("toastMsg");if(!t){t=document
 const ptsOf=o=>Object.keys(o.solved||{}).reduce((s,i)=>s+wp(o,i),0);
 const score=()=>ptsOf(S);
 const nota=(p,n)=>String(Math.round(p/((n||W.length)*PTS[1])*100));
-function finish(){if(!S.endedAt){pauseClock();S.endedAt=Date.now();save();}render();setTimeout(showEnd,500);}
+function finish(){if(!S.endedAt){pauseClock();S.endedAt=Date.now();save();}render();setTimeout(showEnd,500);setTimeout(()=>{try{rpLast=0;reenviarPendientes()}catch(e){}},4000);}
 
 let lastLv=0,lastClue="";
 function newsLink(w,txt){const a=document.createElement("a");a.href=w.u;a.target="_blank";a.rel="noopener noreferrer";a.className="nl";a.textContent=(txt||"Leer la noticia")+" · "+(w.m||"fuente")+" ↗";return a;}
@@ -943,6 +943,22 @@ const fmtT=x=>x==null?"":Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
 async function sendResult(){const f=B.pz.fecha;if(S.sentRes)return;
   const pistas=Object.values(S.help||{}).reduce((a,b)=>a+(+b||0),0);
   await sbPost("resultados",{fecha:f,tablero:DEP?"dep":"pol",nota:+nota(score()),segundos:(elapsed()>1800?null:elapsed()),pistas:Math.min(50,pistas)});S.sentRes=1;save();gcEv("ranking-enviado","🏆 Guarda su nota en el ranking");}
+/* reenvío de resultados pendientes: si un tablero se terminó pero la nota no llegó al servidor (sin red, app cerrada…), se reintenta al abrir la app */
+let rpBusy=false,rpLast=0;
+async function reenviarPendientes(){if(rpBusy||Date.now()-rpLast<20000)return;rpBusy=true;rpLast=Date.now();
+  try{const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^cruci-[nd]-\d{4}-\d{2}-\d{2}(-v\d+)?$/.test(k))keys.push(k);}
+    for(const k of keys){let st=null;try{st=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}
+      if(!st||!st.endedAt||st.sentRes||st.cloudNota!=null||!Object.keys(st.solved||{}).length)continue;
+      const m=k.match(/^cruci-([nd])-(\d{4}-\d{2}-\d{2})/),tab=m[1]==="d"?"dep":"pol",fecha=m[2];
+      const pts=ptsOf(st),seg=Math.floor((st.acc||0)/1000),pistas=Math.min(50,Object.values(st.help||{}).reduce((a,b)=>a+(+b||0),0));
+      const row={fecha,tablero:tab,nota:+nota(pts,10),segundos:(seg>1800||seg<=0?null:seg),pistas};
+      try{try{await sbPost("resultados",Object.assign({creado:new Date(st.endedAt).toISOString()},row));}catch(e){await sbPost("resultados",row);}
+        st.sentRes=1;try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}if(k===KEY){S.sentRes=1;}try{gcEv("reenvio-resultado","🔁 Reenvía un resultado pendiente");}catch(e){}
+      }catch(e){}}
+  }catch(e){}rpBusy=false;}
+addEventListener("online",()=>setTimeout(reenviarPendientes,1500));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(reenviarPendientes,1500);});
+setTimeout(reenviarPendientes,4000);
 async function loadRank(){const f=B.pz.fecha,box=$("rankBox");let me=null;try{me=JSON.parse(localStorage.getItem(SBS)||"null")}catch(e){}
   const rows=await sbGet(`resultados?fecha=eq.${f}&tablero=eq.${DEP?"dep":"pol"}&select=user_id,nota,segundos&order=nota.desc,segundos.asc&limit=1000`);
   if(!rows.length){$("rankMe").textContent="Aún no hay resultados. ¡Sé el primero!";return;}const uid=me&&me.uid;const pos=rows.findIndex(r=>r.user_id===uid);
