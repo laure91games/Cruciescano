@@ -1324,5 +1324,150 @@
     "m": "Contexto"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-09",
+  "t": "Actualidad · 9 dic",
+  "nota": "Noticias del miércoles 9 de diciembre de 2026",
+  "w": [
+   {
+    "a": "IZQUIERDA",
+    "r": 0,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Lado del corazón y de algunos escaños.",
+     "Emilio Delgado quiere reconstruirla menos «moralista» y más «popular».",
+     "Lo contrario de la derecha: la ___."
+    ],
+    "res": "Emilio Delgado se ofrece a ganar protagonismo para recomponer el espacio progresista y deja en manos de los demás decidir dónde puede ser útil.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/09/6b19288421efa07b538b457f.html"
+   },
+   {
+    "a": "URNAS",
+    "r": 0,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Cajas que guardan los secretos de todos.",
+     "En ellas se depositan las papeletas el día de las elecciones.",
+     "Ir a las ___: acudir a votar."
+    ],
+    "res": "Las urnas recogen los votos de los ciudadanos en cada elección y simbolizan la expresión de la voluntad popular en democracia.",
+    "m": "Contexto"
+   },
+   {
+    "a": "FIRMAS",
+    "r": 2,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Se estampan sin romper nada.",
+     "Un juez en activo las pide contra Marlaska, que vuelve a la carrera judicial.",
+     "Rúbricas que se recogen para apoyar una petición: ___."
+    ],
+    "res": "Un magistrado en activo impulsa una recogida de apoyos contra Grande-Marlaska ante su regreso a la judicatura, con reproches dirigidos a su edad.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/2026-12-08/un-juez-en-activo-se-lanza-a-pedir-firmas-contra-marlaska-es-usted-ya-un-hombre-mayor-no-le-queda-mucha-tiempo-de-vida-profesional.html"
+   },
+   {
+    "a": "PICARDO",
+    "r": 3,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Manda en la Roca, pero hará las maletas.",
+     "Anuncia que dejará el poder en el Peñón la próxima semana.",
+     "Fabian ___, ministro principal de Gibraltar."
+    ],
+    "res": "Fabian Picardo abandonará en unos días la jefatura del Gobierno gibraltareño, lo que abre un relevo al frente del Ejecutivo del territorio británico.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/fabian-picardo-dejara-cargo-ministro-principal-gibraltar-20261209114720-nt.html"
+   },
+   {
+    "a": "DELEGADO",
+    "r": 3,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Hace las veces de quien no está.",
+     "La Comunidad de Madrid ha denunciado al de Ceuta por los traslados de menores; cuatro ya han llegado.",
+     "___ del Gobierno: representante del Ejecutivo central en un territorio."
+    ],
+    "res": "El Gobierno de Ayuso lleva a los tribunales al representante del Ejecutivo en Ceuta por el envío de menores migrantes a la región madrileña.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/madrid/madrid-denuncia-delegado-gobierno-ceuta-delito-prevaricacion-20261209111647-nt.html"
+   },
+   {
+    "a": "CLOACAS",
+    "r": 3,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Bajo la calle y, a veces, bajo el poder.",
+     "La UCO apunta a la «doble pertenencia» de Sánchez al PSOE y al Gobierno como clave para ellas.",
+     "Alcantarillas, o tramas ocultas en política: las ___."
+    ],
+    "res": "Según la UCO, el doble papel de Sánchez al frente del PSOE y del Ejecutivo es clave en la investigación sobre estas presuntas tramas.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/09/6b13d692e85ece7d258b4578.html"
+   },
+   {
+    "a": "FELIPE",
+    "r": 5,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Sexto de su nombre, primero en el trono.",
+     "Hoy advirtió del «riesgo de la desmemoria» sobre el terrorismo.",
+     "___ VI, rey de España."
+    ],
+    "res": "El jefe del Estado alerta del peligro de olvidar lo que supuso el terrorismo y pide rechazar cualquier intento de legitimar la violencia.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/09/6b19202921efa0772b8b4584.html"
+   },
+   {
+    "a": "PLENO",
+    "r": 5,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Completo, aunque haya escaños vacíos.",
+     "Allí se debaten y votan las leyes con toda la Cámara reunida.",
+     "El ___ del Congreso, sesión con todos los diputados."
+    ],
+    "res": "El pleno es la reunión de todos los miembros de una cámara, donde se debaten y votan leyes, mociones y otras iniciativas.",
+    "m": "Contexto"
+   },
+   {
+    "a": "COCAINA",
+    "r": 8,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Nieve que no cae del cielo.",
+     "Llegó en un alijo de más de cinco toneladas; la jueza envió a prisión a 13 detenidos.",
+     "Droga que se extrae de la hoja de coca: la ___."
+    ],
+    "res": "Prisión provisional sin fianza para Sito Miñanco y doce detenidos más por un gran cargamento de droga, un nuevo golpe judicial al narcotráfico.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/2026-12-08/la-jueza-decreta-ingreso-en-prision-provisional-comunicada-y-sin-fianza-para-sito-minanco.html"
+   },
+   {
+    "a": "EXTERIOR",
+    "r": 10,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Se vota lejos y se discute aquí.",
+     "Vox ha recurrido el voto CERA en todas las provincias por un aumento «desproporcionado» a favor del PSOE.",
+     "Voto ___: el de los españoles residentes en otros países."
+    ],
+    "res": "Vox impugna en todas las provincias el escrutinio del voto de los residentes en el extranjero por considerar desmedida la subida socialista.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/vox-recurre-actas-voto-cera-provincias-junta-20261209115647-nt.html"
+   }
+  ]
  }
 ]
