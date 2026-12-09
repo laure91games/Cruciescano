@@ -19,7 +19,7 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 @media(min-width:1000px){main{max-width:1800px;padding:22px 28px 50px}.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.k{padding:8px 12px}.k b{font-size:22px}.k span{font-size:12px}.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-bottom:14px;align-items:start}.top>section{margin:0}.gr{height:170px}#sju{max-height:330px;overflow-y:auto}#sju table{font-size:13px}#sju th,#sju td{padding:6px 5px}
 #mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.col{display:flex;flex-direction:column;gap:14px;min-width:0}.col>section{margin:0}#mas table{font-size:13px}#mas th,#mas td{padding:7px 4px}}
 #ua th{position:sticky;top:0;background:var(--paper)}</style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 8 dic 22:00 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 11:30 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="top">
@@ -35,6 +35,7 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 <div class="col"><section><h2>¿Cuándo juegan?</h2><div id="hh"></div><p class="sub" style="margin:10px 0 4px">Por día de la semana</p><div id="dw"></div></section>
 <section><h2>Distribución de notas</h2><div id="ds"></div></section>
 <section><h2>Jugar días atrasados</h2><p id="atr" class="sub"></p></section>
+<section id="sur"><h2>Últimos registrados</h2><p class="sub" style="margin:0 0 8px">Todos, hayan jugado o no · <span id="urn"></span></p><div style="max-height:360px;overflow:auto"><table id="ur"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Alta</th><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Completados</th></tr></thead><tbody></tbody></table></div></section>
 <section><h2>Registrados que no han completado ninguno</h2><p id="sinj" class="sub"></p></section>
 <section><h2>Actividad por día</h2><p class="sub" style="margin:0 0 6px">Jugadores únicos que completaron cada día (hora de Madrid)</p><div id="ev"></div></section>
 </div>
@@ -98,6 +99,9 @@ async function load(){$("upd").textContent="Cargando…";
     // días atrasados: completados un día distinto a su fecha
     const atras=res.filter(r=>r.creado&&dKey(r.creado)>r.fecha).length;
     $("atr").textContent=res.length?atras+" de "+res.length+" crucigramas ("+Math.round(100*atras/res.length)+"%) se completaron otro día distinto al de su fecha.":"Sin datos.";
+    {const nm=x=>String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+     const ult=per.slice().sort((x,y)=>String(y.creado).localeCompare(String(x.creado)));$("urn").textContent=per.length+" registrados";
+     $("ur").querySelector("tbody").innerHTML=ult.map(u=>{const n=(by[u.id]||[]).length;return `<tr><td>${u.creado?new Date(u.creado).toLocaleString("es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"–"}</td><td>${nm(u.apodo||"Sin apodo")}</td><td>${n?n:'<span style="color:#d62839">Sin jugar</span>'}</td></tr>`;}).join("");}
     const sinj=per.filter(p=>!by[p.id]);$("sinj").textContent=sinj.length+" de "+per.length+" registrados ("+(per.length?Math.round(100*sinj.length/per.length):0)+"%) no han completado ningún crucigrama.";
 
     // evolución diaria
