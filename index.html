@@ -76,6 +76,7 @@ h1 small{font-size:13px;display:block;color:var(--muted);font-weight:normal;marg
 .hm0 .wrap{visibility:hidden}
 #home{position:fixed;inset:0;z-index:5;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}#home.show{display:block}
 .hm{max-width:520px;margin:0 auto;padding:26px 16px 40px;display:flex;flex-direction:column;gap:12px}
+.stsel{display:flex;gap:6px;margin:6px 0 10px}.stsel button{flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:20px;padding:8px 4px;font:600 13px system-ui,sans-serif;cursor:pointer}.stsel button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .hmt{display:flex;align-items:center;justify-content:space-between;gap:10px}.hmo{border:1px solid var(--line);background:var(--paper);color:var(--muted);width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.hmo[hidden]{display:none}.hmo svg{width:20px;height:20px}.hmt small{color:var(--muted);font-size:13px}.hmt h2{margin:2px 0 0;font:700 26px Georgia,serif;color:var(--ink)}
 .hmw{margin:0;padding:10px 12px;border-radius:12px;background:#eaf1ff;color:var(--ink);font-size:14px;line-height:1.4}
 .hc{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:18px;border:2px solid var(--line);background:var(--paper);font:inherit;color:var(--ink);text-align:left;cursor:pointer;box-sizing:border-box;position:relative}
@@ -334,18 +335,12 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 </style>
 <div class="modal" id="mStats"><div class="card"><button class="xclose" id="closeStats" aria-label="Cerrar">✕</button>
   <h2>Estadísticas</h2>
-  <p class="ans">De los crucigramas de actualidad.</p>
+  <div class="stsel" id="stSel"><button type="button" data-m="all" class="on">Todo</button><button type="button" data-m="pol">🏛️ Cruciescaño</button><button type="button" data-m="dep">⚽ Crucisport</button></div>
   <div class="sgrid" id="sgrid"></div>
   <h3>Palabras acertadas por nivel</h3>
   <div class="dist" id="dist"></div>
   <h3>Últimas partidas</h3>
   <div class="dist" id="hist"></div>
-  <h3>Tu partida guardada</h3>
-  <p class="ans" style="margin:0 0 8px">Tus datos se guardan en este dispositivo. Para pasarlos a otro dispositivo, copia tu código y pégalo allí.</p>
-  <div class="btns"><button class="sec" id="svCopy">Copiar mi código</button><button class="sec" id="svLoadBtn">Cargar un código</button></div>
-  <div id="svBox" style="display:none;margin-top:8px"><textarea id="svTxt" rows="3" style="display:block;height:80px;width:100%;box-sizing:border-box;font:12px monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)" placeholder="Pega aquí tu código"></textarea>
-  <div class="btns"><button id="svApply">Cargar</button></div></div>
-  <p class="ans" id="svMsg" style="margin:6px 0 0;min-height:1em"></p>
 </div></div>
 
 <style>
@@ -872,28 +867,24 @@ function maxStreak(){let best=0,cur=0,prev=null;
   BOARDS.filter(x=>x.news).slice().reverse().forEach(b=>{const o=loadB(b),ok=okDia(o,b.pz.fecha);
     const gap=prev&&(new Date(b.pz.fecha)-new Date(prev))/864e5!==1;
     cur=ok?(gap?1:cur+1):0;best=Math.max(best,cur);prev=b.pz.fecha;});return best;}
-function showStats(){const nb=BOARDS.filter(x=>x.news);const done=nb.map(b=>[b,loadB(b)]).filter(([b,o])=>o&&o.endedAt);
+let stM="all";
+function stBoards(m){const L=LIST[m]||(((DEP?"dep":"pol")===m)?NEWS:null);return L?relOf(L,m).map(x=>{const k=keyOf(x,m);return{m,pz:k.pz,key:k.key,label:x.t,fecha:x.fecha};}):[];}
+function stMax(m){const L=LIST[m]||(((DEP?"dep":"pol")===m)?NEWS:null);if(!L)return 0;let best=0,cur=0,prev=null;
+  relOf(L,m).forEach(x=>{let o=null;try{o=JSON.parse(localStorage.getItem(keyOf(x,m).key)||"null")}catch(e){}const ok=okDia(o,x.fecha),gap=prev&&(new Date(prev)-new Date(x.fecha))/864e5!==1;cur=ok?(gap?1:cur+1):0;best=Math.max(best,cur);prev=x.fecha;});return best;}
+function stStr(m){const L=LIST[m]||(((DEP?"dep":"pol")===m)?NEWS:null);return L?strkOf(L,m):0;}
+function showStats(){const ms=stM==="all"?["pol","dep"]:[stM];
+  const done=[].concat(...ms.map(stBoards)).map(b=>[b,(()=>{try{return fixMiras(b.key,JSON.parse(localStorage.getItem(b.key)||"null"))}catch(e){return null}})()]).filter(([b,o])=>o&&o.endedAt).sort((x,y)=>y[0].fecha.localeCompare(x[0].fecha)||(x[0].m<y[0].m?1:-1));
   const tot=done.reduce((s,[b,o])=>s+n10(b,o),0);
-  const cells=[["Jugadas",done.length],["Media",done.length?Math.round(tot/done.length):"–"],["Racha",streak()],["Máx. racha",maxStreak()]];
+  const cells=[["Jugadas",done.length],["Media",done.length?Math.round(tot/done.length):"–"],["Racha",Math.max(0,...ms.map(stStr))],["Máx. racha",Math.max(0,...ms.map(stMax))]];
   $("sgrid").innerHTML=cells.map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join("");
+  [...$("stSel").children].forEach(x=>x.classList.toggle("on",x.dataset.m===stM));
   const dist=[0,0,0,0,0,0];done.forEach(([b,o])=>b.pz.w.forEach((_,i)=>dist[o.solved&&o.solved[i]!==undefined?o.solved[i]:0]++));
   const mx=Math.max(1,...dist),labs=["Sin resolver","Sin ayuda","2.ª pista","Definición","1.ª letra","Desvelada"],cols=["var(--muted)","var(--l1)","var(--l2)","var(--l3)","var(--l4)","var(--muted)"];
   $("dist").innerHTML=[1,2,3,4,0].map(i=>`<span>${labs[i]}</span><div class="bar" style="width:${Math.max(6,dist[i]/mx*100)}%;background:${cols[i]}">${dist[i]}</div>`).join("");
-  $("hist").innerHTML=done.slice(0,7).map(([b,o])=>{const p=n10(b,o);return `<span>${b.label.replace("Actualidad · ","")}</span><div class="bar" style="width:${Math.max(8,p)}%;background:${o.gaveUp?"var(--muted)":"var(--accent)"}">${Math.round(p)}</div>`;}).join("")||'<span></span><span class="ans">Aún no has terminado ninguno.</span>';
+  $("hist").innerHTML=done.slice(0,7).map(([b,o])=>{const p=n10(b,o);return `<span>${(stM==="all"?(b.m==="dep"?"⚽ ":"🏛️ "):"")+b.label.replace(/^(Actualidad|Deporte) · /,"")}</span><div class="bar" style="width:${Math.max(8,p)}%;background:${o.gaveUp?"var(--muted)":b.m==="dep"?"#1a7f4b":"var(--accent)"}">${Math.round(p)}</div>`;}).join("")||'<span></span><span class="ans">Aún no has terminado ninguno.</span>';
   ["mEnd","mBoards","mRules"].forEach(m=>$(m).classList.remove("show"));$("mStats").classList.add("show");}
-
 function myKeys(){const k=[];for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(x&&x.startsWith("cruci-"))k.push(x)}return k}
-function svMsg(t){$("svMsg").textContent=t}
-$("svCopy").onclick=async()=>{try{const o={};myKeys().forEach(k=>o[k]=localStorage.getItem(k));
-  const code="CRUCI1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-  $("svBox").style.display="block";$("svTxt").value=code;$("svApply").style.display="none";
-  try{await navigator.clipboard.writeText(code);svMsg("Código copiado. Guárdalo en una nota o mándatelo por WhatsApp.")}catch(e){$("svTxt").select();svMsg("Cópialo a mano desde el cuadro.")}}catch(e){svMsg("No se pudo crear el código.")}};
-$("svLoadBtn").onclick=()=>{$("svBox").style.display="block";$("svTxt").value="";$("svApply").style.display="";$("svTxt").focus();svMsg("")};
-$("svApply").onclick=()=>{try{const c=$("svTxt").value.trim();if(!c.startsWith("CRUCI1:"))throw 0;
-  const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(7)))));let n=0;
-  for(const k in o){if(k.startsWith("cruci-")&&typeof o[k]==="string"){localStorage.setItem(k,o[k]);n++}}
-  svMsg("Partida cargada ("+n+" datos). Recargando…");setTimeout(()=>location.reload(),900)}catch(e){svMsg("Ese código no es válido.")}};
-$("statsBtn").onclick=showStats;$("statsEnd").onclick=()=>{gcEv("boton-dias-anteriores");showStats();};$("closeStats").onclick=()=>$("mStats").classList.remove("show");
+$("stSel").onclick=e=>{const b=e.target.closest("[data-m]");if(b){stM=b.dataset.m;showStats();}};$("statsBtn").onclick=showStats;$("statsEnd").onclick=()=>{gcEv("boton-dias-anteriores");showStats();};$("closeStats").onclick=()=>$("mStats").classList.remove("show");
 function drawStory(pts,t,rk){const cv=document.createElement("canvas"),Wd=1080,Ht=1920;cv.width=Wd;cv.height=Ht;const x=cv.getContext("2d");
   const g=x.createLinearGradient(0,0,Wd,Ht);g.addColorStop(0,DEP?"#1a7f4b":"#d62839");g.addColorStop(1,"#14213d");x.fillStyle=g;x.fillRect(0,0,Wd,Ht);
   x.fillStyle="#fff";x.textAlign="center";x.font="bold 64px Georgia,serif";x.fillText("¿Cuánto sabes de",Wd/2,180);x.fillText(DEP?"deporte?":"la actualidad?",Wd/2,260);
