@@ -369,12 +369,12 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
 .lgb i{display:block;font-style:normal;font-size:30px;line-height:1.1}.lgb b{display:block;font-size:13px;margin-top:4px}.lgb small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.25}
 .lgb.no{opacity:.55}.lgb.no i{filter:grayscale(1)}.lgb.ok{border-color:#c9a227;background:color-mix(in srgb,#c9a227 12%,var(--paper))}.lgp{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.lgp u{display:block;height:100%;background:var(--accent)}
 .hlg{display:flex;align-items:center;justify-content:space-between;width:100%;margin:8px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer}.hlg small{font-weight:600;color:var(--muted)}
-.hlr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.hlr button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-size:24px;color:var(--ink);cursor:pointer}.hlr span{font-size:12px;font-weight:700}
+.hlr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}.hlr button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-size:24px;color:var(--ink);cursor:pointer}.hlr span{font-size:12px;font-weight:700}
 .lgn{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:#fff;font:700 12px/20px system-ui;text-align:center;box-shadow:0 0 0 2px var(--bg)}
 .lgh2{font:700 17px Georgia,serif;color:var(--c);margin:18px 0 2px;padding-bottom:4px;border-bottom:2px solid var(--c)}.lgb{position:relative}.lgb.nw{box-shadow:0 0 0 2px var(--accent)}.lgt{position:absolute;top:-8px;right:6px;background:var(--accent);color:#fff;font:700 10px system-ui;padding:2px 6px;border-radius:8px;font-style:normal}
 </style>
 <div class="modal" id="mLg"><div class="card"><button class="xclose" id="closeLg" aria-label="Cerrar">✕</button><h2 id="lgTit">🏅 Logros</h2><p class="lgs" id="lgSum"></p><div id="lgBody"></div></div></div>
-<button id="lgBtnL" hidden></button><button id="lgBtnI" hidden></button><button id="lgBtnP" hidden></button>
+
 <div class="modal" id="mProf"><div class="card"><button class="xclose" id="closeProf" aria-label="Cerrar">✕</button>
   <h2>Mi perfil</h2>
   <div class="pfh"><div class="pfav" id="pfAv"><span id="pfAvT">?</span><img id="pfImg" alt="" hidden referrerpolicy="no-referrer"></div><div><b id="pfName">Sin apodo</b><small id="pfSub"></small><span class="pfver" id="pfVer" hidden><svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Verificado con Google"><title>Verificado con Google</title><circle cx="12" cy="12" r="11" fill="#1d9bf0"/><path d="M7 12.500l3.200 3.200L17 9" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Verificado con Google</span></div></div>
@@ -755,30 +755,30 @@ async function lgCalc(force){const uid=hmMe();if(!uid)return null;if(!force&&LGC
 function lgLoad(k){try{const x=JSON.parse(localStorage.getItem(k)||"null");return x&&x.u===hmMe()?x.ids:null}catch(e){return null}}
 function lgPut(k,ids){try{localStorage.setItem(k,JSON.stringify({u:hmMe(),ids}))}catch(e){}}
 var LG_SEC={l:{k:"crucilvl",f:c=>c.got},i:{k:"crucilvi",f:c=>c.ins},p:{k:"crucilvp",f:c=>c.pre}};
-function lgBadges(){try{if(!LGC||LGC.u!==hmMe())return;Object.keys(LG_SEC).forEach(sec=>{const el=document.querySelector('#home [data-lgs="'+sec+'"]');if(!el)return;const seen=lgLoad(LG_SEC[sec].k)||[],n=LG_SEC[sec].f(LGC).filter(i=>!seen.includes(i)).length;el.textContent=n>0?(n>9?"9+":n):"";el.hidden=n<=0;});}catch(e){}}
+function lgBadges(){try{if(!LGC||LGC.u!==hmMe())return;Object.keys(LG_SEC).forEach(sec=>["pol","dep"].forEach(m=>{const el=document.querySelector('#home [data-lgs="'+sec+"-"+m+'"]');if(!el)return;const seen=lgLoad(LG_SEC[sec].k)||[],n=LG_SEC[sec].f(LGC).filter(i=>i.indexOf(m)===0&&!seen.includes(i)).length;el.textContent=n>0?(n>9?"9+":n):"";el.hidden=n<=0;}));}catch(e){}}
+function lgRow(m){const b=(sec,ic,nm)=>`<button type="button" data-a="lgs-${sec}-${m}">${ic}<span>${nm}</span><b class="lgn" data-lgs="${sec}-${m}" hidden></b></button>`;return `<div class="hlr" style="--c:${LG_G[m].c}">${b("l","🏅","Logros")}${b("i","🎖️","Insignias")}${b("p","🏆","Premios")}</div>`;}
 async function lgCheck(announce){if(!LG_ON)return;try{const c=await lgCalc(!!announce);if(!c)return;const cur=[...c.got,...c.ins,...c.pre],old=lgLoad("crucilga");
     if(old&&announce){const nw=cur.filter(i=>!old.includes(i));nw.forEach((id,k)=>{let t="";const m=id.slice(0,3),dd=lgDefs(m).find(x=>x.id===id);if(dd)t=dd.i+" "+dd.n;else if(/^(pol|dep)[my]/.test(id)&&id.charAt(3)!=="p")t="🎖️ Insignia";else t="🏆 Premio";
       setTimeout(()=>flashMsg("🏅 "+(dd?"Logro desbloqueado: ":"Nuevo: ")+t),k*2500+800);});}
     if(!old||cur.length!==old.length)lgPut("crucilga",cur);lgBadges();}catch(e){}}
 function lgFill(){lgBadges();}
-async function lgShow(sec){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"🏆 Premios"};$("lgTit").textContent=T[sec];$("mLg").classList.add("show");$("lgBody").innerHTML="";$("lgSum").textContent="Cargando…";
+async function lgShow(sec,m){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"🏆 Premios"};$("lgTit").innerHTML=T[sec]+' <small style="font:700 15px Georgia,serif;color:'+LG_G[m].c+'">· '+LG_G[m].n+'</small>';$("mLg").classList.add("show");$("lgBody").innerHTML="";$("lgSum").textContent="Cargando…";
   try{const c=await lgCalc(true);if(!c){$("lgSum").textContent="Juega un crucigrama para empezar.";return;}
-    const S=LG_SEC[sec],ids=new Set(S.f(c)),seen=new Set(lgLoad(S.k)||[]),nw=id=>ids.has(id)&&!seen.has(id)?" nw":"",tag=id=>nw(id)?'<em class="lgt">¡Nuevo!</em>':"";let h="";
-    const gh=m=>`<div class="lgh2" style="--c:${LG_G[m].c}">${LG_G[m].n}</div>`;
-    if(sec==="l"){let tot=0,gt=0;["pol","dep"].forEach(m=>{const D=lgDefs(m);gt+=D.length;D.forEach(d=>{if(ids.has(d.id))tot++;});h+=gh(m);["Constancia","Habilidad"].forEach(gr=>{h+=`<div class="lgh">${gr}</div><div class="lgg">`+D.filter(d=>d.g===gr).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1]));
-        return `<div class="lgb ${ok?"ok":"no"}${nw(d.id)}">${tag(d.id)}<i>${d.i}</i><b>${d.n}</b><small>${d.d}</small>${ok||v[1]<=1?"":`<div class="lgp"><u style="width:${pc}%"></u></div><small>${Math.min(v[0],v[1])} / ${v[1]}</small>`}</div>`;}).join("")+`</div>`;});});
-      $("lgSum").textContent=tot+" de "+gt+" desbloqueados";}
-    else if(sec==="i"){let tot=0;["pol","dep"].forEach(m=>{const I=c.insL[m];h+=gh(m)+`<div class="lgh">Insignias de oro por mes</div>`;
-        if(!I.meses.length)h+=`<p class="lgs">Aún no hay meses disponibles.</p>`;
-        h+=`<div class="lgg">`+I.meses.map(x=>{const id=m+"m"+x.k,ok=x.gold;if(ok)tot++;const nm=new Date(x.k+"-15T12:00:00Z").toLocaleDateString("es-ES",{month:"long",year:"numeric"});
-          return `<div class="lgb ${ok?"ok":"no"}${nw(id)}">${tag(id)}<i>🎖️</i><b>${nm}</b><small>${ok?"Mes completo":"Completa todos los días del mes"}</small>${ok?"":`<div class="lgp"><u style="width:${Math.round(100*x.done/x.tot)}%"></u></div><small>${x.done} / ${x.tot}</small>`}</div>`;}).join("")+`</div>`;
-        I.anios.forEach(a=>{const id=m+"y"+a.y;if(a.gold)tot++;h+=`<div class="lgg" style="margin-top:8px"><div class="lgb ${a.gold?"ok":"no"}${nw(id)}" style="grid-column:1/-1">${tag(id)}<i>🏆</i><b>Año ${a.y}</b><small>Consigue las 12 insignias de oro del año</small>${a.gold?"":`<div class="lgp"><u style="width:${Math.round(100*a.g/12)}%"></u></div><small>${a.g} / 12</small>`}</div></div>`;});});
-      $("lgSum").textContent=tot+" insignias de oro";}
-    else{let tot=0;["pol","dep"].forEach(m=>{const L=c.preL.filter(x=>x.m===m).sort((a,b)=>b.k.localeCompare(a.k));tot+=L.length;h+=gh(m);
-        h+=L.length?`<div class="lgg">`+L.map(x=>`<div class="lgb ok${nw(x.id)}">${tag(x.id)}<i>${["","🥇","🥈","🥉"][x.pos]}</i><b>${x.g}</b><small>${x.t}</small></div>`).join("")+`</div>`:`<p class="lgs">Todavía no has conseguido premios.</p>`;});
-      h+=`<p class="lgs" style="margin-top:12px">Premios al podio (oro, plata y bronce) del ranking de cada semana, mes y año, cuando el periodo se cierra. El primero es el de la semana del 7 al 13 de diciembre.</p>`;$("lgSum").textContent=tot+" premios";}
-    $("lgBody").innerHTML=h;lgPut(S.k,[...ids]);lgBadges();}catch(e){$("lgSum").textContent="No se han podido cargar. Inténtalo de nuevo.";}}
-$("lgBtnL").onclick=()=>lgShow("l");$("lgBtnI").onclick=()=>lgShow("i");$("lgBtnP").onclick=()=>lgShow("p");$("closeLg").onclick=()=>$("mLg").classList.remove("show");
+    const S=LG_SEC[sec],mine=S.f(c).filter(i=>i.indexOf(m)===0),ids=new Set(mine),seen=new Set(lgLoad(S.k)||[]),nw=id=>ids.has(id)&&!seen.has(id)?" nw":"",tag=id=>nw(id)?'<em class="lgt">¡Nuevo!</em>':"";let h="";
+    if(sec==="l"){const D=lgDefs(m);["Constancia","Habilidad"].forEach(gr=>{h+=`<div class="lgh">${gr}</div><div class="lgg">`+D.filter(d=>d.g===gr).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1]));
+        return `<div class="lgb ${ok?"ok":"no"}${nw(d.id)}">${tag(d.id)}<i>${d.i}</i><b>${d.n}</b><small>${d.d}</small>${ok||v[1]<=1?"":`<div class="lgp"><u style="width:${pc}%"></u></div><small>${Math.min(v[0],v[1])} / ${v[1]}</small>`}</div>`;}).join("")+`</div>`;});
+      $("lgSum").textContent=mine.length+" de "+D.length+" desbloqueados";}
+    else if(sec==="i"){const I=c.insL[m];h+=`<div class="lgh">Insignias de oro por mes</div>`;
+      if(!I.meses.length)h+=`<p class="lgs">Aún no hay meses disponibles.</p>`;
+      h+=`<div class="lgg">`+I.meses.map(x=>{const id=m+"m"+x.k,ok=x.gold,nm=new Date(x.k+"-15T12:00:00Z").toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+        return `<div class="lgb ${ok?"ok":"no"}${nw(id)}">${tag(id)}<i>🎖️</i><b>${nm}</b><small>${ok?"Mes completo":"Completa todos los días del mes"}</small>${ok?"":`<div class="lgp"><u style="width:${Math.round(100*x.done/x.tot)}%"></u></div><small>${x.done} / ${x.tot}</small>`}</div>`;}).join("")+`</div>`;
+      I.anios.forEach(a=>{const id=m+"y"+a.y;h+=`<div class="lgg" style="margin-top:8px"><div class="lgb ${a.gold?"ok":"no"}${nw(id)}" style="grid-column:1/-1">${tag(id)}<i>🏆</i><b>Año ${a.y}</b><small>Consigue las 12 insignias de oro del año</small>${a.gold?"":`<div class="lgp"><u style="width:${Math.round(100*a.g/12)}%"></u></div><small>${a.g} / 12</small>`}</div></div>`;});
+      $("lgSum").textContent=mine.length+" insignias de oro";}
+    else{const L=c.preL.filter(x=>x.m===m).sort((a,b)=>b.k.localeCompare(a.k));
+      h+=L.length?`<div class="lgg">`+L.map(x=>`<div class="lgb ok${nw(x.id)}">${tag(x.id)}<i>${["","🥇","🥈","🥉"][x.pos]}</i><b>${x.g}</b><small>${x.t}</small></div>`).join("")+`</div>`:`<p class="lgs">Todavía no has conseguido premios.</p>`;
+      h+=`<p class="lgs" style="margin-top:12px">Premios al podio (oro, plata y bronce) del ranking de cada semana, mes y año, cuando el periodo se cierra. El primero es el de la semana del 7 al 13 de diciembre.</p>`;$("lgSum").textContent=L.length+" premios";}
+    $("lgBody").innerHTML=h;lgPut(S.k,[...new Set([...(lgLoad(S.k)||[]),...mine])]);lgBadges();}catch(e){$("lgSum").textContent="No se han podido cargar. Inténtalo de nuevo.";}}
+$("closeLg").onclick=()=>$("mLg").classList.remove("show");
 function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"pol";let nick="";try{nick=localStorage.getItem("crucinick")||""}catch(e){}
   const dia=(t=>t.charAt(0).toUpperCase()+t.slice(1))(new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}));let first=false;try{first=!localStorage.getItem("crucihome1");localStorage.setItem("crucihome1","1")}catch(e){}
   const rk0=0;const rk=m=>`<div class="hrk" data-rk="${m}">${hmRkHtml(m)}</div>`;
@@ -787,11 +787,11 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
     const go=(p.wait||p.fin)?"Elegir día":p.started?"Continuar":"Jugar",gm=(p.wait||p.fin)?"":` data-m="${m}"`;
     const ms=LIST[m]?missOf(LIST[m],m):null,mx=ms&&ms.slice(0,8),cp=LIST[m]?compOf(LIST[m],m):null;
     const miss=ms===null?"":ms.length?`<div class="hmiss" style="--c:${col}"><span>Te faltan:</span>${mx.map(f=>`<button type="button" data-m="${m}" data-d="${f}">${fmtD(f)}</button>`).join("")}${ms.length>8?`<span>+${ms.length-8} más</span>`:""}</div>`:`<div class="hmiss ok">✅ Estás al día</div>`;
-    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><div class="hch">${wmark(m)}<span class="go"${gm}>${go} ›</span></div><div class="hcb"><span class="rgw"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><small>HOY</small></span><span class="tx"><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}${cp?`<span class="hcp"><span class="bar"><i style="width:${cp.pct}%"></i></span><small><b>${cp.pct}%</b> completados · ${cp.n} de ${cp.t}</small></span>`:""}</span></div></div>${rk(m)}</div>`;};
+    return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><div class="hch">${wmark(m)}<span class="go"${gm}>${go} ›</span></div><div class="hcb"><span class="rgw"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><small>HOY</small></span><span class="tx"><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}${cp?`<span class="hcp"><span class="bar"><i style="width:${cp.pct}%"></i></span><small><b>${cp.pct}%</b> completados · ${cp.n} de ${cp.t}</small></span>`:""}</span></div></div>${rk(m)}${LG_ON?lgRow(m):""}</div>`;};
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
   ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
-  ${LG_ON?`<div class="hlr"><button type="button" data-a="lgBtnL">🏅<span>Logros</span><b class="lgn" data-lgs="l" hidden></b></button><button type="button" data-a="lgBtnI">🎖️<span>Insignias</span><b class="lgn" data-lgs="i" hidden></b></button><button type="button" data-a="lgBtnP">🏆<span>Premios</span><b class="lgn" data-lgs="p" hidden></b></button></div>`:""}
+  
   <div class="hmb"><button type="button" data-a="rankBtn">🏆<span>Ranking</span></button><button type="button" data-a="statsBtn">📊<span>Estadísticas</span></button><button type="button" data-a="profBtn">👤<span>Mi perfil</span></button><button type="button" data-a="avBtnM">🔔<span>Avisos</span></button></div>
   <div class="hmf"><button type="button" class="hmr" data-a="rules">📖 Cómo se juega</button><a class="hmr" href="https://x.com/Cruciescano" target="_blank" rel="noopener">𝕏 Síguenos</a></div></div>`;}
 function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
@@ -813,7 +813,7 @@ function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
     const nv=ev.target.closest("[data-nav]");if(nv){const [yy,mm]=calYM.split("-").map(Number),t=new Date(yy,mm-1+Number(nv.dataset.nav),1);calYM=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0");homeRender();return;}
     const c=ev.target.closest("[data-m]");if(c){homeGo(c.dataset.m);return;}
     const cv=ev.target.closest("[data-cal]");if(cv){homeView=cv.dataset.cal;calYM=null;try{gcEv("menu-calendario","🗓️ Abre el calendario de un juego")}catch(e){}homeRender();$("home").scrollTop=0;return;}
-    const a=ev.target.closest("[data-a]");if(!a)return;const id=a.dataset.a;if(id==="rules"){$("mRules").classList.add("show");return;}const el=$(id);if(el)el.click();});
+    const a=ev.target.closest("[data-a]");if(!a)return;const id=a.dataset.a;if(id.indexOf("lgs-")===0){const q=id.split("-");lgShow(q[1],q[2]);return;}if(id==="rules"){$("mRules").classList.add("show");return;}const el=$(id);if(el)el.click();});
   h.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches("[data-cal]")){ev.preventDefault();ev.target.click();}});
   const br=document.querySelector(".brand");if(br){br.style.cursor="pointer";br.addEventListener("click",()=>showHome());}
   $("homeBtn").onclick=()=>showHome();$("endHome").onclick=()=>{$("mEnd").classList.remove("show");showHome();};
