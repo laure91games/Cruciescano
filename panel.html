@@ -51,9 +51,9 @@ h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-
 .stk{display:flex;height:34px;border-radius:8px;overflow:hidden;font:700 12px system-ui;color:#fff}.stk div{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap}
 .wr{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px}.wr .wn{flex:0 0 84px;font-weight:700;overflow:hidden;text-overflow:ellipsis}.wr .wb{flex:1;height:14px;background:rgba(120,140,180,.15);border-radius:7px;overflow:hidden}.wr .wb i{display:block;height:100%;border-radius:7px}.wr .wv{flex:0 0 62px;text-align:right;color:var(--muted);font-size:12px}
 .act{display:flex;align-items:center;gap:6px;justify-content:flex-end}.act .dots{display:flex;gap:2px}.act .dots i{width:6px;height:12px;border-radius:2px;background:rgba(120,140,180,.25)}.act .dots i.on{background:#16a34a}
-@media(min-width:1000px){#viz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px;align-items:start}#viz section{margin:0}#svcre,#svco,#svhm,#svdf{grid-column:span 2}}
+@media(min-width:1000px){#viz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px;align-items:start}#viz section{margin:0}#svcre,#svco{grid-column:span 2}}
 #ua th{position:sticky;top:0;background:var(--paper)}</style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 17:10 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 14:10 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="top">
@@ -65,10 +65,6 @@ h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-
 <section id="svfn"><h2>Embudo de jugadores</h2><p class="sub" style="margin:0 0 8px">Cuántos llegan a cada etapa y cuántos se pierden entre una y otra</p><div id="vfn"></div></section>
 <section id="svco"><h2>Retención por cohortes</h2><p class="sub" style="margin:0 0 8px">De los que se registran cada día, qué % juega ese día y los siguientes</p><div id="vco"></div></section>
 <section id="svpd"><h2>Política contra Deporte</h2><p class="sub" style="margin:0 0 8px">Quién juega a cada uno y a los dos</p><div id="vpd1"></div><div id="vpd2" style="margin-top:12px"></div></section>
-<section id="svhm"><h2>Cuándo se juega</h2><p class="sub" style="margin:0 0 8px">Resultados por día de la semana y hora (hora de Madrid)</p><div id="vhm"></div></section>
-<section id="svor"><h2>Origen de los registros</h2><p class="sub" style="margin:0 0 8px">De dónde llegan los jugadores nuevos</p><div id="vor"></div></section>
-<section id="svdf"><h2>Dificultad por día</h2><p class="sub" style="margin:0 0 6px">Nota media y tiempo medio de cada crucigrama · últimos 14 días</p><div id="vdf1"></div><div id="vdf2" style="margin-top:10px"></div></section>
-<section id="svpl"><h2>Dónde se atascan</h2><p class="sub" style="margin:0 0 8px">% de los que empezaron que resuelven cada palabra (las más difíciles primero)</p><select id="vplsel" style="width:100%;margin:0 0 8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit"></select><div id="vpl"></div></section>
 </div>
 <div id="mas">
 <div class="col"><section id="sfb"><h2>💬 Errores y feedback <span id="fbn" style="font:700 13px system-ui;color:#d62839"></span></h2><p class="sub" style="margin:0 0 8px"><label><input type="checkbox" id="fbtodos"> Ver también los leídos</label></p><div id="fbl" style="max-height:420px;overflow:auto"></div></section>
@@ -166,18 +162,6 @@ function vizAll(C){const {res,per,primer,actD,dKey}=C;
   $("vpd1").innerHTML='<div class="stk"><div style="width:'+(100*so1/tt)+'%;background:#d62839">'+(so1?"Solo Pol. "+so1:"")+'</div><div style="width:'+(100*both/tt)+'%;background:#8b5cf6">'+(both?"Ambos "+both:"")+'</div><div style="width:'+(100*so2/tt)+'%;background:#1a7f4b">'+(so2?"Solo Dep. "+so2:"")+"</div></div>";
   const pdu={pol:{},dep:{}};res.forEach(r=>{const t=r.tablero==="dep"?"dep":"pol",k=dk(r);(pdu[t][k]=pdu[t][k]||new Set()).add(r.user_id);});
   svgLine($("vpd2"),D14.map(k=>fmtD(k)),[{name:"Cruciescaño",color:"#d62839",vals:D14.map(k=>(pdu.pol[k]||new Set()).size)},{name:"Crucisport",color:"#1a7f4b",vals:D14.map(k=>(pdu.dep[k]||new Set()).size)}],{h:150});
-  // --- Mapa de calor ---
-  const grid=Array.from({length:7},()=>Array(24).fill(0));res.forEach(r=>{if(!r.creado)return;const pt=FMT_WH.formatToParts(new Date(r.creado)),wd=WDI[(pt.find(x=>x.type==="weekday")||{}).value],hr=+(pt.find(x=>x.type==="hour")||{}).value%24;if(wd!=null)grid[wd][hr]++;});
-  const gm=Math.max(1,...grid.flat());let hm='<div class="hm"><span></span>'+Array.from({length:24},(_,h)=>'<span class="hh">'+(h%3===0?h:"")+"</span>").join("");
-  ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].forEach((dn,w)=>{hm+='<span class="hl">'+dn+"</span>";grid[w].forEach((v,h)=>{hm+='<span class="hc" title="'+dn+" "+h+":00 · "+v+' resultados" style="background:'+(v?'rgba(214,40,57,'+(0.12+0.88*v/gm).toFixed(2)+')':'rgba(120,140,180,.12)')+'"></span>';});});
-  $("vhm").innerHTML=hm+"</div>";
-  // --- Origen ---
-  const oc={};per.forEach(p=>{const o=p.origen||"desconocido";oc[o]=(oc[o]||0)+1;});bars($("vor"),Object.entries(oc).sort((a,b)=>b[1]-a[1]).slice(0,12));
-  // --- Dificultad ---
-  const fd={};res.forEach(r=>{const t=r.tablero==="dep"?"dep":"pol";(fd[r.fecha]=fd[r.fecha]||{pol:[],dep:[]})[t].push(r);});
-  const fk=Object.keys(fd).sort().slice(-14),mean=(a,f)=>{const v=a.map(f).filter(x=>x!=null);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
-  svgLine($("vdf1"),fk.map(fmtD),[{name:"Nota media · Cruciescaño",color:"#d62839",vals:fk.map(k=>mean(fd[k].pol,r=>r.nota))},{name:"Nota media · Crucisport",color:"#1a7f4b",vals:fk.map(k=>mean(fd[k].dep,r=>r.nota))}],{h:150,min:50,max:100});
-  svgLine($("vdf2"),fk.map(fmtD),[{name:"Minutos · Cruciescaño",color:"#d62839",vals:fk.map(k=>{const m=mean(fd[k].pol,r=>r.segundos);return m==null?null:m/60;})},{name:"Minutos · Crucisport",color:"#1a7f4b",vals:fk.map(k=>{const m=mean(fd[k].dep,r=>r.segundos);return m==null?null:m/60;})}],{h:150});
 }
 function actCell(u){const wrap=document.createElement("div");wrap.className="act";const days=new Set(u.rs.map(r=>r.creado?new Date(r.creado).toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"}):r.fecha)),hoy=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"});
   const dots=document.createElement("span");dots.className="dots";dRange(hoy,14).forEach(k=>{const i=document.createElement("i");if(days.has(k))i.className="on";i.title=k;dots.appendChild(i);});wrap.appendChild(dots);
@@ -272,17 +256,8 @@ async function loadAt(){try{const rows=await fbRpc("panel_atascados"),by={};
    return `<tr><td>${nm(o.apodo||"Sin apodo")}<br><small style="color:var(--muted)">${o.last?"última vez "+fm(o.last):"alta "+fm(o.alta)}</small></td><td>${cr}</td><td>${pr}</td></tr>`;}).join("");
  }catch(e){$("atn").textContent="No se ha podido cargar ("+e.message+"). Cierra sesión del panel y vuelve a entrar.";}}
 
-async function loadPl(){try{const rows=await fbRpc("panel_palabras");const[np,nd]=await Promise.all([fetch("noticias.json").then(r=>r.json()).catch(()=>[]),fetch("noticias-deporte.json").then(r=>r.json()).catch(()=>[])]);
-  const names=k=>{let m=/^cruci-n-(\d{4}-\d\d-\d\d)(?:-v(\d+))?$/.exec(k);if(m){const es=np.filter(e=>e.fecha===m[1]),e=m[2]?es.find(x=>String(x.v)===m[2]):(es.find(x=>x.v==null)||es[0]);return e?{t:"🏛️ "+fmtD(m[1])+(m[2]?" · v"+m[2]:""),w:e.w.map(x=>x.a)}:null;}
-    m=/^cruci-d-(\d{4}-\d\d-\d\d)(-v2)?$/.exec(k);if(m){const e=nd.find(x=>x.fecha===m[1]);if(!e)return null;const w=m[2]?e.w:(e.alt||e).w;return{t:"⚽ "+fmtD(m[1])+(m[2]?" · v2":""),w:w.map(x=>x.a)};}return null;};
-  const by={};rows.forEach(r=>{(by[r.clave]=by[r.clave]||[]).push(r);});
-  const keys=Object.keys(by).filter(k=>names(k)).sort((a,b)=>(a.match(/\d{4}-\d\d-\d\d/)[0]<b.match(/\d{4}-\d\d-\d\d/)[0])?1:-1);
-  const sel=$("vplsel");sel.innerHTML=keys.map(k=>"<option value='"+k+"'>"+names(k).t+" ("+Math.max(...by[k].map(r=>r.empezaron))+" jugadores)</option>").join("");
-  const draw=()=>{const k=sel.value;if(!k){$("vpl").textContent="Sin datos.";return;}const nm2=names(k),L=by[k].map(r=>({w:nm2.w[r.idx]||"#"+r.idx,p:r.empezaron?100*r.resueltas/r.empezaron:0,n:r.empezaron,s:r.resueltas})).sort((a,b)=>a.p-b.p);
-    $("vpl").innerHTML=L.map(o=>'<div class="wr"><span class="wn">'+esc(o.w)+'</span><span class="wb"><i style="width:'+o.p+'%;background:'+(o.p<40?"#d62839":o.p<70?"#f59e0b":"#16a34a")+'"></i></span><span class="wv">'+Math.round(o.p)+"% · "+o.s+"/"+o.n+"</span></div>").join("");};
-  sel.onchange=draw;draw();}catch(e){$("vpl").textContent="No se ha podido cargar ("+e.message+")";}}
 $("fbtodos").onchange=loadFb;
-$("re").onclick=()=>{load();loadFb();loadAt();loadPl();};load();loadFb();loadAt();loadPl();
+$("re").onclick=()=>{load();loadFb();loadAt();};load();loadFb();loadAt();
 $("csv").onclick=()=>{const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';const rows=[["jugador","id","completados","media","mejor","racha","ultimo_dia","tiempo_medio_s","pistas_medias","hora","alta"]].concat(USERS.map(u=>[u.nombre,u.id,u.n,u.media,u.mejor,u.racha,u.ultimo,u.seg==null?"":Math.round(u.seg),u.pistas==null?"":u.pistas.toFixed(1),u.hora==null?"":u.hora,u.alta]));
   const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="cruciescano-jugadores.csv";a.click();};
 setInterval(load,60000);
