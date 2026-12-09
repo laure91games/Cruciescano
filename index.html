@@ -414,10 +414,10 @@ img.sol{width:100%;border-radius:12px;margin:6px 0 4px;display:block}.cardh{marg
   <select class="rsel" id="rSel" hidden aria-label="Elige crucigrama"></select>
   <p class="rper" id="rPer"></p>
   <p class="ryou" id="rYou" hidden></p>
-  <div class="rtabs rbt" id="rBT"><button data-b="pol" class="on">🏛️ Política</button><button data-b="dep">⚽ Deporte</button></div>
+  <div class="rtabs rbt" id="rBT"><button data-b="pol" class="on">🏛️ Cruciescaño</button><button data-b="dep">⚽ Crucisport</button></div>
   <div class="rcols" id="rCols">
-   <div class="rankbox rcol" id="rcPol"><h4>🏛️ Política</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v" id="rHv">Pts</span></div><ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
-   <div class="rankbox rcol" id="rcDep"><h4>⚽ Deporte</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v">Pts</span></div><ol id="rListD"></ol><p id="rMeD" class="rankme"></p></div></div>
+   <div class="rankbox rcol" id="rcPol"><h4>🏛️ Cruciescaño</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v" id="rHv">Pts</span></div><ol id="rList"></ol><p id="rMe" class="rankme"></p></div>
+   <div class="rankbox rcol" id="rcDep"><h4>⚽ Crucisport</h4><div class="rhead"><span class="n">#</span><span class="a">Jugador</span><span class="p">Part.</span><span class="v">Pts</span></div><ol id="rListD"></ol><p id="rMeD" class="rankme"></p></div></div>
   <p class="ans" id="rNote" style="margin-top:10px"></p>
   
 </div></div>
@@ -810,7 +810,7 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
     const miss=ms===null?"":ms.length?`<div class="hmiss" style="--c:${col}"><span>Te faltan:</span>${mx.map(f=>`<button type="button" data-m="${m}" data-d="${f}">${fmtD(f)}</button>`).join("")}${ms.length>8?`<span>+${ms.length-8} más</span>`:""}</div>`:`<div class="hmiss ok">✅ Estás al día</div>`;
     return `<div class="hcw"><div role="button" tabindex="0" class="hc${p.done?" ok":""}${p.wait?" wait":""}" data-cal="${m}" style="--c:${col}"><div class="hch">${wmark(m)}<span class="go"${gm}>${go} ›</span></div><div class="hcb"><span class="rgw"><span class="rg" style="--p:${p.pct||0}"><i>${p.done?"✓":p.wait?"⏳":(p.pct||0)+"%"}</i></span><small>HOY</small></span><span class="tx"><small>${sub}</small>${sk?`<em>🔥 ${sk} ${sk===1?"día":"días"} de racha${risk?" · ¡no la pierdas!":""}</em>`:""}${cp?`<span class="hcp"><span class="bar"><i style="width:${cp.pct}%"></i></span><small><b>${cp.pct}%</b> completados · ${cp.n} de ${cp.t}</small></span>`:""}</span></div></div>${rk(m)}${LG_ON?lgRow(m):""}</div>`;};
   $("home").innerHTML=`<div class="hm"><div class="hmt"><small>${dia}</small><h2>${nick?"Hola, "+nick.replace(/[<>&]/g,"")+" 👋":"Hola 👋"}</h2></div>
-  ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Política</b> a las 19:00 y <b>Deporte</b> a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
+  ${first?'<p class="hmw">Cada día, dos crucigramas con la actualidad: <b>Cruciescaño</b> (Política) a las 19:00 y <b>Crucisport</b> (Deporte) a las 10:00. Las pistas se aclaran con el tiempo… y valen menos.</p>':""}
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
   
   <div class="hmb"><button type="button" data-a="rankBtn">🏆<span>Ranking</span></button><button type="button" data-a="statsBtn">📊<span>Estadísticas</span></button><button type="button" data-a="profBtn">👤<span>Mi perfil</span></button><button type="button" data-a="avBtnM">🔔<span>Avisos</span></button></div>
@@ -966,7 +966,7 @@ async function showRankPer(per){rPer=per;[...$("rTabs").children].forEach(b=>b.c
   $("rNote").textContent=dia?"Ordenado por nota y, a igualdad, por tiempo.":"Part. = partidas jugadas. Pts = suma de las notas de cada crucigrama del periodo (máx. 100 por día): cuantos más días juegues, más sumas. A igualdad de puntos, gana la mejor media.";
   const vig=()=>rPer===per&&(!dia||per+rFecha===key);
   const you=[];
-  await Promise.all([["pol","rList","rMe","Política"],["dep","rListD","rMeD","Deporte"]].map(([tab,olId,meId,nom])=>rCol(per,tab,olId,meId,nom,vig,you)));
+  await Promise.all([["pol","rList","rMe","Cruciescaño"],["dep","rListD","rMeD","Crucisport"]].map(([tab,olId,meId,nom])=>rCol(per,tab,olId,meId,nom,vig,you)));
   if(vig()){const t=you.filter(Boolean);if(t.length){$("rYou").textContent="📍 "+t.join(" · ");$("rYou").hidden=false;}}}
 async function rCol(per,tab,olId,meId,nom,vig,you){const dia=per==="dia",ol=$(olId),meEl=$(meId);ol.closest(".rcol").classList.toggle("dia",dia);ol.innerHTML="";meEl.textContent="Cargando…";
   let rows;try{rows=await rDatos(per,tab);}catch(e){if(vig())meEl.textContent="No se ha podido cargar.";return;}
@@ -1210,7 +1210,7 @@ lastLv=level();render();tick();setInterval(tick,250);
 if(DEVSP){try{
   const mk=()=>{const bar=document.createElement("div");bar.className="modoSel";
     bar.style.cssText="display:flex;gap:8px;margin:8px 0 6px";
-    [["pol","🏛️ Política","#d62839"],["dep","⚽ Deporte","#1a7f4b"]].forEach(([m,t,c])=>{const on=(DEP?"dep":"pol")===m;
+    [["pol","🏛️ Cruciescaño","#d62839"],["dep","⚽ Crucisport","#1a7f4b"]].forEach(([m,t,c])=>{const on=(DEP?"dep":"pol")===m;
       const b=document.createElement("button");b.textContent=t;
       b.style.cssText="flex:1;padding:9px 6px;border-radius:12px;font:700 15px system-ui,sans-serif;cursor:pointer;border:2px solid "+c+";background:"+(on?c:"transparent")+";color:"+(on?"#fff":c);
       b.onclick=()=>{if(on)return;try{localStorage.setItem("cruciModo",m)}catch(e){}history.replaceState(null,"",location.pathname+location.search);location.reload();};
@@ -1224,7 +1224,7 @@ if(DEP){try{
   nodos.forEach(n=>{if(n.parentElement&&n.parentElement.closest("#mAv,#endAv,.modoSel"))return;if(/Política \(a las/.test(n.nodeValue))return;if(/19:00|actualidad política/.test(n.nodeValue))n.nodeValue=reHora(n.nodeValue);});
   const rh=document.querySelector("#mRules h2");if(rh&&rh.childNodes.length>=3){rh.childNodes[0].textContent="Cruci";const ny2=rh.querySelector(".ny");if(ny2)ny2.textContent="sport";rh.childNodes[2].textContent="";}
   nodos.forEach(n=>{const v=n.nodeValue;if(v==="Con la 2.ª pista (la noticia)")n.nodeValue="Con la 2.ª pista (la noticia o el dato)";else if(v==="De los crucigramas de actualidad.")n.nodeValue="De los crucigramas de deporte.";});
-  const sm=document.querySelector("#endAv small");if(sm)sm.textContent="Te llega un aviso a las 19:00 con el nuevo crucigrama de Política";
+  const sm=document.querySelector("#endAv small");if(sm)sm.textContent="Te llega un aviso a las 19:00 con el nuevo Cruciescaño";
   document.documentElement.style.setProperty("--accent","#1a7f4b");
   const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content","#1a7f4b");
   const h1=document.querySelector("h1");if(h1&&h1.childNodes.length>=3){h1.childNodes[0].textContent="Cruci";const ny=h1.querySelector(".ny");if(ny)ny.textContent="sport";h1.childNodes[2].textContent="";}
