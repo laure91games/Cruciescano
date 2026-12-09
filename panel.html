@@ -36,6 +36,7 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 <section><h2>Distribución de notas</h2><div id="ds"></div></section>
 <section><h2>Jugar días atrasados</h2><p id="atr" class="sub"></p></section>
 <section id="sur"><h2>Últimos registrados</h2><p class="sub" style="margin:0 0 8px">Todos, hayan jugado o no · <span id="urn"></span></p><div style="max-height:360px;overflow:auto"><table id="ur"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Alta</th><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Completados</th></tr></thead><tbody></tbody></table></div></section>
+<section id="sat"><h2>Dónde se quedan los que no han completado</h2><p class="sub" style="margin:0 0 8px"><span id="atn"></span></p><div style="max-height:420px;overflow:auto"><table id="at"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Crucigrama</th><th style="position:sticky;top:0;background:var(--paper)">Progreso</th></tr></thead><tbody></tbody></table></div></section>
 <section><h2>Registrados que no han completado ninguno</h2><p id="sinj" class="sub"></p></section>
 <section><h2>Actividad por día</h2><p class="sub" style="margin:0 0 6px">Jugadores únicos que completaron cada día (hora de Madrid)</p><div id="ev"></div></section>
 </div>
@@ -143,8 +144,16 @@ async function loadFb(){try{const all=await fbRpc("feedback_leer"),nuevos=all.fi
  }catch(e){$("fbl").innerHTML='<p class="sub">No se han podido cargar ('+esc(e.message)+'). Cierra sesión del panel y vuelve a entrar.</p>';}}
 $("fbl").onclick=async e=>{const b=e.target.closest("button[data-id]");if(!b)return;b.disabled=true;
  try{if(b.dataset.a==="resp"){const ta=$("fbl").querySelector('textarea[data-r="'+b.dataset.id+'"]');await fbRpc("feedback_responder",{p_id:+b.dataset.id,p_respuesta:ta?ta.value:"",p_estado:b.dataset.e});}else await fbRpc("feedback_marcar",{p_id:+b.dataset.id,p_leido:b.dataset.l==="1"});}catch(x){}loadFb();};
+async function loadAt(){try{const rows=await fbRpc("panel_atascados"),by={};
+  rows.forEach(r=>{const k=r.apodo+"|"+r.alta,o=by[k]||(by[k]={apodo:r.apodo,alta:r.alta,best:null,last:null});if(r.clave){const t=r.actualizado;if(!o.last||t>o.last)o.last=t;if(!o.best||r.palabras>o.best.palabras||(r.palabras===o.best.palabras&&r.letras>o.best.letras))o.best=r;}});
+  const L=Object.values(by).sort((x,y)=>String(y.last||y.alta).localeCompare(String(x.last||x.alta)));
+  const nm=x=>String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),fm=t=>new Date(t).toLocaleString("es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  const sin=L.filter(o=>!o.best).length;$("atn").textContent=L.length+" sin resultados · "+sin+" ni abrieron un crucigrama";
+  $("at").querySelector("tbody").innerHTML=L.map(o=>{let cr="–",pr='<span style="color:#d62839">Nunca empezó</span>';if(o.best){const m=/cruci-([nd])-(\d{4})-(\d\d)-(\d\d)/.exec(o.best.clave);cr=m?(m[1]==="d"?"⚽ ":"🏛️ ")+(+m[4])+"/"+(+m[3]):o.best.clave;const b=o.best;pr=b.terminado&&!b.rendido?'<b style="color:#d62839">Terminó (sin resultado)</b>':b.rendido?"Se rindió · "+b.palabras+"/10":b.palabras?b.palabras+"/10 palabras":b.letras?"Solo letras":'<span style="color:#d62839">Sin tocar</span>';}
+   return `<tr><td>${nm(o.apodo||"Sin apodo")}<br><small style="color:var(--muted)">${o.last?"última vez "+fm(o.last):"alta "+fm(o.alta)}</small></td><td>${cr}</td><td>${pr}</td></tr>`;}).join("");
+ }catch(e){$("atn").textContent="No se ha podido cargar ("+e.message+"). Cierra sesión del panel y vuelve a entrar.";}}
 $("fbtodos").onchange=loadFb;
-$("re").onclick=()=>{load();loadFb();};load();loadFb();
+$("re").onclick=()=>{load();loadFb();loadAt();};load();loadFb();loadAt();
 $("csv").onclick=()=>{const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';const rows=[["jugador","id","completados","media","mejor","racha","ultimo_dia","tiempo_medio_s","pistas_medias","hora","alta"]].concat(USERS.map(u=>[u.nombre,u.id,u.n,u.media,u.mejor,u.racha,u.ultimo,u.seg==null?"":Math.round(u.seg),u.pistas==null?"":u.pistas.toFixed(1),u.hora==null?"":u.hora,u.alta]));
   const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="cruciescano-jugadores.csv";a.click();};
 setInterval(load,60000);
