@@ -11,6 +11,7 @@ El juego solo muestra el tablero de hoy a partir de las **19:00 (hora de Madrid)
 - Escoge las 10 noticias (o protagonistas) más relevantes y variadas: Gobierno, oposición, autonomías, tribunales, Congreso…
 - Cada palabra lleva un enlace a **la noticia completa** (`u`) y el medio (`m`), escrito exactamente "EFE".
   - **Nunca** se enlaza la página resumen «Temas del día de EFE» (ni «Hoy será noticia», agendas o resúmenes parecidos). Sirven para descubrir los temas, pero luego hay que buscar el artículo de cada noticia, por ejemplo buscando su titular.
+  - **Fuente para descubrir temas (desde el 9 dic 2026):** la página diaria de agencias de Infobae (material de EFE, titulares por epígrafe): `https://www.infobae.com/espana/agencias/AAAA/MM/DD/<díasemana>-<D>-de-<mes>-de-AAAA/`, con el día anterior en la ruta. Tampoco se enlaza: solo sirve para elegir temas.
   - Las noticias completas de EFE pueden estar en efe.com o reproducidas en infobae.com/espana/agencias/… Comprueba que el texto es de EFE (lleva «(EFE)» al principio o la firma de EFE); Infobae también publica teletipos de Europa Press, y esos no valen.
   - Si no encuentras la noticia completa de una palabra, cambia de noticia.
 - Neutralidad política estricta: describe hechos, sin opiniones ni burlas.
