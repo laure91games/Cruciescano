@@ -779,7 +779,7 @@ async function lgShow(sec,m){const T={l:"🏅 Logros",i:"🎖️ Insignias",p:"�
     const tile=(id,ic,nm,ok,det,pc)=>{const nw=ids.has(id)&&!seen.has(id);return `<div class="lgc ${ok?"ok":"no"}${nw?" nw":""}" data-det="${esc(det)}">${nw?'<u class="lgd"></u>':""}<i>${ic}</i><b>${esc(nm)}</b>${ok||pc==null?"":`<span class="lgp"><u style="width:${pc}%"></u></span>`}</div>`;};
     $("lgDet").textContent=sec==="p"?"Toca una para ver el detalle.":"";$("lgDet").hidden=sec!=="p";
     if(sec==="l"){const D=lgDefs(m),SR=[["c","Crucigramas completados","Total de crucigramas que has completado","Constancia"],["r","Racha","Días seguidos jugando el propio día","Constancia"],["p","Notas de 100","Crucigramas completados con un 100","Habilidad"],["sp","Sin pistas","Crucigramas con nota de 90 o más sin pedir ninguna pista","Habilidad"]];let lastG="";
-      SR.forEach(([k,t,dsc,g])=>{if(g!==lastG){h+=`<div class="lgh">${g}</div>`;lastG=g;}
+      SR.forEach(([k,t,dsc,g])=>{
         h+=`<div class="lgsr"><b>${t}</b><small>${dsc}</small></div><div class="lgg c4">`+D.filter(d=>d.id.indexOf(m+k)===0&&!(k==="p"&&d.id.indexOf(m+"p")!==0)).filter(d=>k!=="s"||true).map(d=>{const v=d.p(c.st[m]),ok=ids.has(d.id),pc=Math.min(100,Math.round(100*v[0]/v[1])),nw=ok&&!seen.has(d.id),lb=k==="r"?v[1]+" días":"×"+v[1];
           return `<div class="lgc lgd3 ${ok?"ok":"no"}${nw?" nw":""}" data-det="">${nw?'<u class="lgd"></u>':""}<i>${d.i}</i><b>${esc(d.n)}</b><small class="lgq" style="font-weight:700;color:var(--ink)">${lb}</small>${ok?"":`<span class="lgp"><u style="width:${pc}%"></u></span><small class="lgq">${Math.min(v[0],v[1])} / ${v[1]}</small>`}</div>`;}).join("")+`</div>`;});
       $("lgSum").textContent=mine.length+" de "+D.length+" desbloqueados";}
