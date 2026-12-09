@@ -15,11 +15,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;t
 th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{display:inline-block;height:10px;background:var(--accent);border-radius:3px;vertical-align:middle;margin-right:6px}
 .anon{color:var(--muted)}button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 14px system-ui;cursor:pointer}
 .tabs{display:flex;gap:8px;margin:0 0 10px}.tabs button{flex:1;background:var(--paper);color:inherit;border:2px solid var(--accent)}.tabs button.on{background:var(--accent);color:#fff}.lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}.gr{display:flex;align-items:flex-end;gap:6px;height:190px;padding-top:18px;overflow-x:auto}.gc{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.gc .st{width:100%;display:flex;flex-direction:column-reverse;border-radius:5px;overflow:hidden}.gc .st i{display:block;width:100%}.gc b{font:700 12px system-ui;margin-bottom:3px}.gc small{font:11px system-ui;color:var(--muted);margin-top:4px;white-space:nowrap}.err{color:var(--accent)}.row{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0}.row i{display:inline-block;width:46px;color:var(--muted);font-style:normal;text-align:right}.row .bar{margin:0}
-@media(max-width:999px){main{display:flex;flex-direction:column}.top,#mas,.col{display:contents}main>section,#mas section{order:4}#sgr{order:1}#mas #sua{order:2}#sju{order:3}main>p:last-child{order:9}}
+@media(max-width:999px){main{display:flex;flex-direction:column}.top,#mas,.col{display:contents}main>section,#mas section{order:12}#sfb{order:1}#sgr{order:2}#sju{order:3}#sua{order:4}#sur{order:5}#sat{order:6}#ssj{order:7}#std{order:8}#sev{order:9}#str{order:10}main>p:last-child{order:9}}
 @media(min-width:1000px){main{max-width:1800px;padding:22px 28px 50px}.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.k{padding:8px 12px}.k b{font-size:22px}.k span{font-size:12px}.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;margin-bottom:14px;align-items:start}.top>section{margin:0}.gr{height:170px}#sju{max-height:330px;overflow-y:auto}#sju table{font-size:13px}#sju th,#sju td{padding:6px 5px}
 #mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.col{display:flex;flex-direction:column;gap:14px;min-width:0}.col>section{margin:0}#mas table{font-size:13px}#mas th,#mas td{padding:7px 4px}}
 #ua th{position:sticky;top:0;background:var(--paper)}</style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 11:30 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 13:00 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="top">
@@ -29,14 +29,16 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 <div id="mas">
 <div class="col"><section id="sfb"><h2>💬 Errores y feedback <span id="fbn" style="font:700 13px system-ui;color:#d62839"></span></h2><p class="sub" style="margin:0 0 8px"><label><input type="checkbox" id="fbtodos"> Ver también los leídos</label></p><div id="fbl" style="max-height:420px;overflow:auto"></div></section>
 <section id="sua"><h2>Última actividad</h2><p class="sub" style="margin:0 0 8px">Día: <input type="date" id="uad" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit"> <button id="uaa" style="padding:5px 10px;font-size:13px">Todos</button> <span id="uan"></span></p><div id="uaw" style="max-height:440px;overflow:auto"><table id="ua"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></div></section>
-<section><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
-<section><h2>Altas y retención por día</h2><table id="tr"><thead><tr><th>Día</th><th>Altas nuevas</th><th>Jugaron</th><th>Nuevos que jugaron</th><th>Volvieron (ya jugaban antes)</th></tr></thead><tbody></tbody></table></section>
+<section id="std"><h2>Por crucigrama</h2><table id="td"><thead><tr><th>Crucigrama</th><th>Jugadores</th><th>Media</th><th>Mejor</th><th>Tiempo medio</th></tr></thead><tbody></tbody></table></section>
 </div>
 <div class="col">
 <section id="sur"><h2>Últimos registrados</h2><p class="sub" style="margin:0 0 8px">Todos, hayan jugado o no · <span id="urn"></span></p><div style="max-height:360px;overflow:auto"><table id="ur"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Alta</th><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Completados</th><th style="position:sticky;top:0;background:var(--paper)">Origen</th></tr></thead><tbody></tbody></table></div></section>
 <section id="sat"><h2>Dónde se quedan los que no han completado</h2><p class="sub" style="margin:0 0 8px"><span id="atn"></span></p><div style="max-height:420px;overflow:auto"><table id="at"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Jugador</th><th style="position:sticky;top:0;background:var(--paper)">Crucigrama</th><th style="position:sticky;top:0;background:var(--paper)">Progreso</th></tr></thead><tbody></tbody></table></div></section>
-<section><h2>Registrados que no han completado ninguno</h2><p id="sinj" class="sub"></p></section>
-<section><h2>Actividad por día</h2><p class="sub" style="margin:0 0 6px">Jugadores únicos que completaron cada día (hora de Madrid)</p><div id="ev"></div></section>
+<section id="ssj"><h2>Registrados que no han completado ninguno</h2><p id="sinj" class="sub"></p></section>
+</div>
+<div class="col">
+<section id="sev"><h2>Actividad por día</h2><p class="sub" style="margin:0 0 6px">Jugadores únicos que completaron cada día (hora de Madrid)</p><div id="ev"></div></section>
+<section id="str"><h2>Altas y retención por día</h2><table id="tr"><thead><tr><th>Día</th><th>Altas nuevas</th><th>Jugaron</th><th>Nuevos que jugaron</th><th>Volvieron (ya jugaban antes)</th></tr></thead><tbody></tbody></table></section>
 </div>
 </div>
 <p><button id="re">Actualizar</button> <button id="csv">Descargar CSV de jugadores</button></p>
