@@ -24,7 +24,7 @@ th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.bar{dis
 <div class="kpis" id="kpis"></div>
 <div class="top">
 <section id="sgr"><h2>Crucigramas resueltos por día</h2><p class="sub" style="margin:0 0 8px"><span class="lg" style="background:#d62839"></span> Política &nbsp; <span class="lg" style="background:#1a7f4b"></span> Deporte · día en que se resolvieron (hora de Madrid)</p><div id="gr"></div></section>
-<section id="sju"><h2>Jugadores</h2><table id="tu"><thead><tr><th data-k="nombre">Jugador</th><th data-k="n">Completados</th><th data-k="media">Media</th><th data-k="mejor">Mejor</th><th data-k="racha">Racha</th><th data-k="ultimo">Último día</th><th data-k="seg">Tiempo medio</th><th data-k="pistas">Pistas</th><th data-k="hora">Hora habitual</th><th data-k="alta">Alta</th></tr></thead><tbody></tbody></table></section>
+<section id="sju"><h2>Jugadores</h2><table id="tu"><thead><tr><th data-k="nombre">Jugador</th><th data-k="n">Completados</th><th data-k="media">Media</th><th data-k="mejor">Mejor</th><th data-k="racha" title="Días seguidos jugando el propio día (hasta hoy)">Racha actual</th><th data-k="ultimo">Último día</th><th data-k="seg">Tiempo medio</th><th data-k="pistas">Pistas</th><th data-k="hora">Hora habitual</th><th data-k="alta">Alta</th></tr></thead><tbody></tbody></table></section>
 </div>
 <div id="mas">
 <div class="col"><section id="sfb"><h2>💬 Errores y feedback <span id="fbn" style="font:700 13px system-ui;color:#d62839"></span></h2><p class="sub" style="margin:0 0 8px"><label><input type="checkbox" id="fbtodos"> Ver también los leídos</label></p><div id="fbl" style="max-height:420px;overflow:auto"></div></section>
@@ -64,12 +64,15 @@ function drawUsers(){const tb=$("tu").querySelector("tbody");tb.innerHTML="";
     tr.innerHTML="<td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>";const c=tr.children;c[0].textContent=u.nombre;if(!u.apodo)c[0].className="anon";{const sm=document.createElement("small");sm.textContent=" · ID "+u.id.slice(0,8);sm.style.cssText="opacity:.6;font-size:.8em;white-space:nowrap";c[0].appendChild(sm);}
     c[1].textContent=u.n;c[2].textContent=u.media;c[3].textContent=u.mejor;c[4].textContent=u.racha>1?"🔥 "+u.racha:u.racha;c[5].textContent=fmtD(u.ultimo);c[6].textContent=fmtT(u.seg);c[7].textContent=u.pistas==null?"–":u.pistas.toFixed(1);c[8].textContent=u.hora==null?"–":u.hora+":00";c[9].textContent=u.alta?fmtD(u.alta):"–";tb.appendChild(tr);});}
 document.querySelectorAll("#tu th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD*=-1;else{sortK=k;sortD=k==="nombre"?1:-1;}drawUsers();});
+function rachaAct(rs){const md=iso=>new Date(iso).toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"}),add=(d,n)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+  const set=new Set(rs.filter(r=>r.creado&&md(r.creado)===r.fecha).map(r=>r.fecha)),hoy=md(new Date().toISOString());
+  let d=set.has(hoy)?hoy:add(hoy,-1),n=0;while(set.has(d)){n++;d=add(d,-1);}return n;}
 async function load(){$("upd").textContent="Cargando…";
   try{const [res,per]=await Promise.all([get("resultados?select=user_id,fecha,nota,segundos,pistas,creado,tablero&fecha=gte.2026-01-01"),get("perfiles?select=id,apodo,creado")]);
     const nick={},altas={};per.forEach(p=>{nick[p.id]=p.apodo;altas[p.id]=p.creado;});const by={},days={};
     res.forEach(r=>{if(r.segundos>1800)r.segundos=null;});res.splice(0,res.length,...res.filter(r=>r.fecha>="2026-01-01"));res.forEach(r=>{(by[r.user_id]=by[r.user_id]||[]).push(r);(days[r.fecha+"|"+(r.tablero||"pol")]=days[r.fecha+"|"+(r.tablero||"pol")]||[]).push(r);});
     let anonN=0;USERS=Object.entries(by).map(([id,rs])=>{const fs=[...new Set(rs.map(r=>r.fecha))].sort();let best=1,cur=1;for(let i=1;i<fs.length;i++){cur=dayDiff(fs[i-1],fs[i])===1?cur+1:1;best=Math.max(best,cur);}
-      const ap=nick[id];return {id,apodo:ap,nombre:ap||("Anónimo "+id.slice(0,8)),n:rs.length,media:Math.round(rs.reduce((a,r)=>a+r.nota,0)/rs.length),mejor:Math.max(...rs.map(r=>r.nota)),racha:best,ultimo:fs[fs.length-1],seg:avg(rs.map(r=>r.segundos)),pistas:avg(rs.map(r=>r.pistas)),hora:modeHour(rs),alta:(altas[id]||"").slice(0,10)};});
+      const ap=nick[id];return {id,apodo:ap,nombre:ap||("Anónimo "+id.slice(0,8)),n:rs.length,media:Math.round(rs.reduce((a,r)=>a+r.nota,0)/rs.length),mejor:Math.max(...rs.map(r=>r.nota)),racha:rachaAct(rs),ultimo:fs[fs.length-1],seg:avg(rs.map(r=>r.segundos)),pistas:avg(rs.map(r=>r.pistas)),hora:modeHour(rs),alta:(altas[id]||"").slice(0,10)};});
     const today=new Date().toISOString().slice(0,10),week=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
     const actHoy=new Set(res.filter(r=>(r.creado||"").slice(0,10)===today).map(r=>r.user_id)).size;
     const actSem=new Set(res.filter(r=>(r.creado||"").slice(0,10)>=week).map(r=>r.user_id)).size;
