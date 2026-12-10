@@ -61,7 +61,7 @@ h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="grp" id="board">
-<section id="sus"><h2>Buscar jugador</h2><p class="sub" style="margin:0 0 8px"><input id="usq" placeholder="Apodo (mín. 2 letras)" autocomplete="off" style="font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;width:190px"> <button id="usb" style="padding:5px 10px;font-size:13px">Buscar</button> <span id="usn"></span></p><div id="usr" style="max-height:520px;overflow:auto"></div></section>
+<section id="sus"><h2>Buscar jugador</h2><p class="sub" style="margin:0 0 8px"><input id="usq" placeholder="Apodo o ID (mín. 2)" autocomplete="off" style="font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;width:190px"> <button id="usb" style="padding:5px 10px;font-size:13px">Buscar</button> <span id="usn"></span></p><div id="usr" style="max-height:520px;overflow:auto"></div></section>
 <section id="sua"><h2>Última actividad</h2><p class="sub" style="margin:0 0 8px">Día: <input type="date" id="uad" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit"> <button id="uaa" style="padding:5px 10px;font-size:13px">Todos</button> <span id="uan"></span></p><div id="uaw" style="max-height:440px;overflow:auto"><table id="ua"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></div></section>
 <section id="sev"><h2>Jugadores por día</h2><p class="sub" style="margin:0 0 6px"><span class="lg" style="background:#f59e0b"></span> Nuevos que jugaron &nbsp; <span class="lg" style="background:#16a34a"></span> Jugadores únicos · últimos 14 días (hora de Madrid)</p><div id="ev"></div></section>
 
@@ -269,10 +269,16 @@ async function buscaUser(q,quiet){q=(q||"").trim();USQ=q;const out=$("usr");if(q
    const pt=ps.length?ps.map(p=>{const est=p.terminado?(p.rendido?"Se rindió":"Terminado"):(p.palabras?"En curso":(p.letras?"Solo letras":"Sin tocar"));
      return `<tr><td>${cr(p.clave)}</td><td>${est}</td><td>${p.palabras}/10</td><td>${p.fallos}</td><td>${p.ayudas}</td><td>${fm(p.actualizado)}</td></tr>`;}).join(""):'<tr><td colspan="6">Sin partidas guardadas</td></tr>';
    const rt=R.length?R.map(r=>`<tr><td>${fm(r.creado)}</td><td>${cr(null,r.fecha,r.tablero)}</td><td>${r.nota}</td><td>${r.segundos==null?"–":fmtT(r.segundos)}</td><td>${r.pistas==null?"–":r.pistas}</td></tr>`).join(""):'<tr><td colspan="5">Aún no ha completado ninguno</td></tr>';
-   return `<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px"><div style="font:700 15px system-ui">${esc(u.apodo||"Sin apodo")} ${ahora?'<span style="color:#1a7f4b">🟢 jugando ahora</span>':""}</div><div class="sub" style="margin:2px 0 8px">Alta ${fm(u.alta)} · origen ${esc(u.origen||"–")} · ${R.length} completados · media ${media}</div><table><thead><tr><th>Partida</th><th>Estado</th><th>Palabras</th><th>Fallos</th><th>Ayudas</th><th>Última vez</th></tr></thead><tbody>${pt}</tbody></table><div style="height:8px"></div><table><thead><tr><th>Completado</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody>${rt}</tbody></table></div>`;}).join("");
+   return `<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px"><div style="font:700 15px system-ui">${esc(u.apodo||("Anónimo "+u.id.slice(0,8)))} ${ahora?'<span style="color:#1a7f4b">🟢 jugando ahora</span>':""}</div><div class="sub" style="margin:2px 0 8px">Alta ${u.alta?fm(u.alta):"–"} · origen ${esc(u.origen||"–")} · ${R.length} completados · media ${media}</div><table><thead><tr><th>Partida</th><th>Estado</th><th>Palabras</th><th>Fallos</th><th>Ayudas</th><th>Última vez</th></tr></thead><tbody>${pt}</tbody></table><div style="height:8px"></div><table><thead><tr><th>Completado</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody>${rt}</tbody></table></div>`;}).join("");
  }catch(e){if(!quiet)$("usn").textContent="No se pudo buscar ("+e.message+"). Cierra sesión del panel y vuelve a entrar.";}}
 $("usb").onclick=()=>buscaUser($("usq").value);$("usq").onkeydown=e=>{if(e.key==="Enter")buscaUser($("usq").value);};
 setInterval(()=>{if(USQ&&!document.hidden)buscaUser(USQ,true);},30000);
+
+function clickJug(e){const td=e.target.closest("#ua td:nth-child(2), #tu td:first-child, #at td:first-child");if(!td)return;
+ let q="";const t=td.textContent;const m=/(?:ID|Anónimo) ([0-9a-f]{8})/.exec(t);
+ if(m)q=m[1];else{const n=td.firstChild;q=(n&&n.nodeType===3?n.textContent:t).trim();if(q==="Sin apodo")return;}
+ $("usq").value=q;buscaUser(q);$("sus").scrollIntoView({behavior:"smooth",block:"start"});}
+document.addEventListener("click",clickJug);
 $("fbtodos").onchange=loadFb;
 $("re").onclick=()=>{load();loadFb();loadAt();};load();loadFb();loadAt();
 $("csv").onclick=()=>{const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';const rows=[["jugador","id","completados","media","mejor","racha","ultimo_dia","tiempo_medio_s","pistas_medias","hora","alta"]].concat(USERS.map(u=>[u.nombre,u.id,u.n,u.media,u.mejor,u.racha,u.ultimo,u.seg==null?"":Math.round(u.seg),u.pistas==null?"":u.pistas.toFixed(1),u.hora==null?"":u.hora,u.alta]));
@@ -291,7 +297,7 @@ setInterval(load,60000);
 </script><style>
 .sl{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:8px;width:28px;height:26px;font:700 15px/1 system-ui;cursor:pointer;padding:0}
 .mn{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:8px;width:28px;height:26px;font:700 16px/1 system-ui;cursor:pointer;padding:0}
-.dh{color:var(--muted);font-size:18px;line-height:1;flex:none;user-select:none}
+#ua td:nth-child(2),#tu td:first-child,#at td:first-child{cursor:pointer}#ua td:nth-child(2):hover,#tu td:first-child:hover,#at td:first-child:hover{text-decoration:underline}.dh{color:var(--muted);font-size:18px;line-height:1;flex:none;user-select:none}
 #board>section>h2{cursor:grab;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .rz{display:block;position:sticky;bottom:-8px;margin:2px -6px -8px auto;width:20px;height:20px;cursor:nwse-resize;touch-action:none;opacity:.55;background:linear-gradient(135deg,transparent 52%,var(--muted) 52%,var(--muted) 58%,transparent 58%,transparent 72%,var(--muted) 72%,var(--muted) 78%,transparent 78%)}.rz:hover{opacity:1}
 #board>section.min{height:auto!important;max-height:none!important;overflow:hidden}#board>section.min>*:not(h2){display:none!important}#board>section.min h2{border-bottom:0;margin-bottom:0;padding-bottom:0}
