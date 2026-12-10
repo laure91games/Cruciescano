@@ -1916,5 +1916,149 @@
     "m": "DAZN"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-10",
+  "t": "Deporte · 10 dic",
+  "nota": "Deporte del jueves 10 de diciembre de 2026",
+  "w": [
+   {
+    "a": "ARSENAL",
+    "r": 0,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Artillería londinense que se quedó sin pólvora.",
+     "El Real Madrid le ganó 2-4 en el Emirates, en la Champions.",
+     "Club de Londres apodado los gunners: el ___."
+    ],
+    "res": "El Real Madrid de Mourinho goleó 2-4 al Arsenal en Londres y lidera la fase de liga de la Champions.",
+    "m": "As",
+    "u": "https://as.com/futbol/champions/arsenal-real-madrid-hoy-en-directo-partido-de-champions-league-ultima-hora-en-el-emirates-en-vivo-f202612-d/"
+   },
+   {
+    "a": "PSV",
+    "r": 2,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Siglas neerlandesas que apagaron la luz rojiblanca.",
+     "Empató con el Atlético, que dice adiós al top-8 de la Champions.",
+     "Club de fútbol de Eindhoven: el ___."
+    ],
+    "res": "El Atlético solo empató en Eindhoven ante el PSV y se despide de los ocho primeros puestos de la Champions.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/champions-league/2026/12/09/6b19a6e3e9cf4aea658b4571.html"
+   },
+   {
+    "a": "LOUZAN",
+    "r": 4,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Una nómina que no pasó por caja común.",
+     "Se asignó 140.000 euros extra sin informar a la Asamblea del fútbol.",
+     "Rafael ___, presidente de la Federación Española de Fútbol."
+    ],
+    "res": "El presidente de la RFEF se adjudicó un segundo sueldo sin control de la Asamblea; la Federación sostiene que ninguna norma lo prohíbe.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/futbol/2026-12-09/rafael-louzan-se-asigno-un-salario-a-espaldas-de-la-asamblea-del-futbol-140000-euros-extra-que-han-escapado-al-control-federativo-y-del-csd.html"
+   },
+   {
+    "a": "JOVENTUT",
+    "r": 3,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "La juventud, en catalán, también encesta.",
+     "Ricky Rubio avisa de que, con sus nuevos dueños, no será el «Zalgiris B».",
+     "Club de baloncesto de Badalona conocido como la Penya: el ___."
+    ],
+    "res": "Ricky Rubio habla de la llegada de nuevos propietarios al club badalonés y defiende que mantendrá su propia identidad.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/baloncesto/2026-12-09/ricky-rubio-sobre-la-llegada-de-los-nuevos-propietarios-del-club-el-joventut-no-sera-el-zalgiris-b.html"
+   },
+   {
+    "a": "POGACAR",
+    "r": 2,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Sus piernas son estrellas incluso sin bicicleta.",
+     "Desató la locura en una alfombra roja llena de famosos en Benidorm.",
+     "Tadej ___, ciclista esloveno ganador de varios Tours de Francia."
+    ],
+    "res": "Tadej Pogacar revolucionó Benidorm en una alfombra roja repleta de estrellas, muestra de su enorme tirón más allá del ciclismo.",
+    "m": "Marca",
+    "u": "https://www.marca.com/ciclismo/2026/12/09/pogacar-desata-locura-benidorm-alfombra-roja-repleta-estrellas.html"
+   },
+   {
+    "a": "COURTOIS",
+    "r": 10,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Muro belga con apellido de buenos modales.",
+     "Dice que en la Champions las normas se cumplen a rajatabla y en España no.",
+     "Thibaut ___, guardameta del Real Madrid y de Bélgica."
+    ],
+    "res": "El portero madridista lamenta que en España no se apliquen las normas con el rigor de la Champions, y aviva la polémica arbitral.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/real-madrid/2026/12/10/golpe-mesa-courtois-champions-cumplen-normas-rajatabla-espana-pasa.html"
+   },
+   {
+    "a": "CAMELLO",
+    "r": 6,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Del desierto al área, y sin callarse.",
+     "Denuncia que en los vestuarios aún se escuchan comentarios homófobos.",
+     "Sergio ___, delantero español que ha alzado la voz contra la homofobia."
+    ],
+    "res": "Sergio Camello denuncia que la homofobia sigue presente en el fútbol profesional, un problema que pocos jugadores se atreven a señalar.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/futbol/2026-12-09/sergio-camello-denuncia-la-homofobia-en-el-futbol-profesional-en-los-vestuarios-se-siguen-escuchando-cada-comentario.html"
+   },
+   {
+    "a": "TARJETA",
+    "r": 8,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Amarilla o roja, pero nunca de crédito.",
+     "Si el árbitro te enseña dos del mismo color, te vas a la calle.",
+     "El colegiado muestra la ___ para amonestar a un jugador."
+    ],
+    "res": "La tarjeta es el aviso del árbitro: la amarilla amonesta y la roja expulsa al jugador del partido.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CORNER",
+    "r": 4,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Rincón desde donde se sirven cabezazos.",
+     "Se lanza desde el cuarto de círculo junto al banderín.",
+     "Saque de esquina en el fútbol: el ___."
+    ],
+    "res": "El córner se concede cuando el balón sale por la línea de fondo tocado por un defensor, y suele acabar en remate de cabeza.",
+    "m": "Trivial"
+   },
+   {
+    "a": "RAQUETA",
+    "r": 0,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Tiene cuerdas, pero no es una guitarra.",
+     "Su cordaje golpea la bola y se empuña por el mango.",
+     "Instrumento para golpear la pelota en tenis o bádminton: la ___."
+    ],
+    "res": "La raqueta es la herramienta básica del tenis, el bádminton o el squash, con un marco y un cordaje tensado.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
