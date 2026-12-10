@@ -842,7 +842,7 @@ function homeRender(){if(homeView)return homeCal(homeView);const cur=DEP?"dep":"
   ${card("pol","Política","🏛️","#d62839",19)}${card("dep","Deporte","⚽","#1a7f4b",10)}
   
   <div class="hmb"><button type="button" data-a="statsBtn">📊<span>Estadísticas</span></button><button type="button" data-a="avBtnM">🔔<span>Avisos</span></button></div>
-  <div class="hmf"><button type="button" class="hmr" data-a="rules"><span class="hmi">📖</span> Cómo se juega</button><button type="button" class="hmr" data-a="fbBtnM"><span class="hmi">💬</span> Feedback <b class="lgn" data-fbdot hidden></b></button><a class="hmr" href="https://x.com/Cruciescano" target="_blank" rel="noopener"><span class="hmi">𝕏</span> Síguenos</a></div></div>`;hmAccPinta();if(!hmG||Date.now()-hmG.t>60000)hmAccLoad();}
+  <div class="hmf"><button type="button" class="hmr" data-a="rules"><span class="hmi">📖</span> Cómo se juega</button><button type="button" class="hmr" data-a="fbBtnM"><span class="hmi">💬</span> Feedback <b class="lgn" data-fbdot hidden></b></button><a class="hmr" href="https://x.com/Cruciescano" target="_blank" rel="noopener"><span class="hmi">𝕏</span> Síguenos</a><a class="hmr" href="privacidad.html" target="_blank" rel="noopener"><span class="hmi">🔒</span> Privacidad y condiciones</a></div></div>`;hmAccPinta();if(!hmG||Date.now()-hmG.t>60000)hmAccLoad();}
 function homeDecide(){if(homeDone)return;homeDone=true;let direct=true;
   try{const cur=DEP?"dep":"pol",oth=DEP?"pol":"dep";let go=null;try{go=sessionStorage.getItem("cruciGo");sessionStorage.removeItem("cruciGo")}catch(e){}
     const pend=m=>{const p=dProg(DASH[m]);return !p.wait&&!p.fin;};
