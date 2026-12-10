@@ -57,10 +57,11 @@ h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-
 .grp{display:flex;flex-direction:column;gap:12px}.grp>section{margin:0;min-width:0}
 @media(min-width:1000px){.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.grp>section{max-height:470px;overflow-y:auto}.grp>#sua,.grp>#sju,.grp>#svcre,.grp>#svco{grid-column:span 2}.grp>#svfn,.grp>#sev{max-height:none}.grp>#sju{max-height:520px;overflow:auto}}
 </style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 10 dic 13:31 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 10 dic 19:37 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="grp" id="board">
+<section id="sjg"><h2>Jugando ahora</h2><p class="sub" style="margin:0 0 8px">Partidas tocadas en los últimos <select id="jgm" style="font:inherit;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:inherit"><option value="5">5</option><option value="10" selected>10</option><option value="30">30</option><option value="60">60</option></select> min · se actualiza cada 15 s · <span id="jgn"></span></p><div style="max-height:360px;overflow:auto"><table id="jg"><thead><tr><th>Jugador</th><th>Crucigrama</th><th>Progreso</th><th>Fallos</th><th>Ayudas</th><th>Hace</th></tr></thead><tbody></tbody></table></div></section>
 <section id="sus"><h2>Buscar jugador</h2><p class="sub" style="margin:0 0 8px"><input id="usq" placeholder="Apodo o ID (mín. 2)" autocomplete="off" style="font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;width:190px"> <button id="usb" style="padding:5px 10px;font-size:13px">Buscar</button> <span id="usn"></span></p><div id="usr" style="max-height:520px;overflow:auto"></div></section>
 <section id="sua"><h2>Última actividad</h2><p class="sub" style="margin:0 0 8px">Día: <input type="date" id="uad" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit"> <button id="uaa" style="padding:5px 10px;font-size:13px">Todos</button> <span id="uan"></span></p><div id="uaw" style="max-height:440px;overflow:auto"><table id="ua"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></div></section>
 <section id="sev"><h2>Jugadores por día</h2><p class="sub" style="margin:0 0 6px"><span class="lg" style="background:#f59e0b"></span> Nuevos que jugaron &nbsp; <span class="lg" style="background:#16a34a"></span> Jugadores únicos · últimos 14 días (hora de Madrid)</p><div id="ev"></div></section>
@@ -283,13 +284,25 @@ async function buscaUser(q,quiet){q=(q||"").trim();USQ=q;const out=$("usr");if(q
 $("usb").onclick=()=>buscaUser($("usq").value);$("usq").onkeydown=e=>{if(e.key==="Enter")buscaUser($("usq").value);};
 setInterval(()=>{if(USQ&&!document.hidden)buscaUser(USQ,true);},30000);
 
-function clickJug(e){const td=e.target.closest("#ua td:nth-child(2), #tu td:first-child, #at td:first-child");if(!td)return;
+function clickJug(e){const td=e.target.closest("#ua td:nth-child(2), #tu td:first-child, #at td:first-child, #jg td:first-child");if(!td)return;
  let q="";const t=td.textContent;const m=/(?:ID|Anónimo) ([0-9a-f]{8})/.exec(t);
- if(m)q=m[1];else{const n=td.firstChild;q=(n&&n.nodeType===3?n.textContent:t).trim();if(q==="Sin apodo")return;}
+ if(m)q=m[1];else{const n=td.firstChild;q=(n&&n.nodeType===3?n.textContent:t).trim();q=q.replace(/^🟢\s*/,"");if(q==="Sin apodo")return;}
  $("usq").value=q;buscaUser(q);$("sus").scrollIntoView({behavior:"smooth",block:"start"});}
 document.addEventListener("click",clickJug);
+
+async function loadJg(){try{const m=+$("jgm").value||10,rows=await fbRpc("panel_jugando",{p_min:m}),tb=$("jg").querySelector("tbody");
+  const ag=t=>{const x=Math.max(0,Math.round((Date.now()-Date.parse(t))/1000));return x<60?x+" s":Math.round(x/60)+" min";};
+  const act=rows.filter(r=>!r.terminado&&Date.now()-Date.parse(r.actualizado)<3*60*1000).length;
+  $("jgn").textContent=rows.length?act+" jugando ahora · "+rows.length+" partidas":"Nadie ahora mismo";
+  tb.innerHTML=rows.length?rows.map(r=>{const k=/cruci-([nd])-(\d{4})-(\d\d)-(\d\d)/.exec(r.clave),c=k?(k[1]==="d"?"⚽ ":"🏛️ ")+(+k[4])+"/"+(+k[3]):esc(r.clave);
+   const nom=r.apodo?esc(r.apodo):"Anónimo "+r.id.slice(0,8)+' <small style="opacity:.6">· ID '+r.id.slice(0,8)+"</small>";
+   const est=r.terminado?(r.rendido?"Se rindió":"✅ Terminó"):(r.palabras?r.palabras+"/10 palabras":(r.letras?"Solo letras":"Sin tocar"));
+   const vivo=!r.terminado&&Date.now()-Date.parse(r.actualizado)<3*60*1000;
+   return `<tr><td>${vivo?"🟢 ":""}${nom}</td><td>${c}</td><td>${est}</td><td>${r.fallos}</td><td>${r.ayudas}</td><td>${ag(r.actualizado)}</td></tr>`;}).join(""):'<tr><td colspan="6">Nadie ha tocado una partida en este tiempo</td></tr>';
+ }catch(e){$("jgn").textContent="No se pudo cargar ("+e.message+"). Cierra sesión del panel y vuelve a entrar.";}}
+$("jgm").onchange=loadJg;setInterval(()=>{if(!document.hidden)loadJg();},15000);
 $("fbtodos").onchange=loadFb;
-$("re").onclick=()=>{load();loadFb();loadAt();};load();loadFb();loadAt();
+$("re").onclick=()=>{load();loadFb();loadAt();loadJg();};load();loadFb();loadAt();loadJg();
 $("csv").onclick=()=>{const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';const rows=[["jugador","id","completados","media","mejor","racha","ultimo_dia","tiempo_medio_s","pistas_medias","hora","alta"]].concat(USERS.map(u=>[u.nombre,u.id,u.n,u.media,u.mejor,u.racha,u.ultimo,u.seg==null?"":Math.round(u.seg),u.pistas==null?"":u.pistas.toFixed(1),u.hora==null?"":u.hora,u.alta]));
   const b=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(";")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="cruciescano-jugadores.csv";a.click();};
 setInterval(load,60000);
@@ -306,7 +319,7 @@ setInterval(load,60000);
 </script><style>
 .sl{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:8px;width:28px;height:26px;font:700 15px/1 system-ui;cursor:pointer;padding:0}
 .mn{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:8px;width:28px;height:26px;font:700 16px/1 system-ui;cursor:pointer;padding:0}
-#ua td:nth-child(2),#tu td:first-child,#at td:first-child{cursor:pointer}#ua td:nth-child(2):hover,#tu td:first-child:hover,#at td:first-child:hover{text-decoration:underline}.dh{color:var(--muted);font-size:18px;line-height:1;flex:none;user-select:none}
+#ua td:nth-child(2),#tu td:first-child,#at td:first-child,#jg td:first-child{cursor:pointer}#ua td:nth-child(2):hover,#tu td:first-child:hover,#at td:first-child:hover,#jg td:first-child:hover{text-decoration:underline}.dh{color:var(--muted);font-size:18px;line-height:1;flex:none;user-select:none}
 #board>section>h2{cursor:grab;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .rz{display:block;position:sticky;bottom:-8px;margin:2px -6px -8px auto;width:20px;height:20px;cursor:nwse-resize;touch-action:none;opacity:.55;background:linear-gradient(135deg,transparent 52%,var(--muted) 52%,var(--muted) 58%,transparent 58%,transparent 72%,var(--muted) 72%,var(--muted) 78%,transparent 78%)}.rz:hover{opacity:1}
 #board>section.min{height:auto!important;max-height:none!important;overflow:hidden}#board>section.min>*:not(h2){display:none!important}#board>section.min h2{border-bottom:0;margin-bottom:0;padding-bottom:0}
