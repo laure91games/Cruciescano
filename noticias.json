@@ -1469,5 +1469,150 @@
     "u": "https://www.abc.es/espana/vox-recurre-actas-voto-cera-provincias-junta-20261209115647-nt.html"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-10",
+  "t": "Actualidad · 10 dic",
+  "nota": "Noticias del jueves 10 de diciembre de 2026",
+  "w": [
+   {
+    "a": "COSTA",
+    "r": 6,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Litoral con apellido portugués en Bruselas.",
+     "Aceptó la petición de Sánchez y retrasó a enero la cumbre que decide el presupuesto de la UE.",
+     "António ___, presidente del Consejo Europeo."
+    ],
+    "res": "El presidente del Consejo Europeo pospone la cita presupuestaria para que Feijóo pueda asistir ya como presidente del Gobierno de España.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/10/6b1a95f021efa09b5c8b457e.html"
+   },
+   {
+    "a": "AMNISTIA",
+    "r": 0,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Olvido con rango de ley.",
+     "El PP confirma que derogará esta norma junto con la Ley de Memoria Democrática.",
+     "Ley de ___, aprobada en 2024 para los encausados del procés."
+    ],
+    "res": "El PP reafirma que, cuando gobierne, eliminará dos de las leyes más debatidas de la legislatura que ahora termina.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/pp-derogara-ley-amnistia-ley-memoria-democratica-20261210113521-nt.html"
+   },
+   {
+    "a": "CERDAN",
+    "r": 4,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Lleva a todos los Santos por delante.",
+     "El juez Pedraz lo cita a declarar en enero, junto a Leire Díez y Pérez Dolset.",
+     "Santos ___, ex secretario de Organización del PSOE."
+    ],
+    "res": "El exdirigente socialista comparecerá ante la Audiencia Nacional en la causa sobre las supuestas cloacas del PSOE, que ya avanza por separado.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/2026-12-10/el-juez-pedraz-cita-a-declarar-en-enero-a-santos-cerdan-leire-diez-y-perez-dolset.html"
+   },
+   {
+    "a": "COMPROMIS",
+    "r": 1,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Promesa en valenciano que va por libre.",
+     "El Frente Amplio constata su marcha y anuncia un grupo parlamentario de diez diputados.",
+     "___, coalición valencianista con escaños en el Congreso."
+    ],
+    "res": "La coalición valenciana no se integrará con el Frente Amplio, que aun así anuncia su propio grupo en la nueva legislatura.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/10/6b1a9abae85ece15618b458a.html"
+   },
+   {
+    "a": "SUCESOR",
+    "r": 4,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Viene después, pero no es el postre.",
+     "Armengol descarta optar al liderazgo socialista y pide tiempo para elegirlo.",
+     "Quien toma el relevo en un cargo: el ___ de Sánchez."
+    ],
+    "res": "La presidenta del Congreso se aparta de la carrera por dirigir el PSOE y pide calma antes de decidir quién relevará a Sánchez.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/elecciones-generales/2026-12-10/armengol-descarta-optar-al-liderazgo-del-psoe-y-pide-tiempo-para-decidir-al-sucesor-de-sanchez.html"
+   },
+   {
+    "a": "RENAULT",
+    "r": 4,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Rombo que no se estudia en geometría.",
+     "La Junta de Castilla y León declara prioritario su plan industrial, con 600 millones de inversión.",
+     "___, fabricante francés de coches con plantas en Valladolid y Palencia."
+    ],
+    "res": "El Gobierno castellanoleonés da trámite preferente a la inversión del fabricante automovilístico, clave para el empleo industrial de la región.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/castilla-leon/junta-declara-prioritario-plan-industrial-renault-600-20261210150656-nt.html"
+   },
+   {
+    "a": "PEÑON",
+    "r": 10,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Columna de Hércules con bandera ajena.",
+     "El PP busca fórmulas para revisar el acuerdo sobre este territorio aprobado por el Gobierno de Sánchez.",
+     "El ___, nombre con el que se conoce a Gibraltar."
+    ],
+    "res": "El partido que formará Gobierno estudia cómo modificar el pacto sobre el territorio británico que cerró el Ejecutivo socialista en funciones.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/pp-busca-formulas-revisar-acuerdo-sobre-gibraltar-20261210132131-nt.html"
+   },
+   {
+    "a": "ESTATUTO",
+    "r": 3,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Ley que da estatura a una región.",
+     "Page plantea reactivar la reforma de esta norma en Castilla-La Mancha.",
+     "___ de Autonomía, norma básica de cada comunidad."
+    ],
+    "res": "El presidente castellanomanchego asegura que su futuro está en la región y propone retomar la reforma de su norma autonómica fundamental.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/10/6b1ad32fe4d4d88b198b45a9.html"
+   },
+   {
+    "a": "CORTES",
+    "r": 1,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Heridas leves que también legislan.",
+     "Su sede principal está en la Carrera de San Jerónimo, en Madrid.",
+     "___ Generales, formadas por Congreso y Senado."
+    ],
+    "res": "Nombre del Parlamento español, formado por el Congreso de los Diputados y el Senado, que representa la soberanía popular.",
+    "m": "Contexto"
+   },
+   {
+    "a": "MOCION",
+    "r": 4,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Emoción descabezada en el hemiciclo.",
+     "La de censura exige mayoría absoluta y un candidato alternativo.",
+     "___, propuesta que se somete a votación en una Cámara."
+    ],
+    "res": "Iniciativa con la que los grupos piden a la Cámara que se pronuncie o actúe sobre un asunto concreto.",
+    "m": "Contexto"
+   }
+  ]
  }
 ]
