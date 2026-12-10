@@ -57,10 +57,11 @@ h2{font-size:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-
 .grp{display:flex;flex-direction:column;gap:12px}.grp>section{margin:0;min-width:0}
 @media(min-width:1000px){.grp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.grp>section{max-height:470px;overflow-y:auto}.grp>#sua,.grp>#sju,.grp>#svcre,.grp>#svco{grid-column:span 2}.grp>#svfn,.grp>#sev{max-height:none}.grp>#sju{max-height:520px;overflow:auto}}
 </style></head><body><main id="pm" hidden>
-<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 9 dic 18:15 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
+<h1>Cruciesca<b>ñ</b>o · panel</h1><p class="sub" style="margin:0 0 6px">Versión del panel: 10 dic 13:31 · si ves un número anterior, recarga la página · ancho de ventana: <span id="anc"></span></p>
 <p class="sub" id="upd">Cargando…</p>
 <div class="kpis" id="kpis"></div>
 <div class="grp" id="board">
+<section id="sus"><h2>Buscar jugador</h2><p class="sub" style="margin:0 0 8px"><input id="usq" placeholder="Apodo (mín. 2 letras)" autocomplete="off" style="font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;width:190px"> <button id="usb" style="padding:5px 10px;font-size:13px">Buscar</button> <span id="usn"></span></p><div id="usr" style="max-height:520px;overflow:auto"></div></section>
 <section id="sua"><h2>Última actividad</h2><p class="sub" style="margin:0 0 8px">Día: <input type="date" id="uad" style="font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit"> <button id="uaa" style="padding:5px 10px;font-size:13px">Todos</button> <span id="uan"></span></p><div id="uaw" style="max-height:440px;overflow:auto"><table id="ua"><thead><tr><th style="position:sticky;top:0;background:var(--paper)">Cuándo</th><th>Jugador</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody></tbody></table></div></section>
 <section id="sev"><h2>Jugadores por día</h2><p class="sub" style="margin:0 0 6px"><span class="lg" style="background:#f59e0b"></span> Nuevos que jugaron &nbsp; <span class="lg" style="background:#16a34a"></span> Jugadores únicos · últimos 14 días (hora de Madrid)</p><div id="ev"></div></section>
 
@@ -255,6 +256,23 @@ async function loadAt(){try{const rows=await fbRpc("panel_atascados"),by={};
    return `<tr><td>${nm(o.apodo||"Sin apodo")}<br><small style="color:var(--muted)">${o.last?"última vez "+fm(o.last):"alta "+fm(o.alta)}</small></td><td>${cr}</td><td>${pr}</td></tr>`;}).join("");
  }catch(e){$("atn").textContent="No se ha podido cargar ("+e.message+"). Cierra sesión del panel y vuelve a entrar.";}}
 
+
+var USQ="";
+async function buscaUser(q,quiet){q=(q||"").trim();USQ=q;const out=$("usr");if(q.length<2){out.innerHTML="";$("usn").textContent="Escribe al menos 2 letras";return;}
+ try{const rows=await fbRpc("panel_usuario",{p_q:q}),by={};rows.forEach(r=>{(by[r.id]=by[r.id]||{id:r.id,apodo:r.apodo,alta:r.alta,origen:r.origen,ps:[]});if(r.clave)by[r.id].ps.push(r);});
+  const us=Object.values(by);$("usn").textContent=us.length?us.length+" encontrados":"Ninguno";if(!us.length){out.innerHTML='<p class="sub">No hay ningún jugador con ese apodo.</p>';return;}
+  const fm=t=>t?new Date(t).toLocaleString("es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"–";
+  const cr=(k,f,t)=>{if(k){const m=/cruci-([nd])-(\d{4})-(\d\d)-(\d\d)/.exec(k);if(m)return(m[1]==="d"?"⚽ ":"🏛️ ")+(+m[4])+"/"+(+m[3]);return esc(k);}return(t==="dep"?"⚽ ":"🏛️ ")+fmtD(f);};
+  const rs=await Promise.all(us.map(u=>get("resultados?select=fecha,tablero,nota,segundos,pistas,creado&user_id=eq."+u.id+"&order=creado.desc")));
+  out.innerHTML=us.map((u,i)=>{const R=rs[i],ps=u.ps,ahora=ps.some(p=>!p.terminado&&p.actualizado&&Date.now()-Date.parse(p.actualizado)<10*60*1000);
+   const media=R.length?Math.round(R.reduce((a,r)=>a+r.nota,0)/R.length):"–";
+   const pt=ps.length?ps.map(p=>{const est=p.terminado?(p.rendido?"Se rindió":"Terminado"):(p.palabras?"En curso":(p.letras?"Solo letras":"Sin tocar"));
+     return `<tr><td>${cr(p.clave)}</td><td>${est}</td><td>${p.palabras}/10</td><td>${p.fallos}</td><td>${p.ayudas}</td><td>${fm(p.actualizado)}</td></tr>`;}).join(""):'<tr><td colspan="6">Sin partidas guardadas</td></tr>';
+   const rt=R.length?R.map(r=>`<tr><td>${fm(r.creado)}</td><td>${cr(null,r.fecha,r.tablero)}</td><td>${r.nota}</td><td>${r.segundos==null?"–":fmtT(r.segundos)}</td><td>${r.pistas==null?"–":r.pistas}</td></tr>`).join(""):'<tr><td colspan="5">Aún no ha completado ninguno</td></tr>';
+   return `<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px"><div style="font:700 15px system-ui">${esc(u.apodo||"Sin apodo")} ${ahora?'<span style="color:#1a7f4b">🟢 jugando ahora</span>':""}</div><div class="sub" style="margin:2px 0 8px">Alta ${fm(u.alta)} · origen ${esc(u.origen||"–")} · ${R.length} completados · media ${media}</div><table><thead><tr><th>Partida</th><th>Estado</th><th>Palabras</th><th>Fallos</th><th>Ayudas</th><th>Última vez</th></tr></thead><tbody>${pt}</tbody></table><div style="height:8px"></div><table><thead><tr><th>Completado</th><th>Crucigrama</th><th>Nota</th><th>Tiempo</th><th>Pistas</th></tr></thead><tbody>${rt}</tbody></table></div>`;}).join("");
+ }catch(e){if(!quiet)$("usn").textContent="No se pudo buscar ("+e.message+"). Cierra sesión del panel y vuelve a entrar.";}}
+$("usb").onclick=()=>buscaUser($("usq").value);$("usq").onkeydown=e=>{if(e.key==="Enter")buscaUser($("usq").value);};
+setInterval(()=>{if(USQ&&!document.hidden)buscaUser(USQ,true);},30000);
 $("fbtodos").onchange=loadFb;
 $("re").onclick=()=>{load();loadFb();loadAt();};load();loadFb();loadAt();
 $("csv").onclick=()=>{const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';const rows=[["jugador","id","completados","media","mejor","racha","ultimo_dia","tiempo_medio_s","pistas_medias","hora","alta"]].concat(USERS.map(u=>[u.nombre,u.id,u.n,u.media,u.mejor,u.racha,u.ultimo,u.seg==null?"":Math.round(u.seg),u.pistas==null?"":u.pistas.toFixed(1),u.hora==null?"":u.hora,u.alta]));
@@ -297,7 +315,7 @@ const isGrid=()=>getComputedStyle(B).display==="grid";
 // restaurar orden (los no guardados van al final)
 const byId={};secs().forEach(x=>byId[x.id]=x);
 L.o.forEach(id=>{if(byId[id])B.appendChild(byId[id]);});
-secs().filter(x=>!L.o.includes(x.id)&&L.o.length).forEach(x=>B.appendChild(x));
+secs().filter(x=>!L.o.includes(x.id)&&L.o.length).reverse().forEach(x=>B.prepend(x));
 const sel=()=>[...B.querySelectorAll(":scope>section.sel")];
 const bar=document.createElement("div");bar.id="lyBar";
 bar.innerHTML='<b id="lyN"></b><button type="button" id="lyMin">Minimizar</button><button type="button" id="lyExp">Expandir</button><button type="button" id="lyNo">Quitar selección</button>';
