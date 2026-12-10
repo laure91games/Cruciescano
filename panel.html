@@ -227,7 +227,7 @@ async function load(){$("upd").textContent="Cargando…";
     bars($("pp2"),[0,1,2,3,4,5,6].map(k=>[k===6?"6+":String(k),pc[k]||0]));
     // última actividad
     const ua=$("ua").querySelector("tbody");ua.innerHTML="";let UAN=0;
-    [...res].filter(r=>r.creado).sort((a,b)=>b.creado.localeCompare(a.creado)).filter(r=>!UAD||dKey(r.creado)===UAD).forEach(r=>{UAN++;const row=document.createElement("tr");row.innerHTML="<td></td><td></td><td></td><td></td><td></td><td></td>";
+    [...res].filter(r=>r.creado).sort((a,b)=>Date.parse(b.creado)-Date.parse(a.creado)).filter(r=>!UAD||dKey(r.creado)===UAD).forEach(r=>{UAN++;const row=document.createElement("tr");row.innerHTML="<td></td><td></td><td></td><td></td><td></td><td></td>";
       const d=new Date(r.creado);[d.toLocaleString("es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),nick[r.user_id]||("Anónimo "+r.user_id.slice(0,8)),fmtD(r.fecha)+(r.tablero==="dep"?" ⚽":" 🏛️"),r.nota,fmtT(r.segundos),r.pistas==null?"–":r.pistas].forEach((v,i)=>row.children[i].textContent=v);ua.appendChild(row);});$("uan").textContent=UAN+" resultados";
     drawUsers();
     const tb=$("td").querySelector("tbody");tb.innerHTML="";const mx=Math.max(1,...Object.values(days).map(d=>d.length));
