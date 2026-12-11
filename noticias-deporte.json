@@ -2060,5 +2060,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-11",
+  "t": "Deporte · 11 dic",
+  "nota": "Deporte del viernes 11 de diciembre de 2026",
+  "w": [
+   {
+    "a": "SINDAROV",
+    "r": 9,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Mueve ficha y se queda con la corona.",
+     "Con 21 años, ganó el título tras otra partida épica de cinco horas y media.",
+     "Javokhir ___, gran maestro uzbeko de ajedrez."
+    ],
+    "res": "El joven uzbeko conquistó el Mundial de ajedrez tras una pelea épica ante el campeón Gukesh y abre una nueva era.",
+    "m": "El País",
+    "u": "https://elpais.com/ajedrez/actualidad/2026-12-10/el-uzbeko-sindarov-de-21-anos-es-el-nuevo-campeon-del-mundo-de-ajedrez-tras-otra-pelea-epica.html"
+   },
+   {
+    "a": "PONCE",
+    "r": 0,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Un santo que hace milagros bajo palos.",
+     "Detuvo a Senegal y metió a España en la final.",
+     "Guille ___, héroe de la Rojita en el Mundial sub-17."
+    ],
+    "res": "Guille Ponce fue decisivo ante Senegal y clasificó a la selección española sub-17 para la final del Mundial de su categoría.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/10/6b1ac10cfc6c8319438b45cd.html"
+   },
+   {
+    "a": "PARIS",
+    "r": 0,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Bien vale una misa y una victoria.",
+     "Ganó 80-75 al Real Madrid en la Euroliga, con Pedro Martínez expulsado.",
+     "___ Basketball, club de baloncesto de la capital francesa."
+    ],
+    "res": "El Real Madrid cayó 80-75 en la cancha del equipo francés en la Euroliga, en una noche en la que su entrenador acabó expulsado.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/baloncesto/euroliga/2026/12/10/6b1aef9b21efa07d168b45bc.html"
+   },
+   {
+    "a": "ZARZUELA",
+    "r": 7,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Género chico para una visita de gran premio.",
+     "Marc Márquez llegó en moto para reunirse con Felipe VI.",
+     "Palacio de la ___, residencia de los Reyes en Madrid."
+    ],
+    "res": "El Rey recibió a Marc Márquez, que llegó en una Ducati y escoltado por la Guardia Real, en una visita muy comentada.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/motos/marc-marquez-gas-zarzuela-20261210174014-nt.html"
+   },
+   {
+    "a": "QATAR",
+    "r": 4,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Cambia de vasco a catalán en el banquillo.",
+     "Liberó a Julen Lopetegui y eligió a Roberto Martínez como seleccionador.",
+     "Selección de fútbol del emirato cuya capital es Doha: ___."
+    ],
+    "res": "La federación catarí prescinde de Lopetegui y apuesta por Roberto Martínez para dirigir a su selección.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/2026/12/11/qatar-libera-lopetegui-elige-roberto-martinez.html"
+   },
+   {
+    "a": "TRIAY",
+    "r": 5,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Pala en reposo durante una larga temporada.",
+     "Se ha roto el tendón de Aquiles: se confirman los peores presagios.",
+     "Gemma ___, jugadora menorquina de pádel."
+    ],
+    "res": "La jugadora de pádel Gemma Triay sufre una rotura del tendón de Aquiles, una lesión grave que la apartará mucho tiempo de las pistas.",
+    "m": "Marca",
+    "u": "https://www.marca.com/padel/2026/12/10/confirman-peores-presagios-gemma-triay-roto-tendon-aquiles.html"
+   },
+   {
+    "a": "MALAGA",
+    "r": 2,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Costa del Sol con nubes en el banquillo.",
+     "Despidió a Juanfran Funes tras su mal inicio de temporada.",
+     "Club blanquiazul que juega en La Rosaleda: el ___."
+    ],
+    "res": "El club andaluz destituye a su entrenador por los malos resultados y ya negocia con Diego Martínez para relevarlo.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/futbol/2026-12-10/el-malaga-despide-a-juanfran-funes-tras-el-mal-inicio-de-temporada.html"
+   },
+   {
+    "a": "RED",
+    "r": 7,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Sin seguidores, pero siempre en medio.",
+     "Si el saque la roza y entra, en tenis se repite.",
+     "Malla que separa los dos campos en tenis y voleibol: la ___."
+    ],
+    "res": "Trivia: la red divide la pista en tenis, voleibol o bádminton, y en fútbol es lo que se mueve cuando hay gol.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CAPITAN",
+    "r": 3,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Manda en el barco y también en el césped.",
+     "Lleva el brazalete y sortea campo con el árbitro.",
+     "Líder del equipo sobre el terreno de juego: el ___."
+    ],
+    "res": "Trivia: el capitán luce el brazalete, participa en el sorteo inicial y habla con el árbitro en nombre de su equipo.",
+    "m": "Trivial"
+   },
+   {
+    "a": "LARGUERO",
+    "r": 2,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Travesaño que media España escucha de madrugada.",
+     "Une por arriba los dos postes; si el balón lo golpea, suena a casi gol.",
+     "Palo horizontal de la portería de fútbol: el ___."
+    ],
+    "res": "Trivia: el larguero une los dos postes de la portería y da nombre a un mítico programa deportivo de radio.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
