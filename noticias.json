@@ -1614,5 +1614,150 @@
     "m": "Contexto"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-11",
+  "t": "Actualidad · 11 dic",
+  "nota": "Noticias del viernes 11 de diciembre de 2026",
+  "w": [
+   {
+    "a": "LANDALUCE",
+    "r": 2,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Un bastón de mando con letra pequeña.",
+     "El PP de Moreno le ofreció frenar una denuncia interna si dejaba la Alcaldía.",
+     "José Ignacio ___, exalcalde popular de Algeciras."
+    ],
+    "res": "Una información periodística sitúa a la dirección del PP andaluz negociando con el exregidor su salida del cargo, en plena crisis interna.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/2026-12-11/el-pp-de-moreno-ofrecio-a-landaluce-frenar-una-denuncia-interna-por-agresion-sexual-si-dejaba-la-alcaldia-de-algeciras.html"
+   },
+   {
+    "a": "ESCOLTA",
+    "r": 0,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Sombra oficial que no se separa de la jueza.",
+     "Marlaska rectifica y la repone de forma permanente a Beatriz Biedma tras sus amenazas de muerte.",
+     "Persona o grupo que acompaña a alguien para protegerlo: ___."
+    ],
+    "res": "Interior da marcha atrás y vuelve a proteger de forma continua a una magistrada amenazada, tras haberle retirado esa vigilancia.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/11/6b1c1c6cfdddff224f8b4583.html"
+   },
+   {
+    "a": "DELCY",
+    "r": 4,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Su castigo europeo podría quedar en suspenso.",
+     "Moncloa no se opondrá a levantarle las sanciones de la UE, pese a la petición de Feijóo.",
+     "___ Rodríguez, dirigente chavista de Venezuela."
+    ],
+    "res": "El Gobierno en funciones y el PP chocan sobre la postura española ante el posible fin de las sanciones europeas a la dirigente venezolana.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/moncloa-advierte-pp-mantener-sanciones-delcy-rodriguez-20261211141736-nt.html"
+   },
+   {
+    "a": "CARACAS",
+    "r": 6,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Capital que empieza dando la cara.",
+     "Cayetana Álvarez de Toledo viaja allí para reunirse con María Corina Machado.",
+     "___, capital de Venezuela."
+    ],
+    "res": "La dirigente popular se desplaza a Venezuela para verse con la líder opositora, en plena discusión sobre la política española hacia ese país.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/cayetana-alvarez-toledo-viaja-caracas-reunirse-maria-20261211170000-nt.html"
+   },
+   {
+    "a": "FRENTE",
+    "r": 0,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Va siempre delante y, encima, es amplio.",
+     "Tras el portazo de Compromís, intenta evitar nuevas fugas en sus filas.",
+     "___ Amplio, coalición de izquierdas en el nuevo Congreso."
+    ],
+    "res": "La alianza progresista trata de mantener unidos a sus socios después de que una de sus formaciones haya decidido ir por libre.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/elecciones-generales/2026-12-11/frente-amplio-busca-evitar-nuevas-fugas-tras-el-portazo-de-compromis.html"
+   },
+   {
+    "a": "COSCO",
+    "r": 6,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Mueve contenedores con pasaporte chino.",
+     "Su vicepresidente en España, enviado a prisión por la trama del puerto de Valencia.",
+     "___, gran naviera estatal china con terminal valenciana."
+    ],
+    "res": "La justicia encarcela a un alto directivo de la compañía en una investigación sobre presuntas irregularidades en el principal puerto valenciano.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/comunidad-valenciana/prision-vicepresidente-cosco-espana-trama-puerto-valencia-20261211165054-nt.html"
+   },
+   {
+    "a": "ENMIENDA",
+    "r": 1,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Corrige sin goma de borrar.",
+     "Los grupos la presentan para cambiar o suprimir partes de un proyecto de ley.",
+     "___ a la totalidad, la que pide devolver un texto al Gobierno."
+    ],
+    "res": "Herramienta básica del trabajo parlamentario: permite a los grupos proponer cambios en las leyes antes de su aprobación.",
+    "m": "Contexto"
+   },
+   {
+    "a": "SANTIAGO",
+    "r": 10,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Su camino terminó en el aeropuerto.",
+     "El Gobierno de Milei le impidió entrar en Argentina, acusándolo de «falso turismo».",
+     "Enrique ___, secretario general del PCE y diputado."
+    ],
+    "res": "Las autoridades argentinas rechazan la entrada a un parlamentario español, lo que abre un nuevo episodio de tensión diplomática.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/11/6b1c1a2ce4d4d898048b4571.html"
+   },
+   {
+    "a": "ALBARES",
+    "r": 8,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Diplomático ausente en la Cámara alta.",
+     "El TC admite el conflicto del Senado por sus no comparecencias, y las de Robles y Marlaska.",
+     "José Manuel ___, ministro de Asuntos Exteriores en funciones."
+    ],
+    "res": "El Constitucional estudiará el choque entre la Cámara alta y el Gobierno por la negativa de tres ministros a rendir cuentas allí.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/11/6b1ba82de85ece7e1f8b459c.html"
+   },
+   {
+    "a": "ESTADO",
+    "r": 5,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Lo hay de ánimo, de alarma y de bienestar.",
+     "La Constitución define a España como uno social y democrático de derecho.",
+     "Jefe del ___, cargo que en España ocupa el Rey."
+    ],
+    "res": "Concepto central del orden político: la organización que ejerce el poder sobre un territorio y su población.",
+    "m": "Contexto"
+   }
+  ]
  }
 ]
