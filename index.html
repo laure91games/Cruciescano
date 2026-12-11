@@ -465,7 +465,7 @@ const CP={prog:o=>!o?-1:(o.endedAt?1e6:0)+Object.keys(o.letters||{}).length+Obje
   ok:k=>/^cruci-[nd]-\d{4}-\d{2}-\d{2}(-v\d+)?$/.test(k),
   async pull(SB,SBK,tok){let n=0;try{const r=await fetch(SB+"/rest/v1/partidas?select=key,estado&limit=500",{headers:{apikey:SBK,Authorization:"Bearer "+tok}});if(!r.ok)return 0;
     for(const x of await r.json()){if(!CP.ok(x.key)||!x.estado)continue;let l=null;try{l=JSON.parse(localStorage.getItem(x.key)||"null")}catch(e){}
-      if(CP.prog(x.estado)>CP.prog(l)){localStorage.setItem(x.key,JSON.stringify(x.estado));n++;}}}catch(e){}return n;}};
+      if(CP.prog(x.estado)>CP.prog(l)){const raw=JSON.stringify(x.estado);localStorage.setItem(x.key,raw);try{const sn=JSON.parse(localStorage.getItem("crucipush")||"{}")||{};sn[x.key]=cpHash(raw);localStorage.setItem("crucipush",JSON.stringify(sn));}catch(e){}n++;}}}catch(e){}return n;}};
 window.__ip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__ip=e;});
 async function handleAuth(){
   const SB="https://kqceattxpviwufgognio.supabase.co",SBK="sb_publishable_9ZEGzokPGI-aRMUy0D7Upg_eSq4lx-U";
@@ -1225,9 +1225,12 @@ if(S.startedAt)setTimeout(instShow,5000);
 /* ---- Partidas en la nube ---- */
 const cloudKeys=()=>{const k=[];for(let i=0;i<localStorage.length;i++){const x=localStorage.key(i);if(CP.ok(x))k.push(x);}return k;};
 async function cloudTok(){try{if(!localStorage.getItem(SBS))return null;return(await sbSess()).access_token;}catch(e){return null;}}
-async function cloudPush(keys){const t=await cloudTok();if(!t)return;const rows=[];
-  for(const k of keys){let o=null;try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(o&&o.startedAt)rows.push({key:k,estado:o,actualizado:new Date().toISOString()});}
-  if(!rows.length)return;try{await fetch(SB+"/rest/v1/partidas?on_conflict=user_id,key",{method:"POST",headers:Object.assign(sbH(t),{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(rows)});}catch(e){}}
+const cpHash=x=>{let h=5381;for(let i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return x.length+":"+h;};
+/* solo sube las partidas que han cambiado desde la última subida (así «actualizado» refleja jugadas reales) */
+async function cloudPush(keys){const t=await cloudTok();if(!t)return;const rows=[],hs={};let seen={};try{seen=JSON.parse(localStorage.getItem("crucipush")||"{}")||{};}catch(e){}
+  for(const k of keys){const raw=localStorage.getItem(k)||"null";let o=null;try{o=JSON.parse(raw)}catch(e){}if(o&&o.startedAt){const h=cpHash(raw);if(seen[k]!==h){rows.push({key:k,estado:o,actualizado:new Date().toISOString()});hs[k]=h;}}}
+  if(!rows.length)return;try{const r=await fetch(SB+"/rest/v1/partidas?on_conflict=user_id,key",{method:"POST",headers:Object.assign(sbH(t),{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(rows)});
+    if(r.ok){Object.assign(seen,hs);try{localStorage.setItem("crucipush",JSON.stringify(seen));}catch(e){}}}catch(e){}}
 let cloudBusy=false,cloudLast=0;
 async function cloudSync(first){if(cloudBusy)return;cloudBusy=true;try{const t=await cloudTok();if(!t)return;
   const n=await CP.pull(SB,SBK,t);
