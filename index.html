@@ -1228,10 +1228,16 @@ async function cloudTok(){try{if(!localStorage.getItem(SBS))return null;return(a
 async function cloudPush(keys){const t=await cloudTok();if(!t)return;const rows=[];
   for(const k of keys){let o=null;try{o=JSON.parse(localStorage.getItem(k)||"null")}catch(e){}if(o&&o.startedAt)rows.push({key:k,estado:o,actualizado:new Date().toISOString()});}
   if(!rows.length)return;try{await fetch(SB+"/rest/v1/partidas?on_conflict=user_id,key",{method:"POST",headers:Object.assign(sbH(t),{Prefer:"resolution=merge-duplicates,return=minimal"}),body:JSON.stringify(rows)});}catch(e){}}
-(async()=>{await new Promise(r=>setTimeout(r,1500));const t=await cloudTok();if(!t)return;
-  const n=await CP.pull(SB,SBK,t);if(n>0&&!sessionStorage.getItem("crucipull")){sessionStorage.setItem("crucipull","1");location.reload();return;}
-  if(myNick())sbPost("perfiles",{id:(await sbSess()).uid,apodo:myNick()},true).catch(()=>{});
-  cloudPush(cloudKeys());})();
+let cloudBusy=false,cloudLast=0;
+async function cloudSync(first){if(cloudBusy)return;cloudBusy=true;try{const t=await cloudTok();if(!t)return;
+  const n=await CP.pull(SB,SBK,t);
+  if(n>0){let ok=true;try{ok=Date.now()-Number(sessionStorage.getItem("crucipull")||0)>20000;}catch(e){}
+    if(ok){try{sessionStorage.setItem("crucipull",String(Date.now()))}catch(e){}location.reload();return;}}
+  if(first&&myNick())sbPost("perfiles",{id:(await sbSess()).uid,apodo:myNick()},true).catch(()=>{});
+  cloudPush(cloudKeys());}finally{cloudBusy=false;cloudLast=Date.now();}}
+(async()=>{await new Promise(r=>setTimeout(r,1500));cloudSync(true);})();
+/* al volver a la app (iPhone la mantiene viva días): trae primero lo que haya en la nube */
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-cloudLast>30000)cloudSync(false);});
 
 /* ---- Avisos (web push) ---- */
 const VAPID="BOpF4b4iSLhX8Fo67u1yKVHqZFUfAE2I20BjlO0RmlsuC1mFShxEmBzS4kxO71ThL9h4bM_TKHFqY5Muv2Qeqdg";
