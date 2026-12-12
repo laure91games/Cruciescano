@@ -81,7 +81,7 @@ Tiene que decir `OK`. Después, commit y push a `main`.
 - **Lee la noticia completa antes de escribir las pistas.** No inventes datos. Si algo no está confirmado en el texto, cambia de noticia.
 
 ### Escribir las pistas
-1. **Críptica**: corta (8 palabras como máximo), con un juego real: doble sentido, humor suave o un giro. No una definición disfrazada. Nunca a costa de una persona. No repitas la misma estructura ("Se despide de…") dos días seguidos. Sola no debe resolver la palabra.
+1. **Críptica**: corta (8 palabras como máximo), con un juego real: doble sentido, humor suave o un giro. No una definición disfrazada. Nunca a costa de una persona. No repitas la misma estructura ("Se despide de…") dos días seguidos. Sola no debe resolver la palabra. Sin sujetos vagos ("un español", "un joven") ni giros que lleven a pensar en otra respuesta: si la palabra es un equipo, la pista no debe parecer que pide una persona.
 2. **Dato**: un hecho concreto y comprobable de la noticia de hoy (qué, quién, cuánto, dónde), en una frase. Sin vaguedades del tipo "protagonista de la actualidad". No repite lo que dice la críptica.
 3. **Definición**: clara y reconocible, con `___`, de modo que solo una respuesta posible encaje con esa longitud. Hasta 15 palabras.
 - **Progresión real**: cada pista acerca más que la anterior; la tercera siempre resuelve.
