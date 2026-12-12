@@ -2067,5 +2067,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-12",
+  "t": "Deporte · 12 dic",
+  "nota": "Deporte del sábado 12 de diciembre de 2026",
+  "w": [
+   {
+    "a": "CELTICS",
+    "r": 1,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Un español encuentra la suerte entre tréboles.",
+     "Ganaron 94-84 a los Spurs de Wembanyama la final de la Copa NBA.",
+     "Boston ___, el equipo de Hugo González en la NBA."
+    ],
+    "res": "Boston conquistó la Copa NBA ante San Antonio y Hugo González se convirtió en el primer español que gana este trofeo.",
+    "m": "Marca",
+    "u": "https://www.marca.com/baloncesto/nba/2026/12/12/hugo-gonzalez-conquista-primer-titulo-celtics-ganar-nba-cup.html"
+   },
+   {
+    "a": "FURY",
+    "r": 6,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Prometía furia y acabó entre abrazos.",
+     "Cayó ante Anthony Joshua en una pelea de pesos pesados muy abucheada.",
+     "Tyson ___, boxeador británico apodado el Rey Gitano."
+    ],
+    "res": "Joshua se impuso en el esperado duelo británico de los pesos pesados, una pelea millonaria que decepcionó al público.",
+    "m": "As",
+    "u": "https://as.com/masdeporte/polideportivo/decepcion-con-el-joshua-vs-fury-abrazos-abucheos-y-una-victoria-sin-brillo-f202612-n/"
+   },
+   {
+    "a": "LLORIS",
+    "r": 0,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Cuelga los guantes quien levantó el mundo.",
+     "El portero campeón en Rusia 2018 acaba de anunciar su retirada.",
+     "Hugo ___, histórico capitán de la selección francesa."
+    ],
+    "res": "El guardameta que capitaneó a la Francia campeona del mundo anuncia que deja el fútbol y cierra una larga carrera.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/2026/12/11/hugo-lloris-anuncia-retirada.html"
+   },
+   {
+    "a": "PARTIZAN",
+    "r": 8,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Desde Belgrado, toma partido y lo gana.",
+     "El equipo de Peñarroya superó al Barça en la Euroliga.",
+     "___ de Belgrado, club blanquinegro con gran tradición en baloncesto."
+    ],
+    "res": "El conjunto serbio venció al Barcelona, puso fin a 16 años de derrotas y agrava el mal momento azulgrana.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/baloncesto/2026-12-11/el-partizan-ahoga-al-barcelona-y-acaba-con-16-anos-de-derrotas.html"
+   },
+   {
+    "a": "MALAWI",
+    "r": 3,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Un lago africano quiere pescar a España.",
+     "Completa con Australia y Argentina el grupo de la Roja en Brasil 2027.",
+     "País del sureste de África cuya capital es Lilongüe: ___."
+    ],
+    "res": "España iniciará la defensa de su título mundial femenino ante Australia, Argentina y Malawi, tras un sorteo considerado benévolo.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/futbol-femenino/mundial/2026/12/11/6b1c1546e9cf4a31298b4585.html"
+   },
+   {
+    "a": "NEWEY",
+    "r": 2,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Menos despacho y más mesa de dibujo.",
+     "Aston Martin le quita la jefatura del equipo, que asumirá Jonathan Wheatley.",
+     "Adrian ___, genio británico del diseño de monoplazas de Fórmula 1."
+    ],
+    "res": "Aston Martin reorganiza su mando: Wheatley será el jefe de equipo y libera de esa carga a su célebre ingeniero.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/formula-1/2026-12-11/aston-martin-le-quita-los-grilletes-a-adrian-newey.html"
+   },
+   {
+    "a": "ELCHE",
+    "r": 0,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "La Dama echa el cerrojo en casa.",
+     "Empató 0-0 con el Sevilla el viernes en el Martínez Valero.",
+     "Club franjiverde de la ciudad del Palmeral: el ___."
+    ],
+    "res": "El Sevilla no pasó del empate sin goles en su visita al conjunto ilicitano, en el partido que abrió la jornada.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/elche-sevilla-sevilla-apaga-vela-martinez-valero-20261211230633-nts.html"
+   },
+   {
+    "a": "SILBATO",
+    "r": 4,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Sopla fuerte y todos se paran.",
+     "Tres pitidos suyos indican en fútbol que el partido ha terminado.",
+     "Pequeño instrumento que hace sonar el árbitro: el ___."
+    ],
+    "res": "Trivia: con el silbato el árbitro da comienzo al juego, señala las infracciones y decreta el final del encuentro.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CASCO",
+    "r": 6,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Va de cráneo en cada carrera.",
+     "En Fórmula 1, cada piloto luce uno con su propio diseño.",
+     "Pieza rígida que protege la cabeza del ciclista: el ___."
+    ],
+    "res": "Trivia: el casco protege en ciclismo, motor, esquí o hockey, y muchos pilotos convierten el suyo en seña de identidad.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ANTORCHA",
+    "r": 1,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Relevo ardiente que nadie quiere ver apagado.",
+     "Se enciende en Olimpia y viaja hasta la sede de los Juegos.",
+     "La ___ olímpica prende el pebetero en la ceremonia inaugural."
+    ],
+    "res": "Trivia: la antorcha recorre miles de kilómetros en relevos hasta encender el pebetero que arde durante todos los Juegos.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
