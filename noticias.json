@@ -1611,5 +1611,150 @@
     "m": "Contexto"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-12",
+  "t": "Actualidad · 12 dic",
+  "nota": "Noticias del sábado 12 de diciembre de 2026",
+  "w": [
+   {
+    "a": "PARLAMENT",
+    "r": 0,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Allí se parla, y no por casualidad.",
+     "Puigdemont, de vuelta tras nueve años en Bélgica, tenía hoy allí un acto institucional.",
+     "La cámara legislativa de Cataluña, con su nombre en catalán: el ___."
+    ],
+    "res": "El regreso del expresidente catalán, ya amnistiado, cierra una larga etapa en el extranjero y abre otra para la política catalana.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/cataluna/puigdemont-regresa-espana-directo-llegada-barcelona-tras-20261212075956-di.html"
+   },
+   {
+    "a": "FRANCO",
+    "r": 10,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Así es quien no se anda con rodeos.",
+     "La Audiencia Nacional paraliza cautelarmente los trámites para disolver la fundación que lleva su apellido.",
+     "Francisco ___, dictador que gobernó España hasta su muerte en 1975."
+    ],
+    "res": "Los jueces suspenden de momento el paso previo del Ministerio de Cultura para extinguir la entidad que reivindica la figura del dictador.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/2026-12-11/la-audiencia-nacional-da-la-razon-a-la-fundacion-franco-y-suspende-la-ejecucion-del-procedimiento-previo-para-instar-a-su-extincion.html"
+   },
+   {
+    "a": "CAYETANA",
+    "r": 4,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Nombre de duquesa que hoy cruza el Atlántico.",
+     "La portavoz adjunta del PP en el Congreso ha aterrizado en Caracas para ver a Machado.",
+     "___ Álvarez de Toledo, diputada popular por Madrid."
+    ],
+    "res": "La dirigente del PP viaja a Venezuela para respaldar a la oposición y pedir que no se relajen las sanciones europeas sin avances democráticos.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/12/6b1c81f5e85ecee9188b4591.html"
+   },
+   {
+    "a": "MARRUECOS",
+    "r": 1,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Su cuero viste carteras de medio mundo.",
+     "Un político anexionista de ese país figura entre los asaltantes de Ceuta, según El Mundo.",
+     "Reino del norte de África cuya capital es Rabat."
+    ],
+    "res": "La presencia de un político del país vecino entre quienes entraron en Ceuta, publicada por El Mundo, añade tensión al caso.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/12/6b1c5117e9cf4aeb158b45ad.html"
+   },
+   {
+    "a": "MELONI",
+    "r": 0,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Gobierna en Roma y suena en Génova.",
+     "Feijóo acelera su agenda exterior con contactos con ella, con Milei y con Burnham.",
+     "Giorgia ___, primera ministra de Italia."
+    ],
+    "res": "El líder del PP busca tejer relaciones con dirigentes extranjeros mientras se prepara para asumir previsiblemente la jefatura del Ejecutivo.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/feijoo-pone-marcha-agenda-internacional-contactos-milei-20261212012034-nt.html"
+   },
+   {
+    "a": "ADIF",
+    "r": 6,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Pone límites, y ahora quita unos cuantos.",
+     "Antes de reabrir la línea Madrid-Andalucía, elimina varias restricciones de velocidad a los trenes.",
+     "___, el gestor público de las infraestructuras ferroviarias en España."
+    ],
+    "res": "La alta velocidad hacia el sur da un paso para volver a funcionar, algo muy esperado por viajeros y empresas antes de Navidad.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/andalucia/adif-elimina-varios-limites-velocidad-reabrir-alta-20261212070303-nts.html"
+   },
+   {
+    "a": "BRUSELAS",
+    "r": 2,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Si se la culpa, responde toda Europa.",
+     "La exigencia del PP sobre las sanciones a Delcy Rodríguez ha sembrado confusión allí.",
+     "___, capital belga y sede principal de las instituciones de la Unión Europea."
+    ],
+    "res": "El choque entre Gobierno y populares sobre Venezuela complica la decisión europea acerca del castigo a varios dirigentes chavistas.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/2026-12-12/confusion-en-bruselas-tras-la-exigencia-del-pp-de-mantener-las-sanciones-a-delcy-rodriguez.html"
+   },
+   {
+    "a": "CUPULA",
+    "r": 4,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Arriba del todo, y a veces agrietada.",
+     "La de Izquierda Unida afronta un debate crucial sobre su futuro tras hundirse el 29-N.",
+     "La ___ de un partido es el reducido grupo que lo dirige."
+    ],
+    "res": "La formación que encabeza Antonio Maíllo examina su rumbo en plena crisis interna por los malos resultados electorales de noviembre.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/elecciones-generales/2026-12-11/iu-afronta-un-debate-crucial-sobre-su-futuro-en-plena-crisis-interna-por-el-hundimiento-del-29-n.html"
+   },
+   {
+    "a": "TRIBUNA",
+    "r": 4,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "En el fútbol se paga; aquí se habla.",
+     "Los diputados suben a ese estrado para defender sus iniciativas.",
+     "Desde la ___ de oradores se pronuncian los discursos del Congreso."
+    ],
+    "res": "La tribuna es el lugar del hemiciclo desde el que los representantes exponen y defienden sus posiciones ante la Cámara.",
+    "m": "Contexto"
+   },
+   {
+    "a": "SUFRAGIO",
+    "r": 8,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Se ejerce en el colegio, sin ser alumno.",
+     "La Constitución lo quiere universal, libre, igual, directo y secreto para elegir a los diputados.",
+     "El ___ activo es el derecho a votar; el pasivo, a ser elegido."
+    ],
+    "res": "El sufragio es la base de la democracia representativa: mediante el voto, los ciudadanos eligen a quienes ejercerán el poder.",
+    "m": "Contexto"
+   }
+  ]
  }
 ]
