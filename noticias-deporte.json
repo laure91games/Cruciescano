@@ -2212,5 +2212,149 @@
    }
   ],
   "v": "2"
+ },
+ {
+  "fecha": "2026-12-13",
+  "t": "Deporte · 13 dic",
+  "nota": "Deporte del domingo 13 de diciembre de 2026",
+  "w": [
+   {
+    "a": "TAVARES",
+    "r": 1,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Colecciona tapones, pero no para reciclarlos.",
+     "Ha superado a Romay como máximo taponador en la historia del Real Madrid.",
+     "Walter ___, gigantesco pívot caboverdiano del conjunto blanco."
+    ],
+    "res": "El interior madridista se convierte en quien más tiros ha rechazado vistiendo de blanco, una marca que hace historia en el club.",
+    "m": "Marca",
+    "u": "https://www.marca.com/baloncesto/acb/2026/12/12/tavares-supera-romay-maximo-taponador-historia-real-madrid.html"
+   },
+   {
+    "a": "ADEYEMI",
+    "r": 3,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Cuando falta el astro, otro aprovecha para brillar.",
+     "Sacó partido de la baja de Lamine Yamal en el 0-6 del Barça en Málaga.",
+     "Karim ___, veloz delantero alemán del club azulgrana."
+    ],
+    "res": "El líder goleó al colista sin Lamine ni Pedri, y el atacante germano aprovechó la oportunidad para reivindicarse.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/barcelona/2026/12/13/adeyemi-aprovecha-ausencia-lamine-yamal-video.html"
+   },
+   {
+    "a": "MAMELODI",
+    "r": 4,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Al atardecer sudafricano le espera París.",
+     "Dio el bombazo en la Intercontinental y disputará la final ante el PSG.",
+     "___ Sundowns, club de fútbol de Pretoria."
+    ],
+    "res": "El campeón sudafricano da la gran sorpresa del torneo y se cita con el conjunto parisino en la lucha por el título.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/copa-intercontinental/2026/12/12/bombazo-intercontinental-mamelodi-jugara-final-psg.html"
+   },
+   {
+    "a": "LEBRON",
+    "r": 7,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Un lobo gaditano que muerde con pala.",
+     "Ganó a Galán un duelo de alta tensión en Barcelona, con pelotazos incluidos.",
+     "Juan ___, estrella del pádel con apellido de astro de la NBA."
+    ],
+    "res": "El pádel vivió en Barcelona un choque muy caliente, con cruce de pelotazos entre dos de sus grandes figuras.",
+    "m": "As",
+    "u": "https://as.com/masdeporte/videos/lio-total-en-barcelona-lebron-y-galan-a-pelotazo-limpio-entre-ellos-f202612-v/"
+   },
+   {
+    "a": "SAKAMOTO",
+    "r": 0,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "El sol naciente se puso en cuatro.",
+     "No pudo con Martín Landaluce, que se clasificó para la final en Italia.",
+     "Rei ___, joven tenista de Japón."
+    ],
+    "res": "El español superó al japonés y peleará por el título que corona al mejor entre las jóvenes promesas del circuito.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/tenis/2026-12-12/martin-landaluce-alcanza-la-final-tras-derrotar-en-cuatro-sets-a-rei-sakamoto.html"
+   },
+   {
+    "a": "ZABIRI",
+    "r": 9,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Aguafiestas con olfato de nueve.",
+     "Su golazo puso en apuros al Betis, que acabó empatando con gol de Isco.",
+     "Yassir ___, delantero marroquí del Racing de Santander."
+    ],
+    "res": "El atacante del cuadro cántabro firmó un gran tanto en Sevilla en un duelo que terminó con reparto de puntos.",
+    "m": "As",
+    "u": "https://as.com/futbol/videos/gigantes-del-futbol-vayan-preparando-la-chequera-que-golazo-de-9-de-mucho-dinero-de-zabiri-f202612-v/"
+   },
+   {
+    "a": "BALONMANO",
+    "r": 0,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Esta vez España no se llevó la palma.",
+     "La selección femenina se quedó sin opciones en el Europeo tras chocar con Montenegro.",
+     "Deporte de equipo en el que brillan las Guerreras: el ___."
+    ],
+    "res": "Un combinado español muy joven cae ante las balcánicas y ve frustradas sus aspiraciones en el torneo continental.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/balonmano/europeo-femenino/2026/12/12/6b1da4abe9cf4a8b4d8b4580.html"
+   },
+   {
+    "a": "MAILLOT",
+    "r": 0,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "El amarillo aquí no es una amonestación.",
+     "En el Tour, el líder recibe uno nuevo en cada podio.",
+     "Camiseta del ciclista, con nombre de origen francés: el ___."
+    ],
+    "res": "Trivia: en las grandes vueltas distingue al líder y a los primeros de clasificaciones como la montaña o la regularidad.",
+    "m": "Trivial"
+   },
+   {
+    "a": "BIRDIE",
+    "r": 5,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Un pajarito muy celebrado en el campo.",
+     "Se consigue al terminar un hoyo con un golpe menos del par.",
+     "Término de golf que queda entre el par y el eagle: el ___."
+    ],
+    "res": "Trivia: en golf, los nombres de aves premian los hoyos resueltos en menos golpes de los previstos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "MELE",
+    "r": 4,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Lío muy ordenado donde todos empujan.",
+     "Los delanteros se agachan y se traban para disputar el balón oval.",
+     "Formación con la que se reanuda el juego en rugby: la ___."
+    ],
+    "res": "Trivia: en rugby, los delanteros de ambos equipos se enfrentan agrupados para ganar la posesión del balón.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
