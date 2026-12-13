@@ -1756,5 +1756,150 @@
     "m": "Contexto"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-13",
+  "t": "Actualidad · 13 dic",
+  "nota": "Noticias del domingo 13 de diciembre de 2026",
+  "w": [
+   {
+    "a": "TRASPASO",
+    "r": 7,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Mudanza de poder, sin camiones ni cajas.",
+     "Feijóo pedirá este lunes a Sánchez que designe un equipo negociador para organizarlo.",
+     "El ___ de poderes: relevo del Gobierno saliente al entrante."
+    ],
+    "res": "Ambos líderes se verán en La Moncloa para abordar el relevo, enfrentados por lo que puede hacer el Ejecutivo en funciones.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/13/sanchez-y-feijoo-encaran-su-cita-enfrentados-por-que-debe-hacer-el-gobierno-en-funciones/"
+   },
+   {
+    "a": "EJERCITO",
+    "r": 1,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Tiene Tierra, pero no es un planeta.",
+     "Construirá en Melilla un campo de entrenamiento para el combate subterráneo.",
+     "Con la Armada y el Aire, el ___ defiende España."
+    ],
+    "res": "Las Fuerzas Armadas prevén instalaciones en la ciudad autónoma para preparar a los soldados en entornos bajo la superficie.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/ejercito-construira-melilla-campo-entrenamiento-combate-subterraneo-20261213022554-nt.html"
+   },
+   {
+    "a": "JUNTS",
+    "r": 3,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Suma voluntades ya desde el nombre.",
+     "Su líder aterrizó este sábado en El Prat tras nueve años en Waterloo.",
+     "___ per Catalunya, la formación de Carles Puigdemont."
+    ],
+    "res": "El expresidente catalán regresó de Bélgica y pidió en el Parlament reactivar la hoja de ruta hacia la independencia.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/12/puigdemont-llama-a-reactivar-el-independentismo-en-su-regreso-a-cataluna/"
+   },
+   {
+    "a": "ACTA",
+    "r": 7,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Se levanta sin haberse caído.",
+     "En política, renunciar a ella significa dejar el escaño.",
+     "___ de diputado: documento que acredita que alguien ha sido elegido."
+    ],
+    "res": "Documento que certifica lo tratado en una reunión o que habilita a un representante electo para ocupar su cargo.",
+    "m": "Contexto"
+   },
+   {
+    "a": "COLCHON",
+    "r": 5,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Sirve para dormir tranquilo, incluso sin cama.",
+     "Según El Mundo, el PSOE tiene seis millones para rescatar a quienes pierdan cargos públicos.",
+     "Reserva de dinero para imprevistos o pieza mullida del dormitorio: ___."
+    ],
+    "res": "Tras el 29-N, los socialistas cuentan con margen económico para acoger a colaboradores que se queden sin puesto en las instituciones.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/12/6b1d3752fc6c8341538b458a.html"
+   },
+   {
+    "a": "MINISTROS",
+    "r": 0,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Tienen cartera, pero no la llevan de compras.",
+     "Los que fueron candidatos buscan acomodo en el Senado para no perder visibilidad.",
+     "Consejo de ___: reunión semanal del Gobierno."
+    ],
+    "res": "Miembros del equipo de Sánchez que concurrieron a las elecciones se reubican en la Cámara alta para mantener presencia política.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/13/6b1d25c9e85ece00208b45a7.html"
+   },
+   {
+    "a": "BOE",
+    "r": 3,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Hasta que no sale ahí, no manda.",
+     "Allí aparecen las leyes, los decretos y los nombramientos del Gobierno.",
+     "Siglas del diario oficial del Estado español: ___."
+    ],
+    "res": "Boletín que hace oficiales y públicas las normas aprobadas, un paso imprescindible para que puedan aplicarse.",
+    "m": "Contexto"
+   },
+   {
+    "a": "CRISIS",
+    "r": 5,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "La de los cuarenta es la más famosa.",
+     "Maíllo la aplaza y pide cohesión en IU de cara a las elecciones de mayo.",
+     "Gabinete de ___: grupo que se reúne ante una emergencia."
+    ],
+    "res": "El líder de Izquierda Unida reclama unidad a los críticos para concurrir a los próximos comicios y deja la refundación para después.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/elecciones-generales/2026-12-12/maillo-busca-aplacar-las-criticas-y-llama-a-la-cohesion-interna-para-afrontar-las-elecciones-de-mayo.html"
+   },
+   {
+    "a": "RETORNO",
+    "r": 1,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Lo que Ulises tardó veinte años en lograr.",
+     "El PP busca encajar la «remigración» de Vox en un nuevo reglamento europeo.",
+     "Norma europea de ___: regula la devolución de extranjeros en situación irregular."
+    ],
+    "res": "Los populares exploran cómo dar cabida legal a un planteamiento de sus posibles socios dentro de la legislación comunitaria sobre expulsiones.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/2026-12-13/el-pp-busca-encaje-legal-a-la-remigracion-de-vox-en-el-nuevo-reglamento-europeo-de-retorno.html"
+   },
+   {
+    "a": "AJUSTE",
+    "r": 10,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Lo piden los tornillos flojos y las cuentas.",
+     "Bruselas prevé un exceso de gasto y la AIReF aún no puede cifrar cuánto recortar.",
+     "___ fiscal: cambio en gastos o ingresos para reducir el déficit."
+    ],
+    "res": "La vigilancia comunitaria condiciona los primeros presupuestos del próximo Ejecutivo, que podría verse obligado a corregir las finanzas públicas.",
+    "m": "EFE",
+    "u": "https://www.infobae.com/espana/agencias/2026/12/13/los-presupuestos-una-prioridad-del-nuevo-gobierno-condicionada-por-la-lupa-de-bruselas/"
+   }
+  ]
  }
 ]
