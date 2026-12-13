@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-12T23:00:55+00:00",
+ "generado": "2026-12-13T05:51:11+00:00",
  "estado": [
   {
    "tema": "politica",
@@ -19,14 +19,14 @@
    "tema": "politica",
    "medio": "El Mundo",
    "url": "https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml",
-   "n": 55,
+   "n": 54,
    "ok": true
   },
   {
    "tema": "deporte",
    "medio": "El País",
    "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/deportes/portada",
-   "n": 29,
+   "n": 30,
    "ok": true
   },
   {
@@ -47,7 +47,7 @@
    "tema": "deporte",
    "medio": "Marca",
    "url": "https://www.marca.com/rss/portada.xml",
-   "n": 71,
+   "n": 70,
    "ok": true
   },
   {
@@ -62,11 +62,39 @@
    "tema": "deporte",
    "medio": "As",
    "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/portada",
-   "n": 59,
+   "n": 58,
    "ok": true
   }
  ],
  "noticias": [
+  {
+   "tema": "politica",
+   "medio": "El País",
+   "t": "El PP busca encaje legal a la “remigración” de Vox en el nuevo reglamento europeo de retorno",
+   "u": "https://elpais.com/espana/2026-12-13/el-pp-busca-encaje-legal-a-la-remigracion-de-vox-en-el-nuevo-reglamento-europeo-de-retorno.html",
+   "f": "Sun, 13 Dec 2026 04:30:01 GMT"
+  },
+  {
+   "tema": "politica",
+   "medio": "El País",
+   "t": "El narco gallego, fuera de control: “Está más activo que nunca”",
+   "u": "https://elpais.com/espana/2026-12-13/el-narco-gallego-fuera-de-control-esta-mas-activo-que-nunca.html",
+   "f": "Sun, 13 Dec 2026 04:30:01 GMT"
+  },
+  {
+   "tema": "politica",
+   "medio": "El País",
+   "t": "Inmigrantes entre la confianza y el miedo: “No podrán hacer lo que quieran, las calles son del pueblo todavía”",
+   "u": "https://elpais.com/espana/2026-12-13/inmigrantes-entre-la-confianza-y-el-miedo-no-podran-hacer-lo-que-quieran-las-calles-son-del-pueblo-todavia.html",
+   "f": "Sun, 13 Dec 2026 04:30:01 GMT"
+  },
+  {
+   "tema": "politica",
+   "medio": "El País",
+   "t": "Francina Armengol: “El PSOE tiene que estar en los valores y la defensa de las políticas que hemos hecho”",
+   "u": "https://elpais.com/espana/elecciones-generales/2026-12-13/francina-armengol-el-psoe-tiene-que-estar-en-los-valores-y-la-defensa-de-las-politicas-que-hemos-hecho.html",
+   "f": "Sun, 13 Dec 2026 04:30:01 GMT"
+  },
   {
    "tema": "politica",
    "medio": "El País",
@@ -139,31 +167,115 @@
   },
   {
    "tema": "politica",
-   "medio": "El País",
-   "t": "Audio | La oferta del PP andaluz a Landaluce ante una acusación por agresión sexual: “Tengo una opción para cargarme el procedimiento”",
-   "u": "https://elpais.com/espana/2026-12-11/audio-la-oferta-del-pp-andaluz-a-landaluce-ante-una-acusacion-por-agresion-sexual-tengo-una-opcion-para-cargarme-el-procedimiento.html",
-   "f": "Fri, 11 Dec 2026 15:40:36 GMT"
+   "medio": "ABC",
+   "t": "El Cid Sánchez regresa a Valencia",
+   "u": "https://www.abc.es/espana/comunidad-valenciana/fernando-llopis-cid-sanchez-regresa-valencia-20261213060000-nt.html",
+   "f": "Sun, 13 Dec 2026 06:00:14 +0100"
   },
   {
    "tema": "politica",
-   "medio": "El País",
-   "t": "IU afronta un debate crucial sobre su futuro en plena crisis interna por el hundimiento del 29-N",
-   "u": "https://elpais.com/espana/elecciones-generales/2026-12-11/iu-afronta-un-debate-crucial-sobre-su-futuro-en-plena-crisis-interna-por-el-hundimiento-del-29-n.html",
-   "f": "Fri, 11 Dec 2026 18:00:00 GMT"
+   "medio": "ABC",
+   "t": "Carrera de las Empresas Madrid 2026: recorrido, horario y cortes de tráfico por la carrera hoy",
+   "u": "https://www.abc.es/espana/madrid/carrera-empresas-madrid-2026-recorrido-horario-cortes-20261213053000-nt.html",
+   "f": "Sun, 13 Dec 2026 05:30:04 +0100"
   },
   {
    "tema": "politica",
-   "medio": "El País",
-   "t": "El Gobierno pide que se posponga la votación europea sobre las sanciones a dirigentes venezolanos tras el choque con el PP",
-   "u": "https://elpais.com/espana/2026-12-11/feijoo-pide-a-sanchez-que-el-gobierno-en-funciones-se-oponga-al-levantamiento-de-sanciones-a-delcy-rodriguez.html",
-   "f": "Fri, 11 Dec 2026 17:16:16 GMT"
+   "medio": "ABC",
+   "t": "La cifra que hay que mirar para no pagar de más en las comidas de Navidad: «Penaliza a quien no compara»",
+   "u": "https://www.abc.es/espana/comunidad-valenciana/cesta-navidena-valencia-20261213050000-nt.html",
+   "f": "Sun, 13 Dec 2026 05:00:25 +0100"
   },
   {
    "tema": "politica",
-   "medio": "El País",
-   "t": "El PP de Moreno ofreció a Landaluce frenar una denuncia interna por agresión sexual si dejaba la Alcaldía de Algeciras",
-   "u": "https://elpais.com/espana/2026-12-11/el-pp-de-moreno-ofrecio-a-landaluce-frenar-una-denuncia-interna-por-agresion-sexual-si-dejaba-la-alcaldia-de-algeciras.html",
-   "f": "Fri, 11 Dec 2026 11:08:23 GMT"
+   "medio": "ABC",
+   "t": "La IA dispara en dos años la exposición de riesgo de los niños a las pantallas",
+   "u": "https://www.abc.es/espana/comunidad-valenciana/alicante/ia-dispara-dos-anos-exposicion-riesgo-ninos-20261213050000-nt.html",
+   "f": "Sun, 13 Dec 2026 05:00:09 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "El pavo borracho",
+   "u": "https://www.abc.es/espana/madrid/pavo-borracho-20261213021401-nt.html",
+   "f": "Sun, 13 Dec 2026 03:22:47 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "Cae Jang Joe, Cabeza de Serpiente, el mayor traficante de personas de Asia",
+   "u": "https://www.abc.es/espana/madrid/vuelta-operacion-inmigrantes-asiaticos-20261212011433-nt.html",
+   "f": "Sun, 13 Dec 2026 03:09:20 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "Noche de macrocontroles de alcohol y drogas a jóvenes, VTC y taxis: «Pensé que no me pillarían porque vivo cerca»",
+   "u": "https://www.abc.es/espana/madrid/policias-tres-puntos-control-vigilar-noches-cenas-20261213014225-nt.html",
+   "f": "Sun, 13 Dec 2026 03:07:55 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "Med Emre: así se evitó un nuevo Prestige en el Mediterráneo",
+   "u": "https://www.abc.es/espana/baleares/med-emre-evito-nuevo-prestige-mediterraneo-20261213022432-nt.html",
+   "f": "Sun, 13 Dec 2026 02:59:50 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "La travesía en solitario de Grande-Marlaska, el juez estrella que regresa estrellado",
+   "u": "https://www.abc.es/espana/travesia-solitario-grandemarlaska-juez-estrella-vuelve-estrellado-20261213023658-nt.html",
+   "f": "Sun, 13 Dec 2026 02:45:19 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "Puigdemont, aterrizaje forzoso tras la épica de cartón piedra",
+   "u": "https://www.abc.es/espana/cataluna/puigdemont-aterrizaje-forzoso-tras-epica-carton-piedra-20261213022754-nt.html",
+   "f": "Sun, 13 Dec 2026 02:43:32 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "La SEPI, la tele y otras casas que han entrado en pánico",
+   "u": "https://www.abc.es/espana/jose-antonio-perez-sepi-tele-casas-entrado-panico-20261213023707-nt.html",
+   "f": "Sun, 13 Dec 2026 02:38:09 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "El Ejército construirá en Melilla un campo de entrenamiento en combate subterráneo",
+   "u": "https://www.abc.es/espana/ejercito-construira-melilla-campo-entrenamiento-combate-subterraneo-20261213022554-nt.html",
+   "f": "Sun, 13 Dec 2026 02:26:42 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "La caída de Sito Miñanco y la Galicia que se acostumbró a convivir con el narco",
+   "u": "https://www.abc.es/espana/galicia/sito-minanco-galicia-acostumbro-convivir-narco-20261213022545-nt.html",
+   "f": "Sun, 13 Dec 2026 02:25:45 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "Cien años del Círculo de Bellas Artes: la columna que no convencía a Lorca y la visita inadvertida de Madonna",
+   "u": "https://www.abc.es/espana/madrid/cien-anos-circulo-bellas-artes-columna-convencia-20261213022252-nt.html",
+   "f": "Sun, 13 Dec 2026 02:22:53 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "Madrid estrena una pista de hielo ambientada en Harry Potter en el palacio de Cibeles",
+   "u": "https://www.abc.es/espana/madrid/madrid-estrena-pista-hielo-ambientada-hogwarts-palacio-20261213014208-nt.html",
+   "f": "Sun, 13 Dec 2026 01:42:45 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "ABC",
+   "t": "La pista de la pegatina de un Range Rover destapa a unos asaltantes de casas reincidentes",
+   "u": "https://www.abc.es/espana/madrid/ladrones-viviendas-carabanchel-20261213014148-nt.html",
+   "f": "Sun, 13 Dec 2026 01:42:26 +0100"
   },
   {
    "tema": "politica",
@@ -230,150 +342,38 @@
   },
   {
    "tema": "politica",
-   "medio": "ABC",
-   "t": "La carcoma consentida",
-   "u": "https://www.abc.es/espana/castilla-leon/carcoma-consentida-20261211205846-nt.html",
-   "f": "Sat, 12 Dec 2026 20:58:47 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Siete de cada diez fallecidos en accidentes de tráfico urbanos son peatones",
-   "u": "https://www.abc.es/espana/castilla-leon/siete-diez-fallecidos-accidentes-trafico-urbanos-peatones-20261212124942-nt.html",
-   "f": "Sat, 12 Dec 2026 20:55:25 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "'Good Bye, Lenin!' en la Ciutadella",
-   "u": "https://www.abc.es/espana/cataluna/good-bye-lenin-ciutadella-20261212185216-nt.html",
-   "f": "Sat, 12 Dec 2026 20:43:22 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Forcadell augura que la independencia de Cataluña no será pacífica: «Se debería asumir el riesgo de que haya incluso muertos»",
-   "u": "https://www.abc.es/espana/cataluna/forcadell-augura-independencia-cataluna-pacifica-deberia-asumir-20261212203616-nt.html",
-   "f": "Sat, 12 Dec 2026 20:42:39 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Puigdemont regresa al país que dejó de esperarlo",
-   "u": "https://www.abc.es/espana/cataluna/puigdemont-regresa-pais-dejo-esperarle-20261212161108-nt.html",
-   "f": "Sat, 12 Dec 2026 20:41:07 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Detenido por acuchillar en la cara a su ex pareja en plena calle en Valladolid",
-   "u": "https://www.abc.es/espana/castilla-leon/detenido-acuchillar-cara-pareja-plena-calle-valladolid-20261212141007-nt.html",
-   "f": "Sat, 12 Dec 2026 20:31:00 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Castilla y León se vende en Australia, Corea y Uruguay como nuevos mercados para «mantener el ritmo exportador»",
-   "u": "https://www.abc.es/espana/castilla-leon/castilla-leon-vende-australia-corea-uruguay-nuevos-20261211144731-nt.html",
-   "f": "Sat, 12 Dec 2026 20:22:36 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Una anciana pierde la vida en el incendio de su casa en Sanlúcar de Barrameda",
-   "u": "https://www.abc.es/espana/andalucia/cadiz/anciana-pierde-vida-incendio-casa-sanlucar-barrameda-20261212201925-nts.html",
-   "f": "Sat, 12 Dec 2026 20:19:25 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Maíllo abona la teoría de la conspiración contra Sánchez: «Se usaron medios lícitos e ilícitos para hacerlo caer»",
-   "u": "https://www.abc.es/espana/andalucia/maillo-abona-teoria-conspiracion-sanchez-usaron-medios-20261212200800-nts.html",
-   "f": "Sat, 12 Dec 2026 20:08:01 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Plasencia sigue ensanchando el alma de Robe un año después de su muerte",
-   "u": "https://www.abc.es/espana/extremadura/plasencia-sigue-ensanchando-alma-robe-ano-despues-20261212191557-nt.html",
-   "f": "Sat, 12 Dec 2026 19:47:02 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "El Bierzo estrena un sendero contra la violencia de género dedicado a Raquel Díaz",
-   "u": "https://www.abc.es/espana/castilla-leon/bierzo-estrena-sendero-violencia-genero-dedicado-raquel-20261212185157-nt.html",
-   "f": "Sat, 12 Dec 2026 19:44:42 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Consternación en Camponaraya (León) por la muerte de tres vecinos en un accidente en Orense",
-   "u": "https://www.abc.es/espana/castilla-leon/mueren-tres-vecinos-camponaraya-leon-accidente-orense-20261212144258-nt.html",
-   "f": "Sat, 12 Dec 2026 19:37:27 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Fin al conflicto de la Policía Local de Córdoba: Ayuntamiento y sindicatos acuerdan un calendario para los pagos pendientes",
-   "u": "https://www.abc.es/espana/andalucia/cordoba/fin-conflicto-policia-local-cordoba-ayuntamiento-sindicatos-20261212192703-nts.html",
-   "f": "Sat, 12 Dec 2026 19:28:13 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Encuentran la avioneta caída al mar en Oia a 70 metros de profundidad, con sus tres ocupantes en el interior",
-   "u": "https://www.abc.es/espana/galicia/encuentran-avioneta-caida-mar-oia-metros-profundidad-20261212183629-nt.html",
-   "f": "Sat, 12 Dec 2026 19:05:37 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Diez años sin Ana Enjamio: el crimen machista que no pasó el filtro del jurado popular",
-   "u": "https://www.abc.es/espana/galicia/diez-anos-ana-enjamio-crimen-machista-paso-20261212182403-nt.html",
-   "f": "Sat, 12 Dec 2026 18:55:09 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Núñez pide unidad para ganar en Castilla-La Mancha: «Cuando remamos juntos y estamos a una, el PP es imparable»",
-   "u": "https://www.abc.es/espana/castilla-la-mancha/toledo/nunez-pide-unidad-ganar-castillala-mancha-remamos-20261212185337-nt.html",
-   "f": "Sat, 12 Dec 2026 18:54:31 +0100"
+   "medio": "El Mundo",
+   "t": "Abascal apuesta por un \"cambio tranquilo\" en España y una Europa con \"decisión\"",
+   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d9fcde9cf4ab5508b458b.html",
+   "f": "Sat, 12 Dec 2026 20:42:20 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Maíllo llama a los críticos a la \"máxima cohesión\" para encarar las elecciones de mayo y promete un proceso para \"refundar\" IU después",
-   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d39a0e85ecefa1d8b4577.html",
-   "f": "Sat, 12 Dec 2026 18:51:06 +0100"
+   "t": "Álvarez de Toledo vincula el levantamiento de las sanciones a Delcy Rodríguez con la liberación de los presos políticos",
+   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d8758e4d4d87b018b458b.html",
+   "f": "Sat, 12 Dec 2026 18:56:35 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "El trauma de las renovaciones fallidas con Almunia y Rubalcaba revive en el PSOE tras Sánchez",
-   "u": "https://www.elmundo.es/espana/2026/12/11/6b1c484afc6c839c2b8b4595.html",
-   "f": "Fri, 11 Dec 2026 22:52:57 +0100"
+   "t": "Puigdemont, el regreso de un jarrón belga que incomoda a todos",
+   "u": "https://www.elmundo.es/cataluna/2026/12/12/6b1d7eddfdddff90038b459f.html",
+   "f": "Sat, 12 Dec 2026 18:22:57 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "\"La más inteligente de la familia\", el libro que destapa 21 años de hostilidades entre Letizia y la familia de Felipe VI",
-   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d32bae9cf4a12728b457f.html",
-   "f": "Sat, 12 Dec 2026 13:06:35 +0100"
+   "t": "Un dilema dentro de una jugarreta",
+   "u": "https://www.elmundo.es/espana/2026/12/13/6b1d726cfdddff587d8b459e.html",
+   "f": "Sun, 13 Dec 2026 00:04:48 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Feijóo lleva al límite su veto a absolver a Delcy Rodríguez en la UE: \"Sánchez quería salvarla, pero lo hemos pillado\"",
-   "u": "https://www.elmundo.es/espana/2026/12/11/6b1c4703fdddff0c148b4587.html",
-   "f": "Fri, 11 Dec 2026 22:53:08 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "El enfrentamiento entre Sánchez y Feijóo deja en un limbo las sanciones a 68 jerarcas chavistas",
-   "u": "https://www.elmundo.es/espana/2026/12/11/6b1c436cfdddff6e798b4588.html",
-   "f": "Fri, 11 Dec 2026 22:53:55 +0100"
+   "t": "Rubén, con uniforme militar de la URSS para recibir a Puigdemont: \"Me identifico con él para lograr la independencia y poder hacer la revolución de clase en Cataluña\"",
+   "u": "https://www.elmundo.es/cataluna/2026/12/12/6b1d4ccfe4d4d8d9108b457d.html",
+   "f": "Sat, 12 Dec 2026 20:15:17 +0100"
   },
   {
    "tema": "politica",
@@ -381,13 +381,6 @@
    "t": "Vox eleva la presión tras el 29N y fuerza a Moreno a entrar en sus \"batallas culturales\": contra la agenda climática, contra el aborto y contra el andalucismo",
    "u": "https://www.elmundo.es/andalucia/2026/12/11/6b1aeee2e9cf4ac23e8b459c.html",
    "f": "Fri, 11 Dec 2026 22:52:44 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "Amer, el pueblo donde sí esperan a Puigdemont, frente a la indiferencia general: \"Queremos darle el abrazo que ha aguardado nueve años\"",
-   "u": "https://www.elmundo.es/cataluna/2026/12/11/6b1bfbdffdddffca3d8b458c.html",
-   "f": "Fri, 11 Dec 2026 23:24:54 +0100"
   },
   {
    "tema": "politica",
@@ -406,44 +399,51 @@
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "El PP, sobre la vuelta de Puigdemont: \"Regresa en los últimos días del sanchismo como ejemplo de la degradación a la que el PSOE ha sometido al país\"",
-   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d3dae21efa0e7088b4584.html",
-   "f": "Sat, 12 Dec 2026 13:39:15 +0100"
+   "t": "Puigdemont reivindica su \"victoria\" tras regresar a España, defiende el 1-O como \"legal\" y promete \"retomar el combate por la independencia\"",
+   "u": "https://www.elmundo.es/cataluna/2026/12/12/6b1c417921efa0e7088b4576.html",
+   "f": "Sat, 12 Dec 2026 10:09:04 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Feijóo avanza un Gobierno de \"centroderecha reformista\" que defienda una política europea común de fronteras seguras",
-   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d3cf9fdddff162d8b45ae.html",
-   "f": "Sat, 12 Dec 2026 13:42:43 +0100"
+   "t": "Maíllo llama a los críticos a la \"máxima cohesión\" para encarar las elecciones de mayo y promete un proceso para \"refundar\" IU después",
+   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d39a0e85ecefa1d8b4577.html",
+   "f": "Sat, 12 Dec 2026 18:51:06 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Un político marroquí anexionista entre los asaltantes de Ceuta",
-   "u": "https://www.elmundo.es/espana/2026/12/12/6b1c5117e9cf4aeb158b45ad.html",
-   "f": "Sat, 12 Dec 2026 01:20:39 +0100"
+   "t": "\"La más inteligente de la familia\", el libro que destapa 21 años de hostilidades entre Letizia y la familia de Felipe VI",
+   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d32bae9cf4a12728b457f.html",
+   "f": "Sat, 12 Dec 2026 13:06:35 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Primera terapia de IU tras su peor resultado en el Congreso: Maíllo mide su oposición interna",
-   "u": "https://www.elmundo.es/espana/2026/12/11/6b1c4a57fdddffcf2d8b4586.html",
-   "f": "Sat, 12 Dec 2026 10:04:22 +0100"
+   "t": "El enfrentamiento entre Sánchez y Feijóo deja en un limbo las sanciones a 68 jerarcas chavistas",
+   "u": "https://www.elmundo.es/espana/2026/12/11/6b1c436cfdddff6e798b4588.html",
+   "f": "Fri, 11 Dec 2026 22:53:55 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Abascal apuesta por un \"cambio tranquilo\" en España y una Europa con \"decisión\"",
-   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d9fcde9cf4ab5508b458b.html",
-   "f": "Sat, 12 Dec 2026 20:42:20 +0100"
+   "t": "Dos mensajes en 48 horas contra el \"cordón del miedo\": Vox presiona al PP para cambiar las alianzas de España en Europa",
+   "u": "https://www.elmundo.es/espana/2026/12/13/6b1d7d3be85eced1338b45a0.html",
+   "f": "Sun, 13 Dec 2026 01:23:46 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Álvarez de Toledo vincula el levantamiento de las sanciones a Delcy Rodríguez con la liberación de los presos políticos",
-   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d8758e4d4d87b018b458b.html",
-   "f": "Sat, 12 Dec 2026 18:56:35 +0100"
+   "t": "Los ministros candidatos de Sánchez se recolocan en el Senado para no perder visibilidad",
+   "u": "https://www.elmundo.es/espana/2026/12/13/6b1d25c9e85ece00208b45a7.html",
+   "f": "Sun, 13 Dec 2026 01:18:08 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
+   "t": "El PSOE cuenta con un 'colchón' de seis millones para rescatar a sus contratados que pierdan ahora cargos públicos tras el 29-N",
+   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d3752fc6c8341538b458a.html",
+   "f": "Sat, 12 Dec 2026 22:52:28 +0100"
   },
   {
    "tema": "politica",
@@ -462,6 +462,20 @@
   {
    "tema": "politica",
    "medio": "El Mundo",
+   "t": "Feijóo avanza un Gobierno de \"centroderecha reformista\" que defienda una política europea común de fronteras seguras",
+   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d3cf9fdddff162d8b45ae.html",
+   "f": "Sat, 12 Dec 2026 13:42:43 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
+   "t": "El PP, sobre la vuelta de Puigdemont: \"Regresa en los últimos días del sanchismo como ejemplo de la degradación a la que el PSOE ha sometido al país\"",
+   "u": "https://www.elmundo.es/espana/2026/12/12/6b1d3dae21efa0e7088b4584.html",
+   "f": "Sat, 12 Dec 2026 13:39:15 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
    "t": "Herida una mujer tras ser agredida con arma blanca por su ex pareja, ya detenido",
    "u": "https://www.elmundo.es/espana/2026/12/12/6b1d203ae9cf4a52148b4590.html",
    "f": "Sat, 12 Dec 2026 11:23:21 +0100"
@@ -476,9 +490,23 @@
   {
    "tema": "politica",
    "medio": "El Mundo",
+   "t": "Primera terapia de IU tras su peor resultado en el Congreso: Maíllo mide su oposición interna",
+   "u": "https://www.elmundo.es/espana/2026/12/11/6b1c4a57fdddffcf2d8b4586.html",
+   "f": "Sat, 12 Dec 2026 10:04:22 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
    "t": "Cayetana Álvarez de Toledo aterriza en Caracas: \"La libertad se abre paso en Venezuela, falta esa fase final\"",
    "u": "https://www.elmundo.es/espana/2026/12/12/6b1c81f5e85ecee9188b4591.html",
    "f": "Sat, 12 Dec 2026 07:16:34 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
+   "t": "Un político marroquí anexionista entre los asaltantes de Ceuta",
+   "u": "https://www.elmundo.es/espana/2026/12/12/6b1c5117e9cf4aeb158b45ad.html",
+   "f": "Sat, 12 Dec 2026 01:20:39 +0100"
   },
   {
    "tema": "politica",
@@ -488,32 +516,18 @@
    "f": "Fri, 11 Dec 2026 23:27:19 +0100"
   },
   {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "De Santi a Emilio: vuelve el hombre",
-   "u": "https://www.elmundo.es/espana/2026/12/11/6b1c2c44e85ece55778b45a9.html",
-   "f": "Fri, 11 Dec 2026 22:52:38 +0100"
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "El ascenso increíble de Louzán: de arreglar una carretera a levantar la Copa del Mundo",
+   "u": "https://elpais.com/deportes/2026-12-13/el-ascenso-increible-de-louzan-de-arreglar-una-carretera-a-levantar-la-copa-del-mundo.html",
+   "f": "Sun, 13 Dec 2026 04:30:01 GMT"
   },
   {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "La Audiencia Nacional paraliza los trámites para disolver la Fundación Franco",
-   "u": "https://www.elmundo.es/espana/2026/12/11/6b1c2e0021efa099108b45b5.html",
-   "f": "Fri, 11 Dec 2026 18:08:23 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "Feijóo exige a Sánchez rechazar que se levanten las sanciones a Delcy Rodríguez y Moncloa se niega a cambiar su posición y pide aplazar la votación en la UE",
-   "u": "https://www.elmundo.es/espana/2026/12/11/6b1be19ee85ece7e1f8b45a8.html",
-   "f": "Fri, 11 Dec 2026 17:42:49 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "Marlaska rectifica y repone la escolta permanente a la juez Beatriz Biedma tras las amenazas de muerte recibidas",
-   "u": "https://www.elmundo.es/espana/2026/12/11/6b1c1c6cfdddff224f8b4583.html",
-   "f": "Fri, 11 Dec 2026 16:53:22 +0100"
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "Villar, Rubiales, Rocha y ahora Louzán: la eterna federación de los líos",
+   "u": "https://elpais.com/deportes/futbol/2026-12-13/villar-rubiales-rocha-y-ahora-louzan-la-eterna-federacion-de-los-lios.html",
+   "f": "Sun, 13 Dec 2026 04:30:01 GMT"
   },
   {
    "tema": "deporte",
@@ -525,16 +539,16 @@
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "El Betis se estrella contra el Racing en una gran noche del meta Agirrezabala",
-   "u": "https://elpais.com/deportes/futbol/2026-12-12/el-betis-se-estrella-contra-el-racing-en-una-gran-noche-del-meta-agirrezabala.html",
-   "f": "Sat, 12 Dec 2026 22:31:24 GMT"
+   "t": "El directivo Nadal y las directivas ausentes",
+   "u": "https://elpais.com/deportes/futbol/2026-12-13/el-directivo-nadal-y-las-directivas-ausentes.html",
+   "f": "Sun, 13 Dec 2026 04:30:01 GMT"
   },
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "Los Celtics doman a los Spurs de Wembanyama para levantar la Copa NBA",
-   "u": "https://elpais.com/deportes/baloncesto/2026-12-12/los-celtics-doman-a-los-spurs-de-wembanyama-para-levantar-la-copa-nba.html",
-   "f": "Sat, 12 Dec 2026 09:06:17 GMT"
+   "t": "Adeyemi: armas, pizza y una Mystery Box",
+   "u": "https://elpais.com/deportes/futbol/2026-12-13/adeyemi-armas-pizza-y-una-mystery-box.html",
+   "f": "Sun, 13 Dec 2026 04:30:01 GMT"
   },
   {
    "tema": "deporte",
@@ -553,16 +567,30 @@
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "El pisotón que flipas de Tchouameni",
-   "u": "https://elpais.com/deportes/futbol/2026-12-07/el-pisoton-que-flipas-de-tchouameni.html",
-   "f": "Mon, 07 Dec 2026 04:30:01 GMT"
+   "t": "El Betis se estrella contra el Racing en una gran noche del meta Agirrezabala",
+   "u": "https://elpais.com/deportes/futbol/2026-12-12/el-betis-se-estrella-contra-el-racing-en-una-gran-noche-del-meta-agirrezabala.html",
+   "f": "Sat, 12 Dec 2026 22:31:24 GMT"
   },
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "“Mbappé me ha hecho un tuit”",
-   "u": "https://elpais.com/deportes/futbol/2026-12-07/mbappe-me-ha-hecho-un-tuit.html",
-   "f": "Mon, 07 Dec 2026 04:30:01 GMT"
+   "t": "Cuando Osasuna le ofreció al Real Madrid ser su filial a cambio de 300.000 pesetas",
+   "u": "https://elpais.com/deportes/futbol/2026-12-13/cuando-osasuna-le-ofrecio-al-real-madrid-ser-su-filial-a-cambio-de-300000-pesetas.html",
+   "f": "Sun, 13 Dec 2026 04:30:01 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "El Mundial de Brasil estimula a la España con mejores números: “Todos nos tienen en el punto de mira, y más con lo que venimos haciendo”",
+   "u": "https://elpais.com/deportes/futbol/2026-12-13/el-mundial-de-brasil-estimula-a-la-espana-con-mejores-numeros-todos-nos-tienen-en-el-punto-de-mira-y-mas-con-lo-que-venimos-haciendo.html",
+   "f": "Sun, 13 Dec 2026 04:30:01 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "Los Celtics doman a los Spurs de Wembanyama para levantar la Copa NBA",
+   "u": "https://elpais.com/deportes/baloncesto/2026-12-12/los-celtics-doman-a-los-spurs-de-wembanyama-para-levantar-la-copa-nba.html",
+   "f": "Sat, 12 Dec 2026 09:06:17 GMT"
   },
   {
    "tema": "deporte",
@@ -630,20 +658,6 @@
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "El Partizan ahoga al Barcelona y acaba con 16 años de derrotas",
-   "u": "https://elpais.com/deportes/baloncesto/2026-12-11/el-partizan-ahoga-al-barcelona-y-acaba-con-16-anos-de-derrotas.html",
-   "f": "Fri, 11 Dec 2026 22:03:50 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El País",
-   "t": "Maillot azul bebé para un Movistar que se siente rejuvenecer",
-   "u": "https://elpais.com/deportes/ciclismo/2026-12-12/maillot-azul-bebe-para-un-movistar-que-se-siente-rejuvenecer.html",
-   "f": "Sat, 12 Dec 2026 04:30:01 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El País",
    "t": "El vértigo se instala en la Liga Endesa con resultados nunca vistos antes",
    "u": "https://elpais.com/deportes/donde-juega-la-emocion/2026-12-02/el-vertigo-se-instala-en-la-liga-endesa-con-resultados-nunca-vistos-antes.html",
    "f": "Wed, 02 Dec 2026 11:03:23 GMT"
@@ -665,30 +679,107 @@
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "El París Basketball de Nadir Hifi reina en el caos ante el Madrid",
-   "u": "https://elpais.com/deportes/baloncesto/2026-12-10/el-paris-basketball-de-nadir-hifi-reina-en-el-caos-ante-el-madrid.html",
-   "f": "Thu, 10 Dec 2026 22:35:08 GMT"
+   "t": "Anita Mapelli y Noah Quesada hacen historia al ganar el bronce en la final del circuito Junior Grand Prix 2026 de patinaje artístico sobre hielo",
+   "u": "https://elpais.com/deportes/2026-12-11/anita-mapelli-y-noah-quesada-hacen-historia-al-ganar-el-bronce-en-la-final-del-circuito-junior-grand-prix-2026-de-patinaje-artistico-sobre-hielo.html",
+   "f": "Fri, 11 Dec 2026 11:09:17 GMT"
   },
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "Martín Landaluce derrota en tres sets a Darwin Blanch en las Next Gen ATP Finals",
-   "u": "https://elpais.com/deportes/tenis/2026-12-10/martin-landaluce-derrota-en-tres-sets-a-darwin-blanch-en-las-next-gen-atp-finals.html",
-   "f": "Thu, 10 Dec 2026 22:18:08 GMT"
+   "t": "Aston Martin le quita los grilletes a Adrian Newey",
+   "u": "https://elpais.com/deportes/formula-1/2026-12-11/aston-martin-le-quita-los-grilletes-a-adrian-newey.html",
+   "f": "Fri, 11 Dec 2026 09:17:03 GMT"
   },
   {
    "tema": "deporte",
-   "medio": "El País",
-   "t": "El Celta se marcha de Marsella aún con vida en la Europa League",
-   "u": "https://elpais.com/deportes/futbol/2026-12-10/el-celta-se-marcha-de-marsella-aun-con-vida-en-la-europa-league.html",
-   "f": "Thu, 10 Dec 2026 21:04:33 GMT"
+   "medio": "ABC",
+   "t": "España - Italia: horario y dónde ver gratis en televisión y online en directo la final del Mundial sub-17 de fútbol hoy",
+   "u": "https://www.abc.es/deportes/futbol/espana-italia-horario-donde-ver-television-online-directo-20261213061500-nt.html",
+   "f": "Sun, 13 Dec 2026 06:15:00 +0100"
   },
   {
    "tema": "deporte",
-   "medio": "El País",
-   "t": "El uzbeko Sindárov, de 21 años, es el nuevo campeón del mundo de ajedrez tras otra pelea épica, de cinco horas y media",
-   "u": "https://elpais.com/ajedrez/actualidad/2026-12-10/el-uzbeko-sindarov-de-21-anos-es-el-nuevo-campeon-del-mundo-de-ajedrez-tras-otra-pelea-epica.html",
-   "f": "Thu, 10 Dec 2026 20:35:22 GMT"
+   "medio": "ABC",
+   "t": "Real Madrid - Osasuna: horario y dónde ver en televisión y online en directo el partido de LaLiga hoy",
+   "u": "https://www.abc.es/deportes/real-madrid/real-madrid-osasuna-horario-ver-television-online-20261213060000-nt.html",
+   "f": "Sun, 13 Dec 2026 06:00:43 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "Atlético de Madrid - Valencia: horario y dónde ver en televisión y online en directo el partido de LaLiga hoy",
+   "u": "https://www.abc.es/deportes/atletico-madrid/atletico-madrid-valencia-horario-ver-television-online-20261213060000-nt.html",
+   "f": "Sun, 13 Dec 2026 06:00:10 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "Nick Fiore y Pepe Torres se coronan en WOW Madrid",
+   "u": "https://www.abc.es/deportes/mma/nick-fiore-pepe-torres-coronan-wow-madrid-20261213030235-nt.html",
+   "f": "Sun, 13 Dec 2026 03:33:35 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "Fede Chingotto, sobre su rivalidad con Lebrón: «Siento que me maneja para todos lados»",
+   "u": "https://www.abc.es/deportes/padel/fede-chingotto-sobre-rivalidad-lebron-siento-maneja-20261212135110-nt.html",
+   "f": "Sun, 13 Dec 2026 03:25:24 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "España en la final del Mundial sub-17: «Son hombres en cuerpo de niños»",
+   "u": "https://www.abc.es/deportes/futbol/juan-carlos-arevalo-entrenador-porteros-sub17-finalista-20261213020118-nt.html",
+   "f": "Sun, 13 Dec 2026 03:06:30 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "Isco, autor del gol del empate ante el Racing: «Merecimos más, pero parece que la puntería la gastamos en el Metropolitano»",
+   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/isco-autor-gol-empate-ante-racing-merecimos-20261212235501-nts.html",
+   "f": "Sun, 13 Dec 2026 02:32:15 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "Iker Muñoz: «Más que sacar a Vinicius de los partidos, lo que intentamos es frenarle»",
+   "u": "https://www.abc.es/deportes/futbol/iker-munoz-sacar-vinicius-partidos-intentamos-frenarle-20261213021836-nt.html",
+   "f": "Sun, 13 Dec 2026 02:18:36 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "Dioni: «Cuando habláis de Negreira, yo me aburro, parece que se corre un velo para que nos salgamos de la realidad»",
+   "u": "https://www.abc.es/deportes/dioni-hablais-negreira-aburro-parece-corre-velo-20261213020357-nt.html",
+   "f": "Sun, 13 Dec 2026 02:05:38 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "Pellegrini analizó el empate del Betis: «No le echaría la culpa al cansancio sino a la falta de efectividad»",
+   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/pellegrini-analizo-empate-betis-echaria-culpa-cansancio-20261213001157-nts.html",
+   "f": "Sun, 13 Dec 2026 01:55:22 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "Rodrigo Salinas rescata un punto agónico para el Cajasol Sevilla BM Proin (32-32)",
+   "u": "https://www.abc.es/deportes/sevilla/rodrigo-salinas-rescata-punto-agonico-cajasol-sevilla-20261212202641-nts.html",
+   "f": "Sun, 13 Dec 2026 01:53:17 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "Tavares hace historia en una nueva exhibición ofensiva del Real Madrid",
+   "u": "https://www.abc.es/deportes/baloncesto/tavares-historia-nueva-exhibicion-ofensiva-real-madrid-20261212225519-nt.html",
+   "f": "Sun, 13 Dec 2026 00:57:51 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "ABC",
+   "t": "Betis - Racing, las notas de los jugadores: Pitos a Riquelme y el Cucho más fallón",
+   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/betis-racing-notas-jugadores-pitos-riquelme-cucho-20261212232023-nts.html",
+   "f": "Sat, 12 Dec 2026 23:50:36 +0100"
   },
   {
    "tema": "deporte",
@@ -714,23 +805,9 @@
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Betis - Racing, las notas de los jugadores: Pitos a Riquelme y el Cucho más fallón",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/betis-racing-notas-jugadores-pitos-riquelme-cucho-20261212232023-nts.html",
-   "f": "Sat, 12 Dec 2026 23:20:58 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
    "t": "Betis - Racing (1-1): resumen, goles, resultados y reacciones",
    "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/betis-racing-directo-ultima-hora-partido-laliga-20261212154827-dis.html",
    "f": "Sat, 12 Dec 2026 23:20:46 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Tavares hace historia en una nueva exhibición ofensiva del Real Madrid",
-   "u": "https://www.abc.es/deportes/baloncesto/tavares-historia-nueva-exhibicion-ofensiva-real-madrid-20261212225519-nt.html",
-   "f": "Sat, 12 Dec 2026 23:00:26 +0100"
   },
   {
    "tema": "deporte",
@@ -787,83 +864,6 @@
    "t": "Estadísticas del Río Breogán - Real Madrid de la jornada 12 de la Liga Endesa",
    "u": "https://www.abc.es/deportes/baloncesto/estadisticas-rio-breogan-real-madrid-jornada-liga-20261212205948-di.html",
    "f": "Sat, 12 Dec 2026 20:59:49 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Julián Álvarez esquiva los pitos del Metropolitano",
-   "u": "https://www.abc.es/deportes/atletico-madrid/julian-alvarez-esquiva-pitos-metropolitano-20261212175700-nt.html",
-   "f": "Sat, 12 Dec 2026 20:59:28 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Rodrigo Salinas rescata un punto agónico para el Cajasol Sevilla BM Proin (32-32)",
-   "u": "https://www.abc.es/deportes/sevilla/rodrigo-salinas-rescata-punto-agonico-cajasol-sevilla-20261212202641-nts.html",
-   "f": "Sat, 12 Dec 2026 20:58:02 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Málaga - Barcelona en directo: resultado, ganador y goles del partido de la Liga hoy",
-   "u": "https://www.abc.es/deportes/futbol/malaga-barcelona-directo-resultado-ganador-goles-partido-20261212120414-di.html",
-   "f": "Sat, 12 Dec 2026 20:26:35 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Alineaciones oficiales del Betis - Racing de LaLiga EA Sports 2026-2027: onces y banquillo de suplentes",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/alineaciones-probables-betis-racing-laliga-sports-20262027-20261211184743-nts.html",
-   "f": "Sat, 12 Dec 2026 20:09:24 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Valentín Gómez, baja de última hora tras sufrir una caída en el hotel de concentración",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/valentin-gomez-baja-ultima-hora-tras-sufrir-20261212200108-nts.html",
-   "f": "Sat, 12 Dec 2026 20:02:07 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Las Guerreras se despiden del título",
-   "u": "https://www.abc.es/deportes/espana-desmorona-tramo-final-ante-montenegro-20261212170557-nt.html",
-   "f": "Sat, 12 Dec 2026 19:32:40 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Rotaciones masivas en el Sevilla FC para el duelo ante el Cartagena",
-   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/rotaciones-masivas-sevilla-duelo-ante-cartagena-20261212190114-nts.html",
-   "f": "Sat, 12 Dec 2026 19:01:54 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Isco, a un paso de ser centenario con el Betis",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/isco-paso-centenario-betis-20261212175859-nts.html",
-   "f": "Sat, 12 Dec 2026 18:29:24 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Antonio López: «Intenté llevarme a Javier Aguirre a China, pero me dijo que su mujer lo iba a matar»",
-   "u": "https://www.abc.es/deportes/atletico-madrid/antonio-lopez-intente-llevarme-aguirre-china-dijo-20261211010748-nt.html",
-   "f": "Sat, 12 Dec 2026 18:00:04 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Ortiz Arias dirigirá el Betis - Racing, la despedida de la Cartuja en 2026",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/ortiz-arias-dirigira-betis-racing-despedida-cartuja-20261212140718-nts.html",
-   "f": "Sat, 12 Dec 2026 14:07:38 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "ABC",
-   "t": "Más de 8.300 entradas vendidas para el Cartagena - Sevilla",
-   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/8300-entradas-vendidas-cartagena-sevilla-20261212140552-nts.html",
-   "f": "Sat, 12 Dec 2026 14:06:34 +0100"
   },
   {
    "tema": "deporte",
@@ -1043,6 +1043,34 @@
   {
    "tema": "deporte",
    "medio": "Marca",
+   "t": "¡Que brille otra estrella!",
+   "u": "https://www.marca.com/futbol/album/2026/12/13/portadas-dia.html",
+   "f": "Sun, 13 Dec 2026 01:48:44 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "Marca",
+   "t": "Carreras demuestra su pasión por las MMA",
+   "u": "https://www.marca.com/mma/2026/12/13/carreras-demuestra-pasion-mma-video.html",
+   "f": "Sun, 13 Dec 2026 00:41:05 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "Marca",
+   "t": "Adeyemi aprovecha la ausencia de Lamine Yamal",
+   "u": "https://www.marca.com/futbol/barcelona/2026/12/13/adeyemi-aprovecha-ausencia-lamine-yamal-video.html",
+   "f": "Sun, 13 Dec 2026 00:36:33 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "Marca",
+   "t": "\"Ha sido de los partidos más difíciles de mi carrera\"",
+   "u": "https://www.marca.com/futbol/racing-santander/2026/12/13/canales-emocionado-regreso-casa-sido-partidos-dificiles-mi-carrera.html",
+   "f": "Sun, 13 Dec 2026 00:08:11 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "Marca",
    "t": "Nick Fiore y Pepe Torres se coronan en la noche de los nuevos reyes de WOW 35",
    "u": "https://www.marca.com/combates-ufc/2026/12/12/nick-fiore-pepe-torres-coronan-noche-nuevos-reyes-wow-35.html",
    "f": "Sat, 12 Dec 2026 23:22:36 +0100"
@@ -1085,7 +1113,7 @@
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "El Betis se queda a medias",
+   "t": "Zabiri amarga la noche a Isco",
    "u": "https://www.marca.com/futbol/primera-division/cronica/2026/12/12/isco-suficiente-tumbar-racing-personalidad.html",
    "f": "Sat, 12 Dec 2026 23:01:16 +0100"
   },
@@ -1095,6 +1123,13 @@
    "t": "Una Fortuna",
    "u": "https://www.marca.com/futbol/segunda-division/cronica/2026/12/12/punto-fortuna-gano-palmas-celta.html",
    "f": "Sat, 12 Dec 2026 22:56:00 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "Marca",
+   "t": "El gol fantasma de Aitana desata la polémica en el Valencia-Barça: \"Es un sistema de arbitraje en pañales\"",
+   "u": "https://www.marca.com/radio/2026/12/12/gol-fantasma-aitana-desata-polemica-valencia-barca-sistema-arbitraje-panales.html",
+   "f": "Sat, 12 Dec 2026 22:51:38 +0100"
   },
   {
    "tema": "deporte",
@@ -1179,41 +1214,6 @@
    "t": "El líder va sobrado",
    "u": "https://www.marca.com/futbol/primera-division/cronica/2026/12/12/david-goliath-cree-nadie.html",
    "f": "Sat, 12 Dec 2026 20:27:00 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "Marca",
-   "t": "Una muestra de respeto hacia el rival",
-   "u": "https://www.marca.com/futbol/barcelona/2026/12/12/tonterias-justas.html",
-   "f": "Sat, 12 Dec 2026 20:26:10 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "Marca",
-   "t": "El Oviedo de Raúl por fin gana",
-   "u": "https://www.marca.com/futbol/segunda-division/cronica/2026/12/12/oviedo-raul-entona-hay-quinto-malo.html",
-   "f": "Sat, 12 Dec 2026 20:24:23 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "Marca",
-   "t": "Lebrón vuelve a desquiciarse con Galán",
-   "u": "https://www.marca.com/padel/2026/12/12/saque-galan-desquicio-lebron-augsburger-cantalo.html",
-   "f": "Sat, 12 Dec 2026 20:18:27 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "Marca",
-   "t": "La exigencia de Raúl como entrenador.. y el curioso detalle de Luis Aragonés en su despacho",
-   "u": "https://www.marca.com/radio/2026/12/12/exigencia-raul-entrenador-curioso-detalle-luis-aragones-despacho.html",
-   "f": "Sat, 12 Dec 2026 20:12:22 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "Marca",
-   "t": "¡Récord histórico de espectadores en un partido de pádel!",
-   "u": "https://www.marca.com/padel/2026/12/12/finals-bate-record-asistencia-padel-17-448-personas-palau-sant-jordi.html",
-   "f": "Sat, 12 Dec 2026 19:23:49 +0100"
   },
   {
    "tema": "deporte",
@@ -1302,13 +1302,6 @@
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Indignación en Valencia: “Que se decida por una interpretación...”",
-   "u": "https://as.com/futbol/femenino/indignacion-en-valencia-que-se-decida-por-una-interpretacion-f202612-n/",
-   "f": "Sat, 12 Dec 2026 20:45:30 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "As",
    "t": "El gol de la victoria del Barça que han concedido tras revisarlo... ¡diez minutos de reloj en el VAR!",
    "u": "https://as.com/futbol/femenino/tremendo-el-gol-de-la-victoria-del-barca-que-han-concedido-tras-revisarse-diez-minutos-en-el-var-f202612-v/",
    "f": "Sat, 12 Dec 2026 17:47:48 GMT"
@@ -1340,6 +1333,13 @@
    "t": "Jefté contiene el flechazo de Arcos",
    "u": "https://as.com/futbol/segunda/jefte-contiene-el-flechazo-de-arcos-f202612-n/",
    "f": "Sat, 12 Dec 2026 22:06:02 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "As",
+   "t": "Fichajes del Atlético que no han llegado a debutar en partido oficial",
+   "u": "https://as.com/futbol/fotorrelato/fichajes-del-atletico-que-no-han-llegado-a-debutar-en-partido-oficial-f202612-f/",
+   "f": "Sat, 12 Dec 2026 23:14:18 GMT"
   },
   {
    "tema": "deporte",
