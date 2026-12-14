@@ -2356,5 +2356,149 @@
     "m": "Trivial"
    }
   ]
- }
+ },
+{
+ "fecha": "2026-12-14",
+ "t": "Deporte · 14 dic",
+ "nota": "Deporte del lunes 14 de diciembre de 2026",
+ "w": [
+  {
+   "a": "OSASUNA",
+   "r": 9,
+   "c": 0,
+   "d": "A",
+   "p": [
+    "Su nombre es salud y volvió muy tocado.",
+    "Encajó una goleada del Real Madrid en el Bernabéu: 5-0.",
+    "Club de fútbol de Pamplona que juega en El Sadar: ___."
+   ],
+   "res": "El Real Madrid golea al conjunto navarro y vuelve a situarse a ocho puntos del Barça en la Liga.",
+   "m": "ABC",
+   "u": "https://www.abc.es/deportes/real-madrid/madrid-gusta-golea-osasuna-vuelve-estar-ocho-20261213225148-nt.html"
+  },
+  {
+   "a": "SIMEONE",
+   "r": 1,
+   "c": 0,
+   "d": "D",
+   "p": [
+    "Se examina antes de repartir las culpas.",
+    "Tras empatar con el Valencia, dijo: «Necesitamos tener autocrítica, el primero yo».",
+    "Diego Pablo ___, entrenador argentino del Atlético de Madrid."
+   ],
+   "res": "El empate ante el Valencia agrava el mal momento rojiblanco y su técnico reconoce que toca mirarse por dentro.",
+   "m": "El País",
+   "u": "https://elpais.com/deportes/futbol/2026-12-13/simeone-tras-el-empate-con-el-valencia-no-pudimos-sostener-el-control-del-juego-el-control-defensivo.html"
+  },
+  {
+   "a": "ITALIA",
+   "r": 0,
+   "c": 8,
+   "d": "D",
+   "p": [
+    "Una bota que vuelve a pisarnos el sueño.",
+    "Se llevó el Mundial sub-17 al ganar la final a España.",
+    "País europeo con forma de bota y capital en Roma: ___."
+   ],
+   "res": "La selección española sub-17 se queda otra vez a las puertas del título mundial, que viaja a tierras transalpinas.",
+   "m": "El Mundo",
+   "u": "https://www.elmundo.es/deportes/futbol/2026/12/13/6b1ec06be4d4d8391f8b4575.html"
+  },
+  {
+   "a": "MARTIN",
+   "r": 1,
+   "c": 5,
+   "d": "A",
+   "p": [
+    "Su veranillo llegó en pleno diciembre.",
+    "Ganó las Next Gen ATP Finals al derrotar a Darwin Blanch.",
+    "___ Landaluce, tenista madrileño que apunta muy alto."
+   ],
+   "res": "El español conquista el torneo que reúne a las grandes promesas del circuito y confirma su enorme proyección.",
+   "m": "El País",
+   "u": "https://elpais.com/deportes/tenis/2026-12-13/martin-landaluce-gana-el-next-gen-atp-finals-tras-derrotar-en-la-final-a-darwin-blanch.html"
+  },
+  {
+   "a": "KWIZERA",
+   "r": 3,
+   "c": 6,
+   "d": "D",
+   "p": [
+    "El oro se le esfumó al final.",
+    "Debutó con España logrando la plata en el Europeo de cross.",
+    "Rodrigue ___, fondista que solo cedió ante el francés Schrub."
+   ],
+   "res": "El atleta se estrena con la selección subiendo al podio continental, tras perder el triunfo en los últimos metros.",
+   "m": "El Mundo",
+   "u": "https://www.elmundo.es/deportes/mas-deporte/2026/12/13/6b1ea0a2fc6c8347128b4571.html"
+  },
+  {
+   "a": "MARA",
+   "r": 3,
+   "c": 0,
+   "d": "A",
+   "p": [
+    "Gigante que sueña con tres cifras dobles.",
+    "Cuajó un partidazo en la NBA y apunta a lograr algún día un triple-doble.",
+    "Aday ___, altísimo pívot zaragozano."
+   ],
+   "res": "El joven interior español sigue creciendo en la liga estadounidense con una actuación que dispara las expectativas.",
+   "m": "Marca",
+   "u": "https://www.marca.com/baloncesto/nba/2026/12/14/partidazo-aday-mara-17-12-algun-dia-lograra-triple-doble.html"
+  },
+  {
+   "a": "RAMS",
+   "r": 8,
+   "c": 6,
+   "d": "A",
+   "p": [
+    "Carneros que embistieron sin premio.",
+    "Perdieron ante los 49ers, que así amarran el título de la NFC.",
+    "Equipo de fútbol americano de Los Ángeles: los ___."
+   ],
+   "res": "La derrota frente al equipo de San Francisco permite a su rival asegurarse también el pase a las eliminatorias.",
+   "m": "Marca",
+   "u": "https://www.marca.com/nfl/2026/12/14/49ers-ganan-rams-amarrar-titulo-nfc-pase-playoffs-nfl.html"
+  },
+  {
+   "a": "PERTIGA",
+   "r": 5,
+   "c": 2,
+   "d": "A",
+   "p": [
+    "Palo que permite mirar el listón desde arriba.",
+    "Duplantis ha batido con ella muchos récords del mundo.",
+    "Salto con ___, prueba de atletismo con una vara flexible."
+   ],
+   "res": "Trivia: en esta prueba el atleta corre, clava la vara en el cajetín y se impulsa para superar el listón.",
+   "m": "Trivial"
+  },
+  {
+   "a": "ENROQUE",
+   "r": 7,
+   "c": 0,
+   "d": "A",
+   "p": [
+    "El rey se esconde y la torre salta.",
+    "En ajedrez, única jugada que mueve dos piezas propias a la vez.",
+    "El ___ puede ser corto o largo, según el flanco."
+   ],
+   "res": "Trivia: es la jugada del ajedrez que protege al monarca y activa una torre en un mismo turno.",
+   "m": "Trivial"
+  },
+  {
+   "a": "ALERO",
+   "r": 3,
+   "c": 3,
+   "d": "D",
+   "p": [
+    "Juega por las alas sin despegar del todo.",
+    "En baloncesto, ocupa la posición número tres.",
+    "Jugador entre el escolta y el ala-pívot: el ___."
+   ],
+   "res": "Trivia: es el puesto más versátil del baloncesto, capaz de tirar desde fuera y penetrar hacia la canasta.",
+   "m": "Trivial"
+  }
+ ]
+}
 ]
