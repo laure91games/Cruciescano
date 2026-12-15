@@ -2357,148 +2357,292 @@
    }
   ]
  },
-{
- "fecha": "2026-12-14",
- "t": "Deporte · 14 dic",
- "nota": "Deporte del lunes 14 de diciembre de 2026",
- "w": [
-  {
-   "a": "OSASUNA",
-   "r": 9,
-   "c": 0,
-   "d": "A",
-   "p": [
-    "Su nombre es salud y volvió muy tocado.",
-    "Encajó una goleada del Real Madrid en el Bernabéu: 5-0.",
-    "Club de fútbol de Pamplona que juega en El Sadar: ___."
-   ],
-   "res": "El Real Madrid golea al conjunto navarro y vuelve a situarse a ocho puntos del Barça en la Liga.",
-   "m": "ABC",
-   "u": "https://www.abc.es/deportes/real-madrid/madrid-gusta-golea-osasuna-vuelve-estar-ocho-20261213225148-nt.html"
-  },
-  {
-   "a": "SIMEONE",
-   "r": 1,
-   "c": 0,
-   "d": "D",
-   "p": [
-    "Se examina antes de repartir las culpas.",
-    "Tras empatar con el Valencia, dijo: «Necesitamos tener autocrítica, el primero yo».",
-    "Diego Pablo ___, entrenador argentino del Atlético de Madrid."
-   ],
-   "res": "El empate ante el Valencia agrava el mal momento rojiblanco y su técnico reconoce que toca mirarse por dentro.",
-   "m": "El País",
-   "u": "https://elpais.com/deportes/futbol/2026-12-13/simeone-tras-el-empate-con-el-valencia-no-pudimos-sostener-el-control-del-juego-el-control-defensivo.html"
-  },
-  {
-   "a": "ITALIA",
-   "r": 0,
-   "c": 8,
-   "d": "D",
-   "p": [
-    "Una bota que vuelve a pisarnos el sueño.",
-    "Se llevó el Mundial sub-17 al ganar la final a España.",
-    "País europeo con forma de bota y capital en Roma: ___."
-   ],
-   "res": "La selección española sub-17 se queda otra vez a las puertas del título mundial, que viaja a tierras transalpinas.",
-   "m": "El Mundo",
-   "u": "https://www.elmundo.es/deportes/futbol/2026/12/13/6b1ec06be4d4d8391f8b4575.html"
-  },
-  {
-   "a": "MARTIN",
-   "r": 1,
-   "c": 5,
-   "d": "A",
-   "p": [
-    "Su veranillo llegó en pleno diciembre.",
-    "Ganó las Next Gen ATP Finals al derrotar a Darwin Blanch.",
-    "___ Landaluce, tenista madrileño que apunta muy alto."
-   ],
-   "res": "El español conquista el torneo que reúne a las grandes promesas del circuito y confirma su enorme proyección.",
-   "m": "El País",
-   "u": "https://elpais.com/deportes/tenis/2026-12-13/martin-landaluce-gana-el-next-gen-atp-finals-tras-derrotar-en-la-final-a-darwin-blanch.html"
-  },
-  {
-   "a": "KWIZERA",
-   "r": 3,
-   "c": 6,
-   "d": "D",
-   "p": [
-    "El oro se le esfumó al final.",
-    "Debutó con España logrando la plata en el Europeo de cross.",
-    "Rodrigue ___, fondista que solo cedió ante el francés Schrub."
-   ],
-   "res": "El atleta se estrena con la selección subiendo al podio continental, tras perder el triunfo en los últimos metros.",
-   "m": "El Mundo",
-   "u": "https://www.elmundo.es/deportes/mas-deporte/2026/12/13/6b1ea0a2fc6c8347128b4571.html"
-  },
-  {
-   "a": "MARA",
-   "r": 3,
-   "c": 0,
-   "d": "A",
-   "p": [
-    "Gigante que sueña con tres cifras dobles.",
-    "Cuajó un partidazo en la NBA y apunta a lograr algún día un triple-doble.",
-    "Aday ___, altísimo pívot zaragozano."
-   ],
-   "res": "El joven interior español sigue creciendo en la liga estadounidense con una actuación que dispara las expectativas.",
-   "m": "Marca",
-   "u": "https://www.marca.com/baloncesto/nba/2026/12/14/partidazo-aday-mara-17-12-algun-dia-lograra-triple-doble.html"
-  },
-  {
-   "a": "RAMS",
-   "r": 8,
-   "c": 6,
-   "d": "A",
-   "p": [
-    "Carneros que embistieron sin premio.",
-    "Perdieron ante los 49ers, que así amarran el título de la NFC.",
-    "Equipo de fútbol americano de Los Ángeles: los ___."
-   ],
-   "res": "La derrota frente al equipo de San Francisco permite a su rival asegurarse también el pase a las eliminatorias.",
-   "m": "Marca",
-   "u": "https://www.marca.com/nfl/2026/12/14/49ers-ganan-rams-amarrar-titulo-nfc-pase-playoffs-nfl.html"
-  },
-  {
-   "a": "PERTIGA",
-   "r": 5,
-   "c": 2,
-   "d": "A",
-   "p": [
-    "Palo que permite mirar el listón desde arriba.",
-    "Duplantis ha batido con ella muchos récords del mundo.",
-    "Salto con ___, prueba de atletismo con una vara flexible."
-   ],
-   "res": "Trivia: en esta prueba el atleta corre, clava la vara en el cajetín y se impulsa para superar el listón.",
-   "m": "Trivial"
-  },
-  {
-   "a": "ENROQUE",
-   "r": 7,
-   "c": 0,
-   "d": "A",
-   "p": [
-    "El rey se esconde y la torre salta.",
-    "En ajedrez, única jugada que mueve dos piezas propias a la vez.",
-    "El ___ puede ser corto o largo, según el flanco."
-   ],
-   "res": "Trivia: es la jugada del ajedrez que protege al monarca y activa una torre en un mismo turno.",
-   "m": "Trivial"
-  },
-  {
-   "a": "ALERO",
-   "r": 3,
-   "c": 3,
-   "d": "D",
-   "p": [
-    "Juega por las alas sin despegar del todo.",
-    "En baloncesto, ocupa la posición número tres.",
-    "Jugador entre el escolta y el ala-pívot: el ___."
-   ],
-   "res": "Trivia: es el puesto más versátil del baloncesto, capaz de tirar desde fuera y penetrar hacia la canasta.",
-   "m": "Trivial"
-  }
- ]
-}
+ {
+  "fecha": "2026-12-14",
+  "t": "Deporte · 14 dic",
+  "nota": "Deporte del lunes 14 de diciembre de 2026",
+  "w": [
+   {
+    "a": "OSASUNA",
+    "r": 9,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Su nombre es salud y volvió muy tocado.",
+     "Encajó una goleada del Real Madrid en el Bernabéu: 5-0.",
+     "Club de fútbol de Pamplona que juega en El Sadar: ___."
+    ],
+    "res": "El Real Madrid golea al conjunto navarro y vuelve a situarse a ocho puntos del Barça en la Liga.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/real-madrid/madrid-gusta-golea-osasuna-vuelve-estar-ocho-20261213225148-nt.html"
+   },
+   {
+    "a": "SIMEONE",
+    "r": 1,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Se examina antes de repartir las culpas.",
+     "Tras empatar con el Valencia, dijo: «Necesitamos tener autocrítica, el primero yo».",
+     "Diego Pablo ___, entrenador argentino del Atlético de Madrid."
+    ],
+    "res": "El empate ante el Valencia agrava el mal momento rojiblanco y su técnico reconoce que toca mirarse por dentro.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/futbol/2026-12-13/simeone-tras-el-empate-con-el-valencia-no-pudimos-sostener-el-control-del-juego-el-control-defensivo.html"
+   },
+   {
+    "a": "ITALIA",
+    "r": 0,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Una bota que vuelve a pisarnos el sueño.",
+     "Se llevó el Mundial sub-17 al ganar la final a España.",
+     "País europeo con forma de bota y capital en Roma: ___."
+    ],
+    "res": "La selección española sub-17 se queda otra vez a las puertas del título mundial, que viaja a tierras transalpinas.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/13/6b1ec06be4d4d8391f8b4575.html"
+   },
+   {
+    "a": "MARTIN",
+    "r": 1,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Su veranillo llegó en pleno diciembre.",
+     "Ganó las Next Gen ATP Finals al derrotar a Darwin Blanch.",
+     "___ Landaluce, tenista madrileño que apunta muy alto."
+    ],
+    "res": "El español conquista el torneo que reúne a las grandes promesas del circuito y confirma su enorme proyección.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/tenis/2026-12-13/martin-landaluce-gana-el-next-gen-atp-finals-tras-derrotar-en-la-final-a-darwin-blanch.html"
+   },
+   {
+    "a": "KWIZERA",
+    "r": 3,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "El oro se le esfumó al final.",
+     "Debutó con España logrando la plata en el Europeo de cross.",
+     "Rodrigue ___, fondista que solo cedió ante el francés Schrub."
+    ],
+    "res": "El atleta se estrena con la selección subiendo al podio continental, tras perder el triunfo en los últimos metros.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/mas-deporte/2026/12/13/6b1ea0a2fc6c8347128b4571.html"
+   },
+   {
+    "a": "MARA",
+    "r": 3,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Gigante que sueña con tres cifras dobles.",
+     "Cuajó un partidazo en la NBA y apunta a lograr algún día un triple-doble.",
+     "Aday ___, altísimo pívot zaragozano."
+    ],
+    "res": "El joven interior español sigue creciendo en la liga estadounidense con una actuación que dispara las expectativas.",
+    "m": "Marca",
+    "u": "https://www.marca.com/baloncesto/nba/2026/12/14/partidazo-aday-mara-17-12-algun-dia-lograra-triple-doble.html"
+   },
+   {
+    "a": "RAMS",
+    "r": 8,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Carneros que embistieron sin premio.",
+     "Perdieron ante los 49ers, que así amarran el título de la NFC.",
+     "Equipo de fútbol americano de Los Ángeles: los ___."
+    ],
+    "res": "La derrota frente al equipo de San Francisco permite a su rival asegurarse también el pase a las eliminatorias.",
+    "m": "Marca",
+    "u": "https://www.marca.com/nfl/2026/12/14/49ers-ganan-rams-amarrar-titulo-nfc-pase-playoffs-nfl.html"
+   },
+   {
+    "a": "PERTIGA",
+    "r": 5,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Palo que permite mirar el listón desde arriba.",
+     "Duplantis ha batido con ella muchos récords del mundo.",
+     "Salto con ___, prueba de atletismo con una vara flexible."
+    ],
+    "res": "Trivia: en esta prueba el atleta corre, clava la vara en el cajetín y se impulsa para superar el listón.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ENROQUE",
+    "r": 7,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "El rey se esconde y la torre salta.",
+     "En ajedrez, única jugada que mueve dos piezas propias a la vez.",
+     "El ___ puede ser corto o largo, según el flanco."
+    ],
+    "res": "Trivia: es la jugada del ajedrez que protege al monarca y activa una torre en un mismo turno.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ALERO",
+    "r": 3,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Juega por las alas sin despegar del todo.",
+     "En baloncesto, ocupa la posición número tres.",
+     "Jugador entre el escolta y el ala-pívot: el ___."
+    ],
+    "res": "Trivia: es el puesto más versátil del baloncesto, capaz de tirar desde fuera y penetrar hacia la canasta.",
+    "m": "Trivial"
+   }
+  ]
+ },
+ {
+  "fecha": "2026-12-15",
+  "t": "Deporte · 15 dic",
+  "nota": "Deporte del martes 15 de diciembre de 2026",
+  "w": [
+   {
+    "a": "PUADO",
+    "r": 3,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Dos regalos de Navidad, ambos devueltos.",
+     "Falló dos penaltis en el minuto 96 y el Espanyol empató con el Celta.",
+     "Javi ___, delantero del Espanyol."
+    ],
+    "res": "Un doble error desde los once metros en el descuento le costó al Espanyol la victoria y dejó un empate agridulce.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/primera-division/cronica/2026/12/14/puado-niega-primer-regalo-navidad-aficion-espanyol.html"
+   },
+   {
+    "a": "REGATE",
+    "r": 0,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Engaña al rival sin decir palabra.",
+     "Maradona hizo uno legendario ante Inglaterra en 1986.",
+     "Jugada en que se esquiva a un contrario con el balón: ___."
+    ],
+    "res": "Es el recurso técnico que distingue a los jugadores más desequilibrantes y que cada partido decide jugadas de ataque.",
+    "m": "Trivial"
+   },
+   {
+    "a": "OLIVEIRA",
+    "r": 3,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Árbol mediterráneo que besó la lona.",
+     "Dijo «Siento no poder haberos hecho felices» tras un brutal KO.",
+     "Charles ___, luchador brasileño de la UFC."
+    ],
+    "res": "El brasileño pidió perdón a sus seguidores tras una derrota por KO que sacude la división y su carrera.",
+    "m": "Marca",
+    "u": "https://www.marca.com/combates-ufc/2026/12/14/charles-oliveira-brutal-ko-siento-haberos-hecho-felices.html"
+   },
+   {
+    "a": "CUBARSI",
+    "r": 9,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Dorado desde chaval, pero defiende.",
+     "Recibió el Golden Boy, el cuarto para el Barça en seis años.",
+     "Pau ___, central del Barça."
+    ],
+    "res": "El joven defensa se lleva el galardón al mejor sub-21 de Europa y reafirma la fábrica de talento azulgrana.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/14/6b205a5ae9cf4aca268b4576.html"
+   },
+   {
+    "a": "ACERBI",
+    "r": 4,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Su apellido sabe agrio; su despedida, no.",
+     "Ha anunciado su retirada del fútbol tras su paso por la liga italiana.",
+     "Francesco ___, central italiano de la Serie A."
+    ],
+    "res": "El veterano zaguero italiano pone fin a su carrera, cerrando una larga trayectoria en el fútbol de su país.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/liga-italiana/2026/12/14/francesco-acerbi-retira.html"
+   },
+   {
+    "a": "VASSEUR",
+    "r": 7,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Dejó el mando sin tocar el volante.",
+     "Dimitió como «team principal» de Ferrari tras cuatro temporadas sin títulos.",
+     "Fred ___, francés que dirigía la escudería de Hamilton y Leclerc."
+    ],
+    "res": "La salida del jefe del equipo italiano, tras otro año sin títulos y rivalidad interna, abre una etapa de cambios en Maranello.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/formula-1/2026/12/14/6b202413e9cf4abb5a8b45a9.html"
+   },
+   {
+    "a": "EUROLIGA",
+    "r": 0,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Su cancha se agranda y entran más.",
+     "Acelera una reforma con 24 equipos y franquicias.",
+     "Máxima competición europea de baloncesto de clubes: la ___."
+    ],
+    "res": "El torneo continental estudia crecer hasta 24 participantes e incorporar franquicias, un cambio de modelo que afectaría a los clubes españoles.",
+    "m": "Marca",
+    "u": "https://www.marca.com/baloncesto/euroliga/2026/12/14/euroliga-acelera-revolucion-24-equipos-franquicias-vista.html"
+   },
+   {
+    "a": "RADU",
+    "r": 6,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Lo desvalijaron, pero no dejó pasar nada.",
+     "Le asaltaron la vivienda y se llevaron joyas y dinero.",
+     "Ionut ___, portero rumano del Celta."
+    ],
+    "res": "El guardameta jugó un gran partido en Cornellà pocas horas después del robo en su casa y salvó un punto para su equipo.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/celta/2026/12/14/radu-hecho-pasta-titular-pese-robo-salva-punto-epico.html"
+   },
+   {
+    "a": "BALON",
+    "r": 8,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Redondo y muy pateado.",
+     "En fútbol debe pesar entre 410 y 450 gramos.",
+     "Esférica pieza de cuero con la que se juega al fútbol: el ___."
+    ],
+    "res": "Es el elemento central del deporte rey; su forma y peso están regulados por las reglas oficiales del juego.",
+    "m": "Trivial"
+   },
+   {
+    "a": "DECATLON",
+    "r": 2,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Para quien no sabe elegir especialidad.",
+     "Incluye 100 metros, salto de longitud, jabalina y 1.500 metros.",
+     "Prueba combinada masculina de diez disciplinas atléticas: el ___."
+    ],
+    "res": "Reúne carreras, saltos y lanzamientos en dos jornadas, y su ganador se considera el atleta más completo.",
+    "m": "Trivial"
+   }
+  ]
+ }
 ]
