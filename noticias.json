@@ -2191,5 +2191,150 @@
     "u": "https://www.elmundo.es/espana/2026/12/15/6b210faee9cf4a982d8b4593.html"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-16",
+  "t": "Actualidad · 16 dic",
+  "nota": "Noticias del miércoles 16 de diciembre de 2026",
+  "w": [
+   {
+    "a": "DIPUTADO",
+    "r": 5,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Ocupa asiento sin sacar entrada.",
+     "En la Cámara Baja hay 350, elegidos en las urnas por circunscripciones.",
+     "Miembro del Congreso: ___."
+    ],
+    "res": "Representante elegido por los ciudadanos que debate y vota las leyes, controla al Ejecutivo y participa en la investidura del presidente.",
+    "m": "Contexto"
+   },
+   {
+    "a": "BUXADE",
+    "r": 4,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Quieren cerrarle el paraguas en Europa.",
+     "La Fiscalía Europea pide retirarle la inmunidad para investigarlo por fraude y malversación.",
+     "Jorge ___, eurodiputado de Vox."
+    ],
+    "res": "La Eurocámara deberá decidir si el dirigente de Vox puede ser investigado; su partido atribuye la petición a una persecución del Gobierno.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/2026-12-16/la-fiscalia-europea-pide-a-la-eurocamara-que-levante-la-inmunidad-de-buxade.html"
+   },
+   {
+    "a": "DANA",
+    "r": 7,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Nombre de mujer que llega con nubes.",
+     "El Supremo obliga a la Generalitat Valenciana a dar a Compromís los papeles del Es-Alert del 29 de octubre de 2024.",
+     "Depresión aislada en niveles altos, en siglas: la ___."
+    ],
+    "res": "El alto tribunal respalda el acceso de la oposición valenciana a la documentación sobre el aviso de emergencia enviado durante las inundaciones.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/comunidad-valenciana/supremo-obliga-generalitat-entregar-compromis-documentacion-sobre-20261216163114-nt.html"
+   },
+   {
+    "a": "COMIN",
+    "r": 2,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "A este condimento le falta el final.",
+     "El Constitucional lo da por amnistiado, igual que a Puigdemont y Puig, tras aplicarles el perdón el Supremo.",
+     "Toni ___, antiguo consejero de Salud de la Generalitat."
+    ],
+    "res": "La decisión del tribunal de garantías confirma que la amnistía alcanza ya a tres dirigentes independentistas que se marcharon a Bélgica.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/2026-12-16/el-constitucional-da-por-amnistiados-a-puigdemont-comin-y-puig-despues-de-que-el-supremo-les-aplicara-el-perdon-legal.html"
+   },
+   {
+    "a": "RAJOY",
+    "r": 3,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Gallego con registro propio.",
+     "Tras la condena a quien fue su ministro del Interior, dice respetar los fallos, le parezcan bien o mal.",
+     "Mariano ___, presidente del Gobierno entre 2011 y 2018."
+    ],
+    "res": "El expresidente reacciona a la sentencia sobre el espionaje parapolicial, que afecta a la etapa en la que dirigía el Ejecutivo.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/rajoy-tras-condena-fernandez-diaz-kitchen-respeto-20261216125227-nt.html"
+   },
+   {
+    "a": "KITCHEN",
+    "r": 9,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Guiso de despacho con postre judicial.",
+     "El PSOE pedirá que el exministro Fernández Díaz y su «número dos» entren ya en prisión por este caso.",
+     "Operación ___, la trama para arrebatar pruebas a Bárcenas."
+    ],
+    "res": "La condena por el espionaje al extesorero del PP agita la política: los socialistas quieren que los sentenciados ingresen en la cárcel.",
+    "m": "El País",
+    "u": "https://elpais.com/espana/2026-12-16/el-psoe-pedira-la-inmediata-entrada-en-prision-del-exministro-fernandez-diaz-y-su-numero-dos-por-la-kitchen.html"
+   },
+   {
+    "a": "SANCIONES",
+    "r": 0,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Sirven para aprobar y para suspender.",
+     "Bruselas prorroga hasta el 31 de enero las que pesan sobre Delcy Rodríguez.",
+     "Castigos que la UE impone a países o a personas: ___."
+    ],
+    "res": "La Unión Europea mantiene por ahora las restricciones a la dirigente venezolana, y el próximo Ejecutivo español podrá fijar su postura.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/16/6b22779321efa0942e8b4583.html"
+   },
+   {
+    "a": "TARAJAL",
+    "r": 2,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Una raya en el mapa con espigón.",
+     "La Guardia Civil informa a la jueza de que tuvo allí entre 104 y 157 agentes durante la entrada masiva.",
+     "Paso fronterizo de Ceuta con Marruecos: el ___."
+    ],
+    "res": "La investigación judicial examina con qué medios se vigilaba la frontera ceutí en las dos jornadas en que cruzaron multitud de personas.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/espana/2026/12/16/6b229e3ffc6c8387148b45c4.html"
+   },
+   {
+    "a": "QUORUM",
+    "r": 0,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Latinajo que obliga a contar cabezas.",
+     "Las Cortes exigen la presencia de la mayoría de sus miembros para adoptar acuerdos.",
+     "Número mínimo de asistentes para que una votación sea válida: ___."
+    ],
+    "res": "Requisito de asistencia que garantiza que las decisiones de un órgano colegiado las tome una parte suficiente de quienes lo integran.",
+    "m": "Contexto"
+   },
+   {
+    "a": "LLUIS",
+    "r": 0,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Nombre catalán convertido en apellido.",
+     "Vox la elige como interlocutora en el traspaso de poderes, en la semana en que arrancan las reuniones.",
+     "Montserrat ___, la enviada del partido de Abascal."
+    ],
+    "res": "Vox designa a su representante para el traspaso de poderes, mientras el Gobierno en funciones y el PP preparan su primera reunión.",
+    "m": "ABC",
+    "u": "https://www.abc.es/espana/gobierno-pp-reuniran-jueves-primera-vez-avanzar-20261216135138-nt.html"
+   }
+  ]
  }
 ]
