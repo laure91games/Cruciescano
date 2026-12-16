@@ -2644,5 +2644,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-16",
+  "t": "Deporte · 16 dic",
+  "nota": "Deporte del miércoles 16 de diciembre de 2026",
+  "w": [
+   {
+    "a": "JESUS",
+    "r": 7,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Con la cabeza obró dos milagros.",
+     "Firmó un doblete de testa en Zaragoza y metió al Barça en octavos.",
+     "Gabriel ___, delantero brasileño del equipo azulgrana."
+    ],
+    "res": "El conjunto de Flick vence 0-3 al Zaragoza y sigue adelante en la Copa del Rey con un protagonista por las alturas.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/15/6b21b99b21efa0c60b8b4594.html"
+   },
+   {
+    "a": "ANTEQUERA",
+    "r": 0,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Hundió un submarino sin tener mar.",
+     "Con Fer Pérez de héroe, dejó al Villarreal fuera de la Copa.",
+     "Ciudad malagueña del refrán «Salga el sol por ___»."
+    ],
+    "res": "El modesto equipo andaluz firma una de las grandes sorpresas de la ronda: ya van nueve clubes de Primera eliminados.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/copa-rey/cronica/2026/12/15/heroico-antequera-carga-villarreal-penaltis.html"
+   },
+   {
+    "a": "LOPEZ",
+    "r": 6,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Bombero con pizarra rumbo a La Rosaleda.",
+     "El Málaga le ha firmado como técnico hasta 2028.",
+     "Paco ___, nuevo entrenador del conjunto malaguista."
+    ],
+    "res": "El club andaluz confía su futuro a un preparador recordado por el milagro que obró con el Levante en 2018.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/futbol/2026-12-15/paco-lopez-nuevo-entrenador-del-malaga-hasta-2028.html"
+   },
+   {
+    "a": "BAYERN",
+    "r": 4,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Sumó de tres en tres y ganó por uno.",
+     "Anotó 18 triples para derrotar 99-100 al Real Madrid en la Euroliga.",
+     "___ Múnich, club bávaro con secciones de fútbol y baloncesto."
+    ],
+    "res": "Los alemanes se imponen al conjunto blanco gracias a un acierto exterior descomunal, en un duelo decidido por la mínima.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/baloncesto/2026-12-15/el-bayern-munich-vence-al-madrid-con-18-triples-99-100.html"
+   },
+   {
+    "a": "BRISBANE",
+    "r": 4,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Las piraguas ya tienen billete a las antípodas.",
+     "Allí habrá marcha; el waterpolo y el hockey quizá se queden fuera.",
+     "Ciudad australiana que organizará los Juegos Olímpicos de 2032: ___."
+    ],
+    "res": "El COI debate qué disciplinas formarán el programa olímpico, con clásicas en peligro y candidatas como el pádel llamando a la puerta.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/2026-12-15/piraguismo-y-marcha-si-estaran-en-brisbane-2032-waterpolo-y-hockey-quizas-no.html"
+   },
+   {
+    "a": "UEFA",
+    "r": 7,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Esta vez no reparte copas, sino tumbonas.",
+     "Ha pactado con FIFPro un descanso mínimo de tres semanas para los jugadores.",
+     "Organismo que gobierna el fútbol europeo, con sede en Suiza: la ___."
+    ],
+    "res": "El acuerdo con el sindicato mundial de futbolistas garantiza vacaciones a los profesionales ante un calendario muy exigente.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/15/6b21770be85ececd768b4590.html"
+   },
+   {
+    "a": "ALIEN",
+    "r": 0,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Con o sin nave, domina la zona.",
+     "Apodo de Wembanyama, autor de 39 puntos y 12 rebotes en la NBA.",
+     "Criatura extraterrestre de la película de terror de Ridley Scott: ___."
+    ],
+    "res": "El gigante francés firma otra exhibición en Estados Unidos, con quince puntos seguidos que vuelven a asombrar a la liga.",
+    "m": "Marca",
+    "u": "https://www.marca.com/baloncesto/nba/2026/12/16/marcianada-alien-wembanyama-mete-15-puntos-seguidos-acaba-39-puntos-12-rebotes.html"
+   },
+   {
+    "a": "RELEVO",
+    "r": 4,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Aquí quien entrega, descansa.",
+     "En atletismo y natación, cuatro compañeros se reparten la distancia.",
+     "Carrera por equipos en la que se pasa el testigo: el ___."
+    ],
+    "res": "Trivia: es una de las pruebas más emocionantes, porque un mal intercambio puede arruinar el esfuerzo de todo el equipo.",
+    "m": "Trivial"
+   },
+   {
+    "a": "TATAMI",
+    "r": 2,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Suelo donde caerse forma parte del oficio.",
+     "Judocas y karatecas compiten descalzos sobre él.",
+     "Colchoneta de origen japonés donde se celebran los combates de judo: el ___."
+    ],
+    "res": "Trivia: esta superficie acolchada amortigua las caídas y delimita la zona de combate en las artes marciales.",
+    "m": "Trivial"
+   },
+   {
+    "a": "PELOTON",
+    "r": 9,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Muchas piernas, un solo cuerpo.",
+     "En el Tour, suele cazar a los fugados antes del esprint.",
+     "Grupo principal de ciclistas en una carrera: el ___."
+    ],
+    "res": "Trivia: rodar agrupados reduce la resistencia del aire y permite a los corredores ahorrar mucha energía.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
