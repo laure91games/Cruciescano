@@ -2789,148 +2789,292 @@
    }
   ]
  },
-{
- "fecha": "2026-12-17",
- "t": "Deporte · 17 dic",
- "nota": "Deporte del jueves 17 de diciembre de 2026",
- "w": [
-  {
-   "a": "CHILENA",
-   "r": 0,
-   "c": 2,
-   "d": "A",
-   "p": [
-    "Gentilicio que se ejecuta patas arriba.",
-    "El futbolista remata de espaldas a la portería, con el cuerpo en el aire.",
-    "Acrobático disparo por encima de la propia cabeza: la ___."
-   ],
-   "res": "Trivia: es uno de los remates más vistosos del fútbol, porque exige coordinación, valentía y un salto muy preciso.",
-   "m": "Trivial"
-  },
-  {
-   "a": "ENDRICK",
-   "r": 0,
-   "c": 6,
-   "d": "D",
-   "p": [
-    "La tranquilidad sería su billete al once.",
-    "Mourinho cargó contra él y su agente al hablar de sus minutos.",
-    "___, joven delantero brasileño del Real Madrid."
-   ],
-   "res": "El técnico blanco critica con dureza al atacante y a su representante, y deja en el aire que pueda jugar más.",
-   "m": "El Mundo",
-   "u": "https://www.elmundo.es/deportes/futbol/2026/12/16/6b22a22fe85eceb5608b456e.html"
-  },
-  {
-   "a": "ASAMBLEA",
-   "r": 0,
-   "c": 8,
-   "d": "D",
-   "p": [
-    "Reunión donde las cuentas piden explicaciones.",
-    "Ante ella, Louzán defendió su sueldo extra de Novanet y atacó a Rubiales.",
-    "La ___ General reúne a los representantes de la Federación de fútbol."
-   ],
-   "res": "El presidente federativo responde a la polémica por sus ingresos adicionales, denunciada por un sindicato ante el Consejo Superior de Deportes.",
-   "m": "El Mundo",
-   "u": "https://www.elmundo.es/deportes/futbol/2026/12/16/6b227762fc6c834d058b457d.html"
-  },
-  {
-   "a": "DIANA",
-   "r": 2,
-   "c": 6,
-   "d": "A",
-   "p": [
-    "Buen despertar para cualquier arquero.",
-    "Los dardos y las flechas vuelan en su busca.",
-    "Blanco de círculos concéntricos al que apunta el tirador: la ___."
-   ],
-   "res": "Trivia: acertar en su centro exige pulso y concentración, y da la máxima puntuación en el tiro con arco.",
-   "m": "Trivial"
-  },
-  {
-   "a": "WATERPOLO",
-   "r": 1,
-   "c": 10,
-   "d": "D",
-   "p": [
-    "Deporte que hoy nada contra corriente.",
-    "Paula Leitón, indignada, asegura que no se lo van a quitar a los Juegos.",
-    "Juego de equipo con balón y porterías que se disputa en una piscina: ___."
-   ],
-   "res": "La posibilidad de quedar fuera del programa olímpico de Brisbane 2032 provoca la reacción de una de sus grandes figuras españolas.",
-   "m": "Marca",
-   "u": "https://www.marca.com/radio/2026/12/16/paula-leiton-emocionada-e-indingada-quitarnos-waterpolo-juegos-olimpicos.html"
-  },
-  {
-   "a": "SEKULIC",
-   "r": 5,
-   "c": 0,
-   "d": "A",
-   "p": [
-    "Llegó a reconstruir y le tiemblan los cimientos.",
-    "La mala racha azulgrana en la Euroliga empieza a poner en peligro su puesto.",
-    "Aleksander ___, técnico esloveno del Barça de baloncesto."
-   ],
-   "res": "El Baskonia superó al conjunto catalán, que prolonga su caída en el torneo europeo y abre dudas sobre el banquillo.",
-   "m": "Marca",
-   "u": "https://www.marca.com/baloncesto/euroliga/2026/12/16/duarte-joksimovic-prolongan-caida-libre-barca-sekulic-empieza-peligrar.html"
-  },
-  {
-   "a": "TORRES",
-   "r": 0,
-   "c": 0,
-   "d": "D",
-   "p": [
-    "En París, sus almenas juegan al ataque.",
-    "Junto a Ndjantou, dio la Intercontinental al PSG de Luis Enrique.",
-    "Ferran ___, delantero español fichado este verano por el PSG."
-   ],
-   "res": "El campeón francés derrota al Mamelodi Sundowns y conquista su segunda Copa Intercontinental, con sello del atacante valenciano.",
-   "m": "ABC",
-   "u": "https://www.abc.es/deportes/futbol/ferran-ndjantou-otorgan-intercontinental-psg-luis-enrique-20261216190409-nt.html"
-  },
-  {
-   "a": "POKER",
-   "r": 3,
-   "c": 2,
-   "d": "D",
-   "p": [
-    "Jugada ganadora sin baraja sobre la mesa.",
-    "Arnau Ortiz lo firmó ante el Arosa y dio al Atlético el pase.",
-    "Cuatro goles de un mismo jugador en un partido: un ___."
-   ],
-   "res": "La exhibición del atacante resuelve la eliminatoria de Copa del Rey y alivia la tensión en el equipo rojiblanco.",
-   "m": "El País",
-   "u": "https://elpais.com/deportes/futbol/2026-12-16/arnau-ortiz-destroza-al-arosa-con-cuatro-goles-y-alivia-la-tension-en-el-atletico.html"
-  },
-  {
-   "a": "RAYO",
-   "r": 7,
-   "c": 7,
-   "d": "A",
-   "p": [
-    "Descarga modesta que fulmina a un grande.",
-    "Un humilde madrileño dejó a Osasuna fuera de la Copa.",
-    "El ___ Majadahonda, verdugo copero del conjunto navarro."
-   ],
-   "res": "La sorpresa de la jornada deja ya diez equipos de Primera eliminados en una edición muy propicia para los pequeños.",
-   "m": "As",
-   "u": "https://as.com/futbol/el-rayo-majadahonda-elimina-a-osasuna-y-hace-historia-f202612-n/"
-  },
-  {
-   "a": "PLACAJE",
-   "r": 4,
-   "c": 4,
-   "d": "D",
-   "p": [
-    "Abrazo que nadie agradece sobre la hierba.",
-    "En rugby sirve para derribar a quien lleva el oval.",
-    "Acción defensiva de sujetar y tumbar a un rival: el ___."
-   ],
-   "res": "Trivia: es la base de la defensa en rugby y debe hacerse por debajo de los hombros para proteger al jugador.",
-   "m": "Trivial"
-  }
- ]
-}
+ {
+  "fecha": "2026-12-17",
+  "t": "Deporte · 17 dic",
+  "nota": "Deporte del jueves 17 de diciembre de 2026",
+  "w": [
+   {
+    "a": "CHILENA",
+    "r": 0,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Gentilicio que se ejecuta patas arriba.",
+     "El futbolista remata de espaldas a la portería, con el cuerpo en el aire.",
+     "Acrobático disparo por encima de la propia cabeza: la ___."
+    ],
+    "res": "Trivia: es uno de los remates más vistosos del fútbol, porque exige coordinación, valentía y un salto muy preciso.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ENDRICK",
+    "r": 0,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "La tranquilidad sería su billete al once.",
+     "Mourinho cargó contra él y su agente al hablar de sus minutos.",
+     "___, joven delantero brasileño del Real Madrid."
+    ],
+    "res": "El técnico blanco critica con dureza al atacante y a su representante, y deja en el aire que pueda jugar más.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/16/6b22a22fe85eceb5608b456e.html"
+   },
+   {
+    "a": "ASAMBLEA",
+    "r": 0,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Reunión donde las cuentas piden explicaciones.",
+     "Ante ella, Louzán defendió su sueldo extra de Novanet y atacó a Rubiales.",
+     "La ___ General reúne a los representantes de la Federación de fútbol."
+    ],
+    "res": "El presidente federativo responde a la polémica por sus ingresos adicionales, denunciada por un sindicato ante el Consejo Superior de Deportes.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/16/6b227762fc6c834d058b457d.html"
+   },
+   {
+    "a": "DIANA",
+    "r": 2,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Buen despertar para cualquier arquero.",
+     "Los dardos y las flechas vuelan en su busca.",
+     "Blanco de círculos concéntricos al que apunta el tirador: la ___."
+    ],
+    "res": "Trivia: acertar en su centro exige pulso y concentración, y da la máxima puntuación en el tiro con arco.",
+    "m": "Trivial"
+   },
+   {
+    "a": "WATERPOLO",
+    "r": 1,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Deporte que hoy nada contra corriente.",
+     "Paula Leitón, indignada, asegura que no se lo van a quitar a los Juegos.",
+     "Juego de equipo con balón y porterías que se disputa en una piscina: ___."
+    ],
+    "res": "La posibilidad de quedar fuera del programa olímpico de Brisbane 2032 provoca la reacción de una de sus grandes figuras españolas.",
+    "m": "Marca",
+    "u": "https://www.marca.com/radio/2026/12/16/paula-leiton-emocionada-e-indingada-quitarnos-waterpolo-juegos-olimpicos.html"
+   },
+   {
+    "a": "SEKULIC",
+    "r": 5,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Llegó a reconstruir y le tiemblan los cimientos.",
+     "La mala racha azulgrana en la Euroliga empieza a poner en peligro su puesto.",
+     "Aleksander ___, técnico esloveno del Barça de baloncesto."
+    ],
+    "res": "El Baskonia superó al conjunto catalán, que prolonga su caída en el torneo europeo y abre dudas sobre el banquillo.",
+    "m": "Marca",
+    "u": "https://www.marca.com/baloncesto/euroliga/2026/12/16/duarte-joksimovic-prolongan-caida-libre-barca-sekulic-empieza-peligrar.html"
+   },
+   {
+    "a": "TORRES",
+    "r": 0,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "En París, sus almenas juegan al ataque.",
+     "Junto a Ndjantou, dio la Intercontinental al PSG de Luis Enrique.",
+     "Ferran ___, delantero español fichado este verano por el PSG."
+    ],
+    "res": "El campeón francés derrota al Mamelodi Sundowns y conquista su segunda Copa Intercontinental, con sello del atacante valenciano.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/futbol/ferran-ndjantou-otorgan-intercontinental-psg-luis-enrique-20261216190409-nt.html"
+   },
+   {
+    "a": "POKER",
+    "r": 3,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Jugada ganadora sin baraja sobre la mesa.",
+     "Arnau Ortiz lo firmó ante el Arosa y dio al Atlético el pase.",
+     "Cuatro goles de un mismo jugador en un partido: un ___."
+    ],
+    "res": "La exhibición del atacante resuelve la eliminatoria de Copa del Rey y alivia la tensión en el equipo rojiblanco.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/futbol/2026-12-16/arnau-ortiz-destroza-al-arosa-con-cuatro-goles-y-alivia-la-tension-en-el-atletico.html"
+   },
+   {
+    "a": "RAYO",
+    "r": 7,
+    "c": 7,
+    "d": "A",
+    "p": [
+     "Descarga modesta que fulmina a un grande.",
+     "Un humilde madrileño dejó a Osasuna fuera de la Copa.",
+     "El ___ Majadahonda, verdugo copero del conjunto navarro."
+    ],
+    "res": "La sorpresa de la jornada deja ya diez equipos de Primera eliminados en una edición muy propicia para los pequeños.",
+    "m": "As",
+    "u": "https://as.com/futbol/el-rayo-majadahonda-elimina-a-osasuna-y-hace-historia-f202612-n/"
+   },
+   {
+    "a": "PLACAJE",
+    "r": 4,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Abrazo que nadie agradece sobre la hierba.",
+     "En rugby sirve para derribar a quien lleva el oval.",
+     "Acción defensiva de sujetar y tumbar a un rival: el ___."
+    ],
+    "res": "Trivia: es la base de la defensa en rugby y debe hacerse por debajo de los hombros para proteger al jugador.",
+    "m": "Trivial"
+   }
+  ]
+ },
+ {
+  "fecha": "2026-12-18",
+  "t": "Deporte · 18 dic",
+  "nota": "Deporte del viernes 18 de diciembre de 2026",
+  "w": [
+   {
+    "a": "JODAR",
+    "r": 4,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Entró sin llamar y lo aplaudieron.",
+     "La ATP le concede el galardón a la Irrupción del Año.",
+     "Rafa ___, joven tenista español revelación de la temporada."
+    ],
+    "res": "La ATP premia a Rafa Jódar como mayor revelación del curso, un espaldarazo para el joven tenista español en el circuito.",
+    "m": "As",
+    "u": "https://as.com/tenis/la-atp-reconoce-la-irrupcion-de-jodar-en-sus-premios-anuales-f202612-n/"
+   },
+   {
+    "a": "PORTERIA",
+    "r": 3,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Tres maderos y varios sustos.",
+     "Se defiende con las manos y se ataca con los pies.",
+     "Espacio entre dos palos y un larguero donde se marca gol: la ___."
+    ],
+    "res": "Trivia: es el rectángulo que defiende el guardameta y donde se decide el fútbol, pues cada balón que lo cruza vale un tanto.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CARTUJA",
+    "r": 10,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Silencio de monjes, ruido de grada.",
+     "Betis y Sevilla podrían compartirlo: «¿Cuál es el problema?», responde Cristóbal Soria.",
+     "La ___, estadio olímpico andaluz situado en la isla del Guadalquivir."
+    ],
+    "res": "Cristóbal Soria resta importancia a que Sevilla y Betis compartan estadio, un debate de actualidad en la ciudad andaluza.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/cristobal-soria-ante-posibilidad-sevilla-betis-compartan-20261217142822-nts.html"
+   },
+   {
+    "a": "FERNANDEZ",
+    "r": 8,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Ocupa un sitio que no se queda vacío.",
+     "Es oficial: releva a Marc Márquez en Ducati.",
+     "Raúl ___, piloto español de MotoGP."
+    ],
+    "res": "Ducati confirma a Raúl Fernández como sustituto de Marc Márquez, un relevo de peso en el equipo y en el campeonato de motos.",
+    "m": "As",
+    "u": "https://as.com/motor/motociclismo/oficial-raul-fernandez-es-el-sustituto-de-marquez-f202612-n/"
+   },
+   {
+    "a": "MCTOMINAY",
+    "r": 6,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Sin guantes, pero con ganas de ring.",
+     "Él y Viery, sancionados con tres partidos por su brutal pelea en el Nápoles-Fiorentina.",
+     "Scott ___, centrocampista escocés del Nápoles."
+    ],
+    "res": "La justicia deportiva italiana castiga con tres encuentros a los dos futbolistas tras su violenta riña, un golpe para el equipo napolitano.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/liga-italiana/2026/12/17/tres-partidos-sancion-mctominay-viery-brutal-pelea-napoles-fiorentina.html"
+   },
+   {
+    "a": "MONEY",
+    "r": 2,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Palabra inglesa que el ring hizo famosa.",
+     "El boxeador estadounidense afronta una posible quiebra, según Marca.",
+     "Dinero en inglés y apodo de Floyd Mayweather: ___."
+    ],
+    "res": "El púgil, famoso por su fortuna y por su apodo, se enfrenta ahora a una posible quiebra, según el diario.",
+    "m": "Marca",
+    "u": "https://www.marca.com/boxeo/2026/12/17/money-mayweather-enfrenta-posible-quiebra.html"
+   },
+   {
+    "a": "CRONO",
+    "r": 3,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Dios del tiempo que corre solo.",
+     "Prueba ciclista en la que se sale de uno en uno.",
+     "Forma abreviada de la prueba ciclista contra el reloj: la ___."
+    ],
+    "res": "Trivia: en esta modalidad ciclista los corredores salen por separado y gana quien marca el menor tiempo.",
+    "m": "Trivial"
+   },
+   {
+    "a": "FINTA",
+    "r": 0,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Mentira que se baila con balón.",
+     "Gesto con cintura o pie que hace ir al rival hacia el otro lado.",
+     "Amago o engaño deportivo: una ___."
+    ],
+    "res": "Trivia: fingir un movimiento para despistar al contrario es una táctica clásica en fútbol, baloncesto o esgrima.",
+    "m": "Trivial"
+   },
+   {
+    "a": "KOUNDE",
+    "r": 2,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Defiende bien, pero su casa no.",
+     "Dos ladrones entraron en su vivienda de Sitges.",
+     "Jules ___, defensa francés del Barça."
+    ],
+    "res": "El defensa del Barça sufre un robo en su domicilio, y el caso reaviva el miedo a los asaltos entre futbolistas de élite.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/17/6b23d464e85ece437a8b4585.html"
+   },
+   {
+    "a": "SCARIOLO",
+    "r": 1,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Cambia de banquillo sin quitarse el chándal.",
+     "Fichará por el Hapoel para suplir a Itoudis.",
+     "Sergio ___, técnico italiano de baloncesto con larga etapa al frente de España."
+    ],
+    "res": "El técnico italiano encuentra destino en el Hapoel, donde relevará a Itoudis, y vuelve a un banquillo de la Euroliga.",
+    "m": "Marca",
+    "u": "https://www.marca.com/baloncesto/euroliga/2026/12/17/sergio-scariolo-fichara-hapoel-suplir-itoudis.html"
+   }
+  ]
+ }
 ]
