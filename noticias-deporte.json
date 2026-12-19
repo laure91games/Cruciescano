@@ -3076,5 +3076,149 @@
     "u": "https://www.marca.com/baloncesto/euroliga/2026/12/17/sergio-scariolo-fichara-hapoel-suplir-itoudis.html"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-19",
+  "t": "Deporte · 19 dic",
+  "nota": "Deporte del sábado 19 de diciembre de 2026",
+  "w": [
+   {
+    "a": "MILAN",
+    "r": 3,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Rojo y negro, pero no en la ruleta.",
+     "Endrick pide marcharse del Real Madrid rumbo a este club de Italia.",
+     "Rival del Inter en San Siro: el AC ___."
+    ],
+    "res": "El delantero brasileño desafía a Mourinho y comunica que quiere salir hacia Italia, lo que ha molestado al Real Madrid.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/18/6b247f4fe4d4d88b2f8b459e.html"
+   },
+   {
+    "a": "GETAFE",
+    "r": 0,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Azul y modesto, tumba a un gigante.",
+     "Remonta al Ajax y alcanza los dieciseisavos de la Conference.",
+     "Club madrileño del Coliseum, apodado «azulón»: el ___."
+    ],
+    "res": "El conjunto madrileño le da la vuelta al marcador frente al equipo neerlandés y sigue vivo en Europa, ya en dieciseisavos.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/18/6b24688efdddff19468b45bd.html"
+   },
+   {
+    "a": "MARSELLA",
+    "r": 3,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Mar, sello y grada vacía.",
+     "La UEFA le impone jugar a puerta cerrada toda la temporada.",
+     "Puerto francés del Mediterráneo, segunda ciudad del país: ___."
+    ],
+    "res": "La UEFA castiga al club francés con jugar sin público durante toda la temporada, un castigo de enorme peso para el Olympique.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/liga-francesa/2026/12/18/durisima-sancion-uefa-olympique-marsella-puerta-cerrada-toda-temporada.html"
+   },
+   {
+    "a": "CANCELO",
+    "r": 1,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Hizo las gafas y las pagó caras.",
+     "Dos partidos de suspensión por su gesto con Quintero González.",
+     "Joao ___, lateral portugués del Barça."
+    ],
+    "res": "La sanción de dos partidos deja al portugués fuera de dos encuentros del Barça tras su gesto con Quintero González.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/barcelona/2026/12/18/dos-partidos-suspension-joan-cancelo.html"
+   },
+   {
+    "a": "FREIRE",
+    "r": 5,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Verbo de sartén con una E de más.",
+     "Un juez lo envía a prisión tras agredir a su exmujer y a otro hombre.",
+     "Óscar ___, exciclista español tricampeón mundial de ruta."
+    ],
+    "res": "El juez envía a prisión al exciclista tras su detención por agredir a su exmujer y a otro hombre, noticia que sacude el ciclismo español.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/ciclismo/2026/12/18/6b252b37e9cf4a30158b458c.html"
+   },
+   {
+    "a": "AMAÑO",
+    "r": 10,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Ama de casa y medio ñoño.",
+     "Una tenista serbia recibe 18 años de suspensión por manipular sus propios partidos.",
+     "Pacto fraudulento para fijar el resultado de un partido: el ___."
+    ],
+    "res": "La jugadora serbia queda apartada del tenis durante 18 años por manipular el resultado de sus propios partidos, una sanción ejemplar contra la corrupción.",
+    "m": "Marca",
+    "u": "https://www.marca.com/tenis/2026/12/18/suspendida-18-anos-tenista-serbia-amano-propios-partidos.html"
+   },
+   {
+    "a": "EUROPA",
+    "r": 5,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Raptada por un toro, le tocó el Gordo.",
+     "Equipo barcelonés al que el sorteo de Copa ha emparejado con el Real Madrid.",
+     "Nuestro continente, y el club catalán CE ___."
+    ],
+    "res": "El sorteo de octavos de la Copa del Rey empareja al modesto CE Europa con el Real Madrid, un cruce soñado para el club catalán.",
+    "m": "As",
+    "u": "https://as.com/futbol/copa_del_rey/el-europa-se-lleva-el-gordo-f202612-n/"
+   },
+   {
+    "a": "ESTADIO",
+    "r": 7,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "También significa fase, pero aquí se ruge.",
+     "Recinto grande donde un equipo juega como local.",
+     "El Bernabéu, el Camp Nou y San Siro, por ejemplo: un ___."
+    ],
+    "res": "Trivia: es el recinto con graderío donde la afición ve fútbol o atletismo; su nombre procede de una antigua medida griega.",
+    "m": "Trivial"
+   },
+   {
+    "a": "PRORROGA",
+    "r": 2,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Alarga el contrato y el sufrimiento.",
+     "En baloncesto dura cinco minutos.",
+     "Tiempo extra que se juega cuando persiste el empate en una eliminatoria: la ___."
+    ],
+    "res": "Trivia: es el tiempo añadido cuando un partido acaba igualado y debe haber ganador; en fútbol son dos mitades de quince minutos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "FUTBOL",
+    "r": 5,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Millones de entrenadores en el bar.",
+     "Se juega con balón entre dos equipos de once, con porterías en cada extremo.",
+     "Deporte rey, el más seguido del planeta: el ___."
+    ],
+    "res": "Trivia: es el deporte más popular del planeta, y su gran cita es el Mundial, que reúne cada cuatro años a las selecciones.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
