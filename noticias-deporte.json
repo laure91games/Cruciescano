@@ -3220,5 +3220,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-20",
+  "t": "Deporte · 20 dic",
+  "nota": "Deporte del domingo 20 de diciembre de 2026",
+  "w": [
+   {
+    "a": "SEVILLA",
+    "r": 8,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Barbero de ópera, pero hoy de goleada.",
+     "Golea 4-0 al Racing, con gol de Marc Scuri en su debut en LaLiga.",
+     "Ciudad andaluza de la Giralda y la Feria de Abril: ___."
+    ],
+    "res": "Golea al Racing en casa y cierra el año con alivio, en un partido que además vio debutar con gol a un joven.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/sevilla-impone-ley-fuerte-devorar-racing-20261219160551-nts.html"
+   },
+   {
+    "a": "DONCIC",
+    "r": 0,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Anota tanto que el aro se queja.",
+     "Derriba un récord de 53 años e iguala otro de Michael Jordan de 1986.",
+     "Luka ___, estrella eslovena de la NBA."
+    ],
+    "res": "El esloveno firma una noche histórica en la NBA: supera una marca de más de medio siglo e iguala otra de Jordan.",
+    "m": "Marca",
+    "u": "https://www.marca.com/baloncesto/nba/2026/12/19/doncic-derriba-record-53-anos-e-iguala-michael-jordan-1986.html"
+   },
+   {
+    "a": "FISCALIA",
+    "r": 1,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Cuenta cuentas y pide cuentas.",
+     "Se querella contra el Barça y el hermano de Messi: no tributaron hasta 2,7 millones en dos años.",
+     "Órgano que acusa en nombre de la sociedad en un juicio penal: la ___."
+    ],
+    "res": "El ministerio público acusa al club azulgrana y a un familiar del astro de no tributar hasta 2,7 millones; nuevo frente judicial.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/18/6b256f8be85ececa188b4590.html"
+   },
+   {
+    "a": "ESPANYOL",
+    "r": 10,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Periquito sin jaula, pero con garra.",
+     "Gana 0-2 en Mestalla al Valencia, con Roberto y Sarabia protagonistas.",
+     "Club barcelonés del RCDE Stadium, eterno rival del Barça: el RCD ___."
+    ],
+    "res": "Con Roberto y Sarabia de protagonistas, los catalanes ganan con claridad en Mestalla y dejan al Valencia sin respuesta.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/primera-division/cronica/2026/12/19/espanyol-da-paseo-triunfal-mestalla.html"
+   },
+   {
+    "a": "AMBERES",
+    "r": 0,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Ámbar falso, ciudad verdadera.",
+     "Van der Poel empieza la temporada con su triunfo «tradicional» en esta ciudad.",
+     "Puerto belga del Escalda, famoso por sus diamantes: ___."
+    ],
+    "res": "El neerlandés arranca el curso ganando en Amberes, como ya es costumbre, y confirma su dominio en esta cita.",
+    "m": "Marca",
+    "u": "https://www.marca.com/ciclismo/2026/12/19/der-poel-comienza-temporada-tradicional-triunfo-amberes.html"
+   },
+   {
+    "a": "LAZIO",
+    "r": 0,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Solo conoce el vuelo, nunca la caída.",
+     "Con Gattuso es el único equipo de Europa que sigue invicto y sueña con el Scudetto.",
+     "Club romano del águila, rival de la Roma en el derbi: la ___."
+    ],
+    "res": "El equipo de Gattuso es el único de Europa sin derrotas y empieza a creer en el título italiano.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/serie-a/2026/12/18/6b259477fc6c833a2d8b4575.html"
+   },
+   {
+    "a": "RUSIA",
+    "r": 6,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Frío en el clima y en las sanciones.",
+     "Europa corrige al Comité Olímpico Internacional y aumenta las sanciones a su deporte.",
+     "País más extenso del mundo, con capital en Moscú: ___."
+    ],
+    "res": "Europa endurece las sanciones al deporte de ese país, más allá de lo decidido por el COI, en una medida de gran calado.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/2026-12-18/europa-corrige-al-comite-olimpico-internacional-y-aumenta-las-sanciones-al-deporte-ruso.html"
+   },
+   {
+    "a": "NATACION",
+    "r": 3,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Muchos largos y poca ropa.",
+     "Se compite en cuatro estilos: crol, espalda, braza y mariposa.",
+     "Deporte acuático de Phelps y Mireia Belmonte: la ___."
+    ],
+    "res": "Trivia: deporte olímpico de piscina con cuatro estilos clásicos; Michael Phelps lo llevó a la fama con 23 oros olímpicos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CAMPEON",
+    "r": 3,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Primero en el podio, último en irse.",
+     "Al ganarlo todo, recibe copa, medalla y, a veces, desfile en autobús.",
+     "Se dice «___ de Liga», «___ de Europa» o «___ del mundo»."
+    ],
+    "res": "Trivia: es quien gana una competición y se proclama primero; en torneos de eliminatorias o de liga recibe trofeo y medalla.",
+    "m": "Trivial"
+   },
+   {
+    "a": "COPA",
+    "r": 1,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Se alza ganando; se llena brindando.",
+     "Trofeo con asas que reciben los campeones de torneos de eliminatoria.",
+     "Torneo de eliminatorias de España: la ___ del Rey."
+    ],
+    "res": "Trivia: es el trofeo con asas que levanta el campeón; en España se disputa cada temporada la del Rey.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
