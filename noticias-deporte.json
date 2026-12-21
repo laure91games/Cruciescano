@@ -3364,5 +3364,147 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-21",
+  "t": "Deporte · 21 dic",
+  "nota": "Deporte del lunes 21 de diciembre de 2026",
+  "w": [
+   {
+    "a": "RIAZOR",
+    "r": 0,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Playa que esta vez fue del visitante.",
+     "Mbappé celebró allí sus 28 años con doblete y el Real Madrid ganó 0-3.",
+     "Estadio coruñés junto al mar donde juega de local el Deportivo: ___."
+    ],
+    "res": "El Real Madrid golea al Deportivo, con dos tantos de Mbappé y uno de Bellingham, y despide el año persiguiendo al Barça.",
+    "m": "EFE"
+   },
+   {
+    "a": "INVICTO",
+    "r": 4,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Nadie le ha hecho morder el polvo.",
+     "El Real Madrid de baloncesto ganó 84-90 en Zaragoza: trece triunfos en trece jornadas.",
+     "Quien todavía no ha perdido ningún partido sigue ___."
+    ],
+    "res": "El conjunto blanco supera un duelo apretado, alarga su pleno en la Liga Endesa y se mantiene líder en solitario.",
+    "m": "EFE"
+   },
+   {
+    "a": "LLORENTE",
+    "r": 10,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Los pitos no le frenan la zancada.",
+     "Junto a Hancko, marcó la diferencia en la victoria del Atlético en Balaídos.",
+     "Marcos ___, polivalente futbolista madrileño del equipo rojiblanco."
+    ],
+    "res": "El Atlético vence 0-2 al Celta antes del parón, y el madrileño destaca sobre el césped y responde a los silbidos.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/futbol/2026-12-20/la-defensa-y-sus-defensas-llorente-y-hancko-marcan-la-diferencia-en-la-victoria-del-atletico-en-balaidos.html"
+   },
+   {
+    "a": "COLISTA",
+    "r": 4,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Último de la fila antes del turrón.",
+     "El Manchester United llega así a Navidad por primera vez en 90 años.",
+     "Equipo que ocupa el puesto más bajo de la clasificación: el ___."
+    ],
+    "res": "El Arsenal golpea al United, que se hunde al fondo de la Premier en una situación inédita desde hace nueve décadas.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/premier-league/2026/12/20/6b2823d221efa031258b458e.html"
+   },
+   {
+    "a": "TRAMPA",
+    "r": 0,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "La nieve calló, pero su conciencia no.",
+     "El francés Azzolin reconoce que pasó mal una puerta y renuncia a su segundo puesto.",
+     "Engaño para sacar ventaja saltándose las reglas: hacer ___."
+    ],
+    "res": "El esquiador devuelve su podio en el eslalon de Val d'Isère al admitir una infracción que no fue sancionada en carrera.",
+    "m": "Marca",
+    "u": "https://www.marca.com/deportes-invierno/2026/12/20/frances-azzolin-reconoce-hizo-trampa-renuncia-segundo-puesto-eslalon-val-d-isere.html"
+   },
+   {
+    "a": "RECORD",
+    "r": 3,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Se firma para que otro lo rompa.",
+     "Carlos Garach batió tres plusmarcas españolas en tres días: 400, 800 y 1.500 metros.",
+     "La mejor marca lograda hasta la fecha en una prueba es el ___."
+    ],
+    "res": "El nadador andaluz mejora en Pontevedra los topes nacionales de tres distancias, una exhibición muy poco habitual en la piscina.",
+    "m": "Marca",
+    "u": "https://www.marca.com/natacion/2026/12/20/estelar-carlos-garach-bate-records-espana-400-800-1-500-metros-tres-dias.html"
+   },
+   {
+    "a": "CICLOCROS",
+    "r": 7,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Donde a veces la bici va a hombros.",
+     "Van der Poel reinó en las dunas y volvió a dejar atrás a Van Aert.",
+     "Modalidad ciclista invernal en circuitos con barro, arena y obstáculos: ___."
+    ],
+    "res": "El neerlandés se impone de nuevo a su gran rival belga en Koksijde y prolonga su dominio sobre la arena.",
+    "m": "Marca",
+    "u": "https://www.marca.com/ciclismo/2026/12/20/der-poel-reina-dunas-concede-tregua-aert.html"
+   },
+   {
+    "a": "ANILLOS",
+    "r": 1,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Compromisos entrelazados que no acaban en boda.",
+     "Azul, amarillo, negro, verde y rojo lucen sobre fondo blanco en la bandera olímpica.",
+     "Los cinco ___ que simbolizan los Juegos Olímpicos."
+    ],
+    "res": "El emblema olímpico enlaza cinco aros que representan la unión de los continentes y el encuentro de deportistas de todo el mundo.",
+    "m": "Trivial"
+   },
+   {
+    "a": "VALLAS",
+    "r": 2,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Se saltan sin que nadie ponga multa.",
+     "En la carrera masculina de 110, cada atleta encuentra diez en su calle.",
+     "Prueba de atletismo muy conocida: los 400 metros ___."
+    ],
+    "res": "Las pruebas con obstáculos combinan velocidad y técnica: se puede derribar alguno sin ser descalificado si no es a propósito.",
+    "m": "Trivial"
+   },
+   {
+    "a": "DARDOS",
+    "r": 3,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Aquí las pullas sí se clavan.",
+     "La partida más clásica empieza en 501 puntos y descuenta hasta llegar a cero.",
+     "Proyectiles pequeños con punta que se lanzan contra la diana: ___."
+    ],
+    "res": "Nacido en las tabernas británicas, este juego de puntería tiene hoy campeonatos mundiales con gran seguimiento televisivo, sobre todo en Navidad.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
