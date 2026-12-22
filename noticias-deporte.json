@@ -3506,5 +3506,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-22",
+  "t": "Deporte · 22 dic",
+  "nota": "Deporte del martes 22 de diciembre de 2026",
+  "w": [
+   {
+    "a": "IMPUTADO",
+    "r": 0,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Señalado con el dedo, pero por un juez.",
+     "Un juzgado investiga al Barça, a la directiva de Bartomeu y al hermano de Messi por delito fiscal.",
+     "Persona a la que un juez atribuye un delito durante la investigación: el ___."
+    ],
+    "res": "El juzgado abre causa por presunto fraude a Hacienda contra el club, su anterior directiva y un familiar del astro argentino; aún cabe defensa.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/futbol/2026-12-21/una-juez-investiga-al-barca-al-expresidente-bartomeu-y-a-un-hermano-de-messi-por-fraude-fiscal.html"
+   },
+   {
+    "a": "MARTINEZ",
+    "r": 0,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Apellido muy común que ahora cruza el charco.",
+     "Releva a Pochettino en el banquillo de Estados Unidos hasta el Mundial de 2030.",
+     "Roberto ___, técnico español que dirigió antes a Bélgica y a Portugal."
+    ],
+    "res": "El técnico español sustituye a Pochettino al frente de la selección estadounidense, con contrato hasta el Mundial de 2030 y el reto de liderar al anfitrión.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/21/6b295731e85ece44168b4582.html"
+   },
+   {
+    "a": "MULTA",
+    "r": 0,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Se paga sin haber comprado nada.",
+     "La Guardia Civil sancionó a Pogacar por invadir un carril al entrenar en un puerto de Alicante.",
+     "Sanción económica que se impone por una infracción: ponerle una ___."
+    ],
+    "res": "El campeón esloveno, entrenando en Alicante, recibe una denuncia de tráfico: ni las grandes estrellas del pelotón se libran de cumplir las normas viales.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/ciclismo/2026/12/21/6b2939e5e4d4d83f738b457c.html"
+   },
+   {
+    "a": "EMERY",
+    "r": 5,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Vasco de pizarra que pule a los rivales.",
+     "Su Aston Villa ganó 0-2 al Chelsea de Xabi Alonso y frenó el buen momento londinense.",
+     "Unai ___, entrenador del Aston Villa."
+    ],
+    "res": "El Villa del técnico vasco se impone con claridad al Chelsea y enfría las aspiraciones del equipo de Xabi Alonso en la Premier.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/premier-league/cronica/2026/12/21/emery-invencible-anula-ascenso-xabi-alonso-chelsea.html"
+   },
+   {
+    "a": "ESTAFA",
+    "r": 5,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Promete mucho, da poco, deja sin blanca.",
+     "Zverev y Hülkenberg, entre los posibles perjudicados por el ex piloto de F1 Adrian Sutil.",
+     "Delito de engañar para quedarse con el dinero ajeno: cometer una ___."
+    ],
+    "res": "Varios deportistas de primer nivel figuran entre los posibles afectados por un presunto fraude atribuido al antiguo piloto alemán, según informa la prensa.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/formula-1/2026-12-21/zverev-y-nico-hulkenberg-entre-los-posibles-estafados-por-adrian-sutil-ex-piloto-de-f1.html"
+   },
+   {
+    "a": "RACHA",
+    "r": 10,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Ráfaga que arrasa sin despeinar.",
+     "El Barça de Flick suma doce victorias seguidas y tres partidos sin encajar un gol.",
+     "Serie de éxitos o fracasos seguidos, buena o mala: una ___."
+    ],
+    "res": "El equipo azulgrana despide 2026 sin perder desde hace semanas y con goles en abundancia, aunque aún se duda de su techo europeo.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/futbol/2026-12-20/un-barca-de-flick-de-record-con-12-victorias-consecutivas-y-tres-partidos-seguidos-con-la-porteria-a-cero-para-acabar-2026.html"
+   },
+   {
+    "a": "VEGAS",
+    "r": 5,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Sus luces deslumbran; la raqueta, también.",
+     "Rafa Nadal regresa a las pistas para enfrentarse a Ben Shelton en una exhibición.",
+     "Ciudad de Nevada famosa por sus casinos: Las ___."
+    ],
+    "res": "El campeón mallorquín vuelve a competir ante el estadounidense Ben Shelton en un duelo de exhibición en el desierto de Nevada.",
+    "m": "Marca",
+    "u": "https://www.marca.com/tenis/2026/12/21/rafa-nadal-regresa-pistas-enfrentarse-ben-shelton-exhibicion-vegas.html"
+   },
+   {
+    "a": "FALTA",
+    "r": 6,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Se echa de menos y se pita.",
+     "Si se comete dentro del área, el árbitro concede penalti.",
+     "Infracción de las reglas del juego, como una entrada por detrás: una ___."
+    ],
+    "res": "El reglamento castiga con tiro libre o penalti las acciones antirreglamentarias; entenderlas es clave para seguir cómo se sanciona el juego sucio.",
+    "m": "Trivial"
+   },
+   {
+    "a": "SPRINT",
+    "r": 2,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Se corre con prisa, sin guardar nada.",
+     "En las etapas llanas del ciclismo, los velocistas lo lanzan en los últimos 200 metros.",
+     "Aceleración máxima en el tramo final de una carrera: el ___ final."
+    ],
+    "res": "Arrancada a máxima velocidad que decide llegadas en ciclismo, natación o atletismo y premia más la potencia explosiva que la resistencia.",
+    "m": "Trivial"
+   },
+   {
+    "a": "PELOTA",
+    "r": 7,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Siempre la persiguen, a veces la adulan.",
+     "En el frontón vasco se golpea con la mano, la pala o la cesta.",
+     "Esfera de cuero o goma con la que se juega al tenis o al fútbol: botar la ___."
+    ],
+    "res": "Esfera de cuero o goma imprescindible en tenis, fútbol, baloncesto y frontón, que cambia de tamaño y bote según el deporte.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
