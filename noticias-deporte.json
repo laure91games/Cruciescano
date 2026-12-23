@@ -3650,5 +3650,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-23",
+  "t": "Deporte · 23 dic",
+  "nota": "Deporte del miércoles 23 de diciembre de 2026",
+  "w": [
+   {
+    "a": "MADRID",
+    "r": 2,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Capital donde el atletismo se resguarda del frío.",
+     "Acogerá en 2027 el World Indoor Tour Gold, con Werro, Tentoglou y Holloway entre las estrellas anunciadas.",
+     "Capital de España, a orillas del Manzanares: la ciudad de ___."
+    ],
+    "res": "El circuito mundial de atletismo en pista cubierta anuncia a varias estrellas para su cita de 2027 en la capital: un cartel de gran nivel.",
+    "m": "Marca",
+    "u": "https://www.marca.com/atletismo/2026/12/22/werro-tentoglou-holloway-world-indoor-tour-gold-madrid-2027-llena-estrellas-mundiales.html"
+   },
+   {
+    "a": "RUBIALES",
+    "r": 2,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Piedra roja más cervezas inglesas.",
+     "El Supremo confirmó su condena por agresión sexual por el beso a Jenni Hermoso en la final del Mundial.",
+     "Luis ___, expresidente de la Federación Española de Fútbol."
+    ],
+    "res": "El Supremo da por firme la sentencia contra el exdirigente federativo, y Jenni Hermoso celebra el final de un proceso de cuatro años.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/supremo-ratifica-condena-luis-rubiales-beso-jenni-20261222123430-nt.html"
+   },
+   {
+    "a": "BANDEJA",
+    "r": 6,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Quien la sostiene sirve; quien la ejecuta anota.",
+     "En baloncesto, jugada de entrada a canasta tras dos pasos y salto.",
+     "Pieza plana con la que el camarero sirve copas y platos: la ___."
+    ],
+    "res": "Palabra de doble vida: pieza para servir bebidas y movimiento clásico del baloncesto, además de un golpe habitual en pádel.",
+    "m": "Trivial"
+   },
+   {
+    "a": "AFE",
+    "r": 8,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Si pierde la primera, se queda con fe.",
+     "La justicia dicta que solo este organismo negocie con LaLiga el convenio colectivo masculino.",
+     "Siglas de la Asociación de Futbolistas Españoles: ___."
+    ],
+    "res": "Un fallo judicial deja en manos exclusivas de la asociación de futbolistas la negociación del convenio colectivo masculino con LaLiga.",
+    "m": "As",
+    "u": "https://as.com/futbol/la-justicia-dicta-que-solo-afe-negocie-el-convenio-masculino-con-laliga-f202612-n/"
+   },
+   {
+    "a": "GUIJARRO",
+    "r": 2,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Canto que no se escucha, pero se pisa.",
+     "La futbolista Patri renueva con el Barcelona hasta 2029.",
+     "Piedra pequeña, lisa y redondeada que arrastra el agua del río: un ___."
+    ],
+    "res": "La jugadora amplía su contrato con el club azulgrana hasta 2029 y asegura su continuidad en el equipo femenino durante las próximas temporadas.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/futbol-femenino/2026/12/22/patri-guijarro-renueva-barcelona-2029.html"
+   },
+   {
+    "a": "DURANT",
+    "r": 2,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Dura, pero no tanto como parecía.",
+     "Nike rompe su contrato vitalicio con esta estrella de la NBA.",
+     "Kevin ___, baloncestista estadounidense con cuatro oros olímpicos."
+    ],
+    "res": "La firma deportiva rescinde un acuerdo pensado para durar siempre con una gran estrella del baloncesto, un movimiento que sorprende en el mundo del patrocinio.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/baloncesto/nba/2026/12/22/6b2a1a9bfdddff21308b45a6.html"
+   },
+   {
+    "a": "LIBERO",
+    "r": 4,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Va por libre, pero cubre a todos.",
+     "En la pista del vóley, viste de distinto color que sus compañeros.",
+     "Defensa que actúa por detrás de la línea de zagueros, sin marcar a nadie: el ___."
+    ],
+    "res": "Puesto defensivo: en voleibol, especialista con camiseta distinta; en el fútbol clásico, zaguero que cubre a sus compañeros sin marcar a nadie.",
+    "m": "Trivial"
+   },
+   {
+    "a": "VAR",
+    "r": 8,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Casi ver, pero con otro final.",
+     "El Comité Técnico de Árbitros reprende la revisión de un penalti en el Getafe-Levante.",
+     "Sistema de videoarbitraje cuyas siglas inglesas significan «Video Assistant Referee»: el ___."
+    ],
+    "res": "El comité arbitral critica la actuación del videoarbitraje en una jugada del Getafe-Levante: un penalti que pesa en la lucha por evitar el descenso.",
+    "m": "As",
+    "u": "https://as.com/futbol/primera/tiron-de-orejas-del-cta-al-var-por-el-penalti-de-getafe-f202612-n/"
+   },
+   {
+    "a": "CRAWL",
+    "r": 0,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Reptar a toda velocidad, pero en el agua.",
+     "En el 50 libre casi todos nadan así: brazadas alternas y patada continua.",
+     "Estilo de natación más veloz, conocido también por su nombre inglés: el ___."
+    ],
+    "res": "Estilo de natación de brazadas alternas y patada continua, el más veloz y el que se usa en las pruebas de estilo libre.",
+    "m": "Trivial"
+   },
+   {
+    "a": "HOMICIDIO",
+    "r": 0,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Falta máxima, pero no la pita el árbitro.",
+     "La Justicia argentina condena a penas de hasta 10 años al equipo médico de Maradona por este delito.",
+     "Delito de matar a una persona, sin las agravantes del asesinato: el ___."
+    ],
+    "res": "Los tribunales argentinos castigan a los sanitarios que atendieron a Maradona antes de su muerte, un caso que tuvo gran eco internacional.",
+    "m": "El País",
+    "u": "https://elpais.com/argentina/2026-12-22/la-justicia-argentina-condena-a-penas-de-hasta-10-anos-al-equipo-medico-de-maradona-por-homicidio.html"
+   }
+  ]
  }
 ]
