@@ -3938,5 +3938,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-25",
+  "t": "Deporte · 25 dic",
+  "nota": "Deporte del viernes 25 de diciembre de 2026",
+  "w": [
+   {
+    "a": "CAMPAZZO",
+    "r": 0,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Dos zetas y una costilla con mala suerte.",
+     "Una fractura le aparta varias semanas de las pistas y del clásico del Palau.",
+     "Apellido del base argentino Facundo, jugador de Euroliga: ___."
+    ],
+    "res": "El base argentino cae lesionado justo antes del clásico y su equipo se queda sin un jugador importante durante semanas en plena Euroliga.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/baloncesto/campazzo-descartado-clasico-palau-fractura-costal-20261224163713-nt.html"
+   },
+   {
+    "a": "VILDA",
+    "r": 4,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Cargo con caducidad más corta que un yogur.",
+     "Marruecos hace oficial su cese dos meses después de fichar a Éric Blahic.",
+     "Apellido de Jorge, entrenador de España cuando ganó el Mundial de 2023: ___."
+    ],
+    "res": "Marruecos oficializa la salida de su técnico a los dos meses de la llegada de Blahic, un cambio brusco en su banquillo.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/futbol/marruecos-oficial-cese-jorge-vilda-dos-meses-20261224160400-nt.html"
+   },
+   {
+    "a": "FAJARDO",
+    "r": 7,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Apellido con faja, listo para hacer las maletas.",
+     "El Liverpool lo ve como opción número uno para su secretaría técnica y el Betis aplaza a febrero su posible marcha.",
+     "Manu ___, directivo del Betis codiciado desde Inglaterra."
+    ],
+    "res": "El Liverpool pone sus ojos en un directivo bético para su área deportiva, aunque el Betis retrasa a febrero cualquier decisión sobre su salida.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/betis/2026/12/24/betis-aplaza-febrero-posible-marcha-manu-fajardo-liverpoo.html"
+   },
+   {
+    "a": "MOTOGP",
+    "r": 0,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Dos ruedas con premio gordo en las siglas.",
+     "El piloto Manu González asciende de Moto2 y correrá con Trackhouse.",
+     "Categoría reina del Mundial de motociclismo, escrita junta y en siglas: ___."
+    ],
+    "res": "Un piloto español da el salto a la máxima categoría del motociclismo con un equipo estadounidense, cumpliendo el sueño de llegar a la élite.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/motociclismo/2026-12-24/manu-gonzalez-sube-de-moto2-a-motogp-con-trackhouse.html"
+   },
+   {
+    "a": "ASOBAL",
+    "r": 9,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Sus siglas tiran a siete metros.",
+     "Responde al CSD que su actuación ocasiona un perjuicio considerable al deporte profesional que gestiona.",
+     "Asociación de Clubes de Balonmano, en siglas: ___."
+    ],
+    "res": "La liga profesional de balonmano replica al organismo oficial de deportes y advierte de un perjuicio de gran alcance para este deporte en España.",
+    "m": "Marca",
+    "u": "https://www.marca.com/balonmano/liga-asobal/2026/12/24/asobal-responde-ocasionar-perjuicio-considerable-alcance-balonmano-profesional-espanol.html"
+   },
+   {
+    "a": "ADAY",
+    "r": 7,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "«Un día» en inglés, pero con mucha altura.",
+     "Firma el mejor partido de su carrera en la NBA.",
+     "Nombre de pila del pívot español apellidado Mara: ___."
+    ],
+    "res": "El joven pívot español firma la mejor actuación de su carrera en la NBA y se consolida en la mejor liga de baloncesto.",
+    "m": "El País",
+    "u": "https://elpais.com/us/2026-12-24/aday-mara-firma-el-mejor-partido-de-su-carrera-en-la-nba.html"
+   },
+   {
+    "a": "UNITED",
+    "r": 2,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Unidos por el fondo de la clasificación.",
+     "Es colista de la Premier en Navidad por primera vez en 90 años.",
+     "Equipo de Old Trafford: Manchester ___."
+    ],
+    "res": "El Manchester United pasa la Navidad en el último puesto de la Premier, algo que no ocurría desde hace noventa años.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/premier-league/2026/12/20/6b2823d221efa031258b458e.html"
+   },
+   {
+    "a": "PICHICHI",
+    "r": 5,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Mote de bebé que premia al que marca.",
+     "Lo concede el diario Marca cada temporada al máximo anotador de LaLiga.",
+     "Apodo del delantero del Athletic Rafael Moreno que da nombre a ese galardón: ___."
+    ],
+    "res": "Trofeo más famoso del fútbol español, que premia al máximo goleador de la liga y recibe el apodo de un histórico delantero del Athletic.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CURLING",
+    "r": 1,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Con escobas, pero sin brujas.",
+     "Cada equipo lanza piedras de granito hacia una diana dibujada en el hielo.",
+     "Deporte olímpico de invierno en el que se barre la pista para guiar el lanzamiento: ___."
+    ],
+    "res": "Deporte de invierno por equipos que se juega sobre hielo; los jugadores deslizan piedras y sus compañeros barren para corregir la trayectoria.",
+    "m": "Trivial"
+   },
+   {
+    "a": "HATTRICK",
+    "r": 0,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Sombrero y truco, juntos y sin magia.",
+     "Anotar tres tantos en un encuentro; el término viene del críquet.",
+     "Triplete personal de un goleador en un mismo partido, en inglés: ___."
+    ],
+    "res": "Hazaña de marcar tres goles en un mismo partido, muy celebrada en el fútbol y con un nombre heredado del críquet inglés.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
