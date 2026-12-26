@@ -4082,5 +4082,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-26",
+  "t": "Deporte · 26 dic",
+  "nota": "Deporte del sábado 26 de diciembre de 2026",
+  "w": [
+   {
+    "a": "KNICKS",
+    "r": 8,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Bombachos de nombre, aros de oficio.",
+     "Wembanyama se venga de ellos en el Madison el día de Navidad.",
+     "Equipo de la NBA de Nueva York, con camiseta azul y naranja: ___."
+    ],
+    "res": "El pívot francés se toma la revancha contra Nueva York y gana en su cancha el día de Navidad en la NBA.",
+    "m": "Marca",
+    "u": "https://www.marca.com/baloncesto/nba/2026/12/25/wembanyama-venga-knicks-asalta-madison-navidad.html"
+   },
+   {
+    "a": "BUENDIA",
+    "r": 0,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Su apellido suena a saludo de la mañana.",
+     "El argentino Emiliano renueva hasta 2029 con el Aston Villa.",
+     "Emi ___, ex del Getafe y del Norwich, hoy en Birmingham."
+    ],
+    "res": "El futbolista argentino amplía su contrato con el Aston Villa hasta 2029 y seguirá en el equipo de Emery en la Premier League.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/premier-league/2026/12/25/argentino-emiliano-buendia-renueva-aston-villa-2029.html"
+   },
+   {
+    "a": "AVALANCHA",
+    "r": 3,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Descenso sin freno que nadie reserva.",
+     "Un medallista mundial de judo salva a dos esquiadores de morir.",
+     "Masa de nieve que se desprende de golpe por una ladera: ___."
+    ],
+    "res": "Un judoca con medalla mundial evita una tragedia en la montaña al salvar la vida de dos esquiadores sorprendidos por un alud.",
+    "m": "Marca",
+    "u": "https://www.marca.com/otros-deportes/2026/12/25/medallista-mundial-judo-salva-dos-esquiadores-morir-avalancha.html"
+   },
+   {
+    "a": "GAETHJE",
+    "r": 2,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Pelea de apellido difícil y pegada fácil.",
+     "La UFC elige como mejor combate del año el suyo con Ilia Topuria.",
+     "Apellido del peleador Justin, rival de ese español en el octágono: ___."
+    ],
+    "res": "La UFC reconoce como mejor combate de 2026 el duelo del español Ilia Topuria con su rival, un reconocimiento para el MMA español.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/mma/ufc-nombra-pelea-ano-ilia-topuria-justin-20261225014653-nt.html"
+   },
+   {
+    "a": "DAKAR",
+    "r": 2,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Ruta de motores donde el asfalto es lujo.",
+     "Edgar Canet es favorito con solo 21 años en esta prueba.",
+     "Rally-raid de dunas que durante años se llamó París-___."
+    ],
+    "res": "El joven piloto español Edgar Canet afronta el rally más duro del mundo como uno de los grandes candidatos pese a su juventud.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/mas-motor/2026/12/24/6b2ce41efc6c832d0b8b45b8.html"
+   },
+   {
+    "a": "DOPAJE",
+    "r": 0,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Receta para ganar que ninguna federación aprueba.",
+     "Dos casos en menos de 24 horas salpican al tenis australiano.",
+     "Uso de sustancias prohibidas para mejorar el rendimiento deportivo: ___."
+    ],
+    "res": "El tenis australiano queda salpicado por dos casos de dopaje en apenas 24 horas, un golpe a la limpieza de este deporte.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/tenis/2026/12/24/6b2c4b8ae9cf4afc368b456d.html"
+   },
+   {
+    "a": "MARRUECOS",
+    "r": 2,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Cuna del cuscús que mira a dos mares.",
+     "Acelera su ofensiva de cara al Mundial de 2030, que compartirá con España y Portugal.",
+     "País norteafricano cuya capital es Rabat: ___."
+    ],
+    "res": "El país norteafricano intensifica sus movimientos de cara al Mundial de 2030, que organizará junto a España y Portugal.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/mundial/2026/12/25/marruecos-acelera-ofensiva-mundial-2030.html"
+   },
+   {
+    "a": "ATLETISMO",
+    "r": 10,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Ni balón ni red: solo cronómetro y cinta métrica.",
+     "Incluye los 100 metros lisos, el salto de altura y la jabalina.",
+     "Deporte «rey» de los Juegos Olímpicos, con maratón y decatlón incluidos: ___."
+    ],
+    "res": "Conjunto de carreras, saltos y lanzamientos que forma el corazón de los Juegos Olímpicos y es uno de los deportes más antiguos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "AJEDREZ",
+    "r": 5,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Su rey vive con miedo y su dama manda.",
+     "Se juega sobre un tablero de 64 casillas con 16 piezas por bando.",
+     "Deporte mental en el que se da jaque mate: ___."
+    ],
+    "res": "Juego de estrategia entre dos jugadores que termina con el jaque mate al rey rival y se considera un deporte mental.",
+    "m": "Trivial"
+   },
+   {
+    "a": "GIMNASIA",
+    "r": 3,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Practica el potro sin ser jinete.",
+     "Incluye ejercicios en barra de equilibrio, anillas y paralelas.",
+     "Disciplina olímpica de la que es estrella Simone Biles: ___."
+    ],
+    "res": "Deporte olímpico que combina fuerza, flexibilidad y equilibrio en aparatos como la barra, las anillas o el suelo.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
