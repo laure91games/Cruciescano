@@ -4226,5 +4226,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-27",
+  "t": "Deporte · 27 dic",
+  "nota": "Deporte del domingo 27 de diciembre de 2026",
+  "w": [
+   {
+    "a": "GAVERE",
+    "r": 4,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Aquí el barro manda más que el motor.",
+     "El neerlandés Van der Poel se impuso en esta prueba de la Copa del Mundo, aun sufriendo.",
+     "Localidad belga de Flandes Oriental cuyo circuito de ciclocross es muy exigente: ___."
+    ],
+    "res": "El neerlandés gana pese a una caída y a sufrir como nunca, y mantiene su dominio en el ciclocross de la Copa del Mundo.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/ciclismo/2026/12/26/6b2fed2fe4d4d88d198b4592.html"
+   },
+   {
+    "a": "ARBELOA",
+    "r": 4,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Suena a árbol y se sienta en el banquillo.",
+     "Sus hinchas le cantaron «Sacked in the morning» tras perder ante el Brighton.",
+     "Álvaro ___, técnico español del Fulham."
+    ],
+    "res": "La derrota del Fulham en el Boxing Day deja a su entrenador muy tocado y con su propia afición pidiendo su destitución.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/futbol/brighton-amarga-boxing-day-arbeloa-20261226183353-nt.html"
+   },
+   {
+    "a": "GARNACHO",
+    "r": 3,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Uva tinta con nacho dentro.",
+     "Pide salir y su entrenador, Emery, le da vía libre.",
+     "Alejandro ___, extremo hispano-argentino formado en el Atlético de Madrid."
+    ],
+    "res": "El extremo solicita abandonar su equipo inglés y el técnico Unai Emery no pondrá obstáculos, lo que anima el mercado de fichajes.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/premier-league/2026/12/26/emery-da-via-libre-garnacho-quiere-claro.html"
+   },
+   {
+    "a": "BRAVO",
+    "r": 10,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Se grita en la plaza y se celebra en el área.",
+     "Firma dos goles en el «Boxing Day» de la Segunda inglesa.",
+     "Iker ___, delantero español."
+    ],
+    "res": "El delantero español firma un doblete en el Boxing Day de la Segunda inglesa y Carlos Vicente también marca: buena jornada para los españoles.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/premier-league/2026/12/26/doblete-iker-bravo-gol-carlos-vicente-boxing-day-segunda-inglesa.html"
+   },
+   {
+    "a": "BRONNY",
+    "r": 8,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Su nombre es casi una bronca pequeña.",
+     "Se mide a su padre en un duelo histórico de la NBA.",
+     "Hijo de LeBron James y jugador profesional de baloncesto: ___ James."
+    ],
+    "res": "Padre e hijo se enfrentan como rivales en la NBA, un duelo inédito que marca un hito en la historia de la liga.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/baloncesto/nba/2026/12/26/6b2fbc0dfdddff9e4e8b4573.html"
+   },
+   {
+    "a": "SYDNEY",
+    "r": 3,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Su ópera tiene velas y no es de cera.",
+     "La 81.ª edición de la regata Rolex arranca en duras condiciones.",
+     "Mayor ciudad de Australia, salida de la regata hacia Hobart: ___."
+    ],
+    "res": "Los veleros parten con mal tiempo en una de las pruebas de vela de altura más exigentes del mundo, que cumple su 81.ª edición.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/vela/vela-crucero/81a-rolex-sydney-hobart-arranca-duras-condiciones-20261226131746-nt.html"
+   },
+   {
+    "a": "CARLSEN",
+    "r": 1,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Su reino tiene sesenta y cuatro casillas.",
+     "Apodado el GOAT, se mide en solitario a los pistoleros más rápidos.",
+     "Magnus ___, noruego y campeón mundial durante años."
+    ],
+    "res": "El ajedrecista considerado el mejor de la historia afronta, casi en solitario, a los especialistas más veloces del tablero en las partidas rápidas.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/carlsen-goat-ajedrez-solo-ante-pistoleros-rapidos-20261226010040-nt.html"
+   },
+   {
+    "a": "SMASH",
+    "r": 3,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Golpe de martillo sin clavos ni madera.",
+     "Se ejecuta con la pelota alta y la raqueta bien arriba.",
+     "Remate potente del tenis, voz inglesa que significa «aplastar»: ___."
+    ],
+    "res": "Es el golpe más contundente del tenis desde arriba: el jugador remata una bola alta con toda su fuerza para terminar el punto.",
+    "m": "Trivial"
+   },
+   {
+    "a": "EMPATE",
+    "r": 7,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Ni gana ni pierde, pero reparte.",
+     "En fútbol, cada equipo se lleva un solo punto.",
+     "Resultado igualado, como el 1-1 o el 0-0: ___."
+    ],
+    "res": "Cuando ambos equipos terminan con los mismos goles, el reparto de puntos es un punto para cada uno en la clasificación.",
+    "m": "Trivial"
+   },
+   {
+    "a": "TRAMPOLIN",
+    "r": 0,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Aquí caer también es subir.",
+     "Deporte olímpico de piruetas en el aire sobre una lona flexible.",
+     "Cama elástica de gimnasio: ___."
+    ],
+    "res": "Es una disciplina olímpica de gimnasia en la que se realizan saltos y acrobacias encadenadas sobre una lona que impulsa al deportista.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
