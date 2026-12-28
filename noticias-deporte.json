@@ -4370,5 +4370,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-28",
+  "t": "Deporte · 28 dic",
+  "nota": "Deporte del lunes 28 de diciembre de 2026",
+  "w": [
+   {
+    "a": "NAMUR",
+    "r": 5,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Parece «amor» mal escrito, pero ensucia.",
+     "Wout van Aert volvió a ganar en el barro 721 días después.",
+     "Capital de Valonia, en Bélgica, a orillas del Mosa: ___."
+    ],
+    "res": "El belga Van Aert vuelve a imponerse en el ciclocross con su triunfo en Namur y lo celebra con su afición.",
+    "m": "Marca",
+    "u": "https://www.marca.com/ciclismo/2026/12/27/aert-vuelve-reinar-sobre-barro-conquista-namur-721-dias-despues.html"
+   },
+   {
+    "a": "ANTONIO",
+    "r": 3,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Banderas en el cine, banderines en el campo.",
+     "Regresa a la élite del fútbol inglés 753 días después de un brutal accidente de coche.",
+     "Michail ___, delantero jamaicano que ganó fama en el West Ham."
+    ],
+    "res": "El delantero vuelve a jugar en la Premier League 753 días después de su grave accidente de tráfico: un regreso muy esperado.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/premier-league/2026/12/27/michail-antonio-vuelve-elite-futbol-ingles-753-dias-despues-brutal-accidente-coche.html"
+   },
+   {
+    "a": "MUSETTI",
+    "r": 0,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Apellido con aire de música, juego de raqueta.",
+     "Será el primer rival de Alcaraz en el Six Kings Slam.",
+     "Lorenzo ___, tenista italiano de revés a una mano."
+    ],
+    "res": "El italiano se medirá con Alcaraz en su estreno del torneo de exhibición de Arabia Saudí, que reúne a grandes estrellas del tenis.",
+    "m": "Marca",
+    "u": "https://www.marca.com/tenis/2026/12/27/musetti-primer-rival-alcaraz-six-kings-slam.html"
+   },
+   {
+    "a": "TARASOVA",
+    "r": 3,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Pulía campeones sobre cuchillas.",
+     "Murió a los 79 años; entrenó a muchos campeones rusos.",
+     "Tatiana ___, legendaria entrenadora de patinaje artístico."
+    ],
+    "res": "Fallece a los 79 años la entrenadora rusa que formó a grandes campeones y es una de las figuras más célebres del patinaje.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/2026/12/27/6b311ff4fc6c83bd1e8b457a.html"
+   },
+   {
+    "a": "BENGALAS",
+    "r": 10,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Brillan en la fiesta y apagan un partido.",
+     "El clásico turco de baloncesto femenino se suspendió por fuego en el parqué.",
+     "Artefactos de luz y humo prohibidos que se encienden en las gradas: ___."
+    ],
+    "res": "El clásico turco de baloncesto femenino queda suspendido tras incidentes con pirotecnia y fuego sobre el parqué, con el partido interrumpido.",
+    "m": "Marca",
+    "u": "https://www.marca.com/baloncesto/2026/12/27/clasico-turco-baloncesto-femenino-suspendido-bengalas-fuego-parqu-video.html"
+   },
+   {
+    "a": "MCGREGOR",
+    "r": 0,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Empieza como una hamburguesería y acaba a puñetazos.",
+     "Este irlandés avisa de que aún no ha terminado con este juego.",
+     "Conor ___, luchador de artes marciales mixtas y excampeón de UFC."
+    ],
+    "res": "El luchador irlandés lanza un aviso: asegura que todavía no ha terminado con este juego, y deja abierta su vuelta a la competición.",
+    "m": "Marca",
+    "u": "https://www.marca.com/combates-ufc/2026/12/27/mcgregor-avisa-aun-he-terminado-juego.html"
+   },
+   {
+    "a": "SOLIANOV",
+    "r": 2,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Su carrera consistía en saltar lo que estorbaba.",
+     "Un atleta de 29 años falleció en la guerra.",
+     "Víktor ___, uno de los mejores vallistas de Ucrania."
+    ],
+    "res": "El atleta ucraniano, de 29 años y uno de los mejores especialistas de su país en vallas, muere en el frente durante la guerra.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/2026/12/27/6b313af1e9cf4a2d438b458a.html"
+   },
+   {
+    "a": "SUPLENTE",
+    "r": 0,
+    "c": 2,
+    "d": "D",
+    "p": [
+     "Calienta, pero no sale... aún.",
+     "Entra al campo cuando el entrenador hace un cambio.",
+     "Futbolista que empieza el partido fuera del once inicial: ___."
+    ],
+    "res": "Es el jugador de reserva: espera en el banquillo, calienta y puede cambiar el partido cuando el entrenador decide darle entrada.",
+    "m": "Trivial"
+   },
+   {
+    "a": "REGATA",
+    "r": 5,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Aquí se corre sin pisar tierra firme.",
+     "Competición náutica que se disputa en mar, lago o río.",
+     "Carrera de embarcaciones, de vela o de remo: ___."
+    ],
+    "res": "Es una competición en la que varias embarcaciones compiten por cruzar primero la meta, a vela o a remo, sobre el agua.",
+    "m": "Trivial"
+   },
+   {
+    "a": "GOLAZO",
+    "r": 8,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Un tanto, pero de los que se repiten en vídeo.",
+     "Remate espectacular desde fuera del área que acaba en la red.",
+     "Gol extraordinario, de los que se recuerdan toda la vida: ___."
+    ],
+    "res": "Es el tanto especialmente vistoso, ya sea por la jugada o por el remate, que la afición recuerda y repite durante años.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
