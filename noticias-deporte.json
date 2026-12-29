@@ -4514,5 +4514,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-29",
+  "t": "Deporte · 29 dic",
+  "nota": "Deporte del martes 29 de diciembre de 2026",
+  "w": [
+   {
+    "a": "DUBAI",
+    "r": 6,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Premios de fútbol donde el lujo toca techo.",
+     "Los Globe Soccer Awards 2026 premiaron aquí a Mbappé y Lamine.",
+     "Ciudad de los Emiratos con el edificio más alto del mundo: ___."
+    ],
+    "res": "Los Globe Soccer Awards 2026 reúnen en los Emiratos a las grandes estrellas del fútbol, con Mbappé y Lamine Yamal entre los premiados.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/futbol/mbappe-lamine-pasando-joao-felix-lista-premiados-20261228190359-nt.html"
+   },
+   {
+    "a": "CLASICO",
+    "r": 4,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Partido que nunca es uno más.",
+     "Enfrenta en Liga a madridistas y azulgranas dos veces por temporada.",
+     "Así se llama el duelo Madrid-Barça por excelencia: El ___."
+    ],
+    "res": "Es el partido más seguido del fútbol español, el que enfrenta a Real Madrid y Barcelona y paraliza la conversación del país.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CAMISETA",
+    "r": 4,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "La que se suda, de verdad.",
+     "Prenda con dorsal y escudo que viste cada jugador.",
+     "Prenda deportiva con los colores del club: ___."
+    ],
+    "res": "Es la prenda que identifica al equipo con su escudo y sus colores, y que los rivales suelen intercambiar al acabar el partido.",
+    "m": "Trivial"
+   },
+   {
+    "a": "MOREIRA",
+    "r": 1,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Piloto que derrapó fuera de la pista.",
+     "Honda estudia medidas: dio positivo en alcoholemia tras un accidente en Lleida.",
+     "Diogo ___, piloto de MotoGP."
+    ],
+    "res": "El piloto Diogo Moreira da positivo en alcoholemia tras un accidente en Lleida y su marca estudia posibles medidas disciplinarias contra él.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/motociclismo/2026-12-28/honda-estudia-medidas-contra-el-piloto-de-motogp-diogo-moreira-positivo-en-la-prueba-de-alcoholemia-tras-sufrir-un-accidente-en-lleida.html"
+   },
+   {
+    "a": "PITARCH",
+    "r": 1,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Maletas hechas y banquillo olvidado.",
+     "Ganó el pulso a Mourinho y se marcha al Racing.",
+     "Thiago ___, joven futbolista del Real Madrid."
+    ],
+    "res": "El joven madridista se impone en el pulso con Mourinho por su futuro y deja el Real Madrid para marcharse al Racing.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/real-madrid/thiago-gana-pulso-mourinho-marcha-racing-20261228133457-nt.html"
+   },
+   {
+    "a": "PALAU",
+    "r": 2,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Palacio sin reina, con canasta.",
+     "El Real Madrid aplastó aquí al Barcelona en la Liga Endesa.",
+     "___ Blaugrana: pabellón del Barça de baloncesto."
+    ],
+    "res": "El Real Madrid golea al Barcelona en la Liga Endesa y la afición local le dedica una pañolada en su propio pabellón.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/baloncesto/liga-endesa/2026/12/27/6b31753ee4d4d8ad288b4575.html"
+   },
+   {
+    "a": "PRANAV",
+    "r": 2,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Un peón que acaba destronando reyes.",
+     "Destronó a Carlsen y ganó el Mundial de rápidas.",
+     "Nombre de pila del ajedrecista Venkatesh: ___."
+    ],
+    "res": "El ajedrecista Pranav Venkatesh se proclama campeón del mundo de partidas rápidas y arrebata el título a Magnus Carlsen, hasta ahora dominador.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/mas-deporte/2026/12/28/6b32b31221efa0167e8b4599.html"
+   },
+   {
+    "a": "KENIA",
+    "r": 0,
+    "c": 4,
+    "d": "D",
+    "p": [
+     "Aquí hacer trampas en pista costará barrotes.",
+     "Castigará con penas de cárcel a los atletas que se dopen.",
+     "País africano del Gran Valle del Rift, célebre por sus maratonianos: ___."
+    ],
+    "res": "El país africano de los grandes fondistas endurece su lucha contra el dopaje: los atletas que se dopen podrán acabar en prisión.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/kenia-castigara-penas-carcel-atletas-dopen-20261228132931-nt.html"
+   },
+   {
+    "a": "LESIONES",
+    "r": 8,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Parte médico, parte de guerra.",
+     "Se contabilizan 1.221 en la Liga, récord en el fútbol europeo.",
+     "Problemas físicos que dejan a los jugadores de baja: ___."
+    ],
+    "res": "La Liga firma un récord europeo de partes médicos, y vuelve el debate sobre la protección de los futbolistas y sus derechos.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/futbol/2026/12/28/6b2a4b7de4d4d870048b4577.html"
+   },
+   {
+    "a": "OFFSIDE",
+    "r": 10,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Pasarse de listo ante el abanderado.",
+     "Anglicismo que se pita cuando el delantero se adelanta al último defensor.",
+     "Fuera de juego, en inglés: ___."
+    ],
+    "res": "Es la infracción del atacante que recibe el balón por delante del último defensor, y el línea la señala con el banderín.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
