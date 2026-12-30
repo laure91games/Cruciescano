@@ -4658,5 +4658,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-30",
+  "t": "Deporte · 30 dic",
+  "nota": "Deporte del miércoles 30 de diciembre de 2026",
+  "w": [
+   {
+    "a": "WARRIORS",
+    "r": 0,
+    "c": 0,
+    "d": "D",
+    "p": [
+     "Bélicos de la bahía, ahora con torre nueva.",
+     "Cambian a Green y Porzingis por Anthony Davis, procedente de Washington.",
+     "Equipo NBA de San Francisco, el de Stephen Curry: Golden State ___."
+    ],
+    "res": "Davis llega a los Warriors desde Washington a cambio de Green y Porzingis, un traspaso que sacude la NBA a mitad de temporada.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/baloncesto/2026-12-29/los-golden-state-warriors-fichan-a-anthony-davis-procedente-de-los-wizards-a-cambio-de-draymond-green-y-kristap-porzingis.html"
+   },
+   {
+    "a": "FUTURES",
+    "r": 2,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Torneo donde el mañana ya juega hoy.",
+     "Los verdiblancos le ganaron 0-2 al Real Madrid en la final.",
+     "Torneo de cantera de LaLiga: LaLiga FC ___."
+    ],
+    "res": "El Betis gana al Madrid la final del torneo de cantera organizado por LaLiga y reafirma el peso de su fútbol base.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/real-betis-derrota-real-madrid-proclama-campeon-20261229210420-nts.html"
+   },
+   {
+    "a": "ZARRA",
+    "r": 7,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Premio para quien rompe redes sin romper nada.",
+     "Lamine Yamal lo recibió el mismo día que el Di Stéfano.",
+     "Trofeo al mejor goleador español, con apellido de delantero del Athletic: ___."
+    ],
+    "res": "Lamine Yamal se lleva dos galardones individuales de LaLiga en un mismo acto, señal de su peso en el Barcelona esta temporada.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/2026/12/29/6b33cfdee4d4d8732f8b4586.html"
+   },
+   {
+    "a": "SAWE",
+    "r": 7,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Corre tanto que el reloj pierde el aliento.",
+     "Es el primer hombre que rompe la barrera de las dos horas en maratón.",
+     "Sabastian ___, el atleta que ha reescrito los límites del cuerpo humano."
+    ],
+    "res": "Sabastian Sawe se convierte en el primer hombre por debajo de dos horas en maratón, reabriendo el debate sobre los límites físicos humanos.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/mas-deporte/2026/12/29/6b314a10e4d4d8d51a8b457a.html"
+   },
+   {
+    "a": "RIQUELME",
+    "r": 10,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Pone el dinero; otro pone el volante.",
+     "Se alía con Fernando Alonso para conquistar el Dakar 2027.",
+     "Enrique ___, empresario y apoyo económico del bicampeón de F1."
+    ],
+    "res": "Riquelme respalda como patrocinador la nueva aventura de Alonso en el Dakar 2027, con el objetivo declarado de conquistar la prueba.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/riquelme-alia-fernando-alonso-conquistar-dakar-2027-20261228170835-nt.html"
+   },
+   {
+    "a": "CAJASOL",
+    "r": 4,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Una caja que guarda sets, no ahorros.",
+     "Cayó 2-3 en la final de la Supercopa de España de voleibol.",
+     "Equipo sevillano de voleibol: Fundación ___."
+    ],
+    "res": "El equipo sevillano de voleibol cae en el quinto set de la final de la Supercopa de España y se queda sin el título.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/sevilla/fundacion-cajasol-voleibol-pierde-supercopa-espana-forma-20261229221546-nts.html"
+   },
+   {
+    "a": "LEEDS",
+    "r": 1,
+    "c": 4,
+    "d": "A",
+    "p": [
+     "Equipo que sube en la tabla sin ascensor.",
+     "Aplastó al Hull y quedó cuarto en la clasificación.",
+     "Club de Yorkshire que juega en Elland Road: ___ United."
+    ],
+    "res": "El Leeds golea al Hull con claridad y se instala en la cuarta plaza de la clasificación, consolidando un gran momento de forma.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/premier-league/cronica/2026/12/29/leeds-aplasta-hull-cuarto.html"
+   },
+   {
+    "a": "GRADA",
+    "r": 5,
+    "c": 10,
+    "d": "D",
+    "p": [
+     "Allí el público juega de local sin moverse.",
+     "Los hinchas la llenan y la hacen cantar.",
+     "Filas escalonadas de asientos en un estadio: la ___."
+    ],
+    "res": "Zona del estadio con asientos escalonados donde se sitúan los aficionados para animar al equipo y seguir el partido de cerca.",
+    "m": "Trivial"
+   },
+   {
+    "a": "MUNDIAL",
+    "r": 5,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Cuatro años de espera, un mes de locura.",
+     "Brasil lo ha ganado cinco veces, récord absoluto.",
+     "Copa del ___ de selecciones de fútbol."
+    ],
+    "res": "Es el torneo de selecciones de fútbol que se disputa cada cuatro años y reúne a la mayor audiencia deportiva del planeta.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CESPED",
+    "r": 0,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Se rapa antes del partido, pero no es pelo.",
+     "Natural o artificial, cubre el suelo de un estadio.",
+     "Hierba cuidada y rasa sobre la que se juega: el ___."
+    ],
+    "res": "Es la hierba, natural o artificial, que cubre el terreno de juego y condiciona la velocidad del balón y el tipo de partido.",
+    "m": "Trivial"
+   }
+  ]
  }
 ]
