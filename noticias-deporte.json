@@ -4802,5 +4802,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2026-12-31",
+  "t": "Deporte · 31 dic",
+  "nota": "Deporte del jueves 31 de diciembre de 2026",
+  "w": [
+   {
+    "a": "TEJADA",
+    "r": 8,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Quien está en suspenso no puede pedalear tranquilo.",
+     "Rompe su silencio tras su suspensión provisional: su futuro es incierto.",
+     "Ciclista colombiano suspendido provisionalmente: Harold ___."
+    ],
+    "res": "El ciclista Harold Tejada habla por primera vez tras ser suspendido de forma provisional y admite que su futuro deportivo es incierto.",
+    "m": "Marca",
+    "u": "https://www.marca.com/ciclismo/2026/12/30/harold-tejada-rompe-silencio-suspension-provisional-mi-futuro-deportivo-incierto.html"
+   },
+   {
+    "a": "BOGEY",
+    "r": 5,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Cine clásico no es: aquí ves sufrir al golfista.",
+     "Se anota cuando necesitas un golpe más que el par.",
+     "Golpe sobre par en un hoyo de golf; lo contrario del birdie: ___."
+    ],
+    "res": "Un bogey es un golpe por encima del par en un hoyo de golf; el término contrasta con el birdie, un golpe menos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "BODHANA",
+    "r": 5,
+    "c": 1,
+    "d": "A",
+    "p": [
+     "Su nombre suena a hechizo; su juego, a jaque mate.",
+     "Fue subcampeona del mundo de ajedrez relámpago con solo 11 años.",
+     "Nombre de pila de la joven prodigio Sivanandan, nueva promesa del tablero: ___."
+    ],
+    "res": "Bodhana Sivanandan, con 11 años, logra el subcampeonato mundial de ajedrez relámpago y se presenta como nuevo talento del tablero.",
+    "m": "El País",
+    "u": "https://elpais.com/ajedrez/actualidad/2026-12-30/bodhana-sivanandan-el-nuevo-portento-del-ajedrez-subcampeona-del-mundo-a-los-11-anos-de-la-modalidad-relampago.html"
+   },
+   {
+    "a": "LATERAL",
+    "r": 4,
+    "c": 7,
+    "d": "D",
+    "p": [
+     "Corre por la banda y a veces también por la espalda.",
+     "Defensa que sube por la banda; su saque se hace con las manos.",
+     "Jugador que ocupa la banda en defensa: ___ derecho o izquierdo."
+    ],
+    "res": "El lateral cubre la banda, defiende y ataca; es una posición clave del fútbol moderno, con subidas constantes por el costado.",
+    "m": "Trivial"
+   },
+   {
+    "a": "CAICEDO",
+    "r": 0,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Abre la lata y también la cuenta.",
+     "Marcó el primero del Chelsea en su partido de Premier de este miércoles.",
+     "Centrocampista ecuatoriano del Chelsea: Moisés ___."
+    ],
+    "res": "Moisés Caicedo adelanta al Chelsea en un partido de Premier League, la competición que no se detiene en plenas fiestas navideñas.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/premier-league/2026/12/30/01-0106-20261230-40-8.html"
+   },
+   {
+    "a": "RFEF",
+    "r": 8,
+    "c": 7,
+    "d": "A",
+    "p": [
+     "Cuatro letras que ahora piden un buen cortafuegos.",
+     "Ha sufrido un ciberataque, según informan Marca y ABC.",
+     "Siglas de la Real Federación Española de Fútbol: ___."
+    ],
+    "res": "La federación española de fútbol sufre un ciberataque que obliga a denunciar el acceso a sus sistemas y pone en alerta a los clubes.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/2026/12/30/ciberataque-rfef-federacion-denuncia-acceso-sistema-gestion-licencias-fenix.html"
+   },
+   {
+    "a": "RINS",
+    "r": 2,
+    "c": 2,
+    "d": "A",
+    "p": [
+     "Gira en moto y ahora también de pasaporte.",
+     "Renuncia a la nacionalidad española para ser andorrano.",
+     "Piloto de MotoGP que competirá como andorrano: Álex ___."
+    ],
+    "res": "El piloto de MotoGP Álex Rins deja la nacionalidad española para pasar a ser andorrano, una decisión poco habitual en el deporte.",
+    "m": "Marca",
+    "u": "https://www.marca.com/motor/motogp/2026/12/30/alex-rins-renuncia-nacionalidad-espanola-andorrano.html"
+   },
+   {
+    "a": "ESCUADRA",
+    "r": 1,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Regla y cartabón no meten goles; esto sí.",
+     "Rincón superior, donde cuelgan los golazos y los pintores.",
+     "Ángulo de la portería donde el balón es imparable: la ___."
+    ],
+    "res": "La escuadra es el ángulo entre poste y larguero, el rincón más difícil para el portero y donde más lucen los goles.",
+    "m": "Trivial"
+   },
+   {
+    "a": "VANAERT",
+    "r": 4,
+    "c": 9,
+    "d": "D",
+    "p": [
+     "Su apellido huele a campo, pero su terreno es el barro.",
+     "Hizo una exhibición en el barro de Diegem, en ciclocrós.",
+     "Ciclista belga, rival de Mathieu van der Poel en el barro: Wout ___."
+    ],
+    "res": "El ciclista belga firma una exhibición sobre el barro de Diegem, en una de las pruebas navideñas del calendario de ciclocrós.",
+    "m": "Marca",
+    "u": "https://www.marca.com/ciclismo/2026/12/30/exhibicion-aert-barro-diegem.html"
+   },
+   {
+    "a": "EFES",
+    "r": 1,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Siglas de un equipo que no pierde el aliento… ni el partido.",
+     "Tumbó al Barcelona de Sekulic en Estambul, en la jornada 20 de la Euroliga.",
+     "Club turco de baloncesto de Estambul: Anadolu ___."
+    ],
+    "res": "El Barça de baloncesto cae en Estambul ante el Efes en la Euroliga y deja a su entrenador Sekulic contra las cuerdas.",
+    "m": "El País",
+    "u": "https://elpais.com/deportes/baloncesto/2026-12-30/el-barcelona-de-sekulic-agoniza-en-estambul-tras-caer-ante-el-efes.html"
+   }
+  ]
  }
 ]
