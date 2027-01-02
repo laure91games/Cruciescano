@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-01T21:36:33+00:00",
+ "generado": "2027-01-02T14:22:49+00:00",
  "estado": [
   {
    "tema": "politica",
@@ -19,7 +19,7 @@
    "tema": "politica",
    "medio": "El Mundo",
    "url": "https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml",
-   "n": 54,
+   "n": 56,
    "ok": true
   },
   {
@@ -33,21 +33,21 @@
    "tema": "deporte",
    "medio": "ABC",
    "url": "https://www.abc.es/rss/2.0/deportes/",
-   "n": 24,
+   "n": 22,
    "ok": true
   },
   {
    "tema": "deporte",
    "medio": "El Mundo",
    "url": "https://e00-elmundo.uecdn.es/elmundodeporte/rss/portada.xml",
-   "n": 60,
+   "n": 61,
    "ok": true
   },
   {
    "tema": "deporte",
    "medio": "Marca",
    "url": "https://www.marca.com/rss/portada.xml",
-   "n": 70,
+   "n": 69,
    "ok": true
   },
   {
@@ -62,11 +62,39 @@
    "tema": "deporte",
    "medio": "As",
    "url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/portada",
-   "n": 58,
+   "n": 62,
    "ok": true
   }
  ],
  "noticias": [
+  {
+   "tema": "politica",
+   "medio": "El País",
+   "t": "La intensa agenda judicial marca el arranque de la nueva legislatura con el PSOE en el disparadero",
+   "u": "https://elpais.com/espana/2027-01-02/la-intensa-agenda-judicial-marca-el-arranque-de-la-nueva-legislatura-con-el-psoe-en-el-disparadero.html",
+   "f": "Sat, 02 Jan 2027 04:30:01 GMT"
+  },
+  {
+   "tema": "politica",
+   "medio": "El País",
+   "t": "Feijóo pide “contención” tras el ataque a Irán sin mencionar a Trump, EE UU e Israel",
+   "u": "https://elpais.com/espana/2027-01-02/feijoo-pide-contencion-tras-el-ataque-a-iran-sin-mencionar-a-trump-ee-uu-e-israel.html",
+   "f": "Sat, 02 Jan 2027 14:15:52 GMT"
+  },
+  {
+   "tema": "politica",
+   "medio": "El País",
+   "t": "El veto del PP a Bildu enfrenta al PSOE con sus antiguos socios",
+   "u": "https://elpais.com/espana/2027-01-02/el-veto-del-pp-a-bildu-enfrenta-al-psoe-con-sus-antiguos-socios.html",
+   "f": "Sat, 02 Jan 2027 04:30:01 GMT"
+  },
+  {
+   "tema": "politica",
+   "medio": "El País",
+   "t": "Cómo han ido cambiando las reglas de juego del Congreso",
+   "u": "https://elpais.com/espana/2027-01-02/como-han-ido-cambiando-las-reglas-del-poder-en-el-congreso.html",
+   "f": "Sat, 02 Jan 2027 04:30:01 GMT"
+  },
   {
    "tema": "politica",
    "medio": "El País",
@@ -139,241 +167,220 @@
   },
   {
    "tema": "politica",
-   "medio": "El País",
-   "t": "El juez Ignacio de Torres Guajardo, un karateka de cinturón negro al frente del juicio contra Begoña Gómez",
-   "u": "https://elpais.com/espana/2026-12-30/el-juez-ignacio-de-torres-guajardo-un-karateka-de-cinturon-negro-al-frente-del-juicio-contra-begona-gomez.html",
-   "f": "Wed, 30 Dec 2026 04:30:01 GMT"
-  },
-  {
-   "tema": "politica",
-   "medio": "El País",
-   "t": "El juez deja al borde del banquillo a un capitán de la Guardia Civil acusado de ayudar a colar alijos de cocaína por el puerto de Valencia",
-   "u": "https://elpais.com/espana/2026-12-30/el-juez-deja-al-borde-del-banquillo-a-un-capitan-de-la-guardia-civil-que-ayudo-a-colar-grandes-alijos-de-cocaina-por-el-puerto-de-valencia.html",
-   "f": "Wed, 30 Dec 2026 12:47:48 GMT"
-  },
-  {
-   "tema": "politica",
-   "medio": "El País",
-   "t": "España y Francia acuerdan con la aseguradora del ‘Prestige’ zanjar las reclamaciones 24 años después",
-   "u": "https://elpais.com/espana/galicia/2026-12-30/espana-y-francia-acuerdan-con-la-aseguradora-del-prestige-zanjar-las-reclamaciones-24-anos-despues.html",
-   "f": "Wed, 30 Dec 2026 09:05:50 GMT"
-  },
-  {
-   "tema": "politica",
-   "medio": "El País",
-   "t": "Esteban Beltrán, poeta y director de Amnistía Internacional: “El gobierno de PP y Vox puede significar un retroceso en derechos humanos”",
-   "u": "https://elpais.com/espana/2026-12-30/esteban-beltran-poeta-y-director-de-amnistia-internacional-el-gobierno-de-pp-y-vox-puede-significar-un-retroceso-en-derechos-humanos.html",
-   "f": "Wed, 30 Dec 2026 04:30:01 GMT"
+   "medio": "ABC",
+   "t": "El viento y el terreno complican el control del incendio de Vélez de Benaudalla, que deja ya casi 400 desalojados",
+   "u": "https://www.abc.es/espana/andalucia/granada/viento-terreno-complican-control-incendio-velez-benaudalla-20270102144314-nts.html",
+   "f": "Sat, 02 Jan 2027 15:13:04 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Declarado un incendio forestal en un paraje de Vélez de Benaudalla, en Granada",
-   "u": "https://www.abc.es/espana/andalucia/granada/declarado-incendio-forestal-paraje-velez-benaudalla-granada-20270101201430-nts.html",
-   "f": "Fri, 01 Jan 2027 22:06:48 +0100"
+   "t": "Feijóo pide «contención» para «evitar una nueva escalada regional» ante la ofensiva de EE.UU. en Irán",
+   "u": "https://www.abc.es/espana/armengol-critica-ofensiva-eeuu-iran-podemos-aceptar-20270102113535-nt.html",
+   "f": "Sat, 02 Jan 2027 15:13:00 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "El diputado regional del PP Dani Molina, distinguido con la Medalla de Oro al Mérito Deportivo",
-   "u": "https://www.abc.es/espana/castilla-la-mancha/diputado-regional-pp-dani-molina-distinguido-medalla-20270101210416-nt.html",
-   "f": "Fri, 01 Jan 2027 21:35:05 +0100"
+   "t": "Iván Ania vaticina un recambio para Eder García en el mercado invernal: «Vamos a necesitar altas»",
+   "u": "https://www.abc.es/espana/andalucia/cordoba/cordoba-cf/ivan-ania-vaticina-recambio-eder-garcia-mercado-20270102133709-nts.html",
+   "f": "Sat, 02 Jan 2027 15:01:08 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Canal Sur se cuela en la Navidad de Carlos Alcaraz y su familia",
-   "u": "https://www.abc.es/espana/andalucia/canal-sur-cuela-navidad-carlos-alcaraz-20270101212720-nts.html",
-   "f": "Fri, 01 Jan 2027 21:29:44 +0100"
+   "t": "Educación defiende la «neutralidad ideológica» tras los expedientes en el IES Antón Fraguas: «No es un capricho»",
+   "u": "https://www.abc.es/espana/galicia/educacion-defiende-neutralidad-ideologica-tras-expedientes-ies-20270102145459-nt.html",
+   "f": "Sat, 02 Jan 2027 14:56:05 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Interceptan un dron que volaba ilegalmente entre viviendas en el espacio protegido de Melilla",
-   "u": "https://www.abc.es/espana/andalucia/interceptan-dron-volaba-ilegalmente-viviendas-espacio-protegido-20270101190047-nts.html",
-   "f": "Fri, 01 Jan 2027 21:08:26 +0100"
+   "t": "El PSCL exige «responsabilidades» a Mañueco por la «catastrófica» gestión del Centro del Lobo, «salvado entre comillas»",
+   "u": "https://www.abc.es/espana/castilla-leon/pscl-exige-responsabilidades-manueco-gestion-centro-lobo-20270102144024-nt.html",
+   "f": "Sat, 02 Jan 2027 14:42:29 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Un terremoto de magnitud 3,3 con epicentro en Ogíjares sacude Granada y otras localidades cercanas",
-   "u": "https://www.abc.es/espana/andalucia/granada/terremoto-magnitud-epicentro-ogijares-sacude-granada-localidades-20270101210124-nts.html",
-   "f": "Fri, 01 Jan 2027 21:08:01 +0100"
+   "t": "Emergencias pide evitar los desplazamientos a la Sierra ante un temporal «muy complicado»",
+   "u": "https://www.abc.es/espana/madrid/emergencias-pide-evitar-desplazamientos-sierra-ante-temporal-20270102144114-nt.html",
+   "f": "Sat, 02 Jan 2027 14:41:14 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Un negro 2026 vuelve a elevar las víctimas de tráfico: un muerto cada tres días",
-   "u": "https://www.abc.es/espana/castilla-leon/negro-2026-vuelve-elevar-victimas-trafico-muerto-20261228210637-nt.html",
-   "f": "Fri, 01 Jan 2027 21:06:37 +0100"
+   "t": "Velázquez reforzará la plantilla del Ayuntamiento de Toledo tras renunciar a su sueldo municipal",
+   "u": "https://www.abc.es/espana/castilla-la-mancha/toledo/velazquez-reforzara-plantilla-ayuntamiento-toledo-tras-renunciar-20270102140859-nt.html",
+   "f": "Sat, 02 Jan 2027 14:40:10 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Cuando los juegos de rol se cuelan en la escena del crimen",
-   "u": "https://www.abc.es/espana/juegos-rol-cuelan-escena-crimen-20270101010257-nt.html",
-   "f": "Fri, 01 Jan 2027 21:05:21 +0100"
+   "t": "La Cabalgata de Reyes estrena una carroza inspirada en los nuevos trenes de Metro y una fábrica de elfos",
+   "u": "https://www.abc.es/espana/madrid/carroza-inspirada-nuevos-trenes-metro-fabrica-elfos-20270102142857-nt.html",
+   "f": "Sat, 02 Jan 2027 14:28:57 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Alma, la primera bebé de 2027 en Castilla y León, nace en Segovia",
-   "u": "https://www.abc.es/espana/castilla-leon/sara-primera-bebe-2027-provincia-burgos-20270101105238-nt.html",
-   "f": "Fri, 01 Jan 2027 20:52:27 +0100"
+   "t": "SkyFest Benidorm llena de estrellas su cartel de 2027: Alejandro Sanz, Rick Astley y El Barrio",
+   "u": "https://www.abc.es/espana/comunidad-valenciana/alicante/skyfest-benidorm-llena-estrellas-cartel-2027-alejandro-20270102135354-nt.html",
+   "f": "Sat, 02 Jan 2027 13:54:38 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Aaron, primogénito de Mostafa y Loubna, es el primer bebé andaluz de 2027 tras nacer un minuto después de las uvas en Almería",
-   "u": "https://www.abc.es/espana/andalucia/aaron-primogenito-mostafa-loubna-primer-recien-andaluz-20270101120222-nts.html",
-   "f": "Fri, 01 Jan 2027 20:50:53 +0100"
+   "t": "El 2027 arranca con el juicio contra Begoña Gómez en el horizonte y la imputación del PSOE y Pedro Sánchez en el aire",
+   "u": "https://www.abc.es/espana/2027-arranca-juicio-begona-gomez-horizonte-imputacion-20270102015920-nt.html",
+   "f": "Sat, 02 Jan 2027 13:52:25 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Los Reyes Magos harán parada en El Arcángel para recoger las cartas de los pequeños cordobesistas",
-   "u": "https://www.abc.es/espana/andalucia/cordoba/cordoba-cf/reyes-magos-haran-parada-arcangel-recoger-cartas-20270101203529-nts.html",
-   "f": "Fri, 01 Jan 2027 20:35:29 +0100"
+   "t": "La línea contra la violencia de género bate su récord de llamadas en diez años",
+   "u": "https://www.abc.es/espana/castilla-la-mancha/linea-gratuita-violencia-genero-registra-mayor-cifra-20270102134728-nt.html",
+   "f": "Sat, 02 Jan 2027 13:49:58 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "El Córdoba CF abre las puertas de El Arcángel para su primer entrenamiento del año ante la afición",
-   "u": "https://www.abc.es/espana/andalucia/cordoba/cordoba-cf/cordoba-abre-puertas-arcangel-primer-entrenamiento-ano-20270101203519-nts.html",
-   "f": "Fri, 01 Jan 2027 20:35:20 +0100"
+   "t": "Josep Lluís Gramona, el hombre que enseñó al cava a envejecer",
+   "u": "https://www.abc.es/espana/cataluna/josep-lluis-gramona-hombre-enseno-cava-envejecer-20270102113610-nt.html",
+   "f": "Sat, 02 Jan 2027 13:45:05 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Soria abre el centenario del 27 con el reparto de 300 latas de poemas en la calle",
-   "u": "https://www.abc.es/espana/castilla-leon/soria-abre-centenario-reparto-300-latas-poemas-20270101201705-nt.html",
-   "f": "Fri, 01 Jan 2027 20:17:32 +0100"
+   "t": "Canal Sur cierra 2026 con un 9,4% de cuota de pantalla, a una décima de su mejor resultado de los últimos 13 años",
+   "u": "https://www.abc.es/espana/andalucia/canal-sur-cierra-2026-cuota-pantalla-decima-20270102134120-nts.html",
+   "f": "Sat, 02 Jan 2027 13:42:31 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Una denuncia en Galicia destapa una ciberestafa de más de 610.000 euros a una veintena de víctimas",
-   "u": "https://www.abc.es/espana/galicia/denuncia-galicia-destapa-ciberestafa-610000-euros-veintena-20270101195057-nt.html",
-   "f": "Fri, 01 Jan 2027 19:55:12 +0100"
+   "t": "Más de 4.000 personas siguen de fiesta en una 'rave' ilegal en Lérida desde la Nochevieja",
+   "u": "https://www.abc.es/espana/cataluna/4000-personas-siguen-fiesta-rave-ilegal-lerida-20270102132031-nt.html",
+   "f": "Sat, 02 Jan 2027 13:32:47 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Multan al cantante de la fiesta de Nochevieja en Gandía por trepar a una estatua",
-   "u": "https://www.abc.es/espana/comunidad-valenciana/multan-cantante-fiesta-nochevieja-gandia-trepar-estatua-20270101192849-nt.html",
-   "f": "Fri, 01 Jan 2027 19:40:05 +0100"
+   "t": "Paloma, madre de 15 hijos y premiada por Ayuso: «He tenido que saltar muchos obstáculos, siempre con la ayuda de mi marido y de Dios»",
+   "u": "https://www.abc.es/espana/madrid/paloma-madre-hijos-premiada-ayuso-saltar-obstaculos-20270102100000-nt.html",
+   "f": "Sat, 02 Jan 2027 13:29:01 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Agricultura garantiza el futuro del Centro del Urogallo y niega despidos en la Fundación Patrimonio Natural",
-   "u": "https://www.abc.es/espana/castilla-leon/agricultura-garantiza-futuro-centro-urogallo-niega-despidos-20270101142718-nt.html",
-   "f": "Fri, 01 Jan 2027 19:36:09 +0100"
+   "t": "Las intensas lluvias y fuertes rachas de viento pone en alerta a seis provincias de Castilla y León",
+   "u": "https://www.abc.es/espana/castilla-leon/intensas-lluvias-fuertes-rachas-viento-pone-alerta-20270102132851-nt.html",
+   "f": "Sat, 02 Jan 2027 13:28:52 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Los bomberos hallan muerto a un anciano en su piso incendiado en La Coruña",
-   "u": "https://www.abc.es/espana/galicia/bomberos-encuentran-persona-muerta-edificio-incendiado-coruna-20270101104948-nt.html",
-   "f": "Fri, 01 Jan 2027 19:31:47 +0100"
+   "t": "Los vecinos del Distrito Sur denuncian que llevan mes y medio sin luz en dos calles: «Genera inseguridad»",
+   "u": "https://www.abc.es/espana/andalucia/cordoba/vecinos-distrito-sur-denuncian-llevan-mes-medio-20270102132541-nts.html",
+   "f": "Sat, 02 Jan 2027 13:25:42 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Los Mossos controlan los accesos a una 'rave' a las afueras de la Granja d'Escarp (Lérida)",
-   "u": "https://www.abc.es/espana/cataluna/mossos-controlan-accesos-rave-afueras-granja-descarp-20270101192205-nt.html",
-   "f": "Fri, 01 Jan 2027 19:22:05 +0100"
+   "t": "Dos detenidos por robar a clientes de supermercados con el método de la 'siembra' en Madrid y Toledo",
+   "u": "https://www.abc.es/espana/madrid/dos-detenidos-robar-clientes-supermercados-metodo-siembra-20270102131559-nt.html",
+   "f": "Sat, 02 Jan 2027 13:23:13 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "2027 empieza en Madrid con rebajas fiscales y subidas del agua y los taxis",
-   "u": "https://www.abc.es/espana/madrid/2027-empieza-madrid-rebajas-fiscales-subidas-agua-20270101184111-nt.html",
-   "f": "Fri, 01 Jan 2027 19:20:10 +0100"
+   "t": "La Xunta activa el Plan Inungal en toda Galicia ante la previsión de lluvias intensas",
+   "u": "https://www.abc.es/espana/galicia/xunta-activa-plan-inungal-galicia-ante-prevision-20270102113518-nt.html",
+   "f": "Sat, 02 Jan 2027 12:59:04 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Una de las profesoras expedientadas en Santiago editó y difundió el vídeo de los alumnos con la bandera independentista gallega",
-   "u": "https://www.abc.es/espana/galicia/profesoras-expedientadas-santiago-edito-difundio-video-alumnos-20270101191010-nt.html",
-   "f": "Fri, 01 Jan 2027 19:10:55 +0100"
+   "t": "El Bono 'Recuperem Turisme 2026' beneficia a 79.000 personas afectadas por la dana de 2024",
+   "u": "https://www.abc.es/espana/comunidad-valenciana/bono-recuperem-turisme-2026-beneficia-79000-personas-20270102124412-nt.html",
+   "f": "Sat, 02 Jan 2027 12:44:12 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Castilla-La Mancha llevará 33 funciones de teatro gratuitas a los pueblos afectados por la despoblación",
-   "u": "https://www.abc.es/espana/castilla-la-mancha/castillala-mancha-llevara-funciones-teatro-gratuitas-pueblos-20270101185151-nt.html",
-   "f": "Fri, 01 Jan 2027 18:51:51 +0100"
+   "t": "Castilla-La Mancha modifica su calendario de vacunación con tres novedades para 2027",
+   "u": "https://www.abc.es/espana/castilla-la-mancha/castillala-mancha-modifica-calendario-vacunacion-tres-novedades-20261228114410-nt.html",
+   "f": "Sat, 02 Jan 2027 12:15:13 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "La borrasca Eric azotará este sábado Albacete, Cuenca y Guadalajara con fuertes vientos",
-   "u": "https://www.abc.es/espana/castilla-la-mancha/borrasca-eric-azotara-sabado-albacete-cuenca-guadalajara-20270101183924-nt.html",
-   "f": "Fri, 01 Jan 2027 18:39:25 +0100"
+   "t": "El ciberataque a la DGT dejó hasta 400 coches pendientes de matricular en Toledo",
+   "u": "https://www.abc.es/espana/castilla-la-mancha/toledo/ciberataque-dgt-dejo-400-coches-pendientes-matricular-20261230114022-nt.html",
+   "f": "Sat, 02 Jan 2027 12:11:26 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "El calendario laboral de 2027 en Andalucía: tres fines de semana largos y dos oportunidades de superpuente en otoño",
-   "u": "https://www.abc.es/espana/andalucia/calendario-laboral-2027-andalucia-tres-fines-semana-20270101183231-nts.html",
-   "f": "Fri, 01 Jan 2027 18:35:31 +0100"
+   "t": "El Consejo de Enfermería de Castilla y León advierte de la necesidad de incorporar 6.000 profesionales",
+   "u": "https://www.abc.es/espana/castilla-leon/consejo-enfermeria-castilla-leon-advierte-necesidad-incorporar-20270102115811-nt.html",
+   "f": "Sat, 02 Jan 2027 11:58:58 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Torrijos renovará su estación de autobuses con una sala de espera y aseos adaptados",
-   "u": "https://www.abc.es/espana/castilla-la-mancha/toledo/pueblos/torrijos-renovara-estacion-autobuses-sala-espera-aseos-20270101183047-nt.html",
-   "f": "Fri, 01 Jan 2027 18:30:47 +0100"
+   "t": "El belén más peculiar de Valladolid: inspirado en el surrealismo de Dalí",
+   "u": "https://www.abc.es/espana/castilla-leon/surrealismo-dali-inspira-tradicional-belen-colegio-valladolid-20270101113907-nt.html",
+   "f": "Sat, 02 Jan 2027 11:39:07 +0100"
   },
   {
    "tema": "politica",
    "medio": "ABC",
-   "t": "Una empresa alicantina instala 500 pistas de pádel con diseño 3D y un 98% de exportación",
-   "u": "https://www.abc.es/espana/comunidad-valenciana/alicante/empresa-alicantina-instala-500-pistas-padel-diseno-20270101173328-nt.html",
-   "f": "Fri, 01 Jan 2027 18:19:11 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "ABC",
-   "t": "Primer joven acuchillado del año, a manos de un grupo en el Ensanche de Vallecas",
-   "u": "https://www.abc.es/espana/madrid/primer-joven-acuchillado-ano-manos-grupo-ensanche-20270101173634-nt.html",
-   "f": "Fri, 01 Jan 2027 18:15:25 +0100"
+   "t": "La Junta incorpora la creatividad y la educación emocional a las aulas de 18 centros educativos de Castilla y León",
+   "u": "https://www.abc.es/espana/castilla-leon/junta-incorpora-creatividad-educacion-emocional-aulas-centros-20270102113618-nt.html",
+   "f": "Sat, 02 Jan 2027 11:37:35 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Los barones del PP cierran filas con el \"tiempo nuevo\" ante sus comicios de mayo",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b369c59e4d4d86c618b4574.html",
-   "f": "Thu, 31 Dec 2026 21:48:10 +0100"
+   "t": "Feijóo pide \"contención\" y una \"negociación real\" que impida a Irán tener armas nucleares",
+   "u": "https://www.elmundo.es/espana/2027/01/02/6b38d53121efa0bd518b457c.html",
+   "f": "Sat, 02 Jan 2027 12:14:59 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Los nacionalistas torpedean la ronda de Feijóo tras el cambio de 'veto' para la investidura: de Vox a Bildu",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b369581fc6c83935a8b45d4.html",
-   "f": "Thu, 31 Dec 2026 19:09:51 +0100"
+   "t": "El mapa del ya diezmado poder territorial que el PSOE defenderá el 23-M: \"Nos jugamos la palanca con la que levantar al partido\"",
+   "u": "https://www.elmundo.es/espana/2027/01/02/6b21674a21efa0c4028b459d.html",
+   "f": "Sat, 02 Jan 2027 01:53:12 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Una oposición muda",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b369353fc6c8377718b4585.html",
-   "f": "Thu, 31 Dec 2026 20:31:55 +0100"
+   "t": "Un Plan Nacional del Agua en los 100 días del nuevo Gobierno, \"con rigor y criterios técnicos\"",
+   "u": "https://www.elmundo.es/comunidad-valenciana/2027/01/01/6b37d219e4d4d8cf398b45aa.html",
+   "f": "Fri, 01 Jan 2027 21:33:55 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "El PSOE azuza al PNV y Coalición Canaria contra el nuevo Gobierno por el \"desprecio absoluto\" y la \"falta de respeto\" del PP",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b3697d7e85ece6c1b8b456f.html",
-   "f": "Thu, 31 Dec 2026 19:06:37 +0100"
+   "t": "Tres de cada cuatro votantes de Abascal piden que Vox entre en el Gobierno del PP",
+   "u": "https://www.elmundo.es/espana/encuestas/2027/01/01/6b3791b4fc6c83435d8b456e.html",
+   "f": "Fri, 01 Jan 2027 22:43:58 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Ni los millones de la UE ni la buena sintonía de Moncloa: Marruecos sigue teniendo la llave de la frontera sur",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b3551f2fc6c83d4158b45bd.html",
-   "f": "Thu, 31 Dec 2026 00:00:18 +0100"
+   "t": "Más del 85% de los votantes de PP y Vox confían en Álvarez de Toledo para presidir el Congreso",
+   "u": "https://www.elmundo.es/espana/encuestas/2027/01/01/6b3793adfdddffe12c8b45c3.html",
+   "f": "Fri, 01 Jan 2027 22:41:37 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
+   "t": "Una media de 240 alumnos solicita cada curso desde 2020 cambiar de género en las aulas andaluzas",
+   "u": "https://www.elmundo.es/andalucia/2027/01/02/6b368bb3fc6c837e7a8b458c.html",
+   "f": "Sat, 02 Jan 2027 01:41:02 +0100"
   },
   {
    "tema": "politica",
@@ -392,23 +399,51 @@
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "El PP denuncia la reducción de agentes de Policía y Guardia Civil en Ceuta",
-   "u": "https://www.elmundo.es/espana/2027/01/01/6b3798bd21efa0f77b8b45ab.html",
-   "f": "Fri, 01 Jan 2027 13:44:28 +0100"
+   "t": "Radiografía de los homicidios en Madrid: un 21% más de crímenes, tres de cada cuatro esclarecidos y el doble de asesinatos machistas",
+   "u": "https://www.elmundo.es/madrid/2026/12/31/6b34d3fee4d4d8000b8b4585.html",
+   "f": "Fri, 01 Jan 2027 03:06:49 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "Covite advierte que los 258 actos de apoyo a ETA en 2026 son el \"caldo de cultivo\" de los nuevos actos de violencia en Euskadi",
-   "u": "https://www.elmundo.es/pais-vasco/2026/12/30/6b34f654fdddffce758b45a1.html",
-   "f": "Wed, 30 Dec 2026 13:43:25 +0100"
+   "t": "Los nacionalistas torpedean la ronda de Feijóo tras el cambio de 'veto' para la investidura: de Vox a Bildu",
+   "u": "https://www.elmundo.es/espana/2026/12/31/6b369581fc6c83935a8b45d4.html",
+   "f": "Thu, 31 Dec 2026 19:09:51 +0100"
   },
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "El 69% cree que el castrismo caerá por la presión de EEUU, pero sólo el 25% defiende apoyar a Trump",
-   "u": "https://www.elmundo.es/espana/encuestas/2026/12/31/6b369082e85ece8b2d8b4578.html",
-   "f": "Thu, 31 Dec 2026 19:10:26 +0100"
+   "t": "El PSOE azuza al PNV y Coalición Canaria contra el nuevo Gobierno por el \"desprecio absoluto\" y la \"falta de respeto\" del PP",
+   "u": "https://www.elmundo.es/espana/2026/12/31/6b3697d7e85ece6c1b8b456f.html",
+   "f": "Thu, 31 Dec 2026 19:06:37 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
+   "t": "La inmigración preocupa más a los votantes de PP y Vox que el acceso a la vivienda",
+   "u": "https://www.elmundo.es/espana/encuestas/2027/01/01/6b379334fdddffdb0e8b459f.html",
+   "f": "Fri, 01 Jan 2027 22:43:50 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
+   "t": "Una oposición muda",
+   "u": "https://www.elmundo.es/espana/2026/12/31/6b369353fc6c8377718b4585.html",
+   "f": "Thu, 31 Dec 2026 20:31:55 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
+   "t": "La ESO se devalúa con cada vez más titulados pero con peor nivel académico: \"Alumnos de 16 años tienen dificultades para comprender un texto\"",
+   "u": "https://www.elmundo.es/espana/2027/01/01/6b36af42fdddff60368b4587.html",
+   "f": "Fri, 01 Jan 2027 22:41:18 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
+   "t": "La desesperación atenaza a toda la izquierda (más o menos) española tras perder 2,6 millones de fieles y encara ya meses críticos para su refundación",
+   "u": "https://www.elmundo.es/espana/2027/01/01/6b2d0472e85ecef53e8b457a.html",
+   "f": "Fri, 01 Jan 2027 21:38:07 +0100"
   },
   {
    "tema": "politica",
@@ -420,16 +455,9 @@
   {
    "tema": "politica",
    "medio": "El Mundo",
-   "t": "La fiebre por China moviliza a ministros y otras autoridades en un flujo continuo",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b35594ee85ece7c538b4591.html",
-   "f": "Thu, 31 Dec 2026 00:00:17 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "El 2027, sin filtro",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b355d76e9cf4a74088b4588.html",
-   "f": "Thu, 31 Dec 2026 20:34:42 +0100"
+   "t": "El PP denuncia la reducción de agentes de Policía y Guardia Civil en Ceuta",
+   "u": "https://www.elmundo.es/espana/2027/01/01/6b3798bd21efa0f77b8b45ab.html",
+   "f": "Fri, 01 Jan 2027 13:44:28 +0100"
   },
   {
    "tema": "politica",
@@ -455,6 +483,27 @@
   {
    "tema": "politica",
    "medio": "El Mundo",
+   "t": "Los barones del PP cierran filas con el \"tiempo nuevo\" ante sus comicios de mayo",
+   "u": "https://www.elmundo.es/espana/2026/12/31/6b369c59e4d4d86c618b4574.html",
+   "f": "Thu, 31 Dec 2026 21:48:10 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
+   "t": "El 2027, sin filtro",
+   "u": "https://www.elmundo.es/espana/2026/12/31/6b355d76e9cf4a74088b4588.html",
+   "f": "Thu, 31 Dec 2026 20:34:42 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
+   "t": "El 69% cree que el castrismo caerá por la presión de EEUU, pero sólo el 25% defiende apoyar a Trump",
+   "u": "https://www.elmundo.es/espana/encuestas/2026/12/31/6b369082e85ece8b2d8b4578.html",
+   "f": "Thu, 31 Dec 2026 19:10:26 +0100"
+  },
+  {
+   "tema": "politica",
+   "medio": "El Mundo",
    "t": "Pérez Llorca y Azcón ofrecen \"diálogo\" y \"mayor lealtad institucional\" a Feijóo y Page advierte de que seguirá \"defendiendo la igualdad\"",
    "u": "https://www.elmundo.es/espana/2026/12/31/6b3617a7e85ece5c118b4593.html",
    "f": "Thu, 31 Dec 2026 14:16:46 +0100"
@@ -467,74 +516,25 @@
    "f": "Thu, 31 Dec 2026 12:50:54 +0100"
   },
   {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "Nochevieja y Año Nuevo llegan con mucho frío, nevadas y olas de hasta 8 metros en el norte",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b363cfbfc6c8310238b4587.html",
-   "f": "Thu, 31 Dec 2026 12:37:41 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "Feijóo arrancará el 7 de enero una ronda de contactos con los partidos y excluye a Bildu \"por no condenar los años de sufrimiento por el terrorismo\"",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b3612e5fc6c83935a8b45bf.html",
-   "f": "Thu, 31 Dec 2026 09:54:44 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "Muere un camionero en Alborea (Albacete) tras volcar e incendiarse su vehículo",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b361020e4d4d8f6188b4591.html",
-   "f": "Thu, 31 Dec 2026 09:23:55 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "Absuelto un joven que con 18 años tuvo sexo con una menor, de 12, por la cláusula de Romeo y Julieta",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b360ccae9cf4a120d8b457a.html",
-   "f": "Thu, 31 Dec 2026 09:16:45 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "Presidentes del PP anticipan sus exigencias al Gobierno de Feijóo",
-   "u": "https://www.elmundo.es/espana/2026/12/31/6b354eb6e4d4d8b3068b4591.html",
-   "f": "Thu, 31 Dec 2026 01:18:34 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "La falsa normalidad de Ceuta cinco meses después: miles de inmigrantes escondidos en bosques, acantilados y pisos-patera",
-   "u": "https://www.elmundo.es/espana/2026/12/30/6b35047bfdddff195d8b4599.html",
-   "f": "Wed, 30 Dec 2026 22:41:51 +0100"
-  },
-  {
-   "tema": "politica",
-   "medio": "El Mundo",
-   "t": "Ruina y oportunidades en la Ceuta de la crisis: desplome de tiendas y restaurantes; 'boom' de farmacias, taxistas y loteros",
-   "u": "https://www.elmundo.es/espana/2026/12/30/6b34fc4521efa0d2748b459c.html",
-   "f": "Wed, 30 Dec 2026 22:41:43 +0100"
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "2027: el gran salto adelante del deporte de mujeres",
+   "u": "https://elpais.com/deportes/2027-01-02/2027-el-gran-salto-adelante-del-deporte-de-mujeres.html",
+   "f": "Sat, 02 Jan 2027 04:30:00 GMT"
   },
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "El Barça de baloncesto despide a Aleksander Sekulic y contrata a Paolo Galbiati hasta 2029",
-   "u": "https://elpais.com/deportes/baloncesto/2027-01-01/el-barca-de-baloncesto-despide-a-aleksander-sekulic-y-contrata-a-paolo-galbiati-hasta-2029.html",
-   "f": "Fri, 01 Jan 2027 17:45:21 GMT"
+   "t": "Espanyol - Barcelona: Un derbi con dos rivales en forma",
+   "u": "https://elpais.com/deportes/futbol/2027-01-02/espanyol-barcelona-un-derbi-con-dos-rivales-en-forma.html",
+   "f": "Sat, 02 Jan 2027 04:30:01 GMT"
   },
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "Thibaut Courtois, al menos tres semanas de baja",
-   "u": "https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html",
-   "f": "Thu, 31 Dec 2026 13:21:07 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El País",
-   "t": "Endrick estará de baja entre tres y cinco meses",
-   "u": "https://elpais.com/deportes/futbol/2026-12-31/endrick-baja-entre-tres-y-cinco-meses.html",
-   "f": "Thu, 31 Dec 2026 18:03:36 GMT"
+   "t": "Roberto Fernández, delantero del Espanyol: “Me educaron para ser un currante”",
+   "u": "https://elpais.com/deportes/futbol/2027-01-02/roberto-fernandez-delantero-del-espanyol-me-educaron-para-ser-un-currante.html",
+   "f": "Sat, 02 Jan 2027 04:30:01 GMT"
   },
   {
    "tema": "deporte",
@@ -563,6 +563,48 @@
    "t": "Aquel abrazo de Donnarumma, estos pases alocados",
    "u": "https://elpais.com/deportes/futbol/2026-12-28/aquel-abrazo-de-donnarumma-estos-pases-alocados.html",
    "f": "Mon, 28 Dec 2026 04:30:01 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "Mourinho: “Los partidos que hemos perdido los hemos perdido por errores del árbitro o del VAR”",
+   "u": "https://elpais.com/deportes/futbol/2027-01-02/mourinho-los-partidos-que-hemos-perdido-los-hemos-perdido-por-errores-del-arbitro-o-del-var.html",
+   "f": "Sat, 02 Jan 2027 10:15:48 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "El Barça de baloncesto despide a Aleksander Sekulic y contrata a Paolo Galbiati hasta 2029",
+   "u": "https://elpais.com/deportes/baloncesto/2027-01-01/el-barca-de-baloncesto-despide-a-aleksander-sekulic-y-contrata-a-paolo-galbiati-hasta-2029.html",
+   "f": "Fri, 01 Jan 2027 17:45:21 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "Giulia Conti: “No me afirmo por lo que hago, me afirmo por lo que soy”",
+   "u": "https://elpais.com/deportes/2027-01-02/giulia-conti-no-me-afirmo-por-lo-que-hago-me-afirmo-por-lo-que-soy.html",
+   "f": "Sat, 02 Jan 2027 04:30:01 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "Thibaut Courtois, al menos tres semanas de baja",
+   "u": "https://elpais.com/deportes/futbol/2026-12-31/thibaut-courtois-al-menos-tres-semanas-de-baja.html",
+   "f": "Thu, 31 Dec 2026 13:21:07 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "Endrick estará de baja entre tres y cinco meses",
+   "u": "https://elpais.com/deportes/futbol/2026-12-31/endrick-baja-entre-tres-y-cinco-meses.html",
+   "f": "Thu, 31 Dec 2026 18:03:36 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El País",
+   "t": "Rafa Benítez regresa a la Premier y ficha por el colista Ipswich",
+   "u": "https://elpais.com/deportes/futbol/2027-01-02/rafa-benitez-regresa-a-la-premier-y-ficha-por-el-colista-ipswich.html",
+   "f": "Sat, 02 Jan 2027 11:48:29 GMT"
   },
   {
    "tema": "deporte",
@@ -616,48 +658,6 @@
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "Bodhana Sivanandan, el nuevo portento del ajedrez, subcampeona del mundo a los 11 años de la modalidad relámpago",
-   "u": "https://elpais.com/ajedrez/actualidad/2026-12-30/bodhana-sivanandan-el-nuevo-portento-del-ajedrez-subcampeona-del-mundo-a-los-11-anos-de-la-modalidad-relampago.html",
-   "f": "Wed, 30 Dec 2026 19:39:29 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El País",
-   "t": "Carlsen cierra con el oro en el Mundial Relámpago el año menos brillante de su carrera",
-   "u": "https://elpais.com/ajedrez/actualidad/2026-12-30/carlsen-cierra-con-el-oro-en-el-mundial-relampago-el-ano-menos-brillante-de-su-carrera.html",
-   "f": "Wed, 30 Dec 2026 21:36:35 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El País",
-   "t": "El Barcelona de Sekulic agoniza en Estambul tras caer ante el Efes",
-   "u": "https://elpais.com/deportes/baloncesto/2026-12-30/el-barcelona-de-sekulic-agoniza-en-estambul-tras-caer-ante-el-efes.html",
-   "f": "Wed, 30 Dec 2026 20:15:56 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El País",
-   "t": "Lo que asoma por debajo de los casos de Endrick y Thiago Pitarch: un Real Madrid de dos velocidades",
-   "u": "https://elpais.com/deportes/futbol/2026-12-30/lo-que-asoma-por-debajo-de-los-casos-de-endrick-y-thiago-pitarch-un-real-madrid-de-dos-velocidades.html",
-   "f": "Wed, 30 Dec 2026 04:30:01 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El País",
-   "t": "‘Bien hecho’, el documental sobre la increíble historia de superación de un seguidor del Atlético sordociego que inspira a Simeone",
-   "u": "https://elpais.com/deportes/futbol/2026-12-31/bien-hecho-el-documental-sobre-la-increible-historia-de-superacion-de-un-seguidor-del-atletico-sordociego-que-inspira-a-simeone.html",
-   "f": "Thu, 31 Dec 2026 04:30:01 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El País",
-   "t": "LeBron James se resiste a poner final a su reinado y entra en el selecto club de jugadores que alcanzan los 42 años",
-   "u": "https://elpais.com/deportes/baloncesto/2026-12-30/lebron-james-se-resiste-a-poner-final-a-su-reinado-y-entra-en-el-selecto-club-de-jugadores-que-alcanzan-los-42-anos.html",
-   "f": "Wed, 30 Dec 2026 04:30:01 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El País",
    "t": "Lluvia de aficionados al baloncesto en la huerta de Murcia",
    "u": "https://elpais.com/deportes/donde-juega-la-emocion/2026-12-22/lluvia-de-aficionados-al-baloncesto-en-la-huerta-de-murcia.html",
    "f": "Tue, 22 Dec 2026 16:45:33 GMT"
@@ -679,184 +679,184 @@
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "Los Golden State Warriors fichan a Anthony Davis procedente de los Wizards a cambio de Draymond Green y Kristap Porzingis",
-   "u": "https://elpais.com/deportes/baloncesto/2026-12-29/los-golden-state-warriors-fichan-a-anthony-davis-procedente-de-los-wizards-a-cambio-de-draymond-green-y-kristap-porzingis.html",
-   "f": "Tue, 29 Dec 2026 19:56:44 GMT"
+   "t": "El Barcelona de Sekulic agoniza en Estambul tras caer ante el Efes",
+   "u": "https://elpais.com/deportes/baloncesto/2026-12-30/el-barcelona-de-sekulic-agoniza-en-estambul-tras-caer-ante-el-efes.html",
+   "f": "Wed, 30 Dec 2026 20:15:56 GMT"
   },
   {
    "tema": "deporte",
    "medio": "El País",
-   "t": "El brillo de la niña Sivanandan eclipsa las derrotas de Carlsen en el Mundial Relámpago de ajedrez",
-   "u": "https://elpais.com/ajedrez/actualidad/2026-12-29/el-brillo-de-la-nina-sivanandan-eclipsa-las-derrotas-de-carlsen-en-el-mundial-relampago-de-ajedrez.html",
-   "f": "Tue, 29 Dec 2026 19:52:24 GMT"
+   "t": "Análisis de ajedrez | Lo más espectacular de Carlsen en Estambul",
+   "u": "https://elpais.com/ajedrez/partidas/2026-12-30/analisis-de-ajedrez-lo-mas-espectacular-de-carlsen-en-estambul.html",
+   "f": "Wed, 30 Dec 2026 19:46:26 GMT"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Óliver Torres: «A Lopetegui le honró mucho tener esa humildad; antes de irse me vino medio llorando»",
-   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/oliver-torres-lopetegui-honro-tener-humildad-irse-20270101215751-nts.html",
-   "f": "Fri, 01 Jan 2027 22:07:53 +0100"
+   "t": "García Plaza: «Los que están arriba ya son los que tienen que estar y por ahí aparece un equipo que quiere competir con ellos»",
+   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/garcia-plaza-arriba-estar-ahi-aparece-equipo-20270102141829-nts.html",
+   "f": "Sat, 02 Jan 2027 14:49:09 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Álvaro Valles inicia 2027 con el reto de mantener su gran nivel",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/alvaro-valles-inicia-2027-reto-mantener-gran-20270101220652-nts.html",
-   "f": "Fri, 01 Jan 2027 22:07:21 +0100"
+   "t": "Rayo Vallecano - Atlético de Madrid en directo: resultado, ganador y goles del partido de la Liga hoy",
+   "u": "https://www.abc.es/deportes/atletico-madrid/rayo-vallecano-atletico-madrid-directo-resultado-ganador-20270102135627-di.html",
+   "f": "Sat, 02 Jan 2027 14:48:25 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Villarreal, la tierra prometida del sevillismo",
-   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/villarreal-tierra-prometida-sevillismo-20270101085133-nts.html",
-   "f": "Fri, 01 Jan 2027 20:36:48 +0100"
+   "t": "Pellegrini le lanza un capote a Lo Celso: «Ojalá podamos recuperar lo que sabemos que es capaz de dar»",
+   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/pellegrini-lanza-capote-celso-ojala-podamos-recuperar-20270102141536-nts.html",
+   "f": "Sat, 02 Jan 2027 14:45:55 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Manuel Pellegrini toma la palabra tras las últimas novedades sobre su futuro",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/manuel-pellegrini-toma-palabra-tras-ultimas-novedades-20270101201038-nts.html",
-   "f": "Fri, 01 Jan 2027 20:11:13 +0100"
+   "t": "Dónde ver Villarreal - Sevilla: canal de TV y streaming online del partido de LaLiga EA Sports 2026-2027",
+   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/ver-villarreal-sevilla-canal-streaming-online-partido-20270102134124-nts.html",
+   "f": "Sat, 02 Jan 2027 13:43:18 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Llega el 1 de enero al Sevilla FC: tres jugadores y García Plaza ya pueden negociar sus futuros",
-   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/llega-enero-sevillafc-tres-jugadores-garcia-plaza-20270101181853-nts.html",
-   "f": "Fri, 01 Jan 2027 19:35:35 +0100"
+   "t": "Estadísticas del Rayo Vallecano - Atlético de Madrid de la jornada 18 de la Liga",
+   "u": "https://www.abc.es/deportes/atletico-madrid/estadisticas-rayo-vallecano-atletico-madrid-jornada-liga-20270102134119-di.html",
+   "f": "Sat, 02 Jan 2027 13:41:40 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Cristiano, Modric, De Bruyne... las 20 estrellas que ya son libres para negociar su futuro",
-   "u": "https://www.abc.es/deportes/futbol/cristiano-modric-bruyne-estrellas-libres-negociar-futuro-20270101163356-nt.html",
-   "f": "Fri, 01 Jan 2027 19:19:59 +0100"
+   "t": "Pellegrini, sobre su renovación: «Es extraño, no sé si depende de los resultados o de un proyecto a futuro; no lo decido yo»",
+   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/pellegrini-sobre-renovacion-extrano-depende-resultados-proyecto-20270102125649-nts.html",
+   "f": "Sat, 02 Jan 2027 13:27:21 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Llega el 1 de enero al Betis: dos jugadores y Pellegrini ya pueden negociar sus futuros",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/llega-enero-betis-dos-jugadores-pellegrini-pueden-20270101181719-nts.html",
-   "f": "Fri, 01 Jan 2027 19:16:36 +0100"
+   "t": "La renovación de García Plaza con el Sevilla FC: «Se hablará cuando el club quiera. Si quiere mañana, nos sentaremos; si quiere esperar, esperaremos»",
+   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/renovacion-garcia-plaza-sevilla-hablara-club-quiera-20270102123928-nts.html",
+   "f": "Sat, 02 Jan 2027 13:10:18 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "El viento cancela la ronda final de los saltos de esquí: triunfo de Deschwanden",
-   "u": "https://www.abc.es/deportes/viento-cancela-ronda-final-saltos-esqui-triunfo-20270101190255-nt.html",
-   "f": "Fri, 01 Jan 2027 19:15:00 +0100"
+   "t": "Arturo Delgado: «A lo mejor, si la vela dejara de ser olímpica, viviríamos mucho mejor todos. La actual no me representa»",
+   "u": "https://www.abc.es/deportes/vela/entrevistas/arturo-delgado-mejor-vela-dejara-olimpica-viviriamos-20270102123243-nt.html",
+   "f": "Sat, 02 Jan 2027 12:32:43 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "La lucha de Aidoo contra los pensamientos negativos: «A veces me pregunto por qué no tengo equipo»",
-   "u": "https://www.abc.es/deportes/futbol/aidoo-vigo-acra-espera-llamada-veces-pregunto-20261231004932-nt.html",
-   "f": "Fri, 01 Jan 2027 18:32:35 +0100"
+   "t": "Mourinho no pide fichajes, pese a las lesiones: «Me vale esta plantilla»",
+   "u": "https://www.abc.es/deportes/real-madrid/mourinho-pide-fichajes-pese-lesiones-vale-plantilla-20270102105505-nt.html",
+   "f": "Sat, 02 Jan 2027 12:08:44 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Galbiati recoge a un Barça moribundo",
-   "u": "https://www.abc.es/deportes/baloncesto/galbiati-recoge-barca-moribundo-20270101175354-nt.html",
-   "f": "Fri, 01 Jan 2027 18:24:38 +0100"
+   "t": "Último ensayo del Sevilla FC antes de viajar a Villarreal con la duda del '9' y del sustituto de Agoumé",
+   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/ultimo-ensayo-sevilla-viajar-villarreal-duda-sustituto-20270102113022-nts.html",
+   "f": "Sat, 02 Jan 2027 12:01:24 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Muere a los 24 años Arthur Sales, delantero brasileño del Sundowns",
-   "u": "https://www.abc.es/deportes/futbol/muere-anos-arthur-sales-delantero-brasileno-sundowns-20270101180519-nt.html",
-   "f": "Fri, 01 Jan 2027 18:06:22 +0100"
+   "t": "Fornals, Valentín y Lo Celso se apuntan para comenzar bien el año",
+   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/fornals-valentin-celso-apuntan-comenzar-bien-ano-20270102111005-nts.html",
+   "f": "Sat, 02 Jan 2027 11:40:38 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Alcaraz, Oriol Cardona y Sandra Sánchez, medalla de oro al Mérito Deportivo",
-   "u": "https://www.abc.es/deportes/alcaraz-oriol-cardona-sandra-sanchez-medalla-oro-20270101171546-nt.html",
-   "f": "Fri, 01 Jan 2027 17:46:35 +0100"
+   "t": "Arranca el mercado de fichajes para el Betis: pocos movimientos salvo una venta importante",
+   "u": "https://www.abc.es/deportes/alfinaldelapalmera/fichajes-betis/arranca-mercado-fichajes-betis-pocos-movimientos-salvo-20270102091717-nts.html",
+   "f": "Sat, 02 Jan 2027 09:17:18 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Sekulic es fulminado y Galbiati será su sustituto",
-   "u": "https://www.abc.es/deportes/baloncesto/sekulic-puerta-salida-20261231192330-nt.html",
-   "f": "Fri, 01 Jan 2027 16:02:25 +0100"
+   "t": "Arranca el mercado de fichajes para el Sevilla FC: dos incorporaciones y mantener a los titulares",
+   "u": "https://www.abc.es/deportes/orgullodenervion/fichajes-sevilla-fc/arranca-mercado-fichajes-sevilla-dos-incorporaciones-mantener-20270102091609-nts.html",
+   "f": "Sat, 02 Jan 2027 09:17:06 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Toni Martínez apunta a la Cartuja: «Sólo pensamos en empezar el lunes el año bien contra el Betis»",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/toni-martinez-apunta-cartuja-solo-pensamos-empezar-20270101130458-nts.html",
-   "f": "Fri, 01 Jan 2027 13:07:02 +0100"
+   "t": "La cuesta de enero del Betis: hasta nueve partidos en 28 días",
+   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/cuesta-enero-betis-nueve-partidos-dias-20270102072459-nts.html",
+   "f": "Sat, 02 Jan 2027 07:56:19 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "El mensaje de Del Nido Carrasco a su plantilla: «Tenéis a todos los aficionados del Sevilla muy ilusionados con el equipo»",
-   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/mensaje-nido-carrasco-plantilla-aficionados-sevilla-ilusionados-20270101130231-nts.html",
-   "f": "Fri, 01 Jan 2027 13:05:21 +0100"
+   "t": "El Sevilla FC, a competir sin su gran baluarte: «Con 16 años ya se veía que Agoumé era diferente»",
+   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/sevilla-competir-primera-vez-mesura-siempre-acompano-20270102203948-nts.html",
+   "f": "Sat, 02 Jan 2027 07:25:32 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "El Puerto de Santa María abre el año con la élite internacional del Optimist",
-   "u": "https://www.abc.es/deportes/vela/vela-ligera/puerto-santa-maria-abre-ano-elite-internacional-20270101125454-nt.html",
-   "f": "Fri, 01 Jan 2027 12:54:54 +0100"
+   "t": "Rayo Vallecano - Atlético de Madrid: horario y dónde ver en televisión y online en directo el partido de LaLiga hoy",
+   "u": "https://www.abc.es/deportes/atletico-madrid/rayo-vallecano-atletico-madrid-horario-ver-television-20270102060000-nt.html",
+   "f": "Sat, 02 Jan 2027 06:00:13 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Algunos números estratosféricos del Betis en el 2026 en el contexto europeo",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/numeros-estratosfericos-betis-2026-contexto-europeo-20270101105250-nts.html",
-   "f": "Fri, 01 Jan 2027 10:53:24 +0100"
+   "t": "Roger Hinojo, el heredero de Jarque: «Sarabia nos ha ayudado a aumentar la competitividad»",
+   "u": "https://www.abc.es/deportes/futbol/roger-hinojo-heredero-jarque-desafia-barca-sentimiento-20270102023105-nt.html",
+   "f": "Sat, 02 Jan 2027 03:31:52 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "La difícil gestión de esfuerzos en enero: prioridad en la Liga",
-   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/dificil-gestion-esfuerzos-enero-prioridad-liga-20270101104351-nts.html",
-   "f": "Fri, 01 Jan 2027 10:44:44 +0100"
+   "t": "Más tiempo en familia y menos viajes... pero no para todos: así es la primera jornada de 2027",
+   "u": "https://www.abc.es/deportes/futbol/tiempo-familia-viajes-primera-jornada-2027-20270102023128-nt.html",
+   "f": "Sat, 02 Jan 2027 03:30:02 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Courtois da el susto en Nochevieja: lesión en el tobillo en el entrenamiento a puerta abierta",
-   "u": "https://www.abc.es/deportes/futbol/courtois-lesiona-entrenamiento-puerta-abierta-real-madrid-20261231113452-nt.html",
-   "f": "Fri, 01 Jan 2027 09:51:35 +0100"
+   "t": "La 16 el 27",
+   "u": "https://www.abc.es/deportes/futbol/la-16-el-27-20270102023150-nt.html",
+   "f": "Sat, 02 Jan 2027 03:28:27 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Los retos del Sevilla FC para 2027",
-   "u": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/retos-sevilla-2027-20270101074047-nts.html",
-   "f": "Fri, 01 Jan 2027 07:42:29 +0100"
+   "t": "«Cuando tu vida se vuelve tranquila, te das cuenta de que necesitas la acción del Dakar»",
+   "u": "https://www.abc.es/deportes/javi-vega-lorenzo-santolino-vida-vuelve-tranquila-20270102023212-nt.html",
+   "f": "Sat, 02 Jan 2027 03:27:52 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Los retos del Betis para 2027",
-   "u": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/retos-betis-2027-20270101074023-nts.html",
-   "f": "Fri, 01 Jan 2027 07:41:38 +0100"
+   "t": "Joe Rogan lo tiene claro con Topuria: «En peso pluma dominaría el mundo y sería el mejor de todos los tiempos»",
+   "u": "https://www.abc.es/deportes/mma/joe-rogan-claro-topuria-145-dominaria-mundo-20261228024224-nt.html",
+   "f": "Sat, 02 Jan 2027 02:42:24 +0100"
   },
   {
    "tema": "deporte",
    "medio": "ABC",
-   "t": "Saltos de esquí de año nuevo: horario, dónde ver en televisión y online gratis y qué saltadores participan en Garmisch‑Partenkirchez",
-   "u": "https://www.abc.es/deportes/saltos-esqui-ano-nuevo-horario-ver-television-saltadores-20270101155648-nt.html",
-   "f": "Fri, 01 Jan 2027 06:00:06 +0100"
+   "t": "Espanyol - Barcelona: a qué hora es el partido de LaLiga y dónde ver en televisión y online hoy",
+   "u": "https://www.abc.es/deportes/futbol/espanyol-barcelona-hora-partido-laliga-ver-television-20270102022747-nt.html",
+   "f": "Sat, 02 Jan 2027 02:27:47 +0100"
   },
   {
    "tema": "deporte",
-   "medio": "ABC",
-   "t": "Isidre Esteve: «El Dakar es mi vida y sigo compitiendo para superarme cada día»",
-   "u": "https://www.abc.es/deportes/isidre-esteve-dakar-vida-sigo-compitiendo-superarme-20261231004916-nt.html",
-   "f": "Fri, 01 Jan 2027 02:45:49 +0100"
+   "medio": "El Mundo",
+   "t": "Eder Sarabia, contra el Barça y contra su pasado: los informes para Setién, el desprecio de Messi y la pregunta de su hija Micaela",
+   "u": "https://www.elmundo.es/deportes/futbol/primera-division/2027/01/01/6b37a6dae9cf4a01388b456d.html",
+   "f": "Fri, 01 Jan 2027 22:40:43 +0100"
   },
   {
    "tema": "deporte",
-   "medio": "ABC",
-   "t": "Iván Raña: «He sido campeón del mundo de triatlón, pero mi corazón siempre fue de piloto, hacerme dakariano»",
-   "u": "https://www.abc.es/deportes/ivan-rana-estar-dakar-valor-campeon-mundo-20270101004837-nt.html",
-   "f": "Fri, 01 Jan 2027 00:51:00 +0100"
+   "medio": "El Mundo",
+   "t": "Jorge De Frutos, el delantero de pueblo en el que se fija el Atlético: \"Preparaba aperitivos de panceta, chorizo...\"",
+   "u": "https://www.elmundo.es/deportes/futbol/primera-division/2027/01/01/6b37b0aee9cf4a01388b4574.html",
+   "f": "Fri, 01 Jan 2027 22:41:40 +0100"
   },
   {
    "tema": "deporte",
@@ -875,20 +875,6 @@
   {
    "tema": "deporte",
    "medio": "El Mundo",
-   "t": "Bodhana Sivanandan, la niña prodigio del ajedrez que se ha convertido en una cuestión de Estado en Reino Unido",
-   "u": "https://www.elmundo.es/deportes/2026/12/31/6b355de4fc6c839f0a8b45aa.html",
-   "f": "Thu, 31 Dec 2026 19:03:21 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El Mundo",
-   "t": "Alcaraz despide el año con un trámite ante Zverev",
-   "u": "https://www.elmundo.es/deportes/tenis/2026/12/30/6b354939fdddffcd7b8b45a6.html",
-   "f": "Wed, 30 Dec 2026 19:11:41 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El Mundo",
    "t": "El Valencia cierra la llegada de Dovbyk e Ilias Akhomach antes del arranque del mercado y sin los fondos de Pitchwise",
    "u": "https://www.elmundo.es/deportes/futbol/2026/12/31/6b364af5e85ecec2698b45b9.html",
    "f": "Thu, 31 Dec 2026 13:59:49 +0100"
@@ -896,23 +882,9 @@
   {
    "tema": "deporte",
    "medio": "El Mundo",
-   "t": "Jalen Brunson, la esperanza del 0,4% y la maldición rota por los Knicks: \"Ganaron al estilo Nueva York, encontrando la manera de sobrevivir\"",
-   "u": "https://www.elmundo.es/deportes/baloncesto/nba/2026/12/31/6b2a9757e9cf4a78298b4580.html",
-   "f": "Thu, 31 Dec 2026 19:03:52 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El Mundo",
-   "t": "Magnus Carlsen esquiva a Niemann y gana el Mundial de ajedrez relámpago",
-   "u": "https://www.elmundo.es/deportes/mas-deporte/2026/12/30/6b355ad721efa05f018b45a9.html",
-   "f": "Wed, 30 Dec 2026 20:37:33 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El Mundo",
-   "t": "Deschwanden gana unos saltos de Año Nuevo marcados por el viento en Garmisch-Partenkirchen",
-   "u": "https://www.elmundo.es/deportes/nieve/2027/01/01/6b37d6c2e9cf4a011e8b457b.html",
-   "f": "Fri, 01 Jan 2027 17:42:01 +0100"
+   "t": "Bodhana Sivanandan, la niña prodigio del ajedrez que se ha convertido en una cuestión de Estado en Reino Unido",
+   "u": "https://www.elmundo.es/deportes/2026/12/31/6b355de4fc6c839f0a8b45aa.html",
+   "f": "Thu, 31 Dec 2026 19:03:21 +0100"
   },
   {
    "tema": "deporte",
@@ -924,6 +896,27 @@
   {
    "tema": "deporte",
    "medio": "El Mundo",
+   "t": "Mourinho: \"No me gustó lo que dije sobre la mano negra. Los partidos que hemos perdido han sido por fallos del árbitro o del VAR\"",
+   "u": "https://www.elmundo.es/deportes/futbol/primera-division/2027/01/02/6b38cface9cf4a651c8b457b.html",
+   "f": "Sat, 02 Jan 2027 11:21:44 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El Mundo",
+   "t": "Deschwanden gana unos saltos de Año Nuevo marcados por el viento en Garmisch-Partenkirchen",
+   "u": "https://www.elmundo.es/deportes/nieve/2027/01/01/6b37d6c2e9cf4a011e8b457b.html",
+   "f": "Fri, 01 Jan 2027 17:42:01 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El Mundo",
+   "t": "El comandante de la lancha en la que murió el portero del Santos acusa a la esposa superviviente: \"Volcamos por culpa suya\"",
+   "u": "https://www.elmundo.es/deportes/futbol/2027/01/01/6b37e1dd21efa03b0d8b45b1.html",
+   "f": "Fri, 01 Jan 2027 18:41:10 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El Mundo",
    "t": "Otro Mundial femenino... ¿con Rubiales de presidente?",
    "u": "https://www.elmundo.es/deportes/futbol/futbol-femenino/2026/12/31/6b2aac0621efa03c478b45c8.html",
    "f": "Thu, 31 Dec 2026 18:21:39 +0100"
@@ -931,9 +924,16 @@
   {
    "tema": "deporte",
    "medio": "El Mundo",
-   "t": "Thibaut Courtois sufre un esguince en el tobillo derecho y estará un mes de baja mientras que Endrick será operado de una fractura en el pie izquierdo",
-   "u": "https://www.elmundo.es/deportes/futbol/primera-division/2026/12/31/6b365730fdddff111b8b4572.html",
-   "f": "Thu, 31 Dec 2026 18:54:07 +0100"
+   "t": "El escolta estadounidense Johnny Davis confirma su fichaje por el Real Madrid",
+   "u": "https://www.elmundo.es/deportes/baloncesto/liga-endesa/2027/01/01/6b3811d8fdddff687a8b4580.html",
+   "f": "Fri, 01 Jan 2027 21:54:29 +0100"
+  },
+  {
+   "tema": "deporte",
+   "medio": "El Mundo",
+   "t": "Jalen Brunson, la esperanza del 0,4% y la maldición rota por los Knicks: \"Ganaron al estilo Nueva York, encontrando la manera de sobrevivir\"",
+   "u": "https://www.elmundo.es/deportes/baloncesto/nba/2026/12/31/6b2a9757e9cf4a78298b4580.html",
+   "f": "Thu, 31 Dec 2026 19:03:52 +0100"
   },
   {
    "tema": "deporte",
@@ -1021,332 +1021,318 @@
   },
   {
    "tema": "deporte",
-   "medio": "El Mundo",
-   "t": "Muere en la guerra a los 29 años el atleta ucraniano Víktor Solianov, uno de los mejores especialistas del país en vallas",
-   "u": "https://www.elmundo.es/deportes/2026/12/27/6b313af1e9cf4a2d438b458a.html",
-   "f": "Sun, 27 Dec 2026 17:21:25 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "El Mundo",
-   "t": "Ciclismo invernal",
-   "u": "https://www.elmundo.es/deportes/ciclismo/2026/12/27/6b313af021efa0d70d8b4594.html",
-   "f": "Sun, 27 Dec 2026 17:21:06 +0100"
+   "medio": "Marca",
+   "t": "La pitada de los Bukaneros a Marcos Llorente",
+   "u": "https://www.marca.com/futbol/atletico/2027/01/02/pitada-bukaneros-marcos-llorent-video.html",
+   "f": "Sat, 02 Jan 2027 15:16:38 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "¡Suspendido el famoso Rose Bowl por primera vez en más de 100 años!",
-   "u": "https://www.marca.com/nfl/2027/01/01/suspendido-famoso-rose-bowl-primera-vez-cien-anos.html",
-   "f": "Fri, 01 Jan 2027 21:59:19 +0100"
+   "t": "Paco López aprieta y los jugadores responden",
+   "u": "https://www.marca.com/futbol/malaga/2027/01/02/paco-lopez-aprieta-jugadores-responden.html",
+   "f": "Sat, 02 Jan 2027 14:42:08 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "'Vídeo-dardo' del Espanyol para encender el derbi",
-   "u": "https://www.marca.com/futbol/espanyol/2027/01/01/video-perico-encender-derbi-negreira-mano-messi-tamudazo.html",
-   "f": "Fri, 01 Jan 2027 21:32:15 +0100"
+   "t": "Bordalás: \"La victoria el año pasado fue muy bonita, pero forma parte de la historia\"",
+   "u": "https://www.marca.com/futbol/getafe/2027/01/02/bordalas-victoria-ano-pasado-bonita-forma-parte-historia-video.html",
+   "f": "Sat, 02 Jan 2027 14:36:57 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Aleksandre Topuria se opera del hombro izquierdo y no volverá hasta al menos el verano",
-   "u": "https://www.marca.com/combates-ufc/2027/01/01/aleksandre-topuria-opera-hombro-izquierdo-volvera-proximo-verano.html",
-   "f": "Fri, 01 Jan 2027 21:19:56 +0100"
+   "t": "Alonso vuelve a la carga y pone en marcha un histórico 2027",
+   "u": "https://www.marca.com/motor/formula1/2027/01/02/alonso-vuelve-carga-pone-marcha-historico-2027.html",
+   "f": "Sat, 02 Jan 2027 14:33:30 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Mayweather llega a Bangkok para enfrentarse al antiguo líder de una banda motera",
-   "u": "https://www.marca.com/boxeo/2027/01/01/mayweather-llega-bangkok-enfrentarse-antiguo-lider-banda-motera.html",
-   "f": "Fri, 01 Jan 2027 20:38:25 +0100"
+   "t": "Giráldez: “Tengo muchísimas ganas de que llegue el derbi y soy totalmente optimista”",
+   "u": "https://www.marca.com/futbol/celta/2027/01/02/giraldez-muchisimas-ganas-llegue-derbi-totalmente-optimista.html",
+   "f": "Sat, 02 Jan 2027 14:24:55 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Una niña de 14 años vuela en el 5K de la Cursa dels Nassos",
-   "u": "https://www.marca.com/atletismo/2027/01/01/nina-14-anos-vuela-5k-cursa-dels-nassos.html",
-   "f": "Fri, 01 Jan 2027 20:37:07 +0100"
+   "t": "Vallecas también la toma con Marcos Llorente",
+   "u": "https://www.marca.com/futbol/atletico/2027/01/02/vallecas-toma-marcos-llorente.html",
+   "f": "Sat, 02 Jan 2027 14:18:12 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "La espectacular volea con la zurda que estrelló Cristiano en la madera y le privó del 993",
-   "u": "https://www.marca.com/futbol/2027/01/01/espectacular-volea-zurda-estrello-cristiano-madera-le-privo-993-video.html",
-   "f": "Fri, 01 Jan 2027 20:21:45 +0100"
+   "t": "Pellegrini y su renovación: \"La prioridad la tiene el Betis, pero el futuro no lo decido yo\"",
+   "u": "https://www.marca.com/futbol/betis/2027/01/02/pellegrini-renovacion-prioridad-betis-futuro-decido.html",
+   "f": "Sat, 02 Jan 2027 14:17:32 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "La reacción de Cristiano al ser sustituido cuando Al-Nassr perdía ante su máximo rival",
-   "u": "https://www.marca.com/futbol/2027/01/01/reaccion-cristiano-sustituido-nassr-perdia-maximo-rival-video.html",
-   "f": "Fri, 01 Jan 2027 20:14:01 +0100"
+   "t": "Debuta Prpic",
+   "u": "https://www.marca.com/futbol/primera-division/2027/01/02/01-0101-20270102-855-191.html",
+   "f": "Sat, 02 Jan 2027 14:17:07 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "¿Puede jugar J.J. Gabriel con el primer equipo?",
-   "u": "https://www.marca.com/futbol/real-madrid/2027/01/01/jugar-j-j-gabriel-primer-equip-video.html",
-   "f": "Fri, 01 Jan 2027 20:00:26 +0100"
+   "t": "El dolor de Endrick y el consejo de Mourinho",
+   "u": "https://www.marca.com/futbol/real-madrid/2027/01/02/dolor-endrick-consejo-mourinho-hay-intentar-ver-luz-ve-oscuro.html",
+   "f": "Sat, 02 Jan 2027 14:03:45 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Johnny Davis confirma su fichaje por el Real Madrid",
-   "u": "https://www.marca.com/baloncesto/acb/2027/01/01/johnny-davis-confirma-fichaje-real-madrid.html",
-   "f": "Fri, 01 Jan 2027 19:50:50 +0100"
+   "t": "Diego Orecchioni sorprende a los gigantes en Kranjska Gora ¡en un tributo a Marc Márquez!",
+   "u": "https://www.marca.com/deportes-invierno/2027/01/02/diego-orecchioni-sorprende-gigantes-kranjska-gora-tributo-marc-marquez.html",
+   "f": "Sat, 02 Jan 2027 14:01:43 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Lindsey Vonn: \"Si no cuentas las 10 cirugías, diría que 2026 fue un año increíble\"",
-   "u": "https://www.marca.com/deportes-invierno/2027/01/01/lindsey-vonn-cuentas-10-cirugias-diria-2026-ano-increible.html",
-   "f": "Fri, 01 Jan 2027 19:49:55 +0100"
+   "t": "Trent, tercer lesionado en 48 horas en el Madrid",
+   "u": "https://www.marca.com/futbol/real-madrid/2027/01/02/trent-lesion-soleo-izquierdo.html",
+   "f": "Sat, 02 Jan 2027 13:50:07 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Sarabia, tajante sobre Roberto: \"Quiere quedarse\"",
-   "u": "https://www.marca.com/futbol/primera-division/2027/01/01/sarabia-tajante-sobre-roberto-quiere-quedars-video.html",
-   "f": "Fri, 01 Jan 2027 19:45:39 +0100"
+   "t": "Confirmado: vuelve Lamine",
+   "u": "https://www.marca.com/futbol/barcelona/2027/01/02/lista-convocados-barca-vs-espanyol-vuelve-lamine-yamal-gerard-martin-baja.html",
+   "f": "Sat, 02 Jan 2027 13:38:50 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Sorloth y Lookman, fuera de la lista para Vallecas",
-   "u": "https://www.marca.com/futbol/atletico/2027/01/01/sorloth-lookman-fuera-lista-vallecas.html",
-   "f": "Fri, 01 Jan 2027 19:40:16 +0100"
+   "t": "Diego Orecchioni, un español en la armanda francesa",
+   "u": "https://www.marca.com/deportes-invierno/2027/01/02/diego-orecchioni-espanol-armanda-francesa.html",
+   "f": "Sat, 02 Jan 2027 13:38:03 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "A Cristiano y Al Nassr se les atraganta el Año Nuevo",
-   "u": "https://www.marca.com/futbol/liga-arabia-saudi/cronica/2027/01/01/cristiano-nassr-les-atraganta-ano-nuevo.html",
-   "f": "Fri, 01 Jan 2027 19:28:02 +0100"
+   "t": "El bombardeo de Trump pone a la F1 en alerta a 53 días del inicio de curso",
+   "u": "https://www.marca.com/motor/formula1/2027/01/02/bombardeo-trump-pone-f1-alerta-53-dias-inicio-curso.html",
+   "f": "Sat, 02 Jan 2027 13:26:37 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Dilema 'resuelto'",
-   "u": "https://www.marca.com/futbol/real-madrid/2027/01/01/lunin-enero-dilema-resuelto.html",
-   "f": "Fri, 01 Jan 2027 19:20:30 +0100"
+   "t": "Porfi Fisac no seguirá al frente del San Pablo Burgos",
+   "u": "https://www.marca.com/baloncesto/acb/2027/01/02/porfi-fisac-seguira-frente-san-pablo-burgos.html",
+   "f": "Sat, 02 Jan 2027 13:18:53 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "\"Hemos descartado jugadores tras ver entornos, familias, representantes...\"",
-   "u": "https://www.marca.com/futbol/psg/2027/01/01/luis-enrique-harry-potter-convierto-tazas-diamantes.html",
-   "f": "Fri, 01 Jan 2027 19:04:05 +0100"
+   "t": "¿Cómo se enteró Jorge Lorenzo de la retirada de Marc Márquez?",
+   "u": "https://www.marca.com/motor/motogp/2027/01/02/entero-jorge-lorenzo-retirada-marc-marquez-video.html",
+   "f": "Sat, 02 Jan 2027 13:11:29 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Trent sigue sin entrenarse y a Mou se le disparan las bajas",
-   "u": "https://www.marca.com/futbol/real-madrid/2027/01/01/trent-sigue-entrenarse-mou-le-disparan-bajas.html",
-   "f": "Fri, 01 Jan 2027 18:57:49 +0100"
+   "t": "Los Celtics de Hugo González son un avión",
+   "u": "https://www.marca.com/baloncesto/nba/2027/01/02/celtics-hugo-gonzalez-son-avion-video.html",
+   "f": "Sat, 02 Jan 2027 12:55:34 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Flick despeja las dudas sobre Joan García y Lamine de cara al derbi",
-   "u": "https://www.marca.com/futbol/barcelona/2027/01/01/flick-confirma-joan-garcia-lamine-derb-video.html",
-   "f": "Fri, 01 Jan 2027 18:49:53 +0100"
+   "t": "Honda condena el accidente ebrio de Moreira y valora una sanción",
+   "u": "https://www.marca.com/motor/motogp/2027/01/02/honda-condena-accidente-ebrio-moreira-valora-sancion.html",
+   "f": "Sat, 02 Jan 2027 12:49:10 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Maresca pone de ejemplo a Odegaard cuando le preguntan sobre Foden",
-   "u": "https://www.marca.com/futbol/2027/01/01/maresca-pone-ejemplo-odegaard-le-preguntan-sobre-foden-video.html",
-   "f": "Fri, 01 Jan 2027 18:48:47 +0100"
+   "t": "Eibar - Real Sociedad B, en directo",
+   "u": "https://www.marca.com/futbol/segunda-division/2027/01/02/01-0102-20270102-953-3567.html",
+   "f": "Sat, 02 Jan 2027 12:27:01 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Xabi defiende la prohibición del 'fantasy football' en el Chelsea",
-   "u": "https://www.marca.com/futbol/2027/01/01/xabi-defiende-prohibicion-fantasy-football-chelsea-video.html",
-   "f": "Fri, 01 Jan 2027 18:46:59 +0100"
+   "t": "Vuelve Rafa Benítez a la Premier",
+   "u": "https://www.marca.com/futbol/premier-league/2027/01/02/rafa-benitez-ficha-ipswich-town-vuelve-premier.html",
+   "f": "Sat, 02 Jan 2027 12:12:04 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "El detallazo de Flick con Gavi antes del derbi",
-   "u": "https://www.marca.com/futbol/barcelona/2027/01/01/detallazo-flick-gavi-derb-video.html",
-   "f": "Fri, 01 Jan 2027 18:44:43 +0100"
+   "t": "Un atleta indio gana un oro en una final universitaria... ¡y salta una valla para escapar del control antidopaje!",
+   "u": "https://www.marca.com/atletismo/2027/01/02/atleta-indio-gana-oro-final-universitaria-salta-valla-escapar-control-antidopaje.html",
+   "f": "Sat, 02 Jan 2027 11:59:14 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "El caluroso recibimiento a Ilias Akhomach en su primer 'entreno' con el Valencia",
-   "u": "https://www.marca.com/futbol/valencia/2027/01/01/caluroso-recibimiento-ilias-akhomach-primer-entreno-valencia-video.html",
-   "f": "Fri, 01 Jan 2027 18:42:08 +0100"
+   "t": "Cuarto del Brighton",
+   "u": "https://www.marca.com/futbol/premier-league/2027/01/02/01-0106-20270102-36-1.html",
+   "f": "Sat, 02 Jan 2027 11:56:43 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "La increíble cena de Courtois para despedir el 2026",
-   "u": "https://www.marca.com/futbol/2027/01/01/increible-cena-courtois-despedir-2026-video.html",
-   "f": "Fri, 01 Jan 2027 18:39:53 +0100"
+   "t": "Alcaraz regresa a los entrenamientos con el estabilizador rotuliano",
+   "u": "https://www.marca.com/tenis/2027/01/02/alcaraz-regresa-entrenamientos-estabilizador-rotuliano.html",
+   "f": "Sat, 02 Jan 2027 11:56:16 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "\"Bienvenido sea lo que pueda venir\"",
-   "u": "https://www.marca.com/futbol/atletico/2027/01/01/simeone-nunca-reforzarse-mal-mejor-reforzarse.html",
-   "f": "Fri, 01 Jan 2027 18:23:20 +0100"
+   "t": "Guía del pádel 2027: todo lo que no te debes perder este año",
+   "u": "https://www.marca.com/padel/album/2027/01/02/guia-padel-2027-te-debes-perder-ano.html",
+   "f": "Sat, 02 Jan 2027 11:41:36 +0100"
   },
   {
    "tema": "deporte",
    "medio": "Marca",
-   "t": "Homenaje a los 41 fallecidos en la tragedia de Crans-Montana a unas semanas de albergar el Mundial de esquí alpino",
-   "u": "https://www.marca.com/deportes-invierno/album/2027/01/01/homenaje-41-fallecidos-tragedia-crans-montana-semanas-albergar-mundial-esqui-alpino.html",
-   "f": "Fri, 01 Jan 2027 18:11:52 +0100"
-  },
-  {
-   "tema": "deporte",
-   "medio": "Marca",
-   "t": "Deschwanden gana una deslucida prueba del Cuatro Trampolines de Año Nuevo",
-   "u": "https://www.marca.com/deportes-invierno/2027/01/01/deschwanden-gana-deslucida-prueba-cuatro-trampolines-ano-nuevo.html",
-   "f": "Fri, 01 Jan 2027 17:50:13 +0100"
+   "t": "El fichaje de invierno de Mourinho: \"Es un buen jugador y tiene mucha madurez\"",
+   "u": "https://www.marca.com/futbol/real-madrid/2027/01/02/fichaje-invierno-mourinho-buen-jugador-madurez.html",
+   "f": "Sat, 02 Jan 2027 11:31:34 +0100"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Un enero de locura",
-   "u": "https://as.com/futbol/primera/un-enero-de-locura-f202701-n/",
-   "f": "Fri, 01 Jan 2027 20:42:36 GMT"
+   "t": "Rayo Vallecano - Atlético de Madrid, en directo: LaLiga EA Sports, hoy en vivo",
+   "u": "https://as.com/futbol/primera/rayo-vallecano-atletico-de-madrid-en-directo-laliga-ea-sports-hoy-en-vivo-f202701-d/",
+   "f": "Sat, 02 Jan 2027 14:16:55 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Johnny Davis confirma su fichaje por el Madrid",
-   "u": "https://as.com/baloncesto/acb/el-madrid-ronda-a-johnny-davis-f202701-n/",
-   "f": "Fri, 01 Jan 2027 19:45:45 GMT"
+   "t": "Brighton - Manchester United, en directo: Premier League, hoy en vivo",
+   "u": "https://as.com/futbol/internacional/brighton-manchester-united-en-directo-premier-league-hoy-en-vivo-f202701-d/",
+   "f": "Sat, 02 Jan 2027 14:17:20 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Mal día para Cristiano",
-   "u": "https://as.com/futbol/internacional/cristiano-doble-ko-f202701-n/",
-   "f": "Fri, 01 Jan 2027 19:31:19 GMT"
+   "t": "El plan con JJ Gabriel",
+   "u": "https://as.com/futbol/primera/el-plan-con-jj-gabriel-f202701-n/",
+   "f": "Sat, 02 Jan 2027 10:25:14 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Donato: “Cristiano quería retirarse con 32-33 años y le dije que siguiera”",
-   "u": "https://as.com/futbol/primera/donato-cristiano-queria-retirarse-con-32-33-anos-y-le-dije-que-siguiera-f202701-n/",
-   "f": "Fri, 01 Jan 2027 15:56:12 GMT"
+   "t": "Muere Raúl Cimas, cómico y actor de ‘Muchachada Nui’, a los 50 años",
+   "u": "https://as.com/tikitakas/famosos/muere-raul-cimas-comico-y-actor-de-muchachada-nui-a-los-50-anos-f202701-n/",
+   "f": "Sat, 02 Jan 2027 11:12:38 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Marcos Alonso rectifica: “Viva España” por “Arriba”",
-   "u": "https://as.com/futbol/primera/marcos-alonso-hala-celta-y-arriba-espana-f202701-n/",
-   "f": "Fri, 01 Jan 2027 13:17:09 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "As",
-   "t": "Otra tragedia en Brasil: muere Arthur a los 24 años",
-   "u": "https://as.com/futbol/internacional/otra-tragedia-en-brasil-muere-arthur-a-los-24-anos-f202701-n/",
-   "f": "Fri, 01 Jan 2027 16:58:31 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "As",
-   "t": "Sin Trent ante el Getafe",
-   "u": "https://as.com/futbol/primera/sin-trent-ante-el-getafe-f202701-n/",
-   "f": "Fri, 01 Jan 2027 17:11:45 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "As",
-   "t": "El aviso de Casillas que podría tambalear LaLiga: otro Lamine Yamal...",
-   "u": "https://as.com/futbol/videos/el-aviso-de-casillas-que-podria-tambalear-laliga-otro-lamine-yamal-f202701-v/",
-   "f": "Fri, 01 Jan 2027 13:10:08 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "As",
-   "t": "El Bernabéu Infinito está cerca",
-   "u": "https://as.com/futbol/primera/el-bernabeu-infinito-esta-cerca-f202701-n/",
-   "f": "Fri, 01 Jan 2027 13:12:51 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "As",
-   "t": "“Tenía mucha envidia de Márquez”",
-   "u": "https://as.com/motor/motociclismo/tenia-mucha-envidia-de-marquez-f202701-n/",
-   "f": "Fri, 01 Jan 2027 13:06:19 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "As",
-   "t": "Movimiento sorpresa de Kroos en Alemania",
-   "u": "https://as.com/futbol/movimiento-sorpresa-de-kroos-en-alemania-f202701-n/",
-   "f": "Fri, 01 Jan 2027 11:20:48 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "As",
-   "t": "El gesto de Cristiano al ser sustituido con su equipo perdiendo que aplauden las redes",
-   "u": "https://as.com/futbol/videos/la-aplaudida-reaccion-de-cristiano-tras-ser-sustituido-con-su-equipo-perdiendo-f202701-v/",
-   "f": "Fri, 01 Jan 2027 20:21:19 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "As",
-   "t": "España o Marruecos: llega el gran momento",
-   "u": "https://as.com/futbol/internacional/espana-vs-marruecos-momento-clave-f202701-n/",
-   "f": "Fri, 01 Jan 2027 12:18:52 GMT"
-  },
-  {
-   "tema": "deporte",
-   "medio": "As",
-   "t": "El Espanyol activa el derbi con los ‘valores’ del Barça, la mano de Messi y Negreira",
-   "u": "https://as.com/futbol/primera/el-espanyol-activa-el-derbi-con-los-valores-del-barca-la-mano-de-messi-y-negreira-f202701-n/",
-   "f": "Fri, 01 Jan 2027 19:07:38 GMT"
+   "t": "El discurso viral de Luis Enrique: “¿Sabéis quién es el jugador indiscutible, el imprescindible...?”",
+   "u": "https://as.com/futbol/internacional/el-discurso-viral-de-luis-enrique-el-que-llora-y-se-queja-f202701-n/",
+   "f": "Sat, 02 Jan 2027 10:56:50 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
    "t": "Mercado de fichajes, en directo: rumores, altas y bajas de LaLiga, Premier, Serie A...",
-   "u": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202701-d/",
-   "f": "Fri, 01 Jan 2027 20:46:39 GMT"
+   "u": "https://as.com/futbol/internacional/mercado-de-fichajes-en-directo-rumores-altas-y-bajas-de-laliga-premier-serie-a-f202701-d-2/",
+   "f": "Sat, 02 Jan 2027 14:15:10 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Polémica con un prodigio de 11 años en el Mundial de blitz",
-   "u": "https://as.com/masdeporte/polemica-con-un-prodigio-de-11-anos-en-el-mundial-de-blitz-f202701-n/",
-   "f": "Fri, 01 Jan 2027 17:15:22 GMT"
+   "t": "Sorpresón en la Premier: ¡Benítez, al Ipswich!",
+   "u": "https://as.com/futbol/internacional/sorpreson-en-la-premier-benitez-al-ipswich-f202701-n/",
+   "f": "Sat, 02 Jan 2027 11:36:50 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "La reflexión de Luis Enrique sobre lo que tiene que hacer la estrella de sus equipos",
-   "u": "https://as.com/futbol/videos/la-reflexion-de-luis-enrique-sobre-lo-que-tiene-que-hacer-la-estrella-de-sus-equipos-f202701-v/",
-   "f": "Fri, 01 Jan 2027 18:06:15 GMT"
+   "t": "Chema Andrés, ¡qué jugador descomunal! Vean su maniobra en el 1-0 para desnudar al Manchester United",
+   "u": "https://as.com/futbol/videos/chema-andres-que-jugador-descomunal-vean-su-maniobra-en-el-1-0-para-desnudar-al-manchester-united-f202701-v/",
+   "f": "Sat, 02 Jan 2027 13:47:08 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Galbiati, nuevo entrenador del Barça",
-   "u": "https://as.com/baloncesto/acb/galbiati-sera-el-nuevo-entrenador-del-barca-f202701-n/",
-   "f": "Fri, 01 Jan 2027 10:32:11 GMT"
+   "t": "Las polémicas de la jornada 18 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas",
+   "u": "https://as.com/futbol/primera/las-polemicas-de-la-jornada-18-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202701-n/",
+   "f": "Sat, 02 Jan 2027 13:22:11 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Así celebraron los deportistas la Nochevieja",
-   "u": "https://as.com/futbol/fotorrelato/asi-celebraron-los-deportistas-la-nochevieja-f202701-f/",
-   "f": "Fri, 01 Jan 2027 13:47:37 GMT"
+   "t": "El césped de Vallecas, de nuevo en un estado preocupante",
+   "u": "https://as.com/futbol/primera/el-cesped-de-vallecas-se-cuela-ante-el-atletico-f202701-n/",
+   "f": "Sat, 02 Jan 2027 13:57:43 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "El propósito de Bellingham para 2027 que ha sorprendido a propios y extraños",
-   "u": "https://as.com/futbol/videos/el-proposito-de-bellingham-para-2027-que-ha-sorprendido-a-propios-y-extranos-f202701-v/",
-   "f": "Fri, 01 Jan 2027 11:02:22 GMT"
+   "t": "Eibar - Real Sociedad B, en directo: LaLiga Hypermotion, hoy en vivo",
+   "u": "https://as.com/futbol/segunda/eibar-real-sociedad-b-en-directo-laliga-hypermotion-hoy-en-vivo-f202701-d/",
+   "f": "Sat, 02 Jan 2027 14:17:48 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "As",
+   "t": "Levante - Valencia, en directo: LaLiga EA Sports, en vivo hoy",
+   "u": "https://as.com/futbol/primera/levante-valencia-en-directo-laliga-ea-sports-en-vivo-hoy-f202701-d/",
+   "f": "Sat, 02 Jan 2027 14:16:35 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "As",
+   "t": "Alonso ya conoce a su nuevo jefe",
+   "u": "https://as.com/motor/mas_motor/alonso-ya-conoce-a-su-nuevo-jefe-f202701-n/",
+   "f": "Sat, 02 Jan 2027 13:55:17 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "As",
+   "t": "Gattuso explotó por el fichaje de Nico González",
+   "u": "https://as.com/futbol/internacional/gattuso-exploto-por-el-fichaje-de-nico-gonzalez-f202701-n/",
+   "f": "Sat, 02 Jan 2027 09:10:11 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "As",
+   "t": "Jacobo Ramón, ruta clara",
+   "u": "https://as.com/futbol/internacional/jacobo-ramon-ruta-clara-f202701-n/",
+   "f": "Sat, 02 Jan 2027 08:22:06 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "As",
+   "t": "La gran ‘deuda’ del Espanyol en el derbi catalán",
+   "u": "https://as.com/futbol/videos/la-gran-deuda-del-espanyol-en-el-derbi-catalan-f202701-v/",
+   "f": "Sat, 02 Jan 2027 09:57:00 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "As",
+   "t": "El ataque a Irán pone en jaque a golf, tenis, ciclismo...",
+   "u": "https://as.com/masdeporte/el-ataque-a-iran-pone-en-jaque-a-golf-tenis-ciclismo-f202701-n/",
+   "f": "Sat, 02 Jan 2027 12:28:21 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "As",
+   "t": "¿Quién es Johnny Davis? Hijo de una leyenda de la ACB y 10 del draft",
+   "u": "https://as.com/baloncesto/acb/quien-es-johnny-davis-hijo-de-una-leyenda-de-la-acb-y-10-del-draft-f202701-n/",
+   "f": "Sat, 02 Jan 2027 11:06:26 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "As",
+   "t": "Los nuevos maillots de ciclismo para 2027",
+   "u": "https://as.com/ciclismo/fotorrelato/los-nuevos-maillots-de-ciclismo-para-2027-f202701-f/",
+   "f": "Sat, 02 Jan 2027 11:46:29 GMT"
+  },
+  {
+   "tema": "deporte",
+   "medio": "As",
+   "t": "El ambiente en el Madrid es tremendo: vean esto de Güler y Brahim que les hará estallar a carcajadas",
+   "u": "https://as.com/futbol/videos/el-ambiente-en-el-madrid-es-tremendo-vean-esto-de-guler-y-brahim-que-les-hara-estallar-a-carcajadas-f202701-v/",
+   "f": "Sat, 02 Jan 2027 11:56:47 GMT"
   },
   {
    "tema": "deporte",
@@ -1358,30 +1344,30 @@
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "¿Quiénes no están obligados a hacer la Renta 2026-27? La lista de contribuyentes exentos",
-   "u": "https://as.com/actualidad/economia/quienes-no-estan-obligados-a-hacer-la-renta-2026-27-la-lista-de-contribuyentes-exentos-f202701-n/",
-   "f": "Fri, 01 Jan 2027 20:27:38 GMT"
+   "t": "Ataque de Estados Unidos e Israel a Irán, en directo: última hora del conflicto en Oriente Medio",
+   "u": "https://as.com/actualidad/politica/ataque-de-estados-unidos-e-israel-a-iran-en-directo-ultima-hora-del-conflicto-en-oriente-medio-f202701-d/",
+   "f": "Sat, 02 Jan 2027 14:12:37 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Hacienda cambia la tributación de las segundas viviendas a partir del 1 de enero: nuevos tramos de hasta el 3 %",
-   "u": "https://as.com/actualidad/economia/hacienda-cambia-la-tributacion-de-las-segundas-viviendas-a-partir-del-1-de-enero-nuevos-tramos-de-hasta-el-3-f202701-n/",
-   "f": "Fri, 01 Jan 2027 14:04:53 GMT"
+   "t": "Estados Unidos e Israel vuelven a atacar a Irán: Teherán responde y el conflicto alcanza a ocho países más",
+   "u": "https://as.com/actualidad/politica/estados-unidos-e-israel-vuelven-a-atacar-a-iran-eeuu-utiliza-la-gbu-43-la-madre-de-todas-las-bombas-f202701-n/",
+   "f": "Sat, 02 Jan 2027 09:50:03 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "Adiós a pasar la ITV: los coches que ya no tienen que pasar la revisión en 2027 si no quieren",
-   "u": "https://as.com/actualidad/sociedad/adios-a-pasar-la-itv-los-coches-que-ya-no-tienen-que-pasar-la-revision-en-2027-si-no-quieren-f202701-n/",
-   "f": "Fri, 01 Jan 2027 07:34:59 GMT"
+   "t": "La nueva vida de Begoña Villacís, la exvicealcaldesa de Madrid con Ciudadanos que dejó la política y se dedica a los centros de datos en España",
+   "u": "https://as.com/actualidad/politica/la-nueva-vida-de-begona-villacis-la-exvicealcaldesa-de-madrid-con-ciudadanos-que-dejo-la-politica-y-se-dedica-a-los-centros-de-datos-en-espana-f202701-n/",
+   "f": "Sat, 02 Jan 2027 13:43:31 GMT"
   },
   {
    "tema": "deporte",
    "medio": "As",
-   "t": "El sueldo que cobrarán los trabajadores de Mercadona en 2027",
-   "u": "https://as.com/actualidad/sociedad/el-sueldo-que-cobraran-los-trabajadores-de-mercadona-en-2027-f202701-n/",
-   "f": "Fri, 01 Jan 2027 19:39:04 GMT"
+   "t": "Ron, agricultor de 89 años se enfrenta a las autoridades tras ser multado con 3.600 euros por derribar parte de un muro: “No lo voy a pagar”",
+   "u": "https://as.com/actualidad/sociedad/ron-agricultor-de-89-anos-se-enfrenta-a-las-autoridades-tras-ser-multado-con-3600-euros-por-derribar-parte-de-un-muro-no-lo-voy-a-pagar-f202701-n/",
+   "f": "Sat, 02 Jan 2027 13:03:15 GMT"
   }
  ]
 }
