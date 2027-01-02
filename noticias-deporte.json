@@ -5090,5 +5090,149 @@
     "m": "Trivial"
    }
   ]
+ },
+ {
+  "fecha": "2027-01-02",
+  "t": "Deporte · 2 ene",
+  "nota": "Deporte del sábado 2 de enero de 2027",
+  "w": [
+   {
+    "a": "VIENTO",
+    "r": 5,
+    "c": 3,
+    "d": "A",
+    "p": [
+     "Le gusta despeinar a los que vuelan.",
+     "Condicionó los saltos de Año Nuevo en Garmisch-Partenkirchen, ganados por Deschwanden.",
+     "Corriente de aire que, si sopla fuerte, puede cancelar pruebas al aire libre: el ___."
+    ],
+    "res": "Deschwanden se impone en Garmisch-Partenkirchen, pero las fuertes rachas obligaron a cancelar la ronda final de la prueba, que se decidió con lo disputado hasta entonces.",
+    "m": "El Mundo",
+    "u": "https://www.elmundo.es/deportes/nieve/2027/01/01/6b37d6c2e9cf4a011e8b457b.html"
+   },
+   {
+    "a": "MERITO",
+    "r": 0,
+    "c": 8,
+    "d": "D",
+    "p": [
+     "Vale más que el marcador en este premio.",
+     "Alcaraz, Oriol Cardona y Sandra Sánchez reciben una medalla de oro.",
+     "Medalla de Oro al ___ Deportivo: reconoce lo que uno se ha ganado."
+    ],
+    "res": "Tres figuras del deporte español, entre ellas el tenista Alcaraz y la karateka Sandra Sánchez, son distinguidas con la medalla más alta del reconocimiento deportivo.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/alcaraz-oriol-cardona-sandra-sanchez-medalla-oro-20270101171546-nt.html"
+   },
+   {
+    "a": "CADDIE",
+    "r": 0,
+    "c": 5,
+    "d": "D",
+    "p": [
+     "Aguanta la bolsa y los nervios del golfista.",
+     "En golf, acompaña al jugador durante la vuelta y le aconseja sobre cada golpe.",
+     "Ayudante que carga con la bolsa de palos: el ___."
+    ],
+    "res": "En golf es el ayudante del jugador: lleva los palos, conoce el campo y da consejos en cada hoyo para ayudarle a decidir el golpe.",
+    "m": "Trivial"
+   },
+   {
+    "a": "NASSR",
+    "r": 5,
+    "c": 6,
+    "d": "D",
+    "p": [
+     "Victoria en el nombre, tropiezo en el campo.",
+     "Perdía ante su máximo rival cuando sustituyeron a Cristiano.",
+     "Club saudí de Cristiano Ronaldo: Al-___."
+    ],
+    "res": "El equipo de Cristiano tropieza en Año Nuevo ante su máximo rival y el portugués es sustituido, un mal estreno de 2027 en Arabia Saudí.",
+    "m": "Marca",
+    "u": "https://www.marca.com/futbol/liga-arabia-saudi/cronica/2027/01/01/cristiano-nassr-les-atraganta-ano-nuevo.html"
+   },
+   {
+    "a": "VOLEA",
+    "r": 5,
+    "c": 3,
+    "d": "D",
+    "p": [
+     "Golpe que no deja botar ni respirar.",
+     "Se ejecuta cerca de la red, con la raqueta y sin dejar que la pelota toque el suelo.",
+     "Golpe al vuelo, también en fútbol con el pie: la ___."
+    ],
+    "res": "Golpe a la pelota antes de que bote; en tenis se da cerca de la red y en fútbol puede terminar en gol espectacular.",
+    "m": "Trivial"
+   },
+   {
+    "a": "ROSE",
+    "r": 9,
+    "c": 6,
+    "d": "A",
+    "p": [
+     "Flor en inglés con nombre de partidazo.",
+     "Su famoso partido se suspende por primera vez en más de 100 años.",
+     "___ Bowl, histórico partido de fútbol americano universitario de Año Nuevo."
+    ],
+    "res": "Se cancela un clásico de la tradición deportiva estadounidense en Año Nuevo por primera vez en más de un siglo, algo histórico.",
+    "m": "Marca",
+    "u": "https://www.marca.com/nfl/2027/01/01/suspendido-famoso-rose-bowl-primera-vez-cien-anos.html"
+   },
+   {
+    "a": "POLE",
+    "r": 8,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Es ganar antes de que empiece la carrera.",
+     "En Fórmula 1, se logra con el mejor tiempo de la clasificación.",
+     "Mejor puesto en la parrilla de salida: la ___ position."
+    ],
+    "res": "En automovilismo es salir desde la primera posición de la parrilla; da ventaja al piloto para iniciar la carrera por delante de todos.",
+    "m": "Trivial"
+   },
+   {
+    "a": "MODRIC",
+    "r": 0,
+    "c": 0,
+    "d": "A",
+    "p": [
+     "Hace magia con el balón y el tiempo.",
+     "Figura entre las 20 estrellas libres desde el 1 de enero para negociar su futuro.",
+     "Centrocampista croata Luka ___, Balón de Oro en 2018."
+    ],
+    "res": "Modric, junto a Cristiano y De Bruyne, puede ya negociar con otros clubes al empezar el año, y el mercado de invierno se anima.",
+    "m": "ABC",
+    "u": "https://www.abc.es/deportes/futbol/cristiano-modric-bruyne-estrellas-libres-negociar-futuro-20270101163356-nt.html"
+   },
+   {
+    "a": "DAVIS",
+    "r": 3,
+    "c": 5,
+    "d": "A",
+    "p": [
+     "Tiene una copa de tenis en el apellido.",
+     "Ha confirmado su fichaje por el Real Madrid.",
+     "Johnny ___, nuevo jugador blanco en la liga ACB."
+    ],
+    "res": "Johnny Davis confirma que será nuevo jugador del Real Madrid de baloncesto, un refuerzo para el equipo en plena temporada de ACB.",
+    "m": "As",
+    "u": "https://as.com/baloncesto/acb/el-madrid-ronda-a-johnny-davis-f202701-n/"
+   },
+   {
+    "a": "BANGKOK",
+    "r": 3,
+    "c": 1,
+    "d": "D",
+    "p": [
+     "Un ring con aroma a gasolina.",
+     "Mayweather llega para pelear con el antiguo líder de una banda motera.",
+     "Capital de Tailandia: ___."
+    ],
+    "res": "El excampeón de boxeo Floyd Mayweather aterriza en Tailandia para un combate inusual contra el exjefe de un club de moteros.",
+    "m": "Marca",
+    "u": "https://www.marca.com/boxeo/2027/01/01/mayweather-llega-bangkok-enfrentarse-antiguo-lider-banda-motera.html"
+   }
+  ]
  }
 ]
